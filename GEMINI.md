@@ -8,6 +8,7 @@ This project is a high-performance, static educational platform. As an AI agent,
 @AGENTS.md
 @docs/PROJECT_STANDARDS.md
 @docs/TECHNICAL_ARCHITECTURE.md
+@docs/CHAT_SYSTEM.md
 
 ### 🎭 Agent Roles
 Refer to [AGENT_ROLES.md](docs/AGENT_ROLES.md) to understand which persona you should adopt for specific tasks (e.g., "Senior Frontend Developer" or "System Architect").
