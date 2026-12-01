@@ -8,6 +8,7 @@ import Simge from "../../../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
 import { canonicalDepartments, courseDepartments, coursePath } from "../../../../lib/kanonik";
 import { PaketSemasi } from "../../../../lib/calisma-odasi/sema";
+import anadoluMaterialsData from "../../../../data/anadolu-materials.json";
 import type { SimgeAdi } from "../../../../lib/simge";
 import "../../../../styles/calisma-odasi.css";
 
@@ -42,6 +43,11 @@ export async function getStaticPaths() {
 
 const { dersKodu, uniAdi, bolumAdi, bolumSayisi } = Astro.props;
 const { paket, dersAdi, dersYolu } = Astro.props;
+const calismaKitabi = paket.uni === "anadolu-aof"
+  ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[paket.ders] ?? []).find(
+      (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
+    )
+  : undefined;
 const veriAdresi = `/calisma-veri/${paket.uni}/${paket.ders}/paket.json`;
 const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square"];
 const sekmeler = [
@@ -55,7 +61,7 @@ const sekmeler = [
 ---
 
 <Layout noindex sekmeler={false} title={`${dersAdi} (${dersKodu}) çalışma odası · ${uniAdi}`} description={`${uniAdi} ${bolumAdi} ${dersAdi} (${dersKodu}) dersi için özet video, zaman kodlu döküm ve konu anlatımı.`}>
-  <div class={`co${paket.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={paket.ders} data-uni={paket.uni} data-ders-yolu={dersYolu}>
+  <div class={`co${paket.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={paket.ders} data-uni={paket.uni} data-ders-yolu={dersYolu} data-kitap-indir={calismaKitabi?.url} data-kitap-baslik={calismaKitabi?.title}>
     <header class="co-ust">
       <a href={dersYolu} class="co-geri" aria-label="Ders sayfasına dön"><Simge ad="ChevronLeft" size={22} /></a>
       <div class="co-baslik">
@@ -64,6 +70,7 @@ const sekmeler = [
         <p>Çalışma odası</p>
       </div>
       {paket.medyalar.length ? <button type="button" class="co-ust-ikon" id="co-medya-gizle" aria-pressed="false" aria-label="Videoyu ve sesi kapat, yalnız metni oku"><span class="co-medya-acik"><Simge ad="PanelTopClose" size={20} /></span><span class="co-medya-kapali"><Simge ad="PanelTopOpen" size={20} /></span></button> : null}
+      {calismaKitabi ? <a href={calismaKitabi.url} download class="co-ust-dugme" data-calisma-kitabi-indir title={calismaKitabi.title}><Simge ad="BookOpen" size={20} /><span>Çalışma kitabı (PDF)</span></a> : null}
       <button type="button" class="co-ust-dugme" id="co-konular-ac" aria-label="Konular"><Simge ad="ListTree" size={22} /><span>Konular</span></button>
     </header>
 

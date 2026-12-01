@@ -69,6 +69,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
   katmanlariBagla();
   const ders = paket.ders;
   const dersYolu = kok.dataset.dersYolu ?? "/";
+  const kitapIndir = kok.dataset.kitapIndir ?? "";
+  const kitapBaslik = kok.dataset.kitapBaslik ?? "Çalışma kitabı (PDF)";
   const motor = kavramMotoru(paket.kavramlar);
   const konuHaritasi = new Map(paket.konular.map((k, i) => [k.no, { k, i }]));
   const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -310,6 +312,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       `<button type="button" class="co-dugme co-dugme-birincil" data-konu-ac="${esc(k.no)}">${ikon("BookOpen")}Konu anlatımı</button>` +
       (c?.miniTest?.length ? `<button type="button" class="co-dugme" data-dene="${esc(k.no)}">${ikon("CircleHelp")}Kendini dene</button>` : "") +
       (sorular ? `<button type="button" class="co-dugme" data-sinav-konu="${esc(k.no)}">${ikon("ListChecks")}Bu konunun soruları</button>` : "") +
+      (kitapIndir ? `<a class="co-dugme" href="${esc(kitapIndir)}" download title="${esc(kitapBaslik)}">${ikon("BookOpen")}Çalışma kitabı (PDF)</a>` : "") +
       `<a class="co-dugme" href="${esc(dersYolu)}">${ikon("FileText")}Ders sayfası</a>` +
       `</div>`;
     // Dökümdekiyle aynı kavram bileşeni: altı çizili terimler, tanım balonu, "Konuya git"
@@ -321,10 +324,15 @@ export async function calismaOdasiBaslat(): Promise<void> {
   }
 
   // ---------- İçindekiler ----------
-  const dersBilgisiKutusu = (): string =>
-    paket.dersBilgisi
-      ? `<details class="co-ak-zayifkab co-ders-bilgisi"><summary>Ders bilgilendirmesi</summary><div class="co-ak-anlatim co-ders-bilgisi-ic">${mdHtml(paket.dersBilgisi.replace(/^#\s+[^\n]+\n+/, ""))}</div></details>`
+  const kitapIndirKutusu = (): string =>
+    kitapIndir
+      ? `<div class="co-eylemler" style="margin:0 0 10px"><a class="co-dugme co-dugme-birincil" href="${esc(kitapIndir)}" download title="${esc(kitapBaslik)}">${ikon("BookOpen")}${esc(kitapBaslik)} · PDF İndir</a></div>`
       : "";
+  const dersBilgisiKutusu = (): string =>
+    kitapIndirKutusu() +
+    (paket.dersBilgisi
+      ? `<details class="co-ak-zayifkab co-ders-bilgisi"><summary>Ders bilgilendirmesi</summary><div class="co-ak-anlatim co-ders-bilgisi-ic">${mdHtml(paket.dersBilgisi.replace(/^#\s+[^\n]+\n+/, ""))}</div></details>`
+      : "");
   function icindekilerCiz(): void {
     const p = document.getElementById("co-p-icindekiler");
     if (!p) return;

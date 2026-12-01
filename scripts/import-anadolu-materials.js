@@ -20,8 +20,15 @@ if (!fs.existsSync(MCP_RAW)) {
 }
 const erisimPath = path.join(MCP_RAW, 'erisim.json');
 const erisim = fs.existsSync(erisimPath) ? JSON.parse(fs.readFileSync(erisimPath, 'utf-8')) : {};
+const existingMaterials = fs.existsSync(OUTPUT_FILE) ? JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf-8')) : {};
 
 const materialsMap = {}; // courseId -> Material[]
+for (const [courseId, items] of Object.entries(existingMaterials)) {
+    const portalItems = (Array.isArray(items) ? items : []).filter(
+        (m) => String(m?.id || '').startsWith('acik-ogretim') || m?.category === 'Açık Öğretim Portal'
+    );
+    if (portalItems.length > 0) materialsMap[courseId] = [...portalItems];
+}
 let dropped = 0;
 for (const courseId of fs.readdirSync(MCP_RAW).sort()) {
     const file = path.join(MCP_RAW, courseId, 'materyaller.json');

@@ -181,6 +181,7 @@ const getViewerUrl = (item: any) => {
     const isPdf =
         item.type === "pdf" || item.url.toLowerCase().endsWith(".pdf");
     if (isPdf) {
+        if (item.url.startsWith("/")) return item.url;
         return (
             "https://docs.google.com/viewer?url=" +
             encodeURIComponent(item.url) +
@@ -234,6 +235,7 @@ const getViewerUrl = (item: any) => {
                                 <details
                                     class="group/accordion mb-1"
                                     open={
+                                        catName.includes("Açık Öğretim") ||
                                         catName.includes("Ünite") ||
                                         catName.includes("Canlı")
                                     }
@@ -427,7 +429,7 @@ const getViewerUrl = (item: any) => {
 
             // Re-implementing logic correctly
             if (isPdf) {
-                finalSrc = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+                finalSrc = url.startsWith("/") ? url : `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
             } else if (
                 url.includes("youtube.com") ||
                 url.includes("youtu.be")
