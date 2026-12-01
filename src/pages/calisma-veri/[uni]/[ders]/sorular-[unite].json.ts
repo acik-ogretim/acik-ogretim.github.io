@@ -9,7 +9,7 @@ import { toPlainText } from "../../../../../scripts/utils/clean-html";
 type Alan = Parameters<typeof examLine>[0];
 
 export const getStaticPaths = (async () => {
-  const paketler = import.meta.glob<{ ders: string; uni: string; uniteler?: { no: number }[] }>("../../../../data/calisma-odasi/*.json", { eager: true, import: "default" });
+  const paketler = import.meta.glob<{ ders: string; uni: string; uniteler?: { no: number }[] }>("../../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
   const yollar = [];
   for (const p of Object.values(paketler)) {
     const sorular = await getQuestions(p.uni, p.ders);

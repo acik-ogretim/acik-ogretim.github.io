@@ -500,8 +500,19 @@ test.describe('Çalışma durumu', () => {
     await expect(sekme.locator('#google-esitle')).toHaveText('Yeniden giriş yap ve eşitle');
     await expect(sekme.locator('#google-durum')).toContainText('Google oturumu bu sekmede kapalı.');
     // Wipe this device's answers, then sync from the new tab: Drive brings them back
-    await sekme.evaluate(() => {
+    await sekme.evaluate(async () => {
       for (const k of Object.keys(localStorage)) if (k === 'kaldigin-yer' || k.startsWith('cevaplar-')) localStorage.removeItem(k);
+      await new Promise<void>((ok) => {
+        const r = indexedDB.open('acik-ogretim-esitleme', 1);
+        r.onsuccess = () => {
+          const db = r.result;
+          if (!db.objectStoreNames.contains('taban')) { db.close(); ok(); return; }
+          const tx = db.transaction('taban', 'readwrite');
+          tx.objectStore('taban').clear();
+          tx.oncomplete = tx.onerror = () => { db.close(); ok(); };
+        };
+        r.onerror = () => ok();
+      });
       (window as unknown as { __girisSonucu: string }).__girisSonucu = 'tamam';
     });
     await sekme.locator('#google-esitle').click();

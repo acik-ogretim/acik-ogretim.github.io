@@ -5,7 +5,7 @@
 import { canonicalDepartments, coursePath } from "../../lib/kanonik";
 
 export async function getStaticPaths() {
-  const paketler = import.meta.glob<{ uni: string; ders: string }>("../../data/calisma-odasi/*.json", { eager: true, import: "default" });
+  const paketler = import.meta.glob<{ uni: string; ders: string }>("../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
   const kanonik = await canonicalDepartments();
   const yollar = [];
   for (const p of Object.values(paketler)) {

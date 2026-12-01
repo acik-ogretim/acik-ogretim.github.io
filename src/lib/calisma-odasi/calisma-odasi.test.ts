@@ -1,7 +1,8 @@
 import { yildizAnahtari, yildizAyristir, yildizlariBirlestir } from "./yildiz";
 import { describe, expect, it } from "vitest";
 import { kavramMotoru } from "./kavram";
-import { PaketSemasi, satirBul } from "./sema";
+import { ManifestSemasi, PaketSemasi, UnitePaketiSemasi, satirBul, unitePaketiHazirla } from "./sema";
+import { UnitLruCache, canPrefetchNextUnit, formatUnitHash, parseUnitHash } from "./unite-onbellek";
 import { demirBul, demirle, vurgulariBirlestir, vurgulariOku } from "./vurgu";
 import { mdHtml } from "./akis";
 
@@ -124,5 +125,81 @@ describe("mdHtml", () => {
       sorular: { "5": ["git411u-u5-01"] },
     });
     expect(p.dersBilgisi).toContain("e-Portfolyo");
+  });
+});
+
+describe("UnitLruCache, Wi-Fi prefetch and URL hash location", () => {
+  it("keeps at most 2 units in memory and evicts the least recently used unit", () => {
+    const cache = new UnitLruCache<string>(2);
+    cache.set(1, "u1");
+    cache.set(2, "u2");
+    expect(cache.keys()).toEqual([1, 2]);
+    // Accessing unit 1 refreshes it, so adding unit 3 evicts unit 2
+    expect(cache.get(1)).toBe("u1");
+    cache.set(3, "u3");
+    expect(cache.size).toBe(2);
+    expect(cache.has(2)).toBe(false);
+    expect(cache.keys()).toEqual([1, 3]);
+  });
+
+  it("allows idle prefetch only on Wi-Fi when saveData is off", () => {
+    expect(canPrefetchNextUnit({ connection: { type: "wifi", saveData: false } })).toBe(true);
+    expect(canPrefetchNextUnit({ connection: { type: "wifi", saveData: true } })).toBe(false);
+    expect(canPrefetchNextUnit({ connection: { type: "cellular", saveData: false } })).toBe(false);
+    expect(canPrefetchNextUnit({})).toBe(false);
+  });
+
+  it("parses and formats unit/section hashes", () => {
+    expect(formatUnitHash(3, "sorular")).toBe("#unite-03/sorular");
+    expect(parseUnitHash("#unite-03/sorular", [1, 2, 3, 4])).toEqual({ unite: 3, bolum: "sorular" });
+    expect(parseUnitHash("#unite-01/dokum", [1, 2])).toEqual({ unite: 1, bolum: "dokum" });
+    expect(parseUnitHash("#unite-99/sorular", [1, 2])).toBeNull();
+  });
+
+  it("parses manifest and per-unit bundle schemas", () => {
+    const m = ManifestSemasi.parse({
+      ders: "psikoloji",
+      uni: "ataturk-aof",
+      uretim: "2026-12-01",
+      konuSayisi: 10,
+      medyalar: [],
+      uniteler: [
+        {
+          no: 1,
+          kod: "01",
+          baslik: "Giriş",
+          adres: "/calisma/ataturk-aof/psikoloji/unite-01.json",
+          boyut: 12000,
+          sure: 300,
+          videoId: "abc",
+          konular: ["1.1"],
+          konuBasliklari: [{ no: "1.1", baslik: "Psikoloji", sayfa: 1 }],
+          soruSayisi: 5,
+        },
+      ],
+    });
+    expect(m.uniteler[0].kod).toBe("01");
+    const u = UnitePaketiSemasi.parse({
+      ders: "psikoloji",
+      uni: "ataturk-aof",
+      unite: 1,
+      baslik: "Giriş",
+      medyalar: [],
+      konular: [{ no: "1.1", baslik: "Psikoloji", unite: 1, sayfa: 1, anlatim: "Konu açıklaması" }],
+      kavramlar: [{ terim: "Davranış", tanim: "Gözlenen etkinlik", konu: "1.1", kaynak: "etkinlik" }],
+      sorular: [],
+    });
+    expect(u.konular[0].metin).toBe("Konu açıklaması");
+    const uFast = unitePaketiHazirla({
+      ders: "psikoloji",
+      uni: "ataturk-aof",
+      unite: 1,
+      baslik: "Giriş",
+      medyalar: [],
+      konular: [{ no: "1.1", baslik: "Psikoloji", unite: 1, sayfa: 1, anlatim: "Konu açıklaması" }],
+      kavramlar: [{ terim: "Davranış", tanim: "Gözlenen etkinlik", konu: "1.1", kaynak: "etkinlik" }],
+      sorular: [],
+    });
+    expect(uFast.konular[0].metin).toBe("Konu açıklaması");
   });
 });

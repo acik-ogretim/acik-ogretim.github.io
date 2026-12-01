@@ -16,9 +16,12 @@ export default defineConfig({
   build: { concurrency: 4 },
   vite: {
     plugins: [tailwindcss()],
+    resolve: {
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+    },
     // The chat loads provider adapters on demand; pre-bundle them so the dev server does not re-optimize mid-session.
     optimizeDeps: {
-      include: ['@tanstack/ai-gemini', '@tanstack/ai-openai', '@tanstack/ai-anthropic', '@tanstack/ai-openrouter', '@tanstack/ai-openrouter/model-meta']
+      include: ['react', 'react-dom', '@tanstack/ai-gemini', '@tanstack/ai-openai', '@tanstack/ai-anthropic', '@tanstack/ai-openrouter', '@tanstack/ai-openrouter/model-meta']
     }
   },
   // Sitemaps, robots.txt and llms.txt are endpoints in src/pages (src/lib/site-haritasi.ts): one sitemap per

@@ -30,6 +30,44 @@ const SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? (UNI === "ataturk-aof"
 
 const parcala = await import("../src/lib/konu/parcala.ts");
 const { calismaCoz } = await import("../src/lib/konu/calisma.ts");
+const { toPlainText } = await import("./utils/clean-html.ts");
+
+const publicCikti = process.env.CALISMA_PUBLIC_CIKTI
+  ? resolve(kok, process.env.CALISMA_PUBLIC_CIKTI)
+  : process.env.CALISMA_CIKTI
+    ? join(cikti, "calisma")
+    : join(kok, "public", "calisma");
+
+const SINAV_ETIKET = { vize: "Vize", final: "Final", butunleme: "Bütünleme", "tek-ders": "Tek Ders", "yaz-okulu": "Yaz Okulu", "uc-ders": "Üç Ders", mezuniyet: "Mezuniyet", genel: "" };
+function sinavSatiri(q) {
+  const liste = q.sinavlar?.length ? q.sinavlar : q.year ? [{ year: String(q.year), examType: q.examType ?? "genel" }] : [];
+  const gruplar = new Map();
+  for (const s of liste) {
+    const ad = `${s.year} ${SINAV_ETIKET[s.examType] ?? ""}`.trim();
+    if (!ad) continue;
+    const k = gruplar.get(ad) ?? new Set();
+    if (s.kitapcik) k.add(s.kitapcik);
+    gruplar.set(ad, k);
+  }
+  return [...gruplar].map(([ad, k]) => (k.size ? `${ad} (${[...k].join(", ")})` : ad)).join(", ");
+}
+function soruKunyeOzeti(q) {
+  const kaynak = q.source ?? (q.year || q.sinavlar?.length ? "cikmis-soru" : "soru-bankasi");
+  const g = kaynak === "cikmis-soru" ? sinavSatiri(q).split(", ").filter(Boolean).sort((a, b) => b.localeCompare(a, "tr")) : [];
+  if (!g.length) return kaynak === "cikmis-soru" ? "Çıkmış soru" : "Alıştırma";
+  const ilk = g[0].replace(/ \(.*\)$/, "");
+  return g.length > 1 ? `${ilk} +${g.length - 1}` : ilk;
+}
+function eskiPaketiNormallestir(p) {
+  if (p.medyalar || !Array.isArray(p.videolar)) return p;
+  const medyalar = p.videolar.map((v) => {
+    const kod = String(v.kod);
+    const aralik = {};
+    for (const k of p.konular ?? []) if (k.video?.[kod]) aralik[k.no] = k.video[kod];
+    return { id: kod, tur: "youtube", cesit: v.tur === "uzun-ozet" ? "uzun-anlatim" : v.tur, baslik: v.baslik, kaynak: v.yt, sure: v.sure ?? null, satirlar: v.satirlar, konuAraliklari: aralik };
+  });
+  return { ...p, medyalar };
+}
 
 const tr = (s) => s.toLocaleLowerCase("tr");
 const KUTU_ADLARI = new Set(["not", "örnek", "dikkat", "tanım", "özet", "uyarı", "ipucu", "hatırlatma", "bilgi", "soru", "etkinlik", "ek bilgi", "senin projen", "yanıt ölçütü", "hangi sorun?", "hangi tercih?", "tasarım problemi", "tasarım süreci"]);
@@ -123,7 +161,7 @@ function oku(yol) {
   return JSON.parse(readFileSync(yol, "utf8"));
 }
 
-function paketle(ders) {
+async function paketle(ders) {
   const kitap = join(kitapKok, UNI, ders, "kitap");
   if (!existsSync(kitap)) return console.warn(`[calisma-odasi] ${ders}: kitap yok, atlandı`);
   const uniteler = [];
@@ -393,7 +431,212 @@ function paketle(ders) {
   console.log(
     `[calisma-odasi] ${ders}: ${veri.konular.length} konu (${calismali} çalışma malzemeli, ${etkinlikDosya} etkinlik dosyası), ${videolar.length} medya, ${satirSayisi} satır, ${veri.kavramlar.length} kavram, ${kb} KB`,
   );
+  await unitePaketleriniYaz(veri);
+}
+
+async function unitePaketleriniYaz(hamVeri) {
+  const veri = eskiPaketiNormallestir(hamVeri);
+  const dersDizini = join(publicCikti, veri.uni, veri.ders);
+  mkdirSync(dersDizini, { recursive: true });
+  const soruYolu = join(kok, "data", "questions", veri.uni, `${veri.ders}.json`);
+  const tumSorular = existsSync(soruYolu) ? oku(soruYolu) : [];
+  const konuUnite = new Map(veri.konular.map((k) => [k.no, k.unite]));
+  const ilkUniteNo = veri.uniteler[0]?.no ?? 1;
+
+  // Assign each line of each media to a unit
+  const medyaUniteSatirlari = new Map();
+  for (const m of veri.medyalar) {
+    const uHarita = new Map();
+    if (m.unite) {
+      uHarita.set(m.unite, m.satirlar.map((s, idx) => ({ ...s, i: idx })));
+    } else {
+      let sonUnite = ilkUniteNo;
+      for (const s of m.satirlar) {
+        const uNo =
+          (s.u && Number.isFinite(s.u) ? s.u : null) ??
+          (s.konu ? (konuUnite.get(s.konu) ?? Number.parseInt(s.konu.split(".")[0], 10)) : null) ??
+          sonUnite;
+        sonUnite = uNo;
+        const l = uHarita.get(uNo) ?? [];
+        l.push({ ...s, i: l.length });
+        uHarita.set(uNo, l);
+      }
+    }
+    medyaUniteSatirlari.set(m.id, uHarita);
+  }
+
+  const manifestUniteler = [];
+  for (const u of veri.uniteler) {
+    const kod = String(u.no).padStart(2, "0");
+    const dosyaAdi = `unite-${kod}.json`;
+    const adres = `/calisma/${veri.uni}/${veri.ders}/${dosyaAdi}`;
+    const uniteKonulari = veri.konular.filter((k) => k.unite === u.no);
+    const konuSeti = new Set(uniteKonulari.map((k) => k.no));
+    const uniteKavramlari = veri.kavramlar
+      .filter((kv) => konuSeti.has(kv.konu))
+      .map((kv) => ({
+        ...kv,
+        tanim: kv.kaynak === "kitap" && kv.tanim.length > 180 ? `${kv.tanim.slice(0, 177).replace(/\s+\S*$/, "")}...` : kv.tanim,
+      }));
+
+    const uniteMedyalari = [];
+    for (const m of veri.medyalar) {
+      if (m.unite && m.unite !== u.no) continue;
+      const satirlar = medyaUniteSatirlari.get(m.id)?.get(u.no) ?? [];
+      const konuAraliklari = {};
+      for (const k of uniteKonulari) {
+        const ilgili = satirlar.filter((s) => s.konu === k.no && !s.y);
+        if (ilgili.length) konuAraliklari[k.no] = { ilk: ilgili[0].i, say: ilgili.length };
+      }
+      if (!satirlar.length && !Object.keys(konuAraliklari).length && m.unite !== u.no) continue;
+      uniteMedyalari.push({
+        id: m.id,
+        tur: m.tur,
+        cesit: m.cesit,
+        baslik: m.baslik,
+        kaynak: m.kaynak,
+        sure: m.sure,
+        ...(m.unite ? { unite: m.unite } : {}),
+        ...(m.kapak ? { kapak: m.kapak } : {}),
+        ...(m.dalga ? { dalga: m.dalga } : {}),
+        satirlar,
+        konuAraliklari,
+      });
+    }
+
+    const uniteSorulari = tumSorular
+      .filter((q) => q.unitNumber === u.no && (q.correctAnswer || q.answer))
+      .map((q, i) => {
+        const opts = Array.isArray(q.options)
+          ? Object.fromEntries(q.options.map((o) => [o.key, toPlainText(o.text)]))
+          : Object.fromEntries(Object.entries(q.options ?? {}).map(([k, v]) => [k, toPlainText(String(v))]));
+        const sl = sinavSatiri(q);
+        const hamAciklama = toPlainText(q.explanation ?? "");
+        const aciklama = hamAciklama.length > 240 ? `${hamAciklama.slice(0, 237).replace(/\s+\S*$/, "")}...` : hamAciklama;
+        return {
+          id: String(q.id),
+          no: i + 1,
+          text: toPlainText(q.text),
+          options: opts,
+          answer: String(q.correctAnswer ?? q.answer),
+          explanation: aciklama,
+          sinav: soruKunyeOzeti(q),
+          ...(sl ? { sinavlar: sl } : {}),
+          ...(q.section ? { konu: String(q.section) } : {}),
+        };
+      });
+
+    const hafifKonular = uniteKonulari.map((k) => {
+      const anlatimVar = Boolean(k.anlatim);
+      const calisma = k.calisma
+        ? (() => {
+            const { kavramlar: _kav, temelNoktalar, miniTest, sebepSonuclar, ornekler, benzetmeler, tartismaSorulari, ...kalanCalisma } = k.calisma;
+            void _kav;
+            return {
+              ...kalanCalisma,
+              ...(temelNoktalar?.length ? { temelNoktalar: anlatimVar ? temelNoktalar.slice(0, 4) : temelNoktalar } : {}),
+              ...(sebepSonuclar?.length ? { sebepSonuclar: anlatimVar ? sebepSonuclar.slice(0, 2) : sebepSonuclar } : {}),
+              ...(ornekler?.length ? { ornekler: anlatimVar ? ornekler.slice(0, 2) : ornekler } : {}),
+              ...(benzetmeler?.length ? { benzetmeler: anlatimVar ? benzetmeler.slice(0, 2) : benzetmeler } : {}),
+              ...(tartismaSorulari?.length ? { tartismaSorulari: anlatimVar ? tartismaSorulari.slice(0, 2) : tartismaSorulari } : {}),
+              ...(miniTest?.length
+                ? {
+                    miniTest: (anlatimVar ? miniTest.slice(0, 2) : miniTest).map((m) => ({
+                      ...m,
+                      ...(m.dayanak
+                        ? {
+                            dayanak:
+                              m.dayanak.replace(/\s*\[\d+\]/g, "").length > 140
+                                ? `${m.dayanak.replace(/\s*\[\d+\]/g, "").slice(0, 137).replace(/\s+\S*$/, "")}...`
+                                : m.dayanak.replace(/\s*\[\d+\]/g, ""),
+                          }
+                        : {}),
+                    })),
+                  }
+                : {}),
+            };
+          })()
+        : undefined;
+      return {
+        no: k.no,
+        ...(k.goster ? { goster: k.goster } : {}),
+        baslik: k.baslik,
+        unite: k.unite,
+        sayfa: k.sayfa,
+        ...(k.anlatim ? { anlatim: k.anlatim } : {}),
+        ...(calisma ? { calisma } : {}),
+        ...(k.gorsel ? { gorsel: k.gorsel } : {}),
+        ...(anlatimVar ? {} : { metin: k.metin }),
+      };
+    });
+
+    const ilkMedya = uniteMedyalari[0] ?? null;
+    const dokum = ilkMedya?.satirlar ?? [];
+    const unitePaketi = {
+      ders: veri.ders,
+      uni: veri.uni,
+      unite: u.no,
+      baslik: u.baslik,
+      medyalar: uniteMedyalari,
+      konular: hafifKonular,
+      kavramlar: uniteKavramlari,
+      sorular: uniteSorulari,
+    };
+
+    const uniteJson = JSON.stringify(unitePaketi);
+    const uniteYolu = join(dersDizini, dosyaAdi);
+    writeFileSync(uniteYolu, uniteJson);
+    const boyut = Buffer.byteLength(uniteJson);
+
+    let sure = ilkMedya?.unite === u.no ? ilkMedya.sure : null;
+    if (sure === null && dokum.length) {
+      sure = Math.max(0, Math.round((dokum[dokum.length - 1].bit ?? dokum[dokum.length - 1].bas) - (dokum[0].bas ?? 0)));
+    }
+
+    manifestUniteler.push({
+      no: u.no,
+      kod,
+      baslik: u.baslik,
+      adres,
+      boyut,
+      sure,
+      videoId: ilkMedya?.kaynak ?? veri.medyalar[0]?.kaynak ?? null,
+      konular: u.konular,
+      konuBasliklari: uniteKonulari
+        .filter((k) => k.no.split(".").length <= 2)
+        .map((k) => ({
+          no: k.no,
+          ...(k.goster ? { goster: k.goster } : {}),
+          baslik: k.baslik,
+          sayfa: k.sayfa,
+        })),
+      soruSayisi: uniteSorulari.length,
+    });
+  }
+
+  const manifest = {
+    ders: veri.ders,
+    uni: veri.uni,
+    uretim: veri.uretim,
+    ...(veri.dersBilgisi ? { dersBilgisi: veri.dersBilgisi } : {}),
+    konuSayisi: veri.konular.length,
+    medyalar: veri.medyalar.map(({ satirlar: _s, ...m }) => {
+      void _s;
+      return m;
+    }),
+    uniteler: manifestUniteler,
+  };
+  writeFileSync(join(dersDizini, "manifest.json"), JSON.stringify(manifest));
 }
 
 const secili = process.argv.slice(2);
-for (const d of secili.length ? secili : DERSLER) paketle(d);
+if (existsSync(kitapKok)) {
+  for (const d of secili.length ? secili : DERSLER) await paketle(d);
+} else if (existsSync(cikti)) {
+  const dosyalar = readdirSync(cikti).filter((f) => f.endsWith(".json")).sort();
+  for (const f of dosyalar) {
+    const ham = oku(join(cikti, f));
+    if (secili.length && !secili.includes(ham.ders) && !secili.includes(f.slice(0, -5))) continue;
+    await unitePaketleriniYaz(ham);
+  }
+}

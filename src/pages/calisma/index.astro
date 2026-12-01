@@ -5,7 +5,7 @@ import Simge from "../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../lib/api";
 import { canonicalDepartments, courseDepartments, coursePath } from "../../lib/kanonik";
 
-const paketler = import.meta.glob<{ ders: string; uni: string; konular: unknown[]; video?: unknown; videolar?: unknown[]; medyalar?: unknown[] }>("../../data/calisma-odasi/*.json", { eager: true, import: "default" });
+const paketler = import.meta.glob<{ ders: string; uni: string; konuSayisi?: number; konular?: unknown[]; video?: unknown; videolar?: unknown[]; medyalar?: unknown[] }>("../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
 const kanonik = await canonicalDepartments();
 const dersBolumleri = await courseDepartments();
 const universiteler = await getUniversities();
@@ -26,7 +26,7 @@ for (const p of Object.values(paketler)) {
     ortak: (dersBolumleri.get(`${p.uni}/${p.ders}`) ?? []).length,
     yol: `${coursePath(p.uni, bolum, p.ders)}/calisma/`,
     video: p.medyalar ? p.medyalar.length : p.videolar ? p.videolar.length : p.video ? 1 : 0,
-    konu: p.konular.length,
+    konu: p.konuSayisi ?? p.konular?.length ?? 0,
   });
   gruplar.set(p.uni, grup);
 }

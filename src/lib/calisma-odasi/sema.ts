@@ -111,6 +111,204 @@ export const PaketSemasi = z.preprocess(eskiyiCevir, PaketTemel).transform((p) =
 }));
 export type CalismaPaketi = z.output<typeof PaketSemasi>;
 
+export const ManifestMedyaSemasi = MedyaSemasi.omit({ satirlar: true });
+export type CalismaManifestMedyasi = z.infer<typeof ManifestMedyaSemasi>;
+
+export const ManifestUniteSemasi = z.object({
+  no: z.number(),
+  kod: z.string(),
+  baslik: z.string(),
+  adres: z.string(),
+  boyut: z.number(),
+  sure: z.number().nullable(),
+  videoId: z.string().nullable(),
+  konular: z.array(z.string()),
+  konuBasliklari: z
+    .array(
+      z.object({
+        no: z.string(),
+        goster: z.string().optional(),
+        baslik: z.string(),
+        sayfa: z.number(),
+      }),
+    )
+    .default([]),
+  soruSayisi: z.number().default(0),
+});
+export type CalismaManifestUnite = z.infer<typeof ManifestUniteSemasi>;
+
+export const ManifestSemasi = z.object({
+  ders: z.string(),
+  uni: z.string(),
+  uretim: z.string(),
+  dersBilgisi: z.string().optional(),
+  konuSayisi: z.number().default(0),
+  medyalar: z.array(ManifestMedyaSemasi),
+  uniteler: z.array(ManifestUniteSemasi),
+});
+export type CalismaManifesti = z.infer<typeof ManifestSemasi>;
+
+export const UniteSorusuSemasi = z.object({
+  id: z.string(),
+  no: z.number(),
+  text: z.string(),
+  options: z.record(z.string(), z.string()),
+  answer: z.string(),
+  explanation: z.string(),
+  sinav: z.string().optional(),
+  sinavlar: z.string().optional(),
+  konu: z.string().optional(),
+});
+export type CalismaUniteSorusu = z.infer<typeof UniteSorusuSemasi>;
+
+const UniteKonuTemel = KonuTemel.extend({
+  html: z.string().default(""),
+  metin: z.string().default(""),
+});
+
+export const UnitePaketiSemasi = z
+  .object({
+    ders: z.string(),
+    uni: z.string(),
+    unite: z.number(),
+    baslik: z.string(),
+    medyalar: z.array(MedyaSemasi),
+    dokum: z.array(SatirSemasi).default([]),
+    konular: z.array(UniteKonuTemel),
+    kavramlar: z.array(KavramSemasi),
+    sorular: z.array(UniteSorusuSemasi).default([]),
+  })
+  .transform((u) => {
+    const etkinlikKavramlar = new Map<string, { terim: string; tanim: string }[]>();
+    for (const kv of u.kavramlar) {
+      if (kv.kaynak === "etkinlik") {
+        const l = etkinlikKavramlar.get(kv.konu) ?? [];
+        l.push({ terim: kv.terim, tanim: kv.tanim });
+        etkinlikKavramlar.set(kv.konu, l);
+      }
+    }
+    return {
+      ...u,
+      dokum: u.dokum.length ? u.dokum : (u.medyalar[0]?.satirlar ?? []),
+      konular: u.konular.map((k) => {
+        const metin = k.metin || k.anlatim || "";
+        const html =
+          k.html ||
+          (k.metin
+            ? k.metin
+                .split("\n")
+                .filter((x) => x.trim())
+                .map((x) => `<p>${x}</p>`)
+                .join("")
+            : "");
+        const ekKav = etkinlikKavramlar.get(k.no);
+        const calisma = k.calisma
+          ? {
+              ...k.calisma,
+              kavramlar: k.calisma.kavramlar?.length ? k.calisma.kavramlar : (ekKav ?? []),
+            }
+          : undefined;
+        return {
+          ...k,
+          metin,
+          html,
+          ...(calisma ? { calisma } : {}),
+          video: Object.fromEntries(u.medyalar.flatMap((m) => (m.konuAraliklari[k.no] ? [[m.id, m.konuAraliklari[k.no]] as const] : []))),
+        };
+      }),
+    };
+  });
+export type CalismaUnitePaketi = z.output<typeof UnitePaketiSemasi>;
+
+/**
+ * Fast runtime normalizer for pre-built `unite-NN.json` unit packages in the browser.
+ * Performs top-level structural checks and applies the same derived fields as `UnitePaketiSemasi`
+ * without running deep Zod schema validation across thousands of nested items on throttled mobile CPUs.
+ */
+export function unitePaketiHazirla(ham: unknown): CalismaUnitePaketi {
+  if (!ham || typeof ham !== "object") {
+    throw new Error("Invalid unit package payload");
+  }
+  const u = ham as {
+    ders?: string;
+    uni?: string;
+    unite?: number;
+    baslik?: string;
+    medyalar?: CalismaMedyasi[];
+    dokum?: CalismaSatiri[];
+    konular?: (Omit<CalismaKonu, "video" | "html" | "metin"> & { html?: string; metin?: string })[];
+    kavramlar?: CalismaKavrami[];
+    sorular?: CalismaUniteSorusu[];
+  };
+  if (
+    typeof u.ders !== "string" ||
+    typeof u.uni !== "string" ||
+    typeof u.unite !== "number" ||
+    !Array.isArray(u.konular) ||
+    !Array.isArray(u.medyalar) ||
+    !Array.isArray(u.kavramlar)
+  ) {
+    throw new Error("Malformed unit package structure");
+  }
+  const medyalar = u.medyalar;
+  const kavramlar = u.kavramlar;
+  const sorular = Array.isArray(u.sorular) ? u.sorular : [];
+  const dokum = Array.isArray(u.dokum) && u.dokum.length > 0 ? u.dokum : (medyalar[0]?.satirlar ?? []);
+
+  const etkinlikKavramlar = new Map<string, { terim: string; tanim: string }[]>();
+  for (const kv of kavramlar) {
+    if (kv.kaynak === "etkinlik") {
+      const l = etkinlikKavramlar.get(kv.konu);
+      if (l) l.push({ terim: kv.terim, tanim: kv.tanim });
+      else etkinlikKavramlar.set(kv.konu, [{ terim: kv.terim, tanim: kv.tanim }]);
+    }
+  }
+
+  const konular: CalismaKonu[] = u.konular.map((k) => {
+    const metin = k.metin || k.anlatim || "";
+    const html =
+      k.html ||
+      (k.metin
+        ? k.metin
+            .split("\n")
+            .filter((x) => x.trim())
+            .map((x) => `<p>${x}</p>`)
+            .join("")
+        : "");
+    const ekKav = etkinlikKavramlar.get(k.no);
+    const calisma = k.calisma
+      ? {
+          ...k.calisma,
+          kavramlar: k.calisma.kavramlar?.length ? k.calisma.kavramlar : (ekKav ?? []),
+        }
+      : undefined;
+    const video: Record<string, { ilk: number; say: number }> = {};
+    for (const m of medyalar) {
+      const ar = m.konuAraliklari?.[k.no];
+      if (ar) video[m.id] = ar;
+    }
+    return {
+      ...k,
+      metin,
+      html,
+      ...(calisma ? { calisma } : {}),
+      video,
+    };
+  });
+
+  return {
+    ders: u.ders,
+    uni: u.uni,
+    unite: u.unite,
+    baslik: u.baslik ?? "",
+    medyalar,
+    dokum,
+    konular,
+    kavramlar,
+    sorular,
+  };
+}
+
 /** Index of the line playing at second `sn` (last line whose start is <= sn); -1 before the first. */
 export function satirBul(satirlar: { bas: number }[], sn: number): number {
   let lo = 0;

@@ -103,7 +103,7 @@ const sinavYillari = [...new Set(questions.flatMap((q) =>
     .map((s) => Number.parseInt(String(s.year), 10)).filter((y) => y > 1990)))].sort((a, b) => a - b);
 // Çalışma odası paketi olan derslerde "Ders anlatımı" düğmesi (paket: scripts/calisma-odasi-paketle.mjs)
 // Oda paketi ders kimliğiyle adlanır ama aynı kimlik başka üniversitelerde de var: paketin üniversitesi de eşleşmeli
-const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string }>("../../../data/calisma-odasi/*.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
+const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string }>("../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
 const calismaOdasiVar = Boolean(calismaOdasiPaketi);
 const calismaKitabi = university.id === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[course.id] ?? []).find(

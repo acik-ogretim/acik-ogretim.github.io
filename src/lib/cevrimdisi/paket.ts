@@ -224,4 +224,8 @@ export async function dersSil(uni: string, ders: string): Promise<void> {
     const d = dersYolu(new URL(k.url).pathname);
     if (d?.uni === uni && d.ders === ders) await ziyaret.delete(k);
   }
+  const calismaOnek = `/calisma/${uni}/${ders}/`;
+  for (const k of await c.keys()) {
+    if (new URL(k.url).pathname.startsWith(calismaOnek)) await c.delete(k);
+  }
 }

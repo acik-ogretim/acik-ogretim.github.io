@@ -46,6 +46,7 @@ const UNILER = new Set(__AO_UNILER__);
 const KABUK_HARITA = new Map(KABUK_LISTE.map((g) => [g.u, g.r]));
 const ISINMA_HARITA = new Map(ISINMA_LISTE.map((g) => [g.u, g]));
 const DIS_KAYNAK = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
+const CALISMA_UNITE_YOLU = /^\/calisma\/[^/]+\/[^/]+\/(?:manifest|unite-\d+)\.json$/;
 
 const sureliBekle = (ms: number) => new Promise<"sure">((coz) => setTimeout(() => coz("sure"), ms));
 
@@ -214,7 +215,27 @@ async function varlikIstegi(istek: Request, yol: string): Promise<Response> {
   return r;
 }
 
+async function calismaUniteIstegi(e: FetchEvent, yol: string): Promise<Response> {
+  const c = await caches.open(ONBELLEK.ders);
+  const saklanan = await c.match(yol);
+  // Unit files (unite-NN.json) are cached individually as visited; manifest checks network first when fast.
+  if (saklanan && !yol.endsWith("/manifest.json")) return saklanan;
+  try {
+    const r = await fetch(e.request);
+    if (r.ok) {
+      e.waitUntil(
+        sinirliKoy(ONBELLEK.ders, yol, r.clone(), 200, (p) => CALISMA_UNITE_YOLU.test(p)),
+      );
+    }
+    return r;
+  } catch (hata) {
+    if (saklanan) return saklanan;
+    throw hata;
+  }
+}
+
 async function digerIstek(e: FetchEvent, yol: string): Promise<Response> {
+  if (CALISMA_UNITE_YOLU.test(yol)) return calismaUniteIstegi(e, yol);
   const saklanan = (await kabuktan(yol)) ?? (await (await caches.open(ONBELLEK.ders)).match(yol));
   if (saklanan) return saklanan;
   try {
