@@ -4,15 +4,14 @@ import { KIP_OLAYI, KONUM_ISTE_OLAYI, OYNATICI_DURUM_OLAYI, SORU_KONUMU_OLAYI, h
 import { CalismaBaglantisi, kartiOdakla, okunanSoru } from "./calisma-baglanti";
 import { depoOku, depoYaz } from "../lib/calisma-durumu";
 import { sakla } from "../lib/ozgun-aciklama";
+import { iptalSonra, mobilSes } from "../lib/ses-bekle";
+import { iz } from "../lib/hata-ayiklama";
 
 // Player bar icons for the solve-mode button (Lucide play and pause, filled look through currentColor)
 const PLAY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"></path></svg>';
 const PAUSE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"></rect><rect x="14" y="4.5" width="4" height="15" rx="1"></rect></svg>';
 
 /** Phone and tablet speech engines drop a speak() issued right after cancel() and stop on pause(). */
-function mobilSes(): boolean {
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-}
 
 export class QuizPlayer {
   questions: PlayerQuestion[];
@@ -615,7 +614,7 @@ export class QuizPlayer {
     if (!voiceSelect) return;
 
     const voices = this.synth.getVoices();
-    console.log('[QuizPlayer] populateVoices: Found voices:', voices.length);
+    iz('[QuizPlayer] populateVoices: Found voices:', voices.length);
     if (voices.length === 0) return;
 
     // Same list as the layout's settings panel: Turkish voices, then multilingual ones (Edge "...Multilingual" voices
@@ -1077,7 +1076,7 @@ export class QuizPlayer {
 
   cleanText(text: string | null | undefined): string {
     if (!text) return '';
-    console.log('[DEBUG cleanText IN]:', text);
+    iz('[DEBUG cleanText IN]:', text);
 
     // Use DOM parser
     const div = document.createElement('div');
@@ -1245,7 +1244,7 @@ export class QuizPlayer {
 
     // Peek current text (don't remove yet, in case we need to retry)
     const text = this.speechQueue[0];
-    console.log('[DEBUG TTS]:', text);
+    iz('[DEBUG TTS]:', text);
 
     if (!text) {
       this.speechQueue.shift();
@@ -1319,7 +1318,7 @@ export class QuizPlayer {
       if ((e.error === 'interrupted' || e.error === 'canceled') && this.interruptRetries < 3) {
         // A late cancel() from the previous request; retry the same chunk a few times, with room for the engine to settle.
         this.interruptRetries++;
-        setTimeout(() => this.processQueue(activeSession), mobilSes() ? 300 : 10);
+        iptalSonra(() => this.processQueue(activeSession));
         return;
       }
       this.interruptRetries = 0;
@@ -1418,7 +1417,7 @@ export class QuizPlayer {
 
     // Start
     const mySessionId = this.currentSessionId;
-    setTimeout(() => this.processQueue(mySessionId), mobilSes() ? 300 : 10);
+    iptalSonra(() => this.processQueue(mySessionId));
   }
 
   repeat(): void {
@@ -1460,7 +1459,7 @@ export class QuizPlayer {
     this.speechQueue.push(expText);
 
     const mySessionId = this.currentSessionId;
-    setTimeout(() => this.processQueue(mySessionId), mobilSes() ? 300 : 10);
+    iptalSonra(() => this.processQueue(mySessionId));
   }
 
   testVoiceSettings(): void {

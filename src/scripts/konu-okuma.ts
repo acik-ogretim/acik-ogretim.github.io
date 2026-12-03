@@ -3,6 +3,7 @@
 // Speed and voice come from the player's own record (quiz-settings: playbackRate, voiceURI): no second setting.
 import { depoOku } from "../lib/calisma-durumu";
 import { cumleleriBol, okunacakMetin } from "../lib/konu/cumle";
+import { iptalSonra } from "../lib/ses-bekle";
 
 type Parca = { blok: HTMLElement; metin: string; aralik: () => Range | null };
 
@@ -101,8 +102,8 @@ export class KonuOkuma {
     this.durum(true);
     speechSynthesis.cancel();
     const oturum = this.oturum;
-    // Phone engines drop a speak() issued right after cancel(): give the cancel room to finish.
-    setTimeout(() => this.oku(oturum), /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 300 : 0);
+    // Phone engines drop a speak() issued right after cancel(): start once the cancel has finished.
+    iptalSonra(() => this.oku(oturum));
   }
 
   /** Stops speaking; `basa` also returns to the first sentence and clears the highlight. */
@@ -147,7 +148,7 @@ export class KonuOkuma {
       if ((e.error === "interrupted" || e.error === "canceled") && !this.tekrar) {
         // A late cancel hit the live session: read the same sentence once more instead of going silent.
         this.tekrar = true;
-        setTimeout(() => this.oku(oturum), 300);
+        iptalSonra(() => this.oku(oturum));
         return;
       }
       this.dur();

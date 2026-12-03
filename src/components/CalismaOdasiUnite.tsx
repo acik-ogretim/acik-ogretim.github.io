@@ -5,6 +5,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUp,
   AudioLines,
   BookOpen,
   Check,
@@ -449,11 +450,31 @@ export default function CalismaOdasiUnite({
   const [highlightedQuestionId, setHighlightedQuestionId] = useState<string | null>(null);
 
   const topicsContainerRef = useRef<HTMLDivElement | null>(null);
+  const ozetContainerRef = useRef<HTMLDivElement | null>(null);
   const transcriptContainerRef = useRef<HTMLOListElement | null>(null);
   const [unitListParentEl, setUnitListParentEl] = useState<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const units = manifest.uniteler;
+
+  // Unit change notice: which unit opened and in which direction, so a swipe or arrow never switches unnoticed.
+  const oncekiUniteRef = useRef(activeUnitNo);
+  const KAYDIRMA_ESIGI = 120;
+  const ipucuRef = useRef<HTMLDivElement>(null);
+  const [uniteBildirim, setUniteBildirim] = useState<{ yon: "ileri" | "geri"; metin: string; anahtar: number } | null>(null);
+  useEffect(() => {
+    const onceki = oncekiUniteRef.current;
+    oncekiUniteRef.current = activeUnitNo;
+    if (onceki === activeUnitNo) return;
+    const u = units.find((x) => x.no === activeUnitNo);
+    setUniteBildirim({
+      yon: activeUnitNo > onceki ? "ileri" : "geri",
+      metin: `${strings.unitPrefix} ${activeUnitNo}${u ? `: ${u.baslik}` : ""}`,
+      anahtar: Date.now(),
+    });
+    const t = window.setTimeout(() => setUniteBildirim(null), 2200);
+    return () => window.clearTimeout(t);
+  }, [activeUnitNo, units, strings.unitPrefix]);
   const currentUnitIndex = useMemo(
     () => Math.max(0, units.findIndex((u) => u.no === activeUnitNo)),
     [units, activeUnitNo],
@@ -513,9 +534,18 @@ export default function CalismaOdasiUnite({
         if (index < 0 || index >= transcriptLines.length) return;
         const line = transcriptLines[index];
         if (!line) return;
-        const el = document.getElementById(`co-s-${line.i}`);
-        el?.scrollIntoView({
-          block: "center",
+        const el = document.getElementById(`co-s-${line.i}`)?.closest<HTMLElement>(".co-paragraf");
+        if (!el) return;
+        const ust = Math.max(0, ...[".co-unite-cubuk", ".co-sekmeler-kusak"].map((s) => {
+          const r = document.querySelector(s)?.getBoundingClientRect();
+          return r && r.top < innerHeight / 3 ? r.bottom : 0;
+        }));
+        const oynatici = document.querySelector<HTMLElement>("#co-video-kab[data-floating='true']")?.getBoundingClientRect();
+        const alt = oynatici && oynatici.top > innerHeight / 2 ? oynatici.top : innerHeight;
+        const r = el.getBoundingClientRect();
+        if (r.top >= ust + 8 && r.bottom <= alt - 8) return;
+        window.scrollBy({
+          top: r.top - ust - 16,
           behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         });
       },
@@ -546,16 +576,18 @@ export default function CalismaOdasiUnite({
   }, [drawerOpen, unitListParentEl, unitVirtualizer]);
 
   useEffect(() => {
-    if (topicsContainerRef.current && unitData) {
-      onTopicsRendered(topicsContainerRef.current);
+    if (unitData) {
+      if (topicsContainerRef.current) onTopicsRendered(topicsContainerRef.current);
+      if (ozetContainerRef.current) onTopicsRendered(ozetContainerRef.current);
     }
-  }, [unitData, activeSection, onTopicsRendered]);
+    // highlights too: a new highlight or note re-renders the topic HTML, which drops the marks until they are re-applied
+  }, [unitData, activeSection, onTopicsRendered, highlights]);
 
   useEffect(() => {
     if (transcriptContainerRef.current && activeSection === "dokum" && transcriptLines.length > 0) {
       onTranscriptRendered(transcriptContainerRef.current);
     }
-  }, [transcriptLines, activeSection, onTranscriptRendered, activeMedia]);
+  }, [transcriptLines, activeSection, onTranscriptRendered, activeMedia, highlights]);
 
   const jumpToTopicInUnit = (topicNo: string) => {
     if (activeSection !== "anlatim") {
@@ -634,19 +666,75 @@ export default function CalismaOdasiUnite({
       data-aktif-bolum={activeSection}
       onTouchStart={(e) => {
         if (!swipeEnabled || e.touches.length !== 1) return;
-        touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }}
-      onTouchEnd={(e) => {
-        if (!swipeEnabled || !touchStartRef.current || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
-        const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
-        touchStartRef.current = null;
-        if (Math.abs(dx) >= 72 && Math.abs(dx) > Math.abs(dy) * 2.5) {
-          if (dx < 0 && nextUnit) onSelectUnit(nextUnit.no, activeSection);
-          else if (dx > 0 && prevUnit) onSelectUnit(prevUnit.no, activeSection);
+        const kok = e.currentTarget;
+        const basla = e.target as HTMLElement;
+        if (!basla.closest(".co-sekme-panel") || basla.closest(".co-unite-icindekiler, .co-ak-cipler, button, a, input")) return;
+        // a sideways-scrolling row (topic chips, tabs, tables) owns its own horizontal swipe
+        for (let el = e.target as HTMLElement | null; el && el !== kok; el = el.parentElement) {
+          if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
         }
+        const x0 = e.touches[0].clientX;
+        const y0 = e.touches[0].clientY;
+        const paneller = Array.from(kok.querySelectorAll<HTMLElement>(".co-sekme-panel"));
+        const ipucu = ipucuRef.current;
+        let dx = 0;
+        let dy = 0;
+        const ciz = (): void => {
+          const hedef = dx < 0 ? nextUnit : prevUnit;
+          const yatay = Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5 && Boolean(hedef);
+          const kay = yatay ? Math.max(-56, Math.min(56, dx * 0.3)) : 0;
+          for (const p of paneller) {
+            p.style.transition = "none";
+            p.style.transform = kay ? `translateX(${kay}px)` : "";
+          }
+          if (!ipucu) return;
+          ipucu.hidden = !yatay;
+          if (!yatay || !hedef) return;
+          const hazir = Math.abs(dx) >= KAYDIRMA_ESIGI;
+          ipucu.dataset.yon = dx < 0 ? "ileri" : "geri";
+          ipucu.toggleAttribute("data-hazir", hazir);
+          const metin = ipucu.querySelector("span");
+          if (metin) metin.textContent = `${hazir ? "Bırak: " : ""}${strings.unitPrefix} ${hedef.no}`;
+        };
+        const tasi = (ev: TouchEvent): void => {
+          if (ev.touches.length !== 1) return;
+          dx = ev.touches[0].clientX - x0;
+          dy = ev.touches[0].clientY - y0;
+          ciz();
+        };
+        const birak = (ev: TouchEvent): void => {
+          document.removeEventListener("touchmove", tasi);
+          document.removeEventListener("touchend", birak);
+          document.removeEventListener("touchcancel", birak);
+          for (const p of paneller) {
+            p.style.transition = "transform 0.18s ease-out";
+            p.style.transform = "";
+          }
+          if (ipucu) ipucu.hidden = true;
+          if (ev.type === "touchcancel" || getSelection()?.toString().trim()) return;
+          if (Math.abs(dx) >= KAYDIRMA_ESIGI && Math.abs(dx) > Math.abs(dy) * 3) {
+            if (dx < 0 && nextUnit) onSelectUnit(nextUnit.no, activeSection);
+            else if (dx > 0 && prevUnit) onSelectUnit(prevUnit.no, activeSection);
+          }
+        };
+        document.addEventListener("touchmove", tasi, { passive: true });
+        document.addEventListener("touchend", birak);
+        document.addEventListener("touchcancel", birak);
       }}
     >
+      <div ref={ipucuRef} className="co-kaydirma-ipucu" hidden aria-hidden="true">
+        <ChevronLeft size={18} aria-hidden className="co-ipucu-geri" />
+        <span />
+        <ChevronRight size={18} aria-hidden className="co-ipucu-ileri" />
+      </div>
+
+      {uniteBildirim && (
+        <div key={uniteBildirim.anahtar} className="co-unite-bildirim" data-yon={uniteBildirim.yon} role="status">
+          {uniteBildirim.yon === "ileri" ? <ChevronRight size={16} aria-hidden /> : <ChevronLeft size={16} aria-hidden />}
+          <span>{uniteBildirim.metin}</span>
+        </div>
+      )}
+
       {/* Sticky Single-Unit Header */}
       <div className="co-unite-cubuk" id="co-unite-cubuk">
         <button
@@ -856,7 +944,7 @@ export default function CalismaOdasiUnite({
           data-panel="ozet"
           className="co-sekme-panel"
         >
-          <div className="co-sekme-ic co-ozet-liste" id="co-p-ozet">
+          <div className="co-sekme-ic co-ozet-liste" id="co-p-ozet" ref={ozetContainerRef}>
             {loading && !unitData ? (
               <p className="co-bos">{strings.loadingUnit}</p>
             ) : topicSummaries.length === 0 ? (
@@ -886,7 +974,7 @@ export default function CalismaOdasiUnite({
                   <div
                     className="co-ak-metin co-ozet-govde"
                     data-vurgu-kok
-                    data-hedef={`o${topic.no}`}
+                    data-hedef={`z${topic.no}`}
                     dangerouslySetInnerHTML={{ __html: html }}
                   />
                 </article>
@@ -955,7 +1043,7 @@ export default function CalismaOdasiUnite({
                   {strings.highlightsTitle} ({highlights.length})
                 </h3>
                 <div className="co-kavram-izgara">
-                  {highlights.map((v) => {
+                  {[...highlights].sort((a, b) => b.zaman - a.zaman).map((v) => {
                     const k = v.konu ? topicMap.get(v.konu) : undefined;
                     return (
                       <div key={v.id} className="co-vurgu-kart" data-vid={v.id}>
@@ -971,7 +1059,7 @@ export default function CalismaOdasiUnite({
                             <button
                               type="button"
                               className="co-dugme"
-                              data-git-konu={v.konu}
+                              data-vurgu-git={v.id}
                             >
                               <ArrowRight size={15} aria-hidden />
                               <span>{strings.goToTopic}</span>
@@ -1273,7 +1361,11 @@ export default function CalismaOdasiUnite({
                                       <ChevronDown size={16} aria-hidden />
                                       <span>{strings.bookParagraphLabel}</span>
                                     </summary>
-                                    <p className="co-dayanak">{supportingParagraph}</p>
+                                    {/* book text carries Markdown (**bold**); mdHtml escapes raw HTML */}
+                                    <div
+                                      className="co-dayanak"
+                                      dangerouslySetInnerHTML={{ __html: mdHtml(supportingParagraph) }}
+                                    />
                                   </details>
                                 )}
                                 {relatedTopic && (
@@ -1304,6 +1396,19 @@ export default function CalismaOdasiUnite({
           </div>
         </Tabs.Panel>
       </Tabs.Root>
+
+      <button
+        type="button"
+        className="co-cip co-basa-don"
+        onClick={() => {
+          const davranis = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+          window.scrollTo({ top: 0, behavior: davranis });
+          topicsContainerRef.current?.scrollTo({ top: 0, behavior: davranis });
+        }}
+      >
+        <ArrowUp size={15} aria-hidden />
+        <span>{strings.backToTop}</span>
+      </button>
 
       {/* Bottom Sheet Unit Selector: Base UI Drawer + Base UI Combobox + TanStack Virtual */}
       <Drawer.Root
@@ -1458,6 +1563,27 @@ export default function CalismaOdasiUnite({
                                 <i style={{ width: `${pct}%` }} />
                               </span>
                             </button>
+                            {isSelected && unitData && unitData.konular.length > 1 && (
+                              <div className="co-unite-alt-konular">
+                                {unitData.konular.map((k) => (
+                                  <button
+                                    key={k.no}
+                                    type="button"
+                                    className="co-konu-kisa-cip"
+                                    data-cekmece-konu={k.no}
+                                    aria-current={activeTopicNo === k.no ? "true" : undefined}
+                                    onClick={() => {
+                                      setDrawerOpen(false);
+                                      // after the drawer has closed and handed focus back
+                                      window.setTimeout(() => jumpToTopicInUnit(k.no), 250);
+                                    }}
+                                  >
+                                    <span className="co-no">{k.goster ?? k.no}</span>
+                                    <span className="co-konu-kisa-ad">{k.baslik}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         );
                       })}

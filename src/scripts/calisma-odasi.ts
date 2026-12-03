@@ -316,11 +316,10 @@ export async function calismaOdasiBaslat(): Promise<void> {
       );
     }
     if (miniVideoDugme) {
+      const ad = isFloating ? STUDY_ROOM_STRINGS.miniVideoExpand : STUDY_ROOM_STRINGS.miniVideoToggle;
       miniVideoDugme.setAttribute("aria-pressed", String(isFloating));
-      miniVideoDugme.setAttribute(
-        "aria-label",
-        isFloating ? STUDY_ROOM_STRINGS.miniVideoExpand : STUDY_ROOM_STRINGS.miniVideoToggle,
-      );
+      miniVideoDugme.setAttribute("aria-label", ad);
+      miniVideoDugme.setAttribute("title", ad);
     }
     if (miniVideoEtiket) {
       miniVideoEtiket.textContent = isFloating
@@ -706,6 +705,39 @@ export async function calismaOdasiBaslat(): Promise<void> {
         onTranscriptRendered: handleTranscriptRendered,
       }),
     );
+  }
+
+  /** Opens the tab that holds a highlight (transcript or topic text), scrolls to the mark itself and flashes it. */
+  async function vurguyaGit(v: Vurgu): Promise<void> {
+    katmanSifirla(balon);
+    const dokumda = v.hedef.startsWith("s");
+    const ozette = v.hedef.startsWith("z");
+    const konu = v.konu ?? undefined;
+    const hedefUnite = (konu && manifest.uniteler.find((u) => u.konular.includes(konu))?.no) || activeUnitNo;
+    const bolum = dokumda ? "dokum" : ozette ? "ozet" : "anlatim";
+    await switchUnit(hedefUnite, bolum, hedefUnite !== activeUnitNo, bolum === "anlatim" ? konu : undefined);
+    const isaret = (): HTMLElement | null => {
+      const m = document.querySelector<HTMLElement>(`mark[data-vid="${CSS.escape(v.id)}"]`);
+      return m?.offsetParent ? m : null;
+    };
+    const gorunurde = (el: HTMLElement): boolean => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight;
+    };
+    for (let n = 0; n < 30 && !isaret(); n++) await new Promise((r) => window.setTimeout(r, 100));
+    const satir = dokumda ? document.getElementById(`co-s-${v.hedef.split(":").pop()?.replace(/^s/, "")}`) : null;
+    const hedef = isaret() ?? satir;
+    if (!hedef) return;
+    // instant jumps, repeated until the tab switch has stopped resizing the page
+    for (let n = 0; n < 6; n++) {
+      hedef.scrollIntoView({ block: "center", behavior: "auto" });
+      await new Promise((r) => window.setTimeout(r, 120));
+      if (gorunurde(hedef) && n > 0) break;
+    }
+    if (hedef.tagName === "MARK") {
+      hedef.classList.add("co-vurgu-parla");
+      window.setTimeout(() => hedef.classList.remove("co-vurgu-parla"), 1600);
+    }
   }
 
   async function switchUnit(
@@ -1341,7 +1373,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     const v: Vurgu = {
       id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`,
       hedef,
-      konu: hedef.startsWith("o") ? hedef.slice(1) : secKonu,
+      konu: /^[oz]/.test(hedef) ? hedef.slice(1) : secKonu,
       ...demirle(tam, bas, bitis),
       sn: null,
       zaman: Date.now(),
@@ -1373,6 +1405,21 @@ export async function calismaOdasiBaslat(): Promise<void> {
       else {
         balonAc(kav);
         balon.dataset.kaynak = kav.dataset.k ?? "";
+      }
+      return;
+    }
+
+    // A highlight with a note shows its note on tap (Zeki, 4 Dec 2026); not while the reader is selecting text.
+    const isaret = t.closest<HTMLElement>("mark.co-vurgu");
+    const isaretVurgu = isaret && vurgular.find((v) => v.id === isaret.dataset.vid);
+    if (isaret && isaretVurgu?.not && !getSelection()?.toString().trim()) {
+      e.stopPropagation();
+      if (!balon.hidden && balon.dataset.kaynak === `v:${isaretVurgu.id}`) katmanSifirla(balon);
+      else {
+        balon.innerHTML = `<div class="co-balon-ust"><strong>Not</strong></div><p>${esc(isaretVurgu.not)}</p><button type="button" data-vurgu-sil="${esc(isaretVurgu.id)}" data-balon-kapat>${ikon("Trash2")}Notu sil</button>`;
+        balon.hidden = false;
+        balon.dataset.kaynak = `v:${isaretVurgu.id}`;
+        yerlestir(balon, isaret.getBoundingClientRect(), Math.min(320, innerWidth - 24));
       }
       return;
     }
@@ -1466,6 +1513,13 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
     const dene = t.closest<HTMLElement>("[data-dene]");
     if (dene) return testAc(dene.dataset.dene ?? "");
+
+    const vurguGit = t.closest<HTMLElement>("[data-vurgu-git]");
+    if (vurguGit) {
+      const v = vurgular.find((x) => x.id === vurguGit.dataset.vurguGit);
+      if (v) void vurguyaGit(v);
+      return;
+    }
 
     const gitKonu = t.closest<HTMLElement>("[data-git-konu]");
     if (gitKonu) {
@@ -1572,7 +1626,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
   document.addEventListener("pointerdown", (e) => {
     const t = e.target as Element;
-    if (!balon.hidden && !t.closest(".co-balon, .co-kavram")) katmanSifirla(balon);
+    if (!balon.hidden && !t.closest(".co-balon, .co-kavram, mark.co-vurgu")) katmanSifirla(balon);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

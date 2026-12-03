@@ -775,7 +775,19 @@ dialog.co-katman {
 }
 .co-sq .co-cikti {
   display: grid;
+  /* minmax(0, 1fr): an auto column grew to the long nowrap "Konuya git: …" button and pushed the answer off screen */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
+}
+.co-sq .co-cikti .co-dugme {
+  justify-self: start;
+  max-width: 100%;
+}
+.co-sq .co-cikti .co-dugme span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .co-sq .co-cikti:empty {
   display: none;
@@ -2017,9 +2029,11 @@ ol.co-ak-liste {
 .co-mini-tetik {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
   font-size: 13px;
   margin-left: auto;
   cursor: pointer;
@@ -2599,4 +2613,138 @@ ol.co-ak-liste {
   background: var(--button-bg);
   color: var(--text-color);
   font-size: 13px;
+}
+
+/* Highlight reached from its card: a short ring so the eye finds it (Zeki, 4 Dec 2026). */
+mark.co-vurgu.co-vurgu-parla {
+  outline: 2px solid var(--primary-color, #f0a533);
+  outline-offset: 2px;
+}
+/* Back to top at the end of the study room. */
+.co-basa-don {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+  min-height: 40px;
+  padding: 0 16px;
+}
+/* The open unit's topics in the unit drawer. */
+.co-unite-alt-konular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 12px 12px;
+}
+
+/* A tapped or clicked fold keeps no focus box; the ring stays for keyboard users (Zeki, 4 Dec 2026 screenshot). */
+.co-tek-unite summary:focus:not(:focus-visible) {
+  outline: none;
+}
+.co-dayanak p {
+  margin: 0;
+}
+.co-dayanak p + p {
+  margin-top: 8px;
+}
+/* A highlight that carries a note: dotted underline and a pointer, tap shows the note. */
+mark.co-vurgu[title] {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* Unit change notice (Zeki, 4 Dec 2026): slides in from the side it came from, then fades. */
+.co-unite-bildirim {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(92vw, 420px);
+  padding: 8px 14px;
+  border: 1px solid var(--border-color-hover);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+  animation: co-unite-bildirim 2.2s ease both;
+}
+.co-unite-bildirim span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.co-unite-bildirim[data-yon='geri'] {
+  animation-name: co-unite-bildirim-geri;
+}
+@keyframes co-unite-bildirim {
+  0% { opacity: 0; transform: translate(-30%, 0); }
+  12%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@keyframes co-unite-bildirim-geri {
+  0% { opacity: 0; transform: translate(-70%, 0); }
+  12%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-unite-bildirim,
+  .co-unite-bildirim[data-yon='geri'] {
+    animation-name: co-unite-bildirim-sade;
+  }
+  @keyframes co-unite-bildirim-sade {
+    0%, 80% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, 0); }
+  }
+}
+/* Swipe hint: a tab on the edge the next unit comes from; filled once the stroke is long enough to switch. */
+.co-kaydirma-ipucu[hidden] {
+  display: none;
+}
+.co-kaydirma-ipucu[data-yon='ileri'] .co-ipucu-geri,
+.co-kaydirma-ipucu[data-yon='geri'] .co-ipucu-ileri {
+  display: none;
+}
+.co-kaydirma-ipucu {
+  position: fixed;
+  top: 50%;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border-color-hover);
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.co-kaydirma-ipucu[data-yon='ileri'] {
+  right: 0;
+  border-radius: 999px 0 0 999px;
+}
+.co-kaydirma-ipucu[data-yon='geri'] {
+  left: 0;
+  border-radius: 0 999px 999px 0;
+}
+.co-kaydirma-ipucu[data-hazir] {
+  border-color: var(--primary-color, #f0a533);
+  background: var(--primary-color, #f0a533);
+  color: #111;
+}
+
+/* Swipe: vertical scrolling stays native; the panels slide a little with the finger without widening the page. */
+.co-tek-unite {
+  touch-action: pan-y;
+  overflow-x: clip;
 }

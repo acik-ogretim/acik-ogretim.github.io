@@ -80,9 +80,8 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
           <div class="co-medya-ust" id="co-medya-ust">
             <div class="co-video-sec" id="co-video-sec" role="group" aria-label="Video ya da ses seç" hidden></div>
             {manifest.medyalar.length ? (
-              <button type="button" class="co-cip co-mini-tetik" id="co-mini-video-dugme" data-test="lesson-floating-video-toggle" aria-pressed="false" aria-label="Küçük oynatıcı">
-                <Simge ad="PictureInPicture2" size={15} />
-                <span id="co-mini-video-etiket">Küçük oynatıcı</span>
+              <button type="button" class="co-cip co-mini-tetik" id="co-mini-video-dugme" data-test="lesson-floating-video-toggle" aria-pressed="false" aria-label="Küçük oynatıcı" title="Küçük oynatıcı">
+                <Simge ad="PictureInPicture2" size={16} />
               </button>
             ) : null}
           </div>
