@@ -970,25 +970,33 @@ export class QuizPlayer {
   next(): void {
     if (this.currentIndex < this.questions.length - 1) {
       this.currentIndex++;
-      this.scrollToCurrent();
-      if (this.settings.readerMode) {
-        setTimeout(() => this.speakCurrent(), 300);
-      }
-      this.updateStats();
-      this.updateStatusText();
+      this.soruyaGec();
     }
   }
 
   prev(): void {
     if (this.currentIndex > 0) {
       this.currentIndex--;
-      this.scrollToCurrent();
-      if (this.settings.readerMode) {
-        setTimeout(() => this.speakCurrent(), 300);
-      }
-      this.updateStats();
-      this.updateStatusText();
+      this.soruyaGec();
     }
+  }
+
+  private gecisZamani: ReturnType<typeof setTimeout> | null = null;
+
+  private soruyaGec(): void {
+    this.scrollToCurrent();
+    if (this.settings.readerMode) {
+      // Silence the old question at once: a sentence that ended inside the 300 ms wait started the old question's
+      // next chunk, and its fade-out swallowed the new question (Zeki, 4 Dec 2026). Quick taps share one timer.
+      this.startNewSpeechSession();
+      if (this.gecisZamani) clearTimeout(this.gecisZamani);
+      this.gecisZamani = setTimeout(() => {
+        this.gecisZamani = null;
+        this.speakCurrent();
+      }, 300);
+    }
+    this.updateStats();
+    this.updateStatusText();
   }
 
   scrollToCurrent(): void {
