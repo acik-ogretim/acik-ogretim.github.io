@@ -220,20 +220,231 @@ test.describe("Çalışma odası mobil başarım ve tek ünite gezinme", () => {
       await page.locator("#co-uniteler-kapat").click();
       await expect(drawer).toBeHidden();
 
-      // 3. Open Video & Transcript and Questions sections (bolumler-acik)
-      await page.locator('[data-bolum-tetik="dokum"]').click();
-      await page.locator('[data-bolum-tetik="sorular"]').click();
-      await expect(page.locator('[data-testid="virtual-transcript"]')).toBeVisible();
-      await expect(page.locator('[data-testid="virtual-questions"]')).toBeVisible();
+      // 3. Switch Base UI Tabs (Özet, Kavramlar, Döküm, Sorular)
+      await page.locator('[data-sekme="ozet"]').click();
+      await expect(page.locator("#co-bolum-ozet")).toBeVisible();
 
-      // Verify virtualization on Questions list (rendered DOM cards < total 38 questions in Unit 1)
+      await page.locator('[data-sekme="kavramlar"]').click();
+      await expect(page.locator("#co-bolum-kavramlar")).toBeVisible();
+
+      await page.locator('[data-sekme="dokum"]').click();
+      await expect(page.locator('[data-testid="virtual-transcript"]')).toBeVisible();
+      await expect(page.locator("#co-bolum-anlatim")).toBeHidden();
+
+      await page.locator('[data-sekme="sorular"]').click();
+      await expect(page.locator('[data-testid="virtual-questions"]')).toBeVisible();
+      await expect(page.locator("#co-bolum-dokum")).toBeHidden();
+
       const renderedQuestions = await page.locator("#co-sorular-liste .co-sq").count();
-      expect(renderedQuestions).toBeGreaterThan(0);
-      expect(renderedQuestions).toBeLessThan(38);
+      expect(renderedQuestions).toBe(38);
 
       await page.screenshot({
         path: path.join(EKRAN, `bolumler-acik-${vp.w}.png`),
       });
     }
+  });
+
+  test("3. Üstte video, BÖPEP küçülen oynatıcı, sekmeler, kalıcı terim altı çizgisi, düğmeler ve 375 px taşmasızlık", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on("pageerror", (err) => consoleErrors.push(err.message));
+    page.on("console", (msg) => {
+      // Third-party embeds (YouTube, Cloudflare beacon) and the Astro dev toolbar fail on localhost; only our own errors count.
+      const kaynak = `${msg.text()} ${msg.location().url}`;
+      if (msg.type() === "error" && !/youtube|cloudflareinsights|^%cAstro/.test(kaynak)) {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    await preparePage(page);
+    // Stub YouTube iframe API so headless runs never hang on external network while testing player controls
+    await page.route("https://www.youtube.com/iframe_api", async (route) => {
+      await route.fulfill({
+        contentType: "application/javascript",
+        body: `
+          window.YT = {
+            Player: function(elId, opts) {
+              var el = typeof elId === "string" ? document.getElementById(elId) : elId;
+              var t = 0, rate = 1, state = -1;
+              if (el) {
+                el.dataset.ytReady = "1";
+                el.dataset.videoId = opts.videoId || "";
+              }
+              var api = {
+                getCurrentTime: function() { return t; },
+                seekTo: function(sn) { t = sn; if (el) el.dataset.seekedTo = String(sn); },
+                playVideo: function() { state = 1; opts.events && opts.events.onStateChange && opts.events.onStateChange({ data: 1 }); },
+                pauseVideo: function() { state = 2; opts.events && opts.events.onStateChange && opts.events.onStateChange({ data: 2 }); },
+                getPlayerState: function() { return state; },
+                setPlaybackRate: function(r) { rate = r; if (el) el.dataset.rate = String(r); },
+                getPlaybackRate: function() { return rate; },
+                cueVideoById: function(id) { if (el) el.dataset.videoId = id; },
+                loadVideoById: function(id) { if (el) el.dataset.videoId = id; }
+              };
+              setTimeout(function() { opts.events && opts.events.onReady && opts.events.onReady(); }, 10);
+              return api;
+            }
+          };
+          if (window.onYouTubeIframeAPIReady) window.onYouTubeIframeAPIReady();
+        `,
+      });
+    });
+
+    const sampleCourses = [
+      {
+        ad: "sosyolojiye-giris",
+        url: "/ataturk-aof/cocuk-gelisimi-lisans/sosyolojiye-giris/calisma/",
+        expectYoutube: true,
+      },
+      {
+        ad: "posthumanist-tasarim-yaklasimlari",
+        url: "/anadolu-aof/gorsel-iletisim/posthumanist-tasarim-yaklasimlari/calisma/",
+        expectYoutube: true,
+      },
+      {
+        ad: "anne-baba-egitimi",
+        url: "/auzef/cocuk-gelisimi/anne-baba-egitimi/calisma/",
+        expectYoutube: false,
+      },
+    ];
+
+    for (const vp of [
+      { w: 375, h: 812 },
+      { w: 1280, h: 800 },
+    ]) {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+
+      for (const course of sampleCourses) {
+        await page.goto(`${course.url}#unite-01/anlatim`, { waitUntil: "domcontentloaded" });
+        await expect(page.locator("#co-unite-baslik")).toContainText("Ünite 1", { timeout: 20000 });
+        await expect(page.locator("#co-ak-liste .co-ak-blok").first()).toBeVisible({ timeout: 20000 });
+
+        // 1. Video/media stage sits above unit tabs
+        const positions = await page.evaluate(() => {
+          const v = document.getElementById("co-video-capa")?.getBoundingClientRect();
+          const u = document.getElementById("co-unite-kok")?.getBoundingClientRect();
+          return { vTop: v?.top ?? 0, vBottom: v?.bottom ?? 0, uTop: u?.top ?? 0 };
+        });
+        expect(positions.vTop).toBeLessThan(positions.uTop);
+
+        // 2. 375 px horizontal overflow check
+        if (vp.w === 375) {
+          const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
+          expect(scrollW, `${course.ad} 375 px taşma yok`).toBeLessThanOrEqual(375);
+        }
+
+        // 3. Concept underlines exist and stay intact after scrolling & tab switches
+        const initialConceptCount = await page
+          .locator("#co-bolum-anlatim .co-ak-metin .co-kavram")
+          .count();
+        expect(initialConceptCount, `${course.ad} terim altı çizgileri var`).toBeGreaterThan(0);
+
+        // 4. Scroll down -> BÖPEP floating video dock shrinks to bottom-right
+        await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
+        await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "true", {
+          timeout: 5000,
+        });
+        await expect(page.locator("#co-kucuk-cubuk")).toBeVisible();
+
+        const dockRect = await page.evaluate(() => {
+          const r = document.getElementById("co-video-kab")?.getBoundingClientRect();
+          return r
+            ? { right: r.right, bottom: r.bottom, width: r.width, vw: window.innerWidth, vh: window.innerHeight }
+            : null;
+        });
+        expect(dockRect).not.toBeNull();
+        expect(dockRect!.width).toBeLessThanOrEqual(vp.w === 375 ? 290 : 350);
+        expect(dockRect!.vw - dockRect!.right).toBeLessThanOrEqual(40);
+        expect(dockRect!.vh - dockRect!.bottom).toBeLessThanOrEqual(40);
+
+        // Expand button restores normal top stage and scrolls back up
+        await page.locator("#co-kucuk-buyut").click();
+        await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "false");
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+
+        // Concept count is unchanged after scroll down & back up
+        const afterScrollConceptCount = await page
+          .locator("#co-bolum-anlatim .co-ak-metin .co-kavram")
+          .count();
+        expect(afterScrollConceptCount).toBe(initialConceptCount);
+
+        // Clicking a concept opens popover; star & close work
+        const firstConcept = page.locator("#co-bolum-anlatim .co-ak-metin .co-kavram").first();
+        await firstConcept.scrollIntoViewIfNeeded();
+        await firstConcept.click();
+        await expect(page.locator("#co-balon")).toBeVisible();
+        // Stars persist across loop rounds, so check that one click flips the state and the name.
+        const star = page.locator("#co-balon [data-yildiz]");
+        const starredBefore = (await star.getAttribute("aria-pressed")) === "true";
+        await star.click();
+        await expect(star).toHaveAttribute("aria-pressed", String(!starredBefore));
+        await expect(star).toHaveAttribute("aria-label", starredBefore ? "Yıldızla" : "Yıldızı kaldır");
+        await page.keyboard.press("Escape");
+        await expect(page.locator("#co-balon")).toBeHidden();
+
+        // Manual mini-video toggle & close buttons work. Start from the top: after scrolling to a
+        // concept the video is already auto-floating and the toolbar toggle is hidden.
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "false");
+        await page.locator("#co-mini-video-dugme").click();
+        await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "true");
+        await page.locator("#co-kucuk-kapat").click();
+        await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "false");
+
+        // Speed & media selection buttons work
+        if (course.expectYoutube) {
+          await expect(page.locator("#co-oynatici")).toHaveAttribute("data-yt-ready", "1");
+          const speedBefore = await page.locator("#co-yt-hiz").textContent();
+          await page.locator("#co-yt-hiz").click();
+          const speedAfter = await page.locator("#co-yt-hiz").textContent();
+          expect(speedAfter).not.toBe(speedBefore);
+        } else {
+          await expect(page.locator("#co-ses")).toBeVisible();
+          const audioSpeedBefore = await page.locator('[data-ses="hiz"]').textContent();
+          await page.locator('[data-ses="hiz"]').click();
+          expect(await page.locator('[data-ses="hiz"]').textContent()).not.toBe(audioSpeedBefore);
+        }
+
+        // The unit's own media decide the selector: two or more show buttons, one hides the row.
+        const mediaButtons = page.locator("#co-video-sec [data-video-sec]");
+        if ((await mediaButtons.count()) < 2) {
+          await expect(page.locator("#co-video-sec")).toBeHidden();
+        } else {
+          await mediaButtons.nth(1).click();
+          await expect(mediaButtons.nth(1)).toHaveAttribute("aria-pressed", "true");
+          await mediaButtons.nth(0).click();
+        }
+
+        // Next topic button works
+        const nextTopicBtn = page.locator("[data-ak-sonraki]").first();
+        if ((await nextTopicBtn.count()) > 0) {
+          await nextTopicBtn.scrollIntoViewIfNeeded();
+          await nextTopicBtn.click();
+        }
+
+        // Switch through all 5 tabs and verify 375 px no overflow on each
+        for (const tabId of ["ozet", "kavramlar", "dokum", "sorular", "anlatim"] as const) {
+          await page.locator(`[data-sekme="${tabId}"]`).click();
+          await expect(page.locator(`[data-sekme="${tabId}"]`)).toHaveAttribute(
+            "aria-selected",
+            "true",
+          );
+          await expect(page.locator(`#co-bolum-${tabId}`)).toBeVisible();
+          expect(page.url()).toContain(`#unite-01/${tabId}`);
+          if (vp.w === 375) {
+            const tabScrollW = await page.evaluate(() => document.documentElement.scrollWidth);
+            expect(tabScrollW, `${course.ad} ${tabId} 375 px taşma yok`).toBeLessThanOrEqual(375);
+          }
+        }
+
+        // Concept underlines still intact after full tab cycle
+        expect(await page.locator("#co-bolum-anlatim .co-ak-metin .co-kavram").count()).toBe(
+          initialConceptCount,
+        );
+      }
+    }
+
+    expect(consoleErrors).toEqual([]);
   });
 });
