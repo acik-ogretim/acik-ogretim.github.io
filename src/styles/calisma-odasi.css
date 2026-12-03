@@ -2580,10 +2580,23 @@ ol.co-ak-liste {
    between them landed on YouTube's title link instead of playing (Zeki, 4 Dec 2026). The toolbar already has
    "Küçük oynatıcı", and the separate window does not exist on phones, so only the speed pill stays on the video. */
 @media (max-width: 719px) {
-  .co-video-kab:not([data-kucuk]) :is(.co-kucult, .co-pip-ac) {
+  .co-video-kab :is(.co-kucult, .co-pip-ac) {
     display: none;
   }
-  .co-video-kab:not([data-kucuk]) .co-yt-hiz {
-    left: 8px;
-  }
+}
+/* The speed button outside the video (phones): a plain bar button, always visible, no fade while the video plays. */
+.co-medya-ust .co-yt-hiz,
+.co-kucuk-eylemler .co-yt-hiz,
+.co-video-kab[data-oynuyor] .co-medya-ust .co-yt-hiz,
+.co-video-kab[data-oynuyor] .co-kucuk-eylemler .co-yt-hiz {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  min-width: 44px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--text-color);
+  font-size: 13px;
 }

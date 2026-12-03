@@ -327,7 +327,25 @@ export async function calismaOdasiBaslat(): Promise<void> {
         ? STUDY_ROOM_STRINGS.miniVideoExpand
         : STUDY_ROOM_STRINGS.miniVideoToggle;
     }
+    hizYeriniAyarla(isFloating);
   }
+
+  // Phones (Zeki, 4 Dec 2026): buttons on top of the video took taps meant for the video. The speed button lives in the
+  // bar above the video, or in the small player's bar while it floats; wider screens keep it on the video.
+  function hizYeriniAyarla(isFloating = videoKab.dataset.floating === "true"): void {
+    const hiz = document.getElementById("co-yt-hiz");
+    const oynaticiKap = document.getElementById("co-oynatici-kap");
+    if (!hiz || !oynaticiKap) return;
+    const hedef = !matchMedia("(max-width: 719px)").matches
+      ? oynaticiKap
+      : isFloating
+        ? document.querySelector<HTMLElement>("#co-kucuk-cubuk .co-kucuk-eylemler")
+        : document.getElementById("co-medya-ust");
+    if (!hedef || hiz.parentElement === hedef) return;
+    if (hedef === oynaticiKap) hedef.append(hiz);
+    else hedef.prepend(hiz);
+  }
+  matchMedia("(max-width: 719px)").addEventListener("change", () => hizYeriniAyarla());
 
   function handleExpandFloating(): void {
     const wasAutoFloating = autoFloating;
