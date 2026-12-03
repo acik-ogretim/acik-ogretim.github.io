@@ -1,7 +1,7 @@
 import { yildizAnahtari, yildizAyristir, yildizlariBirlestir } from "./yildiz";
 import { describe, expect, it } from "vitest";
-import { kavramMotoru } from "./kavram";
-import { ManifestSemasi, PaketSemasi, UnitePaketiSemasi, satirBul, unitePaketiHazirla } from "./sema";
+import { kavramMotoru, htmlKavramlariniSar, metinKavramlariniSar } from "./kavram";
+import { ManifestSemasi, PaketSemasi, UnitePaketiSemasi, eksikKavramlariTamamla, satirBul, unitePaketiHazirla } from "./sema";
 import { UnitLruCache, canPrefetchNextUnit, formatUnitHash, parseUnitHash } from "./unite-onbellek";
 import { demirBul, demirle, vurgulariBirlestir, vurgulariOku } from "./vurgu";
 import { mdHtml } from "./akis";
@@ -34,6 +34,27 @@ describe("kavramMotoru", () => {
     const k = kavramMotoru([{ terim: "Hukuk", tanim: "x", konu: "1.1", kaynak: "etkinlik" }]);
     expect(k.eslestir("Hukukun Temel Kavramları, hukuki işlem")).toHaveLength(0);
     expect(k.eslestir("Hukuk ve hukuklar")).toHaveLength(2);
+  });
+  it("wraps terms deterministically in HTML and plain text without touching headings or buttons", () => {
+    const html = '<h4 class="co-ak-h">Devlet başlığı</h4><p>Devlet içinde hukuk kurallarının yeri vardır ve devlet korur.</p>';
+    const sarili = htmlKavramlariniSar(html, m);
+    expect(sarili).toContain('<h4 class="co-ak-h">Devlet başlığı</h4>');
+    expect(sarili.match(/class="co-kavram"/g)).toHaveLength(2);
+    const satirSarili = metinKavramlariniSar("Devlet ve hukuk kurallarının ilişkisi devlet ile sürer.", m);
+    expect(satirSarili.match(/class="co-kavram"/g)).toHaveLength(2);
+  });
+  it("populates fallback concepts from bold Markdown terms when unit kavramlar is empty", () => {
+    const tamam = eksikKavramlariTamamla(
+      [
+        {
+          no: "1.1",
+          anlatim: "**Toplumsallaşma** bireyin içinde yaşadığı toplumun norm ve değerlerini öğrenme sürecidir.",
+        },
+      ],
+      [],
+    );
+    expect(tamam).toHaveLength(1);
+    expect(tamam[0].terim).toBe("Toplumsallaşma");
   });
 });
 
