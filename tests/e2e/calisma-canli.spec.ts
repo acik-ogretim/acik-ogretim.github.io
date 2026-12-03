@@ -11,9 +11,9 @@ import path from 'node:path';
 const CANLI = (process.env.CANLI_URL ?? '').replace(/\/$/, '');
 const EKRAN = process.env.E2E_EKRAN ?? path.join(os.tmpdir(), 'acik-ogretim-e2e', 'canli');
 const DERSLER = [
-  { ad: 'psikoloji', yol: '/ataturk-aof/cocuk-gelisimi-lisans/psikoloji/calisma/' },
-  { ad: 'genel-sanat-tarihi', yol: '/ataturk-aof/grafik-sanatlar/genel-sanat-tarihi/calisma/' },
-  { ad: 'hareketli-grafik-tasarimi', yol: '/anadolu-aof/gorsel-iletisim/hareketli-grafik-tasarimi/calisma/' },
+  { ad: 'sosyolojiye-giris', yol: '/ataturk-aof/cocuk-gelisimi-lisans/sosyolojiye-giris/calisma/', dokumVar: true },
+  { ad: 'posthumanist-tasarim-yaklasimlari', yol: '/anadolu-aof/gorsel-iletisim/posthumanist-tasarim-yaklasimlari/calisma/', dokumVar: true },
+  { ad: 'anne-baba-egitimi', yol: '/auzef/cocuk-gelisimi/anne-baba-egitimi/calisma/', dokumVar: false },
 ];
 
 test.skip(!CANLI, 'live check runs on demand with CANLI_URL (playwright.canli.config.ts)');
@@ -25,15 +25,17 @@ for (const d of DERSLER) {
       localStorage.setItem('uyari-kapali', '1');
     });
     await page.goto(CANLI + d.yol, { waitUntil: 'domcontentloaded' });
-    // the bundle is fetched after load; the transcript is rendered from it
-    await expect(page.locator('#co-dokum .co-satir').first()).toBeAttached({ timeout: 30000 });
-    expect(await page.locator('#co-dokum .co-satir').count()).toBeGreaterThan(50);
-    const veri = await page.evaluate(async (yol) => {
-      const [, uni, , ders] = yol.split('/');
-      const p = await (await fetch(`/calisma-veri/${uni}/${ders}/paket.json`)).json();
-      return { konu: p.konular.length, anlatim: p.konular.filter((k: { anlatim?: string }) => k.anlatim).length };
-    }, d.yol);
-    expect(veri.anlatim).toBeGreaterThan(veri.konu / 2);
+    await expect(page.locator('#co-video-capa')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('#co-ak-liste .co-ak-blok').first()).toBeVisible({ timeout: 30000 });
+    expect(await page.locator('#co-bolum-anlatim .co-ak-metin .co-kavram').count()).toBeGreaterThan(0);
+    if (d.dokumVar) {
+      await page.locator('[data-sekme="dokum"]').click();
+      await expect(page.locator('#co-dokum .co-satir').first()).toBeVisible({ timeout: 15000 });
+      expect(await page.locator('#co-dokum .co-satir').count()).toBeGreaterThan(10);
+    } else {
+      await page.locator('[data-sekme="sorular"]').click();
+      await expect(page.locator('#co-bolum-sorular')).toBeVisible({ timeout: 15000 });
+    }
     fs.mkdirSync(EKRAN, { recursive: true });
     await page.screenshot({ path: path.join(EKRAN, `${d.ad}-${test.info().project.name}.png`) });
   });

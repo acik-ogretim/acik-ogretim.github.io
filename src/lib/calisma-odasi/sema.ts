@@ -166,6 +166,105 @@ const UniteKonuTemel = KonuTemel.extend({
   metin: z.string().default(""),
 });
 
+const KAVRAM_ATLA = new Set([
+  "not",
+  "örnek",
+  "dikkat",
+  "tanım",
+  "özet",
+  "uyarı",
+  "ipucu",
+  "hatırlatma",
+  "bilgi",
+  "soru",
+  "etkinlik",
+  "ek bilgi",
+  "senin projen",
+  "yanıt ölçütü",
+  "kazanımlar",
+  "özlü söz",
+  "giriş",
+  "sonuç",
+]);
+
+function cumleCikar(kaynakMetin: string, terim: string): string | null {
+  const temiz = kaynakMetin.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^#{1,6}\s+.*$/gm, "");
+  const kucukTerim = terim.toLocaleLowerCase("tr");
+  for (const satir of temiz.split(/\n+/)) {
+    const par = satir.replace(/^[-*•\d.)+\s]+/, "").trim();
+    if (par.length < 25) continue;
+    const i = par.toLocaleLowerCase("tr").indexOf(kucukTerim);
+    if (i < 0) continue;
+    const bas = Math.max(par.lastIndexOf(". ", i) + 2, 0);
+    let son = par.indexOf(". ", i + terim.length);
+    son = son < 0 ? par.length : son + 1;
+    const cumle = par.slice(bas, son).trim();
+    if (cumle.length >= 25) {
+      return cumle.length > 220 ? `${cumle.slice(0, 217).replace(/\s+\S*$/, "")}...` : cumle;
+    }
+  }
+  return null;
+}
+
+/**
+ * Populates unit concepts from bold Markdown terms (`**terim**`) or textbook sentences when a unit bundle
+ * was packaged with an empty `kavramlar` array (e.g. courses that only have `anlatim` or `metin`).
+ */
+export function eksikKavramlariTamamla(
+  konular: { no: string; anlatim?: string; metin?: string }[],
+  mevcut: CalismaKavrami[],
+): CalismaKavrami[] {
+  if (mevcut.length > 0) return mevcut;
+  const bulunan = new Map<string, CalismaKavrami>();
+  for (const k of konular) {
+    const kaynak = `${k.anlatim ?? ""}\n${k.metin ?? ""}`;
+    for (const m of kaynak.matchAll(/\*\*([^*\n]{4,55})\*\*/g)) {
+      const terim = m[1].replace(/[:.,;!?]+$/, "").trim();
+      const anahtar = terim.toLocaleLowerCase("tr");
+      const kelimeSayisi = terim.split(/\s+/).length;
+      if (
+        terim.length < 4 ||
+        terim.length > 55 ||
+        kelimeSayisi > 5 ||
+        KAVRAM_ATLA.has(anahtar) ||
+        bulunan.has(anahtar)
+      ) {
+        continue;
+      }
+      const tanim = cumleCikar(kaynak, terim);
+      if (tanim) {
+        bulunan.set(anahtar, {
+          terim,
+          tanim,
+          konu: k.no,
+          kaynak: "kitap",
+        });
+      }
+    }
+    if (bulunan.size === 0 && k.metin) {
+      for (const m of k.metin.matchAll(/(?:^|\n)([A-ZÇĞİÖŞÜ][\p{L}\s-]{3,42})\s*[:;]\s*([^\n]{25,240})/gu)) {
+        const terim = m[1].trim();
+        const anahtar = terim.toLocaleLowerCase("tr");
+        const kelimeSayisi = terim.split(/\s+/).length;
+        if (
+          kelimeSayisi <= 4 &&
+          !/\b(?:bir|bu|şu|başka|göre|olarak|ancak|fakat|ayrıca|örneğin|kısaca|özetle)\b/iu.test(anahtar) &&
+          !KAVRAM_ATLA.has(anahtar) &&
+          !bulunan.has(anahtar)
+        ) {
+          bulunan.set(anahtar, {
+            terim,
+            tanim: m[2].trim(),
+            konu: k.no,
+            kaynak: "kitap",
+          });
+        }
+      }
+    }
+  }
+  return [...bulunan.values()];
+}
+
 export const UnitePaketiSemasi = z
   .object({
     ders: z.string(),
@@ -179,8 +278,9 @@ export const UnitePaketiSemasi = z
     sorular: z.array(UniteSorusuSemasi).default([]),
   })
   .transform((u) => {
+    const kavramlar = eksikKavramlariTamamla(u.konular, u.kavramlar);
     const etkinlikKavramlar = new Map<string, { terim: string; tanim: string }[]>();
-    for (const kv of u.kavramlar) {
+    for (const kv of kavramlar) {
       if (kv.kaynak === "etkinlik") {
         const l = etkinlikKavramlar.get(kv.konu) ?? [];
         l.push({ terim: kv.terim, tanim: kv.tanim });
@@ -189,6 +289,7 @@ export const UnitePaketiSemasi = z
     }
     return {
       ...u,
+      kavramlar,
       dokum: u.dokum.length ? u.dokum : (u.medyalar[0]?.satirlar ?? []),
       konular: u.konular.map((k) => {
         const metin = k.metin || k.anlatim || "";
@@ -251,7 +352,7 @@ export function unitePaketiHazirla(ham: unknown): CalismaUnitePaketi {
     throw new Error("Malformed unit package structure");
   }
   const medyalar = u.medyalar;
-  const kavramlar = u.kavramlar;
+  const kavramlar = eksikKavramlariTamamla(u.konular, u.kavramlar);
   const sorular = Array.isArray(u.sorular) ? u.sorular : [];
   const dokum = Array.isArray(u.dokum) && u.dokum.length > 0 ? u.dokum : (medyalar[0]?.satirlar ?? []);
 

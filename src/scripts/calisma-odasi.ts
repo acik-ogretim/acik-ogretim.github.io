@@ -1,6 +1,7 @@
 // Study room controller: fetches only manifest.json on page load, then fetches the active unit file (unite-NN.json)
 // on demand, keeps at most 2 units in memory (UnitLruCache), prefetches the next unit in requestIdleCallback only on
-// Wi-Fi with saveData off, and mounts the single-unit Base UI + TanStack Virtual interface (CalismaOdasiUnite).
+// Wi-Fi with saveData off, mounts the single-unit Base UI Tabs interface (CalismaOdasiUnite), and adapts BÖPEP
+// LessonReader's IntersectionObserver + floating bottom-right mini-video dock.
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import CalismaOdasiUnite, {
@@ -78,6 +79,7 @@ const azaltilmis = (): boolean => matchMedia("(prefers-reduced-motion: reduce)")
 const SES_HIZLARI = [1, 1.25, 1.5, 1.75, 2, 0.85];
 const HIZ_ANAHTARI = "calisma-ses-hizi";
 const YATAY_ANAHTAR = "calisma-yatay-kaydirma";
+const KUCUK_ANAHTAR = "calisma-video-kucuk";
 
 async function readManifest(veriEl: HTMLElement): Promise<CalismaManifesti> {
   const src = veriEl.dataset.src;
@@ -111,6 +113,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
   katmanlariBagla();
   const ders = manifest.ders;
+  const dersAdi = kok.dataset.dersAdi ?? manifest.ders;
   const uni = kok.dataset.uni ?? manifest.uni;
   const dersKodu = `${uni}/${ders}`;
   const kitapIndir = kok.dataset.kitapIndir ?? "";
@@ -127,6 +130,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
   const locationStorageKey = `calisma-unite-konum-${uni}-${ders}`;
   const completedStorageKey = `calisma-unite-tamam-${uni}-${ders}`;
+  const konumAnahtari = `calisma-konum-${ders}`;
 
   function readStoredCompleted(): Set<number> {
     try {
@@ -147,11 +151,19 @@ export async function calismaOdasiBaslat(): Promise<void> {
     const fromHash = parseUnitHash(location.hash, unitNos);
     const params = new URLSearchParams(location.search);
     const requestedTopic = params.get("konu");
+    const requestedTab = params.get("sekme");
+    const validTab: UnitSectionId | null = isUnitSectionId(requestedTab)
+      ? requestedTab
+      : requestedTab === "sinav"
+        ? "sorular"
+        : requestedTab === "akis"
+          ? "anlatim"
+          : null;
     if (fromHash) {
       return {
         unite: fromHash.unite,
-        bolum: fromHash.bolum,
-        openSections: [fromHash.bolum],
+        bolum: validTab ?? fromHash.bolum,
+        openSections: [validTab ?? fromHash.bolum],
         topicNo: requestedTopic,
       };
     }
@@ -162,8 +174,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
       const targetUnit = matchingUnit?.no ?? firstUnitNo;
       return {
         unite: targetUnit,
-        bolum: "anlatim",
-        openSections: ["anlatim"],
+        bolum: validTab ?? "anlatim",
+        openSections: [validTab ?? "anlatim"],
         topicNo: requestedTopic,
       };
     }
@@ -173,11 +185,11 @@ export async function calismaOdasiBaslat(): Promise<void> {
         bolum?: string;
       } | null;
       if (stored && typeof stored.unite === "number" && unitNos.includes(stored.unite)) {
-        const bolum: UnitSectionId = isUnitSectionId(stored.bolum) ? stored.bolum : "anlatim";
+        const bolum: UnitSectionId = validTab ?? (isUnitSectionId(stored.bolum) ? stored.bolum : "anlatim");
         return {
           unite: stored.unite,
           bolum,
-          openSections: ["anlatim"],
+          openSections: [bolum],
           topicNo: null,
         };
       }
@@ -186,8 +198,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
     }
     return {
       unite: firstUnitNo,
-      bolum: "anlatim",
-      openSections: ["anlatim"],
+      bolum: validTab ?? "anlatim",
+      openSections: [validTab ?? "anlatim"],
       topicNo: null,
     };
   }
@@ -228,18 +240,178 @@ export async function calismaOdasiBaslat(): Promise<void> {
   let simdiSatir = -1;
   let simdiKonu: string | null = null;
   let secKonu: string | null = initialLoc.topicNo;
-  let acikKonu: string | null = null;
   let okuyan = "";
   let okuma: KonuOkuma | null = null;
   let oynatici: YTOynatici | null = null;
   let ytOynatici: YTOynatici | null = null;
   let sesOynatici: YTOynatici | null = null;
   let sonOynaticiSn = 0;
+  let sonKonumKayit = 0;
 
+  const videoCapa = document.getElementById("co-video-capa");
+  const videoYerTutucu = document.getElementById("co-video-yer-tutucu");
   const videoKab = $("co-video-kab");
-  const solEv = document.getElementById("co-sol-ev");
+  const kucukCubuk = document.getElementById("co-kucuk-cubuk");
+  const kucukBaslik = document.getElementById("co-kucuk-baslik");
+  const kucukBuyut = document.getElementById("co-kucuk-buyut");
+  const kucukKapat = document.getElementById("co-kucuk-kapat");
+  const miniVideoDugme = document.getElementById("co-mini-video-dugme");
+  const miniVideoEtiket = document.getElementById("co-mini-video-etiket");
+  const kucultDugme = document.getElementById("co-kucult");
+
   let reactRoot: Root | null = null;
   let unitViewHandle: StudyRoomUnitHandle | null = null;
+
+  // ---------- BÖPEP LessonReader adapted floating video dock ----------
+  let autoFloating = false;
+  let manualFloating = false;
+  let floatingDismissed = false;
+  let sonNormalYukseklik = 220;
+
+  try {
+    manualFloating = localStorage.getItem(KUCUK_ANAHTAR) === "1";
+  } catch {
+    /* ignore */
+  }
+
+  function medyaVarMi(): boolean {
+    return (
+      manifest.medyalar.length > 0 &&
+      !kok!.classList.contains("co-videosuz") &&
+      !kok!.hasAttribute("data-medyasiz")
+    );
+  }
+
+  function kucukDurumuUygula(): void {
+    const etkin = medyaVarMi();
+    const isFloating = etkin && (manualFloating || (autoFloating && !floatingDismissed));
+    const wasFloating = videoKab?.dataset.floating === "true";
+
+    if (!wasFloating && videoKab) {
+      const h = Math.round(videoKab.getBoundingClientRect().height);
+      if (h >= 48) sonNormalYukseklik = h;
+    }
+
+    if (videoYerTutucu) {
+      videoYerTutucu.hidden = !isFloating;
+      if (isFloating) {
+        videoYerTutucu.style.height = `${sonNormalYukseklik}px`;
+      }
+    }
+
+    videoKab.dataset.floating = isFloating ? "true" : "false";
+    videoKab.toggleAttribute("data-kucuk", isFloating);
+
+    if (kucukCubuk) {
+      kucukCubuk.hidden = !isFloating;
+    }
+    if (kucukBaslik) {
+      kucukBaslik.textContent = video ? `${dersAdi} · ${medyaAdi(video)}` : dersAdi;
+    }
+    if (kucultDugme) {
+      kucultDugme.setAttribute("aria-pressed", String(isFloating));
+      kucultDugme.setAttribute(
+        "aria-label",
+        isFloating ? STUDY_ROOM_STRINGS.miniVideoExpand : "Videoyu küçült",
+      );
+    }
+    if (miniVideoDugme) {
+      miniVideoDugme.setAttribute("aria-pressed", String(isFloating));
+      miniVideoDugme.setAttribute(
+        "aria-label",
+        isFloating ? STUDY_ROOM_STRINGS.miniVideoExpand : STUDY_ROOM_STRINGS.miniVideoToggle,
+      );
+    }
+    if (miniVideoEtiket) {
+      miniVideoEtiket.textContent = isFloating
+        ? STUDY_ROOM_STRINGS.miniVideoExpand
+        : STUDY_ROOM_STRINGS.miniVideoToggle;
+    }
+  }
+
+  function handleExpandFloating(): void {
+    const wasAutoFloating = autoFloating;
+    manualFloating = false;
+    autoFloating = false;
+    floatingDismissed = false;
+    try {
+      localStorage.setItem(KUCUK_ANAHTAR, "0");
+    } catch {
+      /* ignore */
+    }
+    kucukDurumuUygula();
+    if (wasAutoFloating && videoCapa) {
+      videoCapa.scrollIntoView({
+        behavior: azaltilmis() ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  }
+
+  function handleCloseFloating(): void {
+    manualFloating = false;
+    autoFloating = false;
+    floatingDismissed = true;
+    try {
+      localStorage.setItem(KUCUK_ANAHTAR, "0");
+    } catch {
+      /* ignore */
+    }
+    try {
+      sesEl()?.pause();
+      ytOynatici?.pauseVideo?.();
+    } catch {
+      /* ignore */
+    }
+    kucukDurumuUygula();
+  }
+
+  function handleToggleManualFloating(): void {
+    const currentlyFloating =
+      medyaVarMi() && (manualFloating || (autoFloating && !floatingDismissed));
+    if (currentlyFloating) {
+      handleExpandFloating();
+      return;
+    }
+    manualFloating = true;
+    floatingDismissed = false;
+    try {
+      localStorage.setItem(KUCUK_ANAHTAR, "1");
+    } catch {
+      /* ignore */
+    }
+    kucukDurumuUygula();
+  }
+
+  kucukBuyut?.addEventListener("click", handleExpandFloating);
+  kucukKapat?.addEventListener("click", handleCloseFloating);
+  miniVideoDugme?.addEventListener("click", handleToggleManualFloating);
+  kucultDugme?.addEventListener("click", handleToggleManualFloating);
+
+  // IntersectionObserver from BÖPEP LessonReader.tsx (threshold: 0.15):
+  // Scrolling past the top video anchor docks the video to the bottom-right corner on both phone and desktop.
+  if (videoCapa && "IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (!medyaVarMi()) {
+          autoFloating = false;
+          kucukDurumuUygula();
+          return;
+        }
+        if (entry.isIntersecting) {
+          autoFloating = false;
+          floatingDismissed = false;
+        } else {
+          autoFloating = true;
+        }
+        kucukDurumuUygula();
+      },
+      { threshold: 0.15 },
+    );
+    videoObserver.observe(videoCapa);
+  }
 
   function syncMemoryDataset(): void {
     kok!.dataset.bellekUniteler = unitCache.keys().join(",");
@@ -306,7 +478,6 @@ export async function calismaOdasiBaslat(): Promise<void> {
     schedule(() => {
       if (!canPrefetchNextUnit() || unitCache.has(nextMeta.no)) return;
       void fetchUnitPackage(nextMeta.no);
-      // Ensure active unit stays most-recently-used in the 2-unit cache
       if (activeUnitData && activeUnitData.unite === currentUnit) {
         unitCache.get(currentUnit);
         syncMemoryDataset();
@@ -326,7 +497,9 @@ export async function calismaOdasiBaslat(): Promise<void> {
     motor = null;
     motorUnite = -1;
     konuHaritasi = new Map(pkg.konular.map((k, i) => [k.no, { k, i }]));
-    videolar = pkg.medyalar;
+    videolar = pkg.medyalar.length
+      ? pkg.medyalar
+      : manifest.medyalar.map((m) => ({ ...m, satirlar: [] }));
     const currentMediaId = video?.id;
     const foundIdx = currentMediaId ? videolar.findIndex((v) => v.id === currentMediaId) : 0;
     vi = Math.max(0, foundIdx);
@@ -338,9 +511,10 @@ export async function calismaOdasiBaslat(): Promise<void> {
       secKonu = pkg.konular[0]?.no ?? null;
     }
     videoSecCiz();
-    if (video && openSections.includes("dokum")) {
+    if (video) {
       medyaAktifEt(video);
     }
+    kucukDurumuUygula();
   }
 
   function computeUnitProgress(): Record<number, UnitProgressInfo> {
@@ -362,45 +536,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     return result;
   }
 
-  // ---------- Concept underlining & highlights ----------
-  function kavramSar(koku: HTMLElement): void {
-    const paragraflar = new WeakMap<Element, Set<number>>();
-    const gorulduKumesi = (d: Text): Set<number> => {
-      const p = d.parentElement?.closest("p, li, dd, td, blockquote") ?? koku;
-      let k = paragraflar.get(p);
-      if (!k) paragraflar.set(p, (k = new Set<number>()));
-      return k;
-    };
-    const dugumler: Text[] = [];
-    const yurume = document.createTreeWalker(koku, NodeFilter.SHOW_TEXT);
-    for (let n = yurume.nextNode(); n; n = yurume.nextNode()) {
-      if (!n.parentElement?.closest(".co-kavram, h3, h4, h5, dt, mark.co-vurgu")) {
-        dugumler.push(n as Text);
-      }
-    }
-    for (const d of dugumler) {
-      let eslesmeler = getMotor().eslestir(d.data);
-      const goruldu = gorulduKumesi(d);
-      eslesmeler = eslesmeler.filter((m) => !goruldu.has(m.kavram) && (goruldu.add(m.kavram), true));
-      if (!eslesmeler.length) continue;
-      const parca = document.createDocumentFragment();
-      let imlec = 0;
-      for (const m of eslesmeler) {
-        if (m.bas < imlec) continue;
-        parca.append(d.data.slice(imlec, m.bas));
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "co-kavram";
-        b.dataset.k = String(m.kavram);
-        b.textContent = d.data.slice(m.bas, m.son);
-        parca.append(b);
-        imlec = m.son;
-      }
-      parca.append(d.data.slice(imlec));
-      d.replaceWith(parca);
-    }
-  }
-
+  // ---------- User highlights & responsive table wrappers ----------
   function vurguUygula(koku: HTMLElement, v: Vurgu): boolean {
     if (koku.querySelector(`mark[data-vid="${CSS.escape(v.id)}"]`)) return true;
     const bulunan = demirBul(koku.textContent ?? "", v);
@@ -423,7 +559,11 @@ export async function calismaOdasiBaslat(): Promise<void> {
       m.className = "co-vurgu";
       m.dataset.vid = v.id;
       if (v.not) m.title = v.not;
-      r.surroundContents(m);
+      try {
+        r.surroundContents(m);
+      } catch {
+        /* ignore cross-boundary range */
+      }
     }
     return true;
   }
@@ -433,35 +573,12 @@ export async function calismaOdasiBaslat(): Promise<void> {
     for (const v of vurgular) if (v.hedef === hedef) vurguUygula(koku, v);
   }
 
-  let gorselGozlemci: IntersectionObserver | null = null;
-  function gorselleriBagla(kapsayici: HTMLElement): void {
-    const resimler = kapsayici.querySelectorAll<HTMLImageElement>("img[data-lazy-src]");
-    if (!resimler.length) return;
-    if (!("IntersectionObserver" in window)) {
-      resimler.forEach((img) => {
-        if (img.dataset.lazySrc) {
-          img.src = img.dataset.lazySrc;
-          img.removeAttribute("data-lazy-src");
-        }
-      });
-      return;
-    }
-    gorselGozlemci ??= new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const img = entry.target as HTMLImageElement;
-          const src = img.dataset.lazySrc;
-          if (src) {
-            img.src = src;
-            img.removeAttribute("data-lazy-src");
-          }
-          gorselGozlemci?.unobserve(img);
-        }
-      },
-      { rootMargin: "120px 0px" },
-    );
-    resimler.forEach((img) => gorselGozlemci!.observe(img));
+  function vurguKaldir(id: string): void {
+    document.querySelectorAll(`mark[data-vid="${CSS.escape(id)}"]`).forEach((m) => {
+      const ebeveyn = m.parentNode;
+      m.replaceWith(...Array.from(m.childNodes));
+      ebeveyn?.normalize();
+    });
   }
 
   function tablolariSar(kapsayici: HTMLElement): void {
@@ -474,58 +591,17 @@ export async function calismaOdasiBaslat(): Promise<void> {
     });
   }
 
-  let metinGozlemci: IntersectionObserver | null = null;
-  let metinZamanlayici = 0;
   function handleTopicsRendered(container: HTMLElement): void {
-    window.clearTimeout(metinZamanlayici);
-    const unitForPass = activeUnitNo;
-    metinZamanlayici = window.setTimeout(() => {
-      if (activeUnitNo !== unitForPass) return;
-      const bloklar = container.querySelectorAll<HTMLElement>(".co-ak-metin");
-      const isle = (el: HTMLElement): void => {
-        if (el.dataset.islendi === String(activeUnitNo)) return;
-        el.dataset.islendi = String(activeUnitNo);
-        kavramSar(el);
-        vurgulariUygula(el);
-        tablolariSar(el);
-      };
-      if (!("IntersectionObserver" in window)) {
-        bloklar.forEach(isle);
-      } else {
-        metinGozlemci ??= new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              isle(entry.target as HTMLElement);
-              metinGozlemci?.unobserve(entry.target);
-            }
-          },
-          { rootMargin: "200px 0px" },
-        );
-        bloklar.forEach((el) => {
-          if (el.dataset.islendi !== String(activeUnitNo)) metinGozlemci!.observe(el);
-        });
-      }
-    }, 900);
-    gorselleriBagla(container);
+    container.querySelectorAll<HTMLElement>(".co-ak-metin").forEach((el) => {
+      vurgulariUygula(el);
+      tablolariSar(el);
+    });
   }
 
   function handleTranscriptRendered(container: HTMLElement): void {
     container.querySelectorAll<HTMLElement>(".co-satir-metin").forEach((el) => {
-      if (el.dataset.islendi === "1") return;
-      el.dataset.islendi = "1";
-      kavramSar(el);
       vurgulariUygula(el);
     });
-  }
-
-  function handleMediaSlotReady(slot: HTMLElement | null): void {
-    if (slot && openSections.includes("dokum") && videoKab.parentElement !== slot) {
-      slot.append(videoKab);
-      if (video) medyaAktifEt(video);
-    } else if (!slot && solEv && videoKab.parentElement !== solEv) {
-      solEv.prepend(videoKab);
-    }
   }
 
   function renderReactTree(): void {
@@ -552,6 +628,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
         activeMedia: video,
         answers,
         starredSet,
+        starredItems: yildizlar,
+        highlights: vurgular,
         unitProgress,
         swipeEnabled,
         workbookUrl: kitapIndir || undefined,
@@ -608,7 +686,6 @@ export async function calismaOdasiBaslat(): Promise<void> {
         },
         onTopicsRendered: handleTopicsRendered,
         onTranscriptRendered: handleTranscriptRendered,
-        onMediaSlotReady: handleMediaSlotReady,
       }),
     );
   }
@@ -620,9 +697,6 @@ export async function calismaOdasiBaslat(): Promise<void> {
     targetTopicNo?: string,
   ): Promise<void> {
     if (!unitNos.includes(targetUnitNo)) return;
-    if (solEv && videoKab.parentElement !== solEv) {
-      solEv.prepend(videoKab);
-    }
     const unitChanged = targetUnitNo !== activeUnitNo;
     activeUnitNo = targetUnitNo;
     activeSection = targetSection;
@@ -716,14 +790,47 @@ export async function calismaOdasiBaslat(): Promise<void> {
     }
   }
 
+  let dugmeSure = 0;
+  function dugmeleriGoster(): void {
+    videoKab.setAttribute("data-goster", "");
+    clearTimeout(dugmeSure);
+    dugmeSure = window.setTimeout(() => videoKab.removeAttribute("data-goster"), 2500);
+  }
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = document.getElementById("co-oynatici-kap")?.getBoundingClientRect();
+      if (!r || !r.width) return;
+      const pay = 24;
+      if (
+        e.clientX >= r.left - pay &&
+        e.clientX <= r.right + pay &&
+        e.clientY >= r.top - pay &&
+        e.clientY <= r.bottom + pay
+      ) {
+        dugmeleriGoster();
+      }
+    },
+    { passive: true },
+  );
+
   function ytKur(): void {
     if (ytOynatici || !video || video.tur !== "youtube" || !document.getElementById("co-oynatici")) return;
     if (navigator.onLine === false) bildirim(true);
     const olustur = (): void => {
       if (!window.YT?.Player || ytOynatici) return;
+      const playerVars: Record<string, number | string> = {
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+      };
+      if (location.origin.startsWith("http")) {
+        playerVars.origin = location.origin;
+      }
       ytOynatici = new window.YT.Player("co-oynatici", {
         videoId: video?.tur === "youtube" ? video.kaynak : "",
-        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        playerVars,
         events: {
           onReady: () => {
             bildirim(false);
@@ -731,7 +838,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
           },
           onError: () => bildirim(true),
           onStateChange: (e) => {
-            document.getElementById("co-video-kab")?.toggleAttribute("data-oynuyor", e.data === 1 || e.data === 3);
+            videoKab.toggleAttribute("data-oynuyor", e.data === 1 || e.data === 3);
+            dugmeleriGoster();
           },
         },
       });
@@ -800,7 +908,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     const kap = document.getElementById("co-ses");
     if (!kap || sesOynatici) return;
     kap.innerHTML =
-      `<audio preload="metadata" playsinline></audio>` +
+      `<audio preload="none" playsinline></audio>` +
       `<div class="co-ses-satir"><button type="button" class="co-ses-oynat" data-ses="oynat" aria-label="Oynat">${ikon("Play")}</button>` +
       `<div class="co-ses-orta"><div class="co-ses-bilgi"><strong id="co-ses-baslik"></strong><span id="co-ses-zaman" class="co-ses-zaman">0:00 / 0:00</span></div>` +
       `<div class="co-dalga" id="co-dalga" role="slider" tabindex="0" aria-label="Ses konumu" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="co-dalga-cubuklar" id="co-dalga-bos"></div><div class="co-dalga-cubuklar co-dalga-dolu" id="co-dalga-dolu"></div></div></div>` +
@@ -837,10 +945,30 @@ export async function calismaOdasiBaslat(): Promise<void> {
       pauseVideo: () => el.pause(),
       loadVideoById: (kaynak) => {
         bekleyen = null;
-        el.src = kaynak;
-        el.load();
+        if (el.getAttribute("src") !== kaynak) {
+          el.setAttribute("src", kaynak);
+        }
       },
     };
+    const dalga = document.getElementById("co-dalga");
+    if (dalga) {
+      const konumdan = (e: PointerEvent): void => {
+        const r = dalga.getBoundingClientRect();
+        const sure = video?.sure ?? el.duration;
+        if (!Number.isFinite(sure) || sure <= 0) return;
+        const oran = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        sesOynatici?.seekTo(oran * sure, true);
+        guncelle(oran * sure);
+      };
+      let surukle = false;
+      dalga.addEventListener("pointerdown", (e) => {
+        surukle = true;
+        dalga.setPointerCapture(e.pointerId);
+        konumdan(e);
+      });
+      dalga.addEventListener("pointermove", (e) => surukle && konumdan(e));
+      dalga.addEventListener("pointerup", () => (surukle = false));
+    }
   }
 
   function sesAc(m: CalismaMedyasi): void {
@@ -918,6 +1046,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     simdiSatir = -1;
     medyaAktifEt(video);
     videoSecCiz();
+    kucukDurumuUygula();
     renderReactTree();
   }
 
@@ -931,17 +1060,18 @@ export async function calismaOdasiBaslat(): Promise<void> {
       secKonu = k;
     }
     renderReactTree();
-    if (i >= 0 && openSections.includes("dokum")) {
+    if (i >= 0 && activeSection === "dokum") {
       unitViewHandle?.scrollToTranscriptLine(i);
     }
   }
 
   function git(sn: number): void {
-    if (!openSections.includes("dokum")) {
-      openSections = [...openSections, "dokum"];
-      activeSection = "dokum";
-      saveLocationState(activeUnitNo, activeSection, false);
-      renderReactTree();
+    if (kok!.hasAttribute("data-medyasiz")) {
+      medyaGizle(false);
+    }
+    if (floatingDismissed) {
+      floatingDismissed = false;
+      kucukDurumuUygula();
     }
     if (video && !oynatici) {
       medyaAktifEt(video);
@@ -955,6 +1085,33 @@ export async function calismaOdasiBaslat(): Promise<void> {
       }
     }
     guncelle(sn);
+  }
+
+  function medyaSar(no: string, oynat = false): void {
+    if (oynat && kok!.hasAttribute("data-medyasiz")) {
+      medyaGizle(false);
+    }
+    if (floatingDismissed) {
+      floatingDismissed = false;
+      kucukDurumuUygula();
+    }
+    const k = konuHaritasi.get(no)?.k;
+    if (!k) return;
+    secKonu = k.no;
+    renderReactTree();
+    const kv = video ? (k.video[video.id] ?? video.konuAraliklari?.[k.no]) : undefined;
+    const satir = kv ? satirlar[kv.ilk] : undefined;
+    if (!satir) return;
+    if (video && !oynatici) {
+      medyaAktifEt(video);
+    }
+    try {
+      oynatici?.seekTo(satir.bas, true);
+      if (oynat) oynatici?.playVideo();
+    } catch {
+      /* not ready */
+    }
+    guncelle(satir.bas);
   }
 
   // ---------- Overlays & Popovers ----------
@@ -1178,6 +1335,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     bekleyen = null;
     aracGizle();
     vurguUygula(koku, v);
+    renderReactTree();
   }
 
   notForm.addEventListener("submit", (e) => {
@@ -1246,7 +1404,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       okuma = new KonuOkuma(
         document.scrollingElement as HTMLElement,
         () => renderReactTree(),
-        () => $("co-unite-cubuk")?.offsetHeight ?? 48,
+        () => ($("co-unite-cubuk")?.offsetHeight ?? 48) + ($("co-sekmeler")?.offsetHeight ?? 44),
       );
       okuyan = no;
       okuma.yukle(govde);
@@ -1260,10 +1418,13 @@ export async function calismaOdasiBaslat(): Promise<void> {
       const kodM = akMedya.dataset.akMedya ?? "";
       const no = akMedya.dataset.no ?? "";
       if (video?.id !== kodM) videoDegistir(kodM);
-      const k = konuHaritasi.get(no)?.k;
-      const kv = k && video ? k.video[video.id] : undefined;
-      const satir = kv ? satirlar[kv.ilk] : undefined;
-      if (satir) git(satir.bas);
+      medyaSar(no, true);
+      return;
+    }
+
+    const akSar = t.closest<HTMLElement>("[data-ak-sar]");
+    if (akSar) {
+      medyaSar(akSar.dataset.akSar ?? "", false);
       return;
     }
 
@@ -1309,6 +1470,24 @@ export async function calismaOdasiBaslat(): Promise<void> {
         : [...yildizlar, { terim: kv.terim, konu: kv.konu, zaman: Date.now() }];
       yildizlariYaz(uni, ders, yildizlar);
       yb.setAttribute("aria-pressed", String(!var0));
+      renderReactTree();
+      return;
+    }
+
+    const yk = t.closest<HTMLElement>("[data-yildiz-kaldir]");
+    if (yk) {
+      yildizlar = yildizlar.filter((y) => yildizKimligi(y) !== yk.dataset.yildizKaldir);
+      yildizlariYaz(uni, ders, yildizlar);
+      renderReactTree();
+      return;
+    }
+
+    const vs = t.closest<HTMLElement>("[data-vurgu-sil]");
+    if (vs) {
+      const id = vs.dataset.vurguSil ?? "";
+      vurgular = vurgular.filter((v) => v.id !== id);
+      vurgulariYaz(ders, vurgular);
+      vurguKaldir(id);
       renderReactTree();
       return;
     }
@@ -1393,6 +1572,10 @@ export async function calismaOdasiBaslat(): Promise<void> {
     kok.toggleAttribute("data-medyasiz", g);
     const d = document.getElementById("co-medya-gizle");
     d?.setAttribute("aria-pressed", String(g));
+    d?.setAttribute(
+      "aria-label",
+      g ? "Videoyu ve sesi aç" : "Videoyu ve sesi kapat, yalnız metni oku",
+    );
     if (g) {
       try {
         sesEl()?.pause();
@@ -1406,6 +1589,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     } catch {
       /* ignore */
     }
+    kucukDurumuUygula();
   };
   try {
     if (localStorage.getItem(gizliAnahtar) === "1") medyaGizle(true);
@@ -1427,11 +1611,22 @@ export async function calismaOdasiBaslat(): Promise<void> {
     ytHizUygula(hiz);
   });
 
-  // Playback progress polling when playing
+  // Playback progress polling when playing + resume position persistence
   setInterval(() => {
     if (!oynatici || document.hidden || !video) return;
     try {
       const sn = oynatici.getCurrentTime();
+      if (Number.isFinite(sn) && sn > 5 && Date.now() - sonKonumKayit > 3000) {
+        sonKonumKayit = Date.now();
+        try {
+          localStorage.setItem(
+            konumAnahtari,
+            JSON.stringify({ id: video.id, t: Math.round(sn), unite: activeUnitNo }),
+          );
+        } catch {
+          /* ignore */
+        }
+      }
       if (Number.isFinite(sn) && sn !== sonOynaticiSn) {
         sonOynaticiSn = sn;
         guncelle(sn);
