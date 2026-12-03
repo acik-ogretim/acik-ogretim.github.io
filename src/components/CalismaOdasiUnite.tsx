@@ -461,18 +461,17 @@ export default function CalismaOdasiUnite({
   const oncekiUniteRef = useRef(activeUnitNo);
   const KAYDIRMA_ESIGI = 120;
   const ipucuRef = useRef<HTMLDivElement>(null);
-  const kokRef = useRef<HTMLDivElement>(null);
+  const ustRef = useRef<HTMLDivElement>(null);
 
+  // Once the header is stuck at the top it paints the strip above it (phone status bar area).
   useEffect(() => {
-    const kok = kokRef.current;
-    const cubuk = kok?.querySelector<HTMLElement>(".co-unite-cubuk");
-    if (!kok || !cubuk) return;
-    const olc = new ResizeObserver(() => kok.style.setProperty("--co-cubuk-h", `${cubuk.getBoundingClientRect().height}px`));
-    olc.observe(cubuk);
+    const ust = ustRef.current;
+    if (!ust) return;
     let bekliyor = false;
     const yapisik = (): void => {
       bekliyor = false;
-      cubuk.toggleAttribute("data-yapisik", cubuk.getBoundingClientRect().top <= 1);
+      const durma = Number.parseFloat(getComputedStyle(ust).top) || 0;
+      ust.toggleAttribute("data-yapisik", ust.getBoundingClientRect().top <= durma + 1);
     };
     const kaydir = (): void => {
       if (bekliyor) return;
@@ -481,10 +480,7 @@ export default function CalismaOdasiUnite({
     };
     yapisik();
     addEventListener("scroll", kaydir, { passive: true });
-    return () => {
-      olc.disconnect();
-      removeEventListener("scroll", kaydir);
-    };
+    return () => removeEventListener("scroll", kaydir);
   }, []);
   const [uniteBildirim, setUniteBildirim] = useState<{ yon: "ileri" | "geri"; metin: string; anahtar: number } | null>(null);
   useEffect(() => {
@@ -561,7 +557,7 @@ export default function CalismaOdasiUnite({
         if (!line) return;
         const el = document.getElementById(`co-s-${line.i}`)?.closest<HTMLElement>(".co-paragraf");
         if (!el) return;
-        const ust = Math.max(0, ...[".co-unite-cubuk", ".co-sekmeler-kusak"].map((s) => {
+        const ust = Math.max(0, ...[".co-ust-yapiskan"].map((s) => {
           const r = document.querySelector(s)?.getBoundingClientRect();
           return r && r.top < innerHeight / 3 ? r.bottom : 0;
         }));
@@ -686,7 +682,6 @@ export default function CalismaOdasiUnite({
 
   return (
     <div
-      ref={kokRef}
       className="co-tek-unite"
       data-aktif-unite={activeUnitNo}
       data-aktif-bolum={activeSection}
@@ -761,70 +756,6 @@ export default function CalismaOdasiUnite({
         </div>
       )}
 
-      {/* Sticky Single-Unit Header */}
-      <div className="co-unite-cubuk" id="co-unite-cubuk">
-        <button
-          type="button"
-          id="co-unite-onceki"
-          className="co-unite-nav-dugme"
-          disabled={!prevUnit}
-          aria-label={strings.previousUnit}
-          title={strings.previousUnit}
-          onClick={() => prevUnit && onSelectUnit(prevUnit.no, activeSection)}
-        >
-          <ChevronLeft size={20} aria-hidden />
-        </button>
-
-        <button
-          type="button"
-          id="co-unite-baslik-dugme"
-          className="co-unite-baslik-dugme"
-          onClick={() => setDrawerOpen(true)}
-          aria-label={`${unitHeadingText} · ${strings.openUnits}`}
-        >
-          <h2 className="co-unite-baslik" id="co-unite-baslik">
-            {unitHeadingText}
-          </h2>
-        </button>
-
-        <div className="co-unite-cubuk-sag">
-          <button
-            type="button"
-            id="co-unite-sonraki"
-            className="co-unite-nav-dugme"
-            disabled={!nextUnit}
-            aria-label={strings.nextUnit}
-            title={strings.nextUnit}
-            onClick={() => nextUnit && onSelectUnit(nextUnit.no, activeSection)}
-          >
-            <ChevronRight size={20} aria-hidden />
-          </button>
-
-          <button
-            type="button"
-            id="co-yatay-kaydirma"
-            className="co-unite-nav-dugme"
-            aria-pressed={swipeEnabled}
-            aria-label={strings.toggleSwipe}
-            title={strings.toggleSwipe}
-            onClick={onToggleSwipe}
-          >
-            <MoveHorizontal size={18} aria-hidden />
-          </button>
-
-          <button
-            type="button"
-            id="co-uniteler-ac"
-            className="co-unite-nav-dugme co-uniteler-tetik"
-            aria-label={strings.openUnits}
-            title={strings.openUnits}
-            onClick={() => setDrawerOpen(true)}
-          >
-            <ListTree size={20} aria-hidden />
-          </button>
-        </div>
-      </div>
-
       {/* Base UI Tabs: Konu anlatımı, Özet, Kavramlar, Döküm, Sorular */}
       <Tabs.Root
         value={activeSection}
@@ -836,7 +767,72 @@ export default function CalismaOdasiUnite({
         }}
         className="co-sekmeler-kok"
       >
-        <div className="co-sekmeler-kusak">
+        <div className="co-ust-yapiskan" ref={ustRef}>
+          {/* Unit bar, sticky together with the tab row */}
+          <div className="co-unite-cubuk" id="co-unite-cubuk">
+            <button
+              type="button"
+              id="co-unite-onceki"
+              className="co-unite-nav-dugme"
+              disabled={!prevUnit}
+              aria-label={strings.previousUnit}
+              title={strings.previousUnit}
+              onClick={() => prevUnit && onSelectUnit(prevUnit.no, activeSection)}
+            >
+              <ChevronLeft size={20} aria-hidden />
+            </button>
+
+            <button
+              type="button"
+              id="co-unite-baslik-dugme"
+              className="co-unite-baslik-dugme"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={`${unitHeadingText} · ${strings.openUnits}`}
+            >
+              <h2 className="co-unite-baslik" id="co-unite-baslik">
+                {unitHeadingText}
+              </h2>
+            </button>
+
+            <div className="co-unite-cubuk-sag">
+              <button
+                type="button"
+                id="co-unite-sonraki"
+                className="co-unite-nav-dugme"
+                disabled={!nextUnit}
+                aria-label={strings.nextUnit}
+                title={strings.nextUnit}
+                onClick={() => nextUnit && onSelectUnit(nextUnit.no, activeSection)}
+              >
+                <ChevronRight size={20} aria-hidden />
+              </button>
+
+              <button
+                type="button"
+                id="co-yatay-kaydirma"
+                className="co-unite-nav-dugme"
+                aria-pressed={swipeEnabled}
+                aria-label={strings.toggleSwipe}
+                title={strings.toggleSwipe}
+                onClick={onToggleSwipe}
+              >
+                <MoveHorizontal size={18} aria-hidden />
+              </button>
+
+              <button
+                type="button"
+                id="co-uniteler-ac"
+                className="co-unite-nav-dugme co-uniteler-tetik"
+                aria-label={strings.openUnits}
+                title={strings.openUnits}
+                onClick={() => setDrawerOpen(true)}
+              >
+                <ListTree size={20} aria-hidden />
+              </button>
+            </div>
+          </div>
+
+          <div className="co-sekmeler-kusak">
           <Tabs.List
             id="co-sekmeler"
             className="co-sekmeler"
@@ -879,6 +875,7 @@ export default function CalismaOdasiUnite({
           >
             <Printer size={15} aria-hidden />
           </button>
+        </div>
         </div>
 
         {/* Optional workbook / course info */}

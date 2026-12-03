@@ -2146,10 +2146,13 @@ ol.co-ak-liste {
   max-width: 100%;
 }
 
-.co-unite-cubuk {
+.co-ust-yapiskan {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 25;
+  background: var(--bg-color);
+}
+.co-unite-cubuk {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2229,10 +2232,6 @@ ol.co-ak-liste {
   min-width: 0;
 }
 .co-sekmeler-kusak {
-  position: sticky;
-  /* measured unit bar height, 1 px into its bottom border so no seam opens while scrolling */
-  top: calc(var(--co-cubuk-h, 49px) - 1px);
-  z-index: 24;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2750,7 +2749,7 @@ mark.co-vurgu[title] {
 }
 
 /* Once the unit bar is stuck at the top, paint the strip above it (status bar area on phones) in the page colour. */
-.co-unite-cubuk[data-yapisik]::before {
+.co-ust-yapiskan[data-yapisik]::before {
   content: "";
   position: absolute;
   left: 0;
