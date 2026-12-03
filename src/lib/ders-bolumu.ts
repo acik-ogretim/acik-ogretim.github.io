@@ -36,6 +36,13 @@ export function geriBolumu(uni: string, ders: string, bolumler: DersBolumu[], va
   const hatirlanan = bul(kayitlar[anahtar]);
   if (hatirlanan) return hatirlanan;
   const yildizli = oku("favorite-departments");
-  if (Array.isArray(yildizli)) for (const id of yildizli) { const b = bul(id); if (b) return b; }
+  // starred departments are "<uni>/<department>"; an old bare id applies to every university
+  if (Array.isArray(yildizli))
+    for (const k of yildizli) {
+      if (typeof k !== "string") continue;
+      const [u, id] = k.includes("/") ? k.split("/", 2) : [uni, k];
+      const b = u === uni ? bul(id) : undefined;
+      if (b) return b;
+    }
   return varsayilan;
 }

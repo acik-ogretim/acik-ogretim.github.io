@@ -38,6 +38,14 @@ describe("geriBolumu", () => {
     expect(geriBolumu("ataturk-aof", "turk-dili-i", bolumler, sayfa, "").id).toBe(sayfa.id);
   });
 
+  it("uses only this university's starred departments", () => {
+    depo.set("favorite-departments", JSON.stringify(["auzef/tarih"]));
+    expect(geriBolumu("ataturk-aof", "turk-dili-i", bolumler, sayfa, "").id).toBe(sayfa.id);
+    depo.set("favorite-departments", JSON.stringify(["auzef/tarih", "ataturk-aof/sosyoloji"]));
+    expect(geriBolumu("ataturk-aof", "turk-dili-i", bolumler, sayfa, "").id).toBe("sosyoloji");
+    depo.clear();
+  });
+
   it("keeps courses apart", () => {
     geriBolumu("ataturk-aof", "turk-dili-i", bolumler, sayfa, "?bolum=tarih");
     expect(geriBolumu("ataturk-aof", "sosyolojiye-giris", bolumler, sayfa, "").id).toBe(sayfa.id);

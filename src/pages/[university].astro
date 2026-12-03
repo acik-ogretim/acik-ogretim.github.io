@@ -303,41 +303,27 @@ const style = uniStyles[university.id] || {
       </div>
       <script>
         import { createFuse, normalizeTurkish } from "../lib/search";
+        import { bolumYildizDegistir, bolumYildizlari, bolumYildizliMi } from "../lib/bolum-yildiz";
 
-        const STORAGE_KEY = "favorite-departments";
-        function getFavorites(): string[] {
-          try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-          } catch {
-            return [];
-          }
-        }
-
-        function saveFavorites(favs: string[]) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
-        }
+        // Stars are per university ("<uni>/<department>", see lib/bolum-yildiz.ts)
+        const UNI_ID = document.querySelector<HTMLElement>(".dept-card")?.dataset.uniId ?? "";
 
         function toggleFavorite(deptId: string) {
-          const favs = getFavorites();
-          const index = favs.indexOf(deptId);
-          if (index > -1) favs.splice(index, 1);
-          else favs.push(deptId);
-          saveFavorites(favs);
+          bolumYildizDegistir(UNI_ID, deptId);
           updateUI();
         }
 
         function updateUI() {
-          // Global UI update for favorites across ALL cards (original + clones)
-          const favs = getFavorites();
+          const favs = bolumYildizlari();
           const favSection = document.getElementById("favorites-section");
           const favGrid = document.getElementById("favorites-grid");
           const favCount = document.getElementById("favorites-count");
 
-          // Update icons on ALL cards in DOM
+          // Star icons on every card (original, favourite clone, search result)
           document.querySelectorAll(".dept-card").forEach((card) => {
             const deptId = card.getAttribute("data-dept-id");
             const icon = card.querySelector(".fav-icon");
-            if (deptId && favs.includes(deptId)) {
+            if (deptId && bolumYildizliMi(favs, UNI_ID, deptId)) {
               icon!.setAttribute("fill", "currentColor");
               icon!.classList.add("text-warn");
             } else {
@@ -346,57 +332,27 @@ const style = uniStyles[university.id] || {
             }
           });
 
-          // Update favorites grid content
           if (favGrid && favSection && favCount) {
-            const favCards = Array.from(
-              document.querySelectorAll(".dept-card"),
-            ).filter(
-              (card) =>
-                // Ideally we only clone from the main list so we don't clone clones
-                !card.closest("#favorites-grid") &&
-                !card.closest("#searchResults") &&
-                favs.includes(card.getAttribute("data-dept-id") || ""),
+            const asillar = Array.from(document.querySelectorAll<HTMLElement>(".dept-card")).filter(
+              (card) => !card.closest("#favorites-grid") && !card.closest("#searchResults"),
             );
-
-            // Use a Map or Set to deduplicate by ID since querySelectorAll finds all instances
-            const uniqueFavIds = new Set();
-
-            if (favs.length > 0) {
-              favSection.classList.remove("hidden");
-              // Count actual favorites for this page if filtering? Or just all favourites?
-              // Let's count visible valid cards.
-              // But favs array is global.
-              // If we filter, we only show valid cards.
-
-              // Clean grid
-              favGrid.innerHTML = "";
-              let count = 0;
-
-              favs.forEach((favId) => {
-                // Find a template card
-                const original = document.querySelector(
-                  `.dept-card[data-dept-id="${favId}"]:not(#favorites-grid .dept-card):not(#searchResults .dept-card)`,
-                );
-                if (original) {
-                  const clone = original.cloneNode(true) as HTMLElement;
-                  clone.classList.remove("hidden");
-                  clone
-                    .querySelector(".favorite-btn")
-                    ?.addEventListener("click", (e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      toggleFavorite(favId);
-                    });
-                  favGrid.appendChild(clone);
-                  count++;
-                }
+            const eklenen = new Set<string>();
+            favGrid.innerHTML = "";
+            for (const original of asillar) {
+              const favId = original.dataset.deptId ?? "";
+              if (!favId || eklenen.has(favId) || !bolumYildizliMi(favs, UNI_ID, favId)) continue;
+              eklenen.add(favId);
+              const clone = original.cloneNode(true) as HTMLElement;
+              clone.classList.remove("hidden");
+              clone.querySelector(".favorite-btn")?.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFavorite(favId);
               });
-
-              favCount.textContent = `(${count})`;
-              if (count === 0) favSection.classList.add("hidden");
-            } else {
-              favSection.classList.add("hidden");
+              favGrid.appendChild(clone);
             }
+            favCount.textContent = `(${eklenen.size})`;
+            favSection.classList.toggle("hidden", eklenen.size === 0);
           }
         }
 
@@ -451,9 +407,8 @@ const style = uniStyles[university.id] || {
             inactiveDepartments?.classList.remove("hidden"); // Show inactive back
             searchResults?.classList.add("hidden");
             searchResults!.innerHTML = "";
-            // Favorites should show if they exist
-            if (getFavorites().length > 0)
-              favoritesSection?.classList.remove("hidden");
+            // Favorites of this university come back
+            updateUI();
 
             if (noResults) noResults.classList.add("hidden");
           } else {

@@ -6,7 +6,7 @@ import { getUniversities } from "../lib/api";
 
 const universiteler = await getUniversities();
 const uniKisa = Object.fromEntries(universiteler.map((u) => [u.id, u.shortName]));
-// favorite-departments stores bare department ids: map each to its university and name
+// department id -> universities that have it, to open old bare starred ids (see lib/bolum-yildiz.ts)
 const bolumler: Record<string, { uni: string; ad: string }[]> = {};
 for (const u of universiteler)
   for (const d of u.departments ?? []) (bolumler[d.id] ??= []).push({ uni: u.id, ad: d.name });
@@ -38,6 +38,7 @@ for (const u of universiteler)
 
 <script>
   import { devamBaglantisi, kaldiginYerOku, sonCalisilanlar, yerMetni, type Yer } from "../lib/calisma-durumu";
+  import { BOLUM_YILDIZ_ANAHTARI, bolumYildizlari, bolumYildizlariniAc } from "../lib/bolum-yildiz";
 
   type FavoriDers = { id: string; name?: string; code?: string; uniId: string; deptId: string };
   type Bolum = { uni: string; ad: string };
@@ -148,19 +149,19 @@ for (const u of universiteler)
     return satir;
   }
 
-  function bolumSatiri(id: string) {
-    const eslesen = bolumHaritasi[id] ?? [];
-    const b = eslesen[0];
+  function bolumSatiri(anahtar: string) {
+    const [uni, id] = anahtar.split("/", 2);
+    const b = (bolumHaritasi[id] ?? []).find((x) => x.uni === uni);
     const satir = el(duzenle || !b ? "div" : "a", "liste-satir");
-    if (!duzenle && b) (satir as HTMLAnchorElement).href = `/${b.uni}/${id}`;
+    if (!duzenle && b) (satir as HTMLAnchorElement).href = `/${uni}/${id}`;
     const govde = el("div", "liste-satir-govde");
     govde.append(el("div", "liste-baslik", b?.ad ?? id));
-    govde.append(el("div", "liste-meta", eslesen.map((x) => uniKisa[x.uni] ?? x.uni).join(", ") || "Bölüm bulunamadı"));
+    govde.append(el("div", "liste-meta", b ? (uniKisa[uni] ?? uni) : "Bölüm bulunamadı"));
     satir.append(govde);
     if (duzenle)
       satir.append(
         cikar(b?.ad ?? id, () => {
-          localStorage.setItem("favorite-departments", JSON.stringify(oku<string>("favorite-departments").filter((x) => x !== id)));
+          localStorage.setItem(BOLUM_YILDIZ_ANAHTARI, JSON.stringify(bolumYildizlari().filter((x) => x !== anahtar)));
         }),
       );
     return satir;
@@ -180,7 +181,7 @@ for (const u of universiteler)
   function ciz() {
     yerler = kaldiginYerOku().dersler;
     const dersler = oku<FavoriDers>("favorite-courses").filter((f) => f && f.id && f.uniId && f.deptId);
-    const bolumIdleri = oku<string>("favorite-departments").filter((x) => typeof x === "string");
+    const bolumIdleri = bolumYildizlariniAc(bolumHaritasi);
     const n = gorunum === "ders" ? dersler.length : bolumIdleri.length;
     duzenleDugme.hidden = n === 0;
     if (n === 0) duzenle = false;
