@@ -461,6 +461,31 @@ export default function CalismaOdasiUnite({
   const oncekiUniteRef = useRef(activeUnitNo);
   const KAYDIRMA_ESIGI = 120;
   const ipucuRef = useRef<HTMLDivElement>(null);
+  const kokRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const kok = kokRef.current;
+    const cubuk = kok?.querySelector<HTMLElement>(".co-unite-cubuk");
+    if (!kok || !cubuk) return;
+    const olc = new ResizeObserver(() => kok.style.setProperty("--co-cubuk-h", `${cubuk.getBoundingClientRect().height}px`));
+    olc.observe(cubuk);
+    let bekliyor = false;
+    const yapisik = (): void => {
+      bekliyor = false;
+      cubuk.toggleAttribute("data-yapisik", cubuk.getBoundingClientRect().top <= 1);
+    };
+    const kaydir = (): void => {
+      if (bekliyor) return;
+      bekliyor = true;
+      requestAnimationFrame(yapisik);
+    };
+    yapisik();
+    addEventListener("scroll", kaydir, { passive: true });
+    return () => {
+      olc.disconnect();
+      removeEventListener("scroll", kaydir);
+    };
+  }, []);
   const [uniteBildirim, setUniteBildirim] = useState<{ yon: "ileri" | "geri"; metin: string; anahtar: number } | null>(null);
   useEffect(() => {
     const onceki = oncekiUniteRef.current;
@@ -661,6 +686,7 @@ export default function CalismaOdasiUnite({
 
   return (
     <div
+      ref={kokRef}
       className="co-tek-unite"
       data-aktif-unite={activeUnitNo}
       data-aktif-bolum={activeSection}

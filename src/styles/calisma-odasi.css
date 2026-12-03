@@ -2230,7 +2230,8 @@ ol.co-ak-liste {
 }
 .co-sekmeler-kusak {
   position: sticky;
-  top: 48px;
+  /* measured unit bar height, 1 px into its bottom border so no seam opens while scrolling */
+  top: calc(var(--co-cubuk-h, 49px) - 1px);
   z-index: 24;
   display: flex;
   align-items: center;
@@ -2746,5 +2747,16 @@ mark.co-vurgu[title] {
 /* Swipe: vertical scrolling stays native; the panels slide a little with the finger without widening the page. */
 .co-tek-unite {
   touch-action: pan-y;
-  overflow-x: clip;
+}
+
+/* Once the unit bar is stuck at the top, paint the strip above it (status bar area on phones) in the page colour. */
+.co-unite-cubuk[data-yapisik]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(env(safe-area-inset-top) + 80px);
+  background: var(--bg-color);
+  pointer-events: none;
 }
