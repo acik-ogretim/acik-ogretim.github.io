@@ -3,7 +3,7 @@
 // Speed and voice come from the player's own record (quiz-settings: playbackRate, voiceURI): no second setting.
 import { depoOku } from "../lib/calisma-durumu";
 import { cumleleriBol, okunacakMetin } from "../lib/konu/cumle";
-import { iptalSonra } from "../lib/ses-bekle";
+import { iptalSonra, konus } from "../lib/ses-bekle";
 
 type Parca = { blok: HTMLElement; metin: string; aralik: () => Range | null };
 
@@ -156,7 +156,7 @@ export class KonuOkuma {
     u.onstart = () => {
       this.tekrar = false;
     };
-    speechSynthesis.speak(u);
+    konus(u, () => oturum === this.oturum);
   }
 
   private vurgula(parca: Parca): void {

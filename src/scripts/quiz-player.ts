@@ -4,7 +4,7 @@ import { KIP_OLAYI, KONUM_ISTE_OLAYI, OYNATICI_DURUM_OLAYI, SORU_KONUMU_OLAYI, h
 import { CalismaBaglantisi, kartiOdakla, okunanSoru } from "./calisma-baglanti";
 import { depoOku, depoYaz } from "../lib/calisma-durumu";
 import { sakla } from "../lib/ozgun-aciklama";
-import { iptalSonra, mobilSes } from "../lib/ses-bekle";
+import { iptalSonra, konus, mobilSes } from "../lib/ses-bekle";
 import { iz } from "../lib/hata-ayiklama";
 
 // Player bar icons for the solve-mode button (Lucide play and pause, filled look through currentColor)
@@ -1328,7 +1328,7 @@ export class QuizPlayer {
       setTimeout(() => this.processQueue(activeSession), 10);
     };
 
-    this.synth.speak(utter);
+    konus(utter, () => activeSession === this.currentSessionId && this.isPlaying);
 
     // Start keep-alive timer to prevent 15s timeout
     const keepAlive = () => {
