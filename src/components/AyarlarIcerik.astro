@@ -182,6 +182,31 @@ const YARDIM: { yol: string; ad: string; simge: SimgeAdi }[] = [
     )
   }
 
+  <section aria-labelledby="ayar-g-gelistirici">
+    <h2 id="ayar-g-gelistirici" class="ayar-baslik">Geliştirici</h2>
+    <div class="ayar-kart">
+      <label class="ayar-satir">
+        <span class="ayar-ad flex-1">Hata ayıklama kayıtları</span>
+        <input type="checkbox" id="setting-hata-ayiklama" class="toggle-input-small" />
+      </label>
+    </div>
+  </section>
+  <script>
+    import { HATA_AYIKLAMA_ANAHTARI, hataAyiklamaAcik } from "../lib/hata-ayiklama";
+    const kutu = document.getElementById("setting-hata-ayiklama") as HTMLInputElement | null;
+    if (kutu) {
+      kutu.checked = hataAyiklamaAcik();
+      kutu.addEventListener("change", () => {
+        try {
+          if (kutu.checked) localStorage.setItem(HATA_AYIKLAMA_ANAHTARI, "1");
+          else localStorage.removeItem(HATA_AYIKLAMA_ANAHTARI);
+        } catch {
+          /* storage blocked: the switch just has no effect */
+        }
+      });
+    }
+  </script>
+
   <section aria-labelledby="ayar-g-yardim">
     <h2 id="ayar-g-yardim" class="ayar-baslik">Yardım</h2>
     <div class="ayar-kart">

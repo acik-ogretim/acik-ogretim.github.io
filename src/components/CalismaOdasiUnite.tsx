@@ -5,6 +5,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUp,
   AudioLines,
   BookOpen,
   Check,
@@ -971,7 +972,7 @@ export default function CalismaOdasiUnite({
                             <button
                               type="button"
                               className="co-dugme"
-                              data-git-konu={v.konu}
+                              data-vurgu-git={v.id}
                             >
                               <ArrowRight size={15} aria-hidden />
                               <span>{strings.goToTopic}</span>
@@ -1305,6 +1306,19 @@ export default function CalismaOdasiUnite({
         </Tabs.Panel>
       </Tabs.Root>
 
+      <button
+        type="button"
+        className="co-cip co-basa-don"
+        onClick={() => {
+          const davranis = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+          window.scrollTo({ top: 0, behavior: davranis });
+          topicsContainerRef.current?.scrollTo({ top: 0, behavior: davranis });
+        }}
+      >
+        <ArrowUp size={15} aria-hidden />
+        <span>{strings.backToTop}</span>
+      </button>
+
       {/* Bottom Sheet Unit Selector: Base UI Drawer + Base UI Combobox + TanStack Virtual */}
       <Drawer.Root
         open={drawerOpen}
@@ -1458,6 +1472,27 @@ export default function CalismaOdasiUnite({
                                 <i style={{ width: `${pct}%` }} />
                               </span>
                             </button>
+                            {isSelected && unitData && unitData.konular.length > 1 && (
+                              <div className="co-unite-alt-konular">
+                                {unitData.konular.map((k) => (
+                                  <button
+                                    key={k.no}
+                                    type="button"
+                                    className="co-konu-kisa-cip"
+                                    data-cekmece-konu={k.no}
+                                    aria-current={activeTopicNo === k.no ? "true" : undefined}
+                                    onClick={() => {
+                                      setDrawerOpen(false);
+                                      // after the drawer has closed and handed focus back
+                                      window.setTimeout(() => jumpToTopicInUnit(k.no), 250);
+                                    }}
+                                  >
+                                    <span className="co-no">{k.goster ?? k.no}</span>
+                                    <span className="co-konu-kisa-ad">{k.baslik}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         );
                       })}

@@ -2017,9 +2017,11 @@ ol.co-ak-liste {
 .co-mini-tetik {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
   font-size: 13px;
   margin-left: auto;
   cursor: pointer;
@@ -2599,4 +2601,27 @@ ol.co-ak-liste {
   background: var(--button-bg);
   color: var(--text-color);
   font-size: 13px;
+}
+
+/* Highlight reached from its card: a short ring so the eye finds it (Zeki, 4 Dec 2026). */
+mark.co-vurgu.co-vurgu-parla {
+  outline: 2px solid var(--primary-color, #f0a533);
+  outline-offset: 2px;
+}
+/* Back to top at the end of the study room. */
+.co-basa-don {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+  min-height: 40px;
+  padding: 0 16px;
+}
+/* The open unit's topics in the unit drawer. */
+.co-unite-alt-konular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 12px 12px;
 }
