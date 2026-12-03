@@ -1,8 +1,8 @@
 ---
 // Çalışma odası: /<üniversite>/<bölüm>/<ders>/calisma/. Aynı ders kimliği başka üniversitelerde ve bölümlerde de geçtiği için
 // oda dersin kendi sayfasının altındadır; ortak derslerde ders sayfası gibi asıl (kanonik) bölümde tek sayfa üretilir.
-// Veri: src/data/calisma-odasi/<ders>.json (scripts/calisma-odasi-paketle.mjs; paketteki uni alanı üniversiteyi belirler).
-// Davranış: src/scripts/calisma-odasi.ts. Eski /calisma/<ders>/ adresleri src/pages/calisma/[ders].astro ile buraya yönlenir.
+// Veri: public/calisma/<uni>/<ders>/manifest.json + unite-NN.json (scripts/calisma-odasi-paketle.mjs).
+// Davranış: src/scripts/calisma-odasi.ts ve src/components/CalismaOdasiUnite.tsx.
 import Layout from "../../../../layouts/Layout.astro";
 import Simge from "../../../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
@@ -49,40 +49,72 @@ const calismaKitabi = manifest.uni === "anadolu-aof"
     )
   : undefined;
 const veriAdresi = `/calisma/${manifest.uni}/${manifest.ders}/manifest.json`;
-const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square"];
+const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
 ---
 
 <Layout noindex sekmeler={false} title={`${dersAdi} (${dersKodu}) çalışma odası · ${uniAdi}`} description={`${uniAdi} ${bolumAdi} ${dersAdi} (${dersKodu}) dersi için özet video, zaman kodlu döküm ve konu anlatımı.`}>
-  <div class={`co${manifest.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={manifest.ders} data-uni={manifest.uni} data-ders-yolu={dersYolu} data-kitap-indir={calismaKitabi?.url} data-kitap-baslik={calismaKitabi?.title}>
+  <div class={`co${manifest.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={manifest.ders} data-ders-adi={dersAdi} data-uni={manifest.uni} data-ders-yolu={dersYolu} data-kitap-indir={calismaKitabi?.url} data-kitap-baslik={calismaKitabi?.title}>
     <header class="co-ust">
       <a href={dersYolu} class="co-geri" aria-label="Ders sayfasına dön"><Simge ad="ChevronLeft" size={22} /></a>
       <div class="co-baslik">
         <h1>{dersAdi}</h1>
         <p class="co-kimlik">{uniAdi} · {bolumSayisi > 1 ? `${bolumAdi} ve ${bolumSayisi - 1} bölümde daha ortak ders` : bolumAdi}{dersKodu ? ` · ${dersKodu}` : ""}</p>
       </div>
-      {manifest.medyalar.length ? <button type="button" class="co-ust-ikon" id="co-medya-gizle" aria-pressed="false" aria-label="Videoyu ve sesi kapat, yalnız metni oku"><span class="co-medya-acik"><Simge ad="PanelTopClose" size={20} /></span><span class="co-medya-kapali"><Simge ad="PanelTopOpen" size={20} /></span></button> : null}
+      {manifest.medyalar.length ? <button type="button" class="co-ust-ikon" id="co-medya-gizle" data-test="lesson-read-only-toggle" aria-pressed="false" aria-label="Videoyu ve sesi kapat, yalnız metni oku"><span class="co-medya-acik"><Simge ad="PanelTopClose" size={20} /></span><span class="co-medya-kapali"><Simge ad="PanelTopOpen" size={20} /></span></button> : null}
       {calismaKitabi ? <a href={calismaKitabi.url} download class="co-ust-dugme" data-calisma-kitabi-indir title={calismaKitabi.title}><Simge ad="BookOpen" size={20} /><span>Çalışma kitabı (PDF)</span></a> : null}
       <button type="button" class="co-ust-dugme" id="co-konular-ac" aria-label="Üniteler"><Simge ad="ListTree" size={22} /><span>Üniteler</span></button>
     </header>
 
     <div class="co-ana">
-      <div class="co-sol" id="co-sol-ev" hidden>
-        <div class="co-video-kab" id="co-video-kab">
-          <div class="co-video-sec" id="co-video-sec" role="group" aria-label="Video ya da ses seç" hidden></div>
+      <!-- Üstte video ve ses sahnesi: BÖPEP LessonReader IntersectionObserver + sağ alt dock uyarlaması -->
+      <div class="co-video-capa" id="co-video-capa" data-test="lesson-video-anchor" hidden={!manifest.medyalar.length}>
+        <div class="co-video-yer-tutucu" id="co-video-yer-tutucu" aria-hidden="true" hidden></div>
+        <div class="co-video-kab" id="co-video-kab" data-floating="false" data-test="lesson-video-dock">
+          <div class="co-kucuk-cubuk" id="co-kucuk-cubuk" data-test="floating-video-bar" hidden>
+            <span class="co-kucuk-baslik" id="co-kucuk-baslik">{dersAdi}</span>
+            <div class="co-kucuk-eylemler">
+              <button type="button" class="co-kucuk-dugme" id="co-kucuk-buyut" data-test="floating-video-expand" aria-label="Videoyu büyüt" title="Videoyu büyüt"><Simge ad="Maximize2" size={15} /></button>
+              <button type="button" class="co-kucuk-dugme" id="co-kucuk-kapat" data-test="floating-video-close" aria-label="Küçük videoyu kapat" title="Küçük videoyu kapat"><Simge ad="X" size={15} /></button>
+            </div>
+          </div>
+          <div class="co-medya-ust" id="co-medya-ust">
+            <div class="co-video-sec" id="co-video-sec" role="group" aria-label="Video ya da ses seç" hidden></div>
+            {manifest.medyalar.length ? (
+              <button type="button" class="co-cip co-mini-tetik" id="co-mini-video-dugme" data-test="lesson-floating-video-toggle" aria-pressed="false" aria-label="Küçük oynatıcı">
+                <Simge ad="PictureInPicture2" size={15} />
+                <span id="co-mini-video-etiket">Küçük oynatıcı</span>
+              </button>
+            ) : null}
+          </div>
           <p class="co-medya-bilgi" id="co-medya-bilgi" role="status" hidden></p>
           <div class="co-video">
-            {manifest.medyalar.length ? <><div id="co-oynatici-kap"><div id="co-oynatici"></div><button type="button" class="co-yt-hiz" id="co-yt-hiz" aria-label="Oynatma hızı 1, değiştir">1×</button><button type="button" class="co-kucult" id="co-kucult" aria-pressed="false" aria-label="Videoyu küçült"><span class="co-kucult-kucuk"><Simge ad="Minimize2" size={18} /></span><span class="co-kucult-buyuk"><Simge ad="Maximize2" size={18} /></span></button><button type="button" class="co-pip-ac" id="co-pip-ac" hidden aria-pressed="false" aria-label="Videoyu ayrı pencerede aç, metin sayfada kalsın"><Simge ad="PictureInPicture2" size={18} /></button></div><div class="co-ses" id="co-ses" hidden></div></> : <p class="co-video-yok">Bu ders için video yok.</p>}
+            {manifest.medyalar.length ? (
+              <>
+                <div id="co-oynatici-kap">
+                  <div id="co-oynatici" data-test="lesson-video-player"></div>
+                  <button type="button" class="co-yt-hiz" id="co-yt-hiz" data-test="lesson-speed-controls" aria-label="Oynatma hızı 1, değiştir">1×</button>
+                  <button type="button" class="co-kucult" id="co-kucult" aria-pressed="false" aria-label="Videoyu küçült">
+                    <span class="co-kucult-kucuk"><Simge ad="Minimize2" size={18} /></span>
+                    <span class="co-kucult-buyuk"><Simge ad="Maximize2" size={18} /></span>
+                  </button>
+                  <button type="button" class="co-pip-ac" id="co-pip-ac" hidden aria-pressed="false" aria-label="Videoyu ayrı pencerede aç, metin sayfada kalsın">
+                    <Simge ad="PictureInPicture2" size={18} />
+                  </button>
+                </div>
+                <div class="co-ses" id="co-ses" data-test="lesson-audio-player" hidden></div>
+              </>
+            ) : (
+              <p class="co-video-yok">Bu ders için video yok.</p>
+            )}
           </div>
           <p class="co-bildirim" id="co-bildirim" role="status" hidden>
             <Simge ad="WifiOff" size={16} /><span>Video için internet gerekir. Döküm, konular, testler ve vurgular çalışır.</span>
           </p>
         </div>
-        <section class="co-panel co-su-an" data-panel="su-an" id="co-su-an" aria-label="Şu an" hidden></section>
       </div>
 
       <div class="co-sag">
         <div id="co-unite-kok" class="co-unite-kok"></div>
-        <section class="co-panel" data-panel="vurgular" id="co-p-vurgular" aria-label="Vurgular" hidden></section>
       </div>
     </div>
 
