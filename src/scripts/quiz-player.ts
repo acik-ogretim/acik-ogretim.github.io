@@ -9,6 +9,11 @@ import { sakla } from "../lib/ozgun-aciklama";
 const PLAY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"></path></svg>';
 const PAUSE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"></rect><rect x="14" y="4.5" width="4" height="15" rx="1"></rect></svg>';
 
+/** Phone and tablet speech engines drop a speak() issued right after cancel() and stop on pause(). */
+function mobilSes(): boolean {
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
 export class QuizPlayer {
   questions: PlayerQuestion[];
   currentIndex: number;
@@ -30,6 +35,7 @@ export class QuizPlayer {
   okunan: 'soru' | 'aciklama' | null = null;
   currentSessionId: number = 0;
   speechTimeout: any = null;
+  interruptRetries = 0;
   silentAudio: HTMLAudioElement;
   /** Stored answers, position and order (src/scripts/calisma-baglanti.ts). */
   calisma!: CalismaBaglantisi;
@@ -1252,6 +1258,7 @@ export class QuizPlayer {
 
     // Caption Logic
     utter.onstart = () => {
+      this.interruptRetries = 0;
       // Update Caption
       let displayText = text;
       if (displayText.startsWith('Soru')) displayText = displayText.substring(displayText.indexOf(':') + 1).trim();
@@ -1309,12 +1316,13 @@ export class QuizPlayer {
       // If manually interrupted/canceled or session changed, stop.
       if (activeSession !== this.currentSessionId) return;
 
-      if (e.error === 'interrupted' || e.error === 'canceled') {
-        // This is likely a browser flake if session ID is still valid.
-        // Retry the SAME chunk.
-        setTimeout(() => this.processQueue(activeSession), 10);
+      if ((e.error === 'interrupted' || e.error === 'canceled') && this.interruptRetries < 3) {
+        // A late cancel() from the previous request; retry the same chunk a few times, with room for the engine to settle.
+        this.interruptRetries++;
+        setTimeout(() => this.processQueue(activeSession), mobilSes() ? 300 : 10);
         return;
       }
+      this.interruptRetries = 0;
 
       // For other errors, skip this chunk to avoid infinite loop
       if (this.speechQueue.length > 0) this.speechQueue.shift();
@@ -1325,6 +1333,8 @@ export class QuizPlayer {
 
     // Start keep-alive timer to prevent 15s timeout
     const keepAlive = () => {
+      // Desktop Chrome's 15 s cut-off only; on phones pause() ends the utterance and silences the reading.
+      if (mobilSes()) return;
       // Don't force resume if paused by user
       if (!this.isPlaying) return;
       if (!this.synth.speaking) return;
@@ -1408,7 +1418,7 @@ export class QuizPlayer {
 
     // Start
     const mySessionId = this.currentSessionId;
-    setTimeout(() => this.processQueue(mySessionId), 10);
+    setTimeout(() => this.processQueue(mySessionId), mobilSes() ? 300 : 10);
   }
 
   repeat(): void {
@@ -1450,7 +1460,7 @@ export class QuizPlayer {
     this.speechQueue.push(expText);
 
     const mySessionId = this.currentSessionId;
-    setTimeout(() => this.processQueue(mySessionId), 10);
+    setTimeout(() => this.processQueue(mySessionId), mobilSes() ? 300 : 10);
   }
 
   testVoiceSettings(): void {

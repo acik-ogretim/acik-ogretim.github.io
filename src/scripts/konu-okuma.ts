@@ -73,6 +73,7 @@ export class KonuOkuma {
   private parcalar: Parca[] = [];
   private sira = 0;
   private oturum = 0;
+  private tekrar = false;
   calisiyor = false;
 
   constructor(
@@ -99,7 +100,9 @@ export class KonuOkuma {
     this.calisiyor = true;
     this.durum(true);
     speechSynthesis.cancel();
-    this.oku(this.oturum);
+    const oturum = this.oturum;
+    // Phone engines drop a speak() issued right after cancel(): give the cancel room to finish.
+    setTimeout(() => this.oku(oturum), /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 300 : 0);
   }
 
   /** Stops speaking; `basa` also returns to the first sentence and clears the highlight. */
@@ -140,8 +143,17 @@ export class KonuOkuma {
       this.oku(oturum);
     };
     u.onerror = (e) => {
-      if (oturum !== this.oturum || e.error === "interrupted" || e.error === "canceled") return;
+      if (oturum !== this.oturum) return;
+      if ((e.error === "interrupted" || e.error === "canceled") && !this.tekrar) {
+        // A late cancel hit the live session: read the same sentence once more instead of going silent.
+        this.tekrar = true;
+        setTimeout(() => this.oku(oturum), 300);
+        return;
+      }
       this.dur();
+    };
+    u.onstart = () => {
+      this.tekrar = false;
     };
     speechSynthesis.speak(u);
   }
