@@ -255,7 +255,9 @@ test.describe("Çalışma odası mobil başarım ve tek ünite gezinme", () => {
         msg.type() === "error" &&
         !text.includes("youtube") &&
         !text.includes("cloudflareinsights") &&
-        !text.startsWith("Failed to load resource:")
+        !text.startsWith("Failed to load resource:") &&
+        // Astro dev toolbar audit fails to fetch on the test server; not site code.
+        !text.startsWith("%cAstro")
       ) {
         consoleErrors.push(text);
       }
