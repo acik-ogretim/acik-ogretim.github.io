@@ -2575,3 +2575,15 @@ ol.co-ak-liste {
   font-variant-numeric: tabular-nums;
   color: var(--text-color-muted);
 }
+
+/* Phones, large view: three pills over the video sat on YouTube's own title bar and read as one framed box, and a tap
+   between them landed on YouTube's title link instead of playing (Zeki, 4 Dec 2026). The toolbar already has
+   "Küçük oynatıcı", and the separate window does not exist on phones, so only the speed pill stays on the video. */
+@media (max-width: 719px) {
+  .co-video-kab:not([data-kucuk]) :is(.co-kucult, .co-pip-ac) {
+    display: none;
+  }
+  .co-video-kab:not([data-kucuk]) .co-yt-hiz {
+    left: 8px;
+  }
+}
