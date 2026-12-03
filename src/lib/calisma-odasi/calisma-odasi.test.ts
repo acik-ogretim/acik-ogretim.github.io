@@ -131,6 +131,13 @@ describe("konu konu akışı", () => {
     const html = uniteBaskiHtml(1, "Ünite", [k], [], new Map([["1.1", [soru("a", "1.1")]]]));
     expect(html.indexOf("Cevap anahtarı")).toBeGreaterThan(html.indexOf("Çıkmış sorular"));
   });
+  it("konu anlatımı sekmesinden yazdırınca anlatımın tamamını basar, özeti basmaz", () => {
+    const k = { no: "1.1", baslik: "Giriş", unite: 1, sayfa: 1, html: "", metin: "kitap", video: {}, anlatim: "**Uzun** anlatım metni", calisma: { ozet: "Kısa özet cümlesi" } };
+    const anlatim = uniteBaskiHtml(1, "Ünite", [k], [], new Map(), "anlatim");
+    expect(anlatim).toContain("<strong>Uzun</strong> anlatım metni");
+    expect(anlatim).not.toContain("Kısa özet cümlesi");
+    expect(uniteBaskiHtml(1, "Ünite", [k], [], new Map(), "ozet")).toContain("Kısa özet cümlesi");
+  });
 });
 
 describe("mdHtml", () => {

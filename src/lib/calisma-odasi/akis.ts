@@ -135,18 +135,19 @@ export function aramaYap(konular: CalismaKonu[], kavramlar: CalismaKavrami[], so
 }
 
 /** Ünite çalışma kâğıdı: konu konu anlatım, kavramlar, sorular; cevap anahtarı sonda. */
-export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKonu[], kavramlar: CalismaKavrami[], sorular: Map<string, AkisSoru[]>): string {
+export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKonu[], kavramlar: CalismaKavrami[], sorular: Map<string, AkisSoru[]>, bolum: "anlatim" | "ozet" = "ozet"): string {
   let sayac = 0;
   const anahtar: { n: number; cevap: string; aciklama: string }[] = [];
   const govde = konular
     .map((k) => {
       const kav = kavramlar.filter((v) => v.konu === k.no);
       const sor = sorular.get(k.no) ?? [];
-      const kitap = k.calisma ? "" : k.metin.split("\n").filter((x) => x.trim()).slice(0, 6).map((x) => `<p>${esc(x)}</p>`).join("");
+      const paragraflar = (n?: number): string => k.metin.split("\n").filter((x) => x.trim()).slice(0, n).map((x) => `<p>${esc(x)}</p>`).join("");
+      // The explanation tab prints the whole written explanation (or the book text); the summary tab prints the summary.
+      const icerik = bolum === "anlatim" ? (k.anlatim ? mdHtml(k.anlatim) : paragraflar()) : anlatimHtml(k) + (k.calisma ? "" : paragraflar(6));
       return (
         `<section class="co-baski-konu"><h2><span>${esc(k.goster ?? k.no)}</span> ${esc(k.baslik)}</h2>` +
-        anlatimHtml(k) +
-        kitap +
+        icerik +
         (kav.length ? `<h4 class="co-alt-baslik">Kavramlar</h4><dl class="co-tanimlar">${kav.map((v) => `<div><dt>${esc(v.terim)}</dt><dd>${esc(v.tanim)}</dd></div>`).join("")}</dl>` : "") +
         (sor.length
           ? `<h4 class="co-alt-baslik">Çıkmış sorular</h4>` +

@@ -759,6 +759,7 @@ export default function CalismaOdasiUnite({
             type="button"
             className="co-cip co-yazdir-dugme"
             data-ak-yazdir={activeUnitNo}
+            data-ak-bolum={activeSection}
             aria-label={strings.printUnit}
             title={strings.printUnit}
           >

@@ -1220,7 +1220,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       (soru.dayanak ? `<p class="co-dayanak">${esc(soru.dayanak.replace(/\s*\[\d+\]/g, ""))}</p>` : "");
   }
 
-  async function uniteyiYazdir(u: number): Promise<void> {
+  async function uniteyiYazdir(u: number, bolum: "anlatim" | "ozet"): Promise<void> {
     const pkg = u === activeUnitNo && activeUnitData ? activeUnitData : await fetchUnitPackage(u);
     if (!pkg) return;
     const dagitim = sorulariKonuyaDagit(
@@ -1231,7 +1231,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     const kap = document.createElement("div");
     kap.id = "co-baski";
     kap.lang = "tr";
-    kap.innerHTML = uniteBaskiHtml(u, pkg.baslik, pkg.konular, pkg.kavramlar, dagitim);
+    kap.innerHTML = uniteBaskiHtml(u, pkg.baslik, pkg.konular, pkg.kavramlar, dagitim, bolum);
     document.body.append(kap);
     document.documentElement.classList.add("co-baskida");
     const temizle = (): void => {
@@ -1444,7 +1444,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     }
 
     const akYaz = t.closest<HTMLElement>("[data-ak-yazdir]");
-    if (akYaz) return void uniteyiYazdir(Number(akYaz.dataset.akYazdir));
+    if (akYaz) return void uniteyiYazdir(Number(akYaz.dataset.akYazdir), akYaz.dataset.akBolum === "anlatim" ? "anlatim" : "ozet");
 
     const dene = t.closest<HTMLElement>("[data-dene]");
     if (dene) return testAc(dene.dataset.dene ?? "");
