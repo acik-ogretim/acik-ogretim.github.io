@@ -2,8 +2,15 @@
 import Layout from "../layouts/Layout.astro";
 import { getCourses, getUniversities } from "../lib/api";
 
-// Path -> readable name map, built at build time so the page can label the counter's paths.
+// Path -> readable name map, built at build time so the page can label the counter's paths (src/lib/sayfa-adi.ts
+// adds sub-pages and unknown paths on the client). Static pages are named by their own Layout title: one source.
 const adlar: Record<string, string> = { "/": "Ana sayfa" };
+const sayfaKaynaklari = import.meta.glob(["./*.astro", "./*/index.astro"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+for (const [dosya, kaynak] of Object.entries(sayfaKaynaklari)) {
+  const baslik = /<Layout\b[^>]*?\btitle="([^"]+)"/s.exec(kaynak)?.[1];
+  const ad = dosya.replace(/^\.\//, "").replace(/\.astro$/, "").replace(/\/index$/, "");
+  if (baslik && !ad.includes("[") && ad !== "index") adlar[`/${ad}/`] = baslik;
+}
 for (const uni of await getUniversities()) {
   adlar[`/${uni.id}/`] = uni.shortName ?? uni.name;
   for (const dept of uni.departments ?? []) {
@@ -48,28 +55,40 @@ for (const uni of await getUniversities()) {
   </div>
 </Layout>
 
-<script define:vars={{ adlar }}>
-  const API = "https://acik-ogretim-sayac.wildgenie.workers.dev/ozet";
-  const sayi = (n) => new Intl.NumberFormat("tr-TR").format(n || 0);
+<script type="application/json" id="sayfa-adlari" set:html={JSON.stringify(adlar).replace(/</g, "\\u003c")} />
 
-  async function yukle(gun) {
-    document.querySelectorAll(".aralik").forEach((b) => {
+<script>
+  import { pageName } from "../lib/sayfa-adi";
+
+  type Ozet = {
+    gunluk: { gun: string; tekil: number }[];
+    sayfalar: { yol: string; tekil: number; gosterim?: number }[];
+    aralik: { bas: string; bit: string };
+  };
+
+  const API = "https://acik-ogretim-sayac.wildgenie.workers.dev/ozet";
+  const adlar = JSON.parse(document.getElementById("sayfa-adlari")?.textContent ?? "{}") as Record<string, string>;
+  const sayi = (n: number | undefined) => new Intl.NumberFormat("tr-TR").format(n || 0);
+  const alan = (id: string) => document.getElementById(id) as HTMLElement;
+
+  async function yukle(gun: number) {
+    document.querySelectorAll<HTMLElement>(".aralik").forEach((b) => {
       const etkin = b.dataset.gun === String(gun);
       b.classList.toggle("bg-primary-theme", etkin);
       b.classList.toggle("text-ink", etkin);
       b.setAttribute("aria-pressed", String(etkin));
     });
-    const durum = document.getElementById("ist-durum");
+    const durum = alan("ist-durum");
     durum.textContent = "Yükleniyor…";
     try {
-      const v = await (await fetch(`${API}?gun=${gun}`)).json();
+      const v = (await (await fetch(`${API}?gun=${gun}`)).json()) as Ozet;
       const gunlukToplam = v.gunluk.reduce((t, g) => t + g.tekil, 0);
       const gosterim = v.sayfalar.reduce((t, s) => t + (s.gosterim || 0), 0);
-      document.getElementById("ist-tekil").textContent = sayi(gunlukToplam);
-      document.getElementById("ist-gosterim").textContent = sayi(gosterim);
+      alan("ist-tekil").textContent = sayi(gunlukToplam);
+      alan("ist-gosterim").textContent = sayi(gosterim);
 
       const enCok = Math.max(1, ...v.gunluk.map((g) => g.tekil));
-      document.getElementById("ist-gunluk").replaceChildren(
+      alan("ist-gunluk").replaceChildren(
         ...v.gunluk.map((g) => {
           const d = document.createElement("div");
           d.className = "flex-1 rounded-t bg-accent-soft min-h-[2px]";
@@ -79,14 +98,15 @@ for (const uni of await getUniversities()) {
         }),
       );
 
-      document.getElementById("ist-sayfalar").replaceChildren(
+      alan("ist-sayfalar").replaceChildren(
         ...v.sayfalar.map((s) => {
           const li = document.createElement("li");
           li.className = "content-card flex items-center gap-3 py-3";
           const a = document.createElement("a");
           a.href = s.yol;
           a.className = "flex-1 min-w-0 text-sm text-theme hover:text-accent-ink line-clamp-2";
-          a.textContent = adlar[s.yol] || s.yol;
+          // A page the map does not know is still named (parent + words), never shown as a bare path
+          a.textContent = pageName(s.yol, adlar);
           const n = document.createElement("span");
           n.className = "text-sm font-bold tabular-nums text-theme whitespace-nowrap";
           n.textContent = `${sayi(s.tekil)} kişi`;
@@ -103,6 +123,6 @@ for (const uni of await getUniversities()) {
     }
   }
 
-  document.querySelectorAll(".aralik").forEach((b) => b.addEventListener("click", () => yukle(Number(b.dataset.gun))));
+  document.querySelectorAll<HTMLElement>(".aralik").forEach((b) => b.addEventListener("click", () => yukle(Number(b.dataset.gun))));
   yukle(7);
 </script>
