@@ -5,13 +5,13 @@ export function mobilSes(): boolean {
   return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 }
 
-/** Runs fn as soon as the engine has finished a cancel() (phones), at most 900 ms later; desktop at once. */
+/** Runs fn as soon as the engine has finished a cancel() (phones), at most 300 ms later; desktop at once. */
 export function iptalSonra(fn: () => void): void {
   if (!mobilSes()) return void setTimeout(fn, 10);
   const bas = Date.now();
   const bak = (): void => {
     const bos = !speechSynthesis.speaking && !speechSynthesis.pending;
-    if (bos || Date.now() - bas >= 900) fn(); // iPhone fades a cancelled sentence out; 300 ms was too short
+    if (bos || Date.now() - bas >= 300) fn(); // 900 ms felt slow (Zeki); a sentence swallowed meanwhile is retried by konus()
     else setTimeout(bak, 20);
   };
   setTimeout(bak, 30);
