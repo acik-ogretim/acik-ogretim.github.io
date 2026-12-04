@@ -1022,7 +1022,12 @@ body {
 
 /* Ses barı görünürken yüzen arama düğmesi bara taşınır */
 body:has(#quiz-player-bar.visible) #toggleSearch { display: none; }
-body:has(#quiz-player-bar.visible) main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+/* The fixed bar (58px + 6px offset) must never cover the last lines: the page ends above it, safe area included.
+   The footer sits outside <main>, so the room goes on <body> (the tab bar below uses the same 88px). */
+body:has(#quiz-player-bar.visible) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
 
 /*
  * Mobile support: scroll offsets, touch behaviour, keyboard-aware panels and the compact player bar.
