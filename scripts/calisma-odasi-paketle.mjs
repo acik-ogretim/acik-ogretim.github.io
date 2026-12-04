@@ -240,7 +240,7 @@ async function paketle(ders) {
   }
   for (const f of dokumAdlari) {
     const d = oku(join(dokumKok, f));
-    if (d.ders !== `${UNI}/${ders}`) continue;
+    if (d.ders !== `${UNI}/${ders}` && !(UNI === "ataturk-aof" && d.ders === `ata-aof/${ders}`)) continue;
     const yt = idAl(d.video);
     let v = videolar.find((x) => x.yt === yt);
     if (!v) {
