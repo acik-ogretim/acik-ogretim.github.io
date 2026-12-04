@@ -104,7 +104,7 @@ Soru cümlesi?
 Bir soru. Cevap satırında tek cümlelik ana fikir, açıklamada 3-5 maddelik cevap iskeleti ver (hangi kavramlar, hangi sırayla, hangi örnek).
 
 Kurallar:
-- Yalnız ünite metnindeki bilgiyi sor; çizim isteme. Çoktan seçmelide yanlış şıklar makul olsun, doğru şık sırası karışık olsun.
+- Yalnız ünite metnindeki bilgiyi sor; çizim isteme. "Bir kurum ... talebiyle başvurmuştur", "Bir kütüphane, kültür merkezi, atölye ... kullanmaktadır" gibi kurum senaryosu kurma; kavramın bilgisini doğrudan yokla. Çoktan seçmelide yanlış şıklar makul olsun, doğru şık sırası karışık olsun.
 - Doğal Türkçe yaz, uzun tire ve orta tire kullanma, süreç notu ya da kaynak anlatısı ekleme. "Ünite metnine göre", "metinde", "derste", "kitapta" gibi metin ya da ders üzerine konuşan ifadeler kullanma; soruyu ve açıklamayı bilginin kendisi üzerinden kur.
 - Yalnız Markdown metni döndür; kod bloğu çiti yazma.
 
@@ -285,6 +285,44 @@ def rebuild_exercises(paket: dict, unit: int, text: str) -> str:
     return head + "\n\n" + "\n\n".join(out)
 
 
+REPLACE_PROMPT = """Aşağıda bir ders konusunun anlatımı ve bu konu için daha önce yazılmış bir açık uçlu kendini yokla sorusu var. Bu soru ödev sorularına fazla benzediği için kullanılamıyor. Konuya dayanan, öncekinden farklı bir açıdan yeni bir açık uçlu soru yaz ve öğrencinin kendi cevabını kontrol edeceği evet hayır maddeleri ekle.
+
+Kurallar:
+- Soru, kavramın bilgisini doğrudan yoklasın. "Bir kurum ... talebiyle başvurmuştur", "Bir kütüphane, kültür merkezi, atölye ... kullanmaktadır" gibi bir kurum senaryosu kurma; önceki sorunun konusunu, örneğini ve sözcüklerini yineleme.
+- Kitaptaki ya da konu metnindeki ad ve örneklerden birini kullanabilirsin, ama soru farklı bir noktayı sorsun.
+- Soruyu tek cümleyle, "nedir", "neden", "nasıl ayırt edilir" gibi öğretici bir kalıpla kur.
+- Ardından "---" satırı, sonra 3 ya da 4 madde: her madde "-" ile başlasın, soru işaretiyle bitsin, evet hayır diye cevaplanabilsin ve iyi bir cevapta bulunması gereken öğeyi yoklasın; cevabın kendisini, tanım ya da gerekçe cümlesini verme. Her maddenin sonuna dönüp okunacak konunun numarasını köşeli parantezle ekle, örneğin [3.1.7]; yalnız KONULAR listesindeki numaraları kullan.
+- Doğal Türkçe yaz, uzun tire ve orta tire kullanma; "kitapta", "derste", "metne göre" gibi ifadeler yazma.
+- Yalnız soruyu, "---" satırını ve maddeleri döndür.
+
+ÖNCEKİ SORU (kullanma):
+{old}
+
+KONULAR:
+{topics}
+
+KONU METNİ:
+{body}
+"""
+
+
+def replace_open(paket: dict, no: str, text: str) -> str:
+    topics = {k["no"]: k["baslik"] for k in paket["konular"] if k["no"].startswith(no.split(".")[0] + ".") and k["no"].count(".") == 2}
+    block = re.search(r"^:::acik\n(.*?)\n---\n(.*?)\n:::[ \t]*$", text, re.M | re.S)
+    body = re.sub(r"^:::acik\n.*?\n:::[ \t]*$", "", text, flags=re.M | re.S)
+    listing = "\n".join(f"{n} {t}" for n, t in topics.items())
+    reply = gapi_yaniti(REPLACE_PROMPT.format(old=block.group(1).strip() if block else "(yok)", topics=listing, body=body[:6000]), no)
+    question, _, items = reply.partition("\n---\n")
+    lines = [line.strip() for line in items.splitlines() if line.strip().startswith("-")]
+    ok = bool(question.strip()) and 3 <= len(lines) <= 4
+    for line in lines:
+        ref = re.search(r"\[(\d+(?:\.\d+)*)\]\s*$", line)
+        ok = ok and re.sub(r"\s*\[[\d.]+\]\s*$", "", line).rstrip().endswith("?") and bool(ref) and ref.group(1) in topics and "Cevap" not in line
+    if not ok:
+        raise RuntimeError(f"{no}: yeni soru biçimi bozuk")
+    return re.sub(r"^:::acik\n.*?\n:::[ \t]*$", lambda _: open_block(question, "\n".join(lines)), text, count=1, flags=re.M | re.S)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ders")
@@ -294,6 +332,7 @@ def main() -> None:
     ap.add_argument("--rapora-hazirlik", action="store_true", help="x.4 anlatımlarını resmî ders bilgisi tablosundan yeniden kur; alıştırmaları korur")
     ap.add_argument("--yokla-yenile", action="store_true", help="yalnız Kendini yokla bloklarını Cevap ve Açıklama biçiminde yeniden üret")
     ap.add_argument("--kontrol-yenile", action="store_true", help="açık uçlu Kendini yokla sorularını Cevabını kontrol et listesine, çalışma sorularını toplu cevaplı yapıya çevir")
+    ap.add_argument("--farkli-yenile", action="store_true", help="ödev sorularına benzeyen açık uçlu soruları farklı açıdan yeniden yaz (--konu ile)")
     ap.add_argument("--model", default="gemini-4-hydrogen", help="Gemini model (Flash class by default)")
     a = ap.parse_args()
     global MODEL
@@ -302,6 +341,18 @@ def main() -> None:
     yol = KOK / "data" / "calisma-odasi" / "anlatim" / f"{a.ders}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     kayit = json.loads(yol.read_text()) if yol.exists() else {}
+    if a.farkli_yenile:
+        with ThreadPoolExecutor(max_workers=a.paralel) as pool:
+            jobs = {pool.submit(replace_open, paket, no, kayit[no]): no for no in a.konu if ":::acik" in kayit.get(no, "")}
+            for i, f in enumerate(as_completed(jobs), 1):
+                try:
+                    kayit[jobs[f]] = f.result()
+                    print(f"[{i}/{len(jobs)}] {jobs[f]}", flush=True)
+                except Exception as err:
+                    print(err, file=sys.stderr, flush=True)
+        yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        return
+
     if a.kontrol_yenile:
         todo = [k["no"] for k in paket["konular"] if k["no"].count(".") != 1 and ":::yokla" in kayit.get(k["no"], "") and ((k["no"] in a.konu) if a.konu else True)]
         units = [u["no"] for u in paket["uniteler"] if "#### Cevaplar" not in kayit.get(f"{u['no']}.4", "") and "### Çalışma soruları" in kayit.get(f"{u['no']}.4", "") and ((f"{u['no']}.4" in a.konu) if a.konu else True)]
