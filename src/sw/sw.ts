@@ -218,13 +218,15 @@ async function varlikIstegi(istek: Request, yol: string): Promise<Response> {
 async function calismaUniteIstegi(e: FetchEvent, yol: string): Promise<Response> {
   const c = await caches.open(ONBELLEK.ders);
   const saklanan = await c.match(yol);
-  // Unit files (unite-NN.json) are cached individually as visited; manifest checks network first when fast.
-  if (saklanan && !yol.endsWith("/manifest.json")) return saklanan;
+  // Network first for every study room file: a unit file keeps its address across content updates, so the cache-first
+  // copy showed old topic texts online (Zeki, 4 Dec 2026). The stored copy answers only when the network fails.
+  // shortcut: no timeout on a hanging network, add the page race (AG_BEKLEME_MS) if lie-fi reports come in.
   try {
     const r = await fetch(e.request);
     if (r.ok) {
+      // A stored copy (visited or downloaded) is refreshed in place; only new visits go through the size limit.
       e.waitUntil(
-        sinirliKoy(ONBELLEK.ders, yol, r.clone(), 200, (p) => CALISMA_UNITE_YOLU.test(p)),
+        saklanan ? c.put(yol, r.clone()) : sinirliKoy(ONBELLEK.ders, yol, r.clone(), 200, (p) => CALISMA_UNITE_YOLU.test(p)),
       );
     }
     return r;

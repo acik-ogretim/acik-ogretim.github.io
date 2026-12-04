@@ -118,6 +118,38 @@ describe("dersIndir", () => {
     expect(await sayfa?.text()).toContain("yeni");
   });
 
+  it("stores the study room page, its manifest and every unit file with the course", async () => {
+    ag.set(
+      "/auzef/b/anatomi/calisma/",
+      '<script is:inline type="application/json" id="co-veri" data-src="/calisma/auzef/anatomi/manifest.json"></script>' +
+        '<script type="module" src="/_astro/calisma.C.js"></script>',
+    );
+    ag.set("/_astro/calisma.C.js", "export const y=1;");
+    ag.set(
+      "/calisma/auzef/anatomi/manifest.json",
+      JSON.stringify({ uniteler: [{ adres: "/calisma/auzef/anatomi/unite-01.json" }, { adres: "/calisma/auzef/anatomi/unite-02.json" }] }),
+    );
+    ag.set("/calisma/auzef/anatomi/unite-01.json", '{"konular":[]}');
+    ag.set("/calisma/auzef/anatomi/unite-02.json", '{"konular":[{"html":"<img src=\\"/_img/konu.png\\">"}]}');
+    ag.set("/_img/konu.png", "PNG3");
+    const m = await dersIndir(hedef());
+    expect(m.durum).toBe("tamam");
+    expect(m.dosyalar).toEqual(
+      expect.arrayContaining([
+        "/auzef/b/anatomi/calisma/",
+        "/calisma/auzef/anatomi/manifest.json",
+        "/calisma/auzef/anatomi/unite-01.json",
+        "/calisma/auzef/anatomi/unite-02.json",
+        "/_img/konu.png",
+      ]),
+    );
+    expect(m.varliklar).toContain("/_astro/calisma.C.js");
+    // a broken unit file leaves the download unfinished, so the next tap resumes it
+    kopacak = "/calisma/auzef/anatomi/unite-02.json";
+    await expect(dersIndir(hedef({ hash: "h2" }))).rejects.toThrow();
+    expect((await metaOku("auzef", "anatomi"))?.durum).toBe("yarim");
+  });
+
   it("a course without a materials page is still complete", async () => {
     ag.delete("/auzef/b/anatomi/materyaller/");
     const m = await dersIndir(hedef());

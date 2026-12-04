@@ -148,6 +148,37 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     }
   }
 
+  // 2b. The study room (Zeki, 4 Dec 2026: offline the course opened but its study room did not): its page, the manifest
+  // the page names and every unit file the manifest lists. A course without a study room (404) is still complete.
+  const calismaMetni: string[] = [];
+  const calismaYolu = `${dosya.sayfa}calisma/`;
+  let calismaSayfa: Response | undefined;
+  try {
+    calismaSayfa = await getir(calismaYolu, s, say);
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+  }
+  if (calismaSayfa) {
+    const calismaHtml = await calismaSayfa.clone().text();
+    await kaydet(calismaYolu, calismaSayfa);
+    calismaMetni.push(calismaHtml);
+    const manifestYolu = /id="co-veri"[^>]*data-src="([^"]+)"/.exec(calismaHtml)?.[1];
+    if (manifestYolu) {
+      const m = await getir(manifestYolu, s, say);
+      const uniteler = ((await m.clone().json()) as { uniteler?: { adres?: unknown }[] }).uniteler ?? [];
+      await kaydet(manifestYolu, m);
+      for (const u of uniteler) {
+        if (typeof u.adres !== "string") continue;
+        let r = devam.has(u.adres) ? await c.match(u.adres) : undefined;
+        if (!r) {
+          r = await getir(u.adres, s, say);
+          await kaydet(u.adres, r.clone());
+        }
+        calismaMetni.push(await r.text());
+      }
+    }
+  }
+
   // 3. Question files of the course package: the index names the unit files; the page draws its cards from them.
   const paketYollari: string[] = [];
   const indeksYolu = dosya.paket;
@@ -158,7 +189,7 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     await kaydet(indeksYolu, indeks.clone());
   }
   const dosyaListesi = ((await indeks?.json()) as { dosyalar?: { yol?: string }[] } | undefined)?.dosyalar ?? [];
-  const resimMetni: string[] = [html];
+  const resimMetni: string[] = [html, ...calismaMetni];
   for (const d of dosyaListesi) {
     if (typeof d.yol !== "string") continue;
     const yol = paketDosyaYolu(h.uni, h.ders, d.yol);

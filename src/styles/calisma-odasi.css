@@ -2709,13 +2709,12 @@ ol.co-ak-liste {
 
 /* Phones, large view: three pills over the video sat on YouTube's own title bar and read as one framed box, and a tap
    between them landed on YouTube's title link instead of playing (Zeki, 4 Dec 2026). The toolbar already has
-   "Küçük oynatıcı", and the separate window does not exist on phones, so only the speed pill stays on the video. */
-@media (max-width: 719px) {
-  .co-video-kab :is(.co-kucult, .co-pip-ac) {
-    display: none;
-  }
+   "Küçük oynatıcı" and the small player has its own expand button, so at every width nothing stays on the video
+   (Zeki, 4 Dec 23:04: the desktop small player still showed shrink and speed over YouTube's title). */
+.co-video-kab :is(.co-kucult, .co-pip-ac) {
+  display: none;
 }
-/* The speed button outside the video (phones): a plain bar button, always visible, no fade while the video plays. */
+/* The speed button outside the video: a plain bar button, always visible, no fade while the video plays. */
 .co-medya-ust .co-yt-hiz,
 .co-kucuk-eylemler .co-yt-hiz,
 .co-video-kab[data-oynuyor] .co-medya-ust .co-yt-hiz,

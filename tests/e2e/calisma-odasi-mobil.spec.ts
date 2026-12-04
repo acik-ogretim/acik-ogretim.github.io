@@ -396,8 +396,12 @@ test.describe("Çalışma odası mobil başarım ve tek ünite gezinme", () => {
         // Scroll back to top before testing manual mini-video toggle & close buttons
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "false");
+        // Nothing sits over the video at any width: speed is in the bar above it, or in the small player's bar.
+        await expect(page.locator("#co-oynatici-kap #co-yt-hiz")).toHaveCount(0);
+        await expect(page.locator("#co-kucult")).toBeHidden();
         await page.locator("#co-mini-video-dugme").click();
         await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "true");
+        await expect(page.locator("#co-kucuk-cubuk #co-yt-hiz")).toHaveCount(1);
         await page.locator("#co-kucuk-kapat").click();
         await expect(page.locator("#co-video-kab")).toHaveAttribute("data-floating", "false");
 
