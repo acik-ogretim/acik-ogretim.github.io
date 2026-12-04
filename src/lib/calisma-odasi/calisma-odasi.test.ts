@@ -156,6 +156,25 @@ describe("mdHtml", () => {
     expect(html).toContain("Son paragraf");
     expect(html).not.toMatch(/:::|YOKLAKUTU/);
   });
+  it("renders open-ended questions as a self-check list without any ready answer", () => {
+    const html = mdHtml(":::acik\nMarkayı kendi cümlenle anlat.\n---\n- Tanımı kendi sözlerinle yazdın mı? [1.1.9]\n- Bir örnek verdin mi?\n:::");
+    expect(html).toContain("Cevabını kontrol et");
+    expect(html).toContain('<input type="checkbox" data-kontrol="');
+    expect(html).toContain('data-konu-git="1.1.9"');
+    expect(html).not.toContain("details");
+    expect(html.match(/type="checkbox"/g)).toHaveLength(2);
+  });
+  it("ignores a topic reference that is not a plain topic number", () => {
+    const html = mdHtml(':::acik\nSoru?\n---\n- Madde mi? [x" onclick="1]\n:::');
+    expect(html).not.toContain("data-konu-git");
+    expect(html).not.toContain("onclick");
+  });
+  it("collects all answers of a section behind one Cevapları göster", () => {
+    const html = mdHtml(":::cevaplar\n1. **Cevap:** B\n2. **Cevap:** D\n:::");
+    expect(html).toContain('<details class="co-yokla co-cevaplar">');
+    expect(html).toContain("Cevapları göster");
+    expect(html).not.toContain(":::");
+  });
   it("shows raw HTML and links from generated text as plain text", () => {
     const html = mdHtml('<script>alert(1)</script> [bağlantı](https://ornek.test) <b onclick="x">kalın</b>');
     expect(html).not.toMatch(/<script|<a |<b /);

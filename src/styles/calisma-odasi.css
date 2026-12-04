@@ -1597,6 +1597,76 @@ ol.co-ak-liste {
   padding: 12px 14px 4px;
   border-top: 1px solid var(--border-color);
 }
+.co-acik {
+  margin: 0 0 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg, transparent);
+}
+.co-acik-soru {
+  padding: 12px 14px 4px;
+  font-weight: 600;
+}
+.co-acik-soru p {
+  margin: 0 0 6px;
+}
+.co-kontrol {
+  padding: 4px 14px 12px;
+  border-top: 1px solid var(--border-color);
+}
+.co-kontrol-baslik {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.co-kontrol-liste {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.co-kontrol-madde {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.co-kontrol-madde label {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.co-kontrol-madde input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--primary-color);
+}
+.co-kontrol-madde input[type="checkbox"]:focus-visible,
+.co-kontrol-git:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.co-kontrol-git {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.co-cevaplar .co-yokla-soru {
+  font-weight: 700;
+}
 .co-ak-katlar {
   display: grid;
   margin-top: 16px;

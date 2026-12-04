@@ -54,18 +54,52 @@ const anlatimMarked = new Marked({
     },
   },
 });
-/** ":::yokla" blocks (question, "---", answer) become native details elements: the answer opens on click and works
- * from the keyboard. Question and answer go through the same safe renderer as the rest of the text. */
-const YOKLA = /^:::yokla\n([\s\S]*?)\n---\n([\s\S]*?)\n:::[ \t]*$/gm;
+/** Block kinds inside generated Markdown, all rendered as native elements (keyboard friendly, no raw HTML from the source):
+ * ":::yokla" question, "---", answer: the answer opens on "Cevabı göster".
+ * ":::acik" open-ended question, "---", yes/no self-check items ("- text [3.1.7]"): no ready answer, tick boxes saved by the page script,
+ *   the optional trailing topic number becomes a "Konuya dön" button.
+ * ":::cevaplar" (no "---"): all answers of a section behind one "Cevapları göster". */
+const BLOCK = /^:::(yokla|acik|cevaplar)\n([\s\S]*?)\n(?:---\n([\s\S]*?)\n)?:::[ \t]*$/gm;
+const TOPIC_NO = /^\d+(?:\.\d+)*$/;
+const hashText = (s: string): string => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+const inline = (s: string): string => anlatimMarked.parseInline(s, { async: false }) as string;
+const block = (s: string): string => anlatimMarked.parse(s.trim(), { async: false });
+
+function checklistHtml(question: string, items: string): string {
+  const id = hashText(question);
+  const lis = items
+    .split("\n")
+    .map((line) => line.replace(/^-\s*(\[[ xX]\]\s*)?/, "").trim())
+    .filter(Boolean)
+    .map((line, i) => {
+      const ref = line.match(/\s*\[(\d+(?:\.\d+)*)\]\s*$/);
+      const text = ref ? line.slice(0, ref.index).trim() : line;
+      const no = ref && TOPIC_NO.test(ref[1]) ? ref[1] : "";
+      const key = `${id}-${i}`;
+      const go = no ? ` <button type="button" class="co-kontrol-git" data-konu-git="${no}" aria-label="${esc(no)} numaralı konuya dön">Konuya dön (${no})</button>` : "";
+      return `<li class="co-kontrol-madde"><label><input type="checkbox" data-kontrol="${key}"><span>${inline(text)}</span></label>${go}</li>`;
+    })
+    .join("");
+  return `<div class="co-acik"><div class="co-acik-soru">${block(question)}</div><div class="co-kontrol" role="group" aria-label="Cevabını kontrol et"><h5 class="co-kontrol-baslik">Cevabını kontrol et</h5><ul class="co-kontrol-liste">${lis}</ul></div></div>`;
+}
+
 export const mdHtml = (md: string): string => {
-  const kutular: string[] = [];
-  const govde = md.replace(YOKLA, (_, soru: string, cevap: string) => {
-    kutular.push(
-      `<details class="co-yokla"><summary><span class="co-yokla-soru">${anlatimMarked.parse(soru.trim(), { async: false })}</span><span class="co-yokla-ac">Cevabı göster</span></summary><div class="co-yokla-cevap">${anlatimMarked.parse(cevap.trim(), { async: false })}</div></details>`,
-    );
-    return `\n\nYOKLAKUTU${kutular.length - 1}X\n\n`;
+  const boxes: string[] = [];
+  const body = md.replace(BLOCK, (_, kind: string, first: string, second?: string) => {
+    if (kind === "acik") boxes.push(checklistHtml(first, second ?? ""));
+    else if (kind === "cevaplar")
+      boxes.push(`<details class="co-yokla co-cevaplar"><summary><span class="co-yokla-soru">Cevaplar</span><span class="co-yokla-ac">Cevapları göster</span></summary><div class="co-yokla-cevap">${block(first)}</div></details>`);
+    else
+      boxes.push(
+        `<details class="co-yokla"><summary><span class="co-yokla-soru">${block(first)}</span><span class="co-yokla-ac">Cevabı göster</span></summary><div class="co-yokla-cevap">${block(second ?? "")}</div></details>`,
+      );
+    return `\n\nYOKLAKUTU${boxes.length - 1}X\n\n`;
   });
-  return anlatimMarked.parse(govde, { async: false }).replace(/<p>YOKLAKUTU(\d+)X<\/p>/g, (_, i: string) => kutular[Number(i)]);
+  return anlatimMarked.parse(body, { async: false }).replace(/<p>YOKLAKUTU(\d+)X<\/p>/g, (_, i: string) => boxes[Number(i)]);
 };
 
 export const dusunHtml = (k: CalismaKonu): string =>

@@ -418,6 +418,45 @@ export async function calismaOdasiBaslat(): Promise<void> {
     kucukDurumuUygula();
   }
 
+  // Self-check boxes of open-ended questions: ticks stay in this browser only (localStorage), never sent anywhere.
+  const kontrolAnahtar = `calisma-kontrol-${uni}-${ders}`;
+  const kontrolOku = (): Record<string, boolean> => {
+    try {
+      return JSON.parse(localStorage.getItem(kontrolAnahtar) ?? "{}") as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  };
+  const kontrolGeriYukle = (): void => {
+    const kayit = kontrolOku();
+    document.querySelectorAll<HTMLInputElement>("input[data-kontrol]:not([data-hazir])").forEach((kutu) => {
+      kutu.checked = kayit[kutu.dataset.kontrol ?? ""] === true;
+      kutu.dataset.hazir = "1";
+    });
+  };
+  document.addEventListener("change", (e) => {
+    const kutu = (e.target as HTMLElement | null)?.closest<HTMLInputElement>("input[data-kontrol]");
+    if (!kutu) return;
+    const kayit = kontrolOku();
+    if (kutu.checked) kayit[kutu.dataset.kontrol ?? ""] = true;
+    else delete kayit[kutu.dataset.kontrol ?? ""];
+    try {
+      localStorage.setItem(kontrolAnahtar, JSON.stringify(kayit));
+    } catch {
+      /* storage full or blocked: the tick still works for this visit */
+    }
+  });
+  let kontrolBekliyor = false;
+  new MutationObserver(() => {
+    if (kontrolBekliyor) return;
+    kontrolBekliyor = true;
+    requestAnimationFrame(() => {
+      kontrolBekliyor = false;
+      kontrolGeriYukle();
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  kontrolGeriYukle();
+
   kucukBuyut?.addEventListener("click", handleExpandFloating);
   kucukKapat?.addEventListener("click", handleCloseFloating);
   miniVideoDugme?.addEventListener("click", handleToggleManualFloating);
@@ -1507,6 +1546,14 @@ export async function calismaOdasiBaslat(): Promise<void> {
       const no = akMedya.dataset.no ?? "";
       if (video?.id !== kodM) videoDegistir(kodM);
       medyaSar(no, true);
+      return;
+    }
+
+    const konuGit = t.closest<HTMLElement>("[data-konu-git]");
+    if (konuGit) {
+      const no = konuGit.dataset.konuGit ?? "";
+      const targetUnit = manifest.uniteler.find((u) => u.konular.includes(no))?.no ?? activeUnitNo;
+      void switchUnit(targetUnit, "anlatim", true, no);
       return;
     }
 
