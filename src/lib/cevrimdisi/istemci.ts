@@ -219,6 +219,46 @@ export async function guncellemeler(): Promise<Set<string>> {
   return sonuc;
 }
 
+export type TopluIlerleme = { yapilan: number; toplam: number; ad: string };
+export type TopluSonuc = { guncellenen: number; hata: number };
+
+/** Re-downloads every stored course whose content changed on the site, one after the other. Courses that are current are left alone. */
+export async function hepsiniGuncelle(ilerleme?: (i: TopluIlerleme) => void): Promise<TopluSonuc> {
+  const hedefler: DersMeta[] = [];
+  for (const m of await listele()) if ((await durum(m, m.uni, m.ders)) === "guncelleme") hedefler.push(m);
+  const sonuc: TopluSonuc = { guncellenen: 0, hata: 0 };
+  for (const [i, m] of hedefler.entries()) {
+    ilerleme?.({ yapilan: i, toplam: hedefler.length, ad: m.ad });
+    const bitti = await indir(m.uni, m.ders, m.ad).catch(() => null);
+    if (bitti?.durum === "tamam") sonuc.guncellenen++;
+    else sonuc.hata++;
+  }
+  ilerleme?.({ yapilan: hedefler.length, toplam: hedefler.length, ad: "" });
+  return sonuc;
+}
+
+const OTO_ANAHTARI = "cevrimdisi-oto-";
+
+/**
+ * Called when a stored course's own page opens online: a newer version on the site is downloaded in the
+ * background. Tried once per session per course so a failing download does not loop on every visit.
+ * Resolves true when the copy was refreshed.
+ */
+export async function acilinceGuncelle(uni: string, ders: string, ad?: string): Promise<boolean> {
+  if (!destekVar() || !navigator.onLine || indiriliyorMu(uni, ders)) return false;
+  const anahtar = OTO_ANAHTARI + dersKimligi(uni, ders);
+  try {
+    if (sessionStorage.getItem(anahtar)) return false;
+    const m = await metaOku(uni, ders);
+    if ((await durum(m, uni, ders)) !== "guncelleme") return false;
+    sessionStorage.setItem(anahtar, "1");
+  } catch {
+    return false;
+  }
+  const bitti = await indir(uni, ders, ad).catch(() => null);
+  return bitti?.durum === "tamam";
+}
+
 /**
  * Housekeeping while online: resumes unfinished downloads, quietly refreshes courses whose content is the
  * same but whose scripts belong to an older build, and keeps starred courses stored when the learner asked for it.

@@ -19,7 +19,12 @@ import Simge from "../components/Simge.astro";
           <h2 id="cd-dersler" class="ayar-baslik min-w-0 flex-1">İndirilen dersler</h2>
           <button type="button" id="cd-denetle" class="metin-dugme">Güncellemeleri denetle</button>
         </div>
-        <div id="cd-liste" aria-live="polite"></div>
+        <button type="button" id="cd-hepsini-guncelle" class="eylem-cip mt-2 w-full justify-center" hidden>
+          <Simge ad="RefreshCw" size={18} />
+          <span data-etiket>Tümünü güncelle</span>
+        </button>
+        <div class="serit mt-2 w-full" id="cd-toplu-serit" role="progressbar" aria-label="Güncelleme ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+        <div id="cd-liste" class="mt-2" aria-live="polite"></div>
         <button type="button" id="cd-hepsini-sil" class="metin-dugme mt-2 text-bad" hidden>Tümünü sil</button>
       </section>
 
@@ -105,7 +110,7 @@ import Simge from "../components/Simge.astro";
 <script>
   import { bildir } from "../lib/bildirim";
   import { ONBELLEK, boyutMetni } from "../lib/cevrimdisi/anahtar";
-  import { alan, destekVar, guncellemeler, hepsiniSil, kaliciIste, surumleriUnut } from "../lib/cevrimdisi/istemci";
+  import { alan, destekVar, guncellemeler, hepsiniGuncelle, hepsiniSil, kaliciIste, surumleriUnut } from "../lib/cevrimdisi/istemci";
   import { indirilenListesi } from "../lib/cevrimdisi/liste";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -114,10 +119,19 @@ import Simge from "../components/Simge.astro";
     bos: "Bir dersin sayfasında \"Çevrimdışı için indir\" düğmesine dokun ya da Derslerim'de yıldızlı dersleri çevrimdışı tut.",
   });
   const hepsiniSilDugme = $<HTMLButtonElement>("cd-hepsini-sil");
+  const topluDugme = $<HTMLButtonElement>("cd-hepsini-guncelle");
+  const topluSerit = $("cd-toplu-serit");
+  let topluCalisiyor = false;
 
   async function listeyiCiz() {
     const dersler = await liste.ciz();
     hepsiniSilDugme.hidden = dersler.length < 2;
+    // "Tümünü güncelle" shows only while some stored course is behind the site.
+    const eski = $("cd-liste").querySelectorAll('[data-durum="guncelleme"]').length;
+    if (!topluCalisiyor) {
+      topluDugme.hidden = eski === 0;
+      topluDugme.querySelector("[data-etiket]")!.textContent = eski > 1 ? `Tümünü güncelle (${eski})` : "Tümünü güncelle";
+    }
     await alaniCiz();
   }
 
@@ -157,6 +171,34 @@ import Simge from "../components/Simge.astro";
     const g = await guncellemeler();
     await listeyiCiz();
     bildir({ metin: g.size ? `${g.size} derste güncelleme var.` : "Bütün dersler güncel." });
+  });
+
+  topluDugme.addEventListener("click", async () => {
+    if (topluCalisiyor) return;
+    if (!navigator.onLine) return bildir({ metin: "Güncellemek için bağlantı gerekiyor." });
+    topluCalisiyor = true;
+    topluDugme.disabled = true;
+    topluDugme.setAttribute("aria-busy", "true");
+    topluSerit.hidden = false;
+    const etiket = topluDugme.querySelector("[data-etiket]")!;
+    const dolu = topluSerit.firstElementChild as HTMLElement;
+    const ciz = (yapilan: number, toplam: number, ad: string) => {
+      const yuzde = toplam ? Math.round((yapilan / toplam) * 100) : 100;
+      etiket.textContent = ad ? `${yapilan + 1} / ${toplam} · ${ad}` : `${yapilan} / ${toplam}`;
+      topluSerit.setAttribute("aria-valuenow", String(yuzde));
+      topluSerit.setAttribute("aria-valuetext", `${yapilan} / ${toplam} ders`);
+      dolu.style.width = `${Math.max(2, yuzde)}%`;
+    };
+    // The list redraws after each course; the aggregate bar keeps the overall count.
+    const sonuc = await hepsiniGuncelle((i) => ciz(i.yapilan, i.toplam, i.ad)).catch(() => ({ guncellenen: 0, hata: 1 }));
+    topluCalisiyor = false;
+    topluDugme.disabled = false;
+    topluDugme.removeAttribute("aria-busy");
+    topluSerit.hidden = true;
+    await listeyiCiz();
+    bildir({
+      metin: sonuc.hata ? `${sonuc.guncellenen} ders güncellendi, ${sonuc.hata} ders indirilemedi. Bağlantını denetleyip yeniden dene.` : `${sonuc.guncellenen} ders güncellendi.`,
+    });
   });
 
   hepsiniSilDugme.addEventListener("click", async () => {
