@@ -213,6 +213,78 @@ def renew_yokla(topic: dict, current: str) -> str:
     return YOKLA_BLOCK.sub(lambda _: match.group(0), current, count=1)
 
 
+CHECKLIST_PROMPT = """Aşağıda bir ders konusunun açık uçlu bir sorusu var. Öğrenci soruyu kendi cümleleriyle yazılı cevaplayacak. Senden hazır cevap değil, öğrencinin kendi cevabını kontrol edeceği evet hayır soruları isteniyor.
+
+Kurallar:
+- 3 ya da 4 madde yaz. Her madde "-" ile başlasın ve soru işaretiyle bitsin; evet ya da hayır diye cevaplanabilsin ("... yazdın mı?", "... açıkladın mı?", "... bir örnekle destekledin mi?").
+- Maddeler iyi bir cevapta bulunması gereken öğeleri yoklasın ama cevabın kendisini vermesin: tanım, gerekçe, sonuç ya da örnek cümlesi yazma, kopyalanabilir bilgi içermesin.
+- Her maddenin sonuna, öğrencinin eksik çıkarsa dönüp okuyacağı konunun numarasını köşeli parantezle ekle, örneğin [3.1.7]. Yalnız aşağıdaki KONULAR listesindeki numaraları kullan.
+- Doğal Türkçe yaz, uzun tire ve orta tire kullanma; "kitapta", "derste", "metne göre" gibi ifadeler yazma.
+- Yalnız maddeleri döndür, başka hiçbir şey yazma.
+
+SORU:
+{question}
+
+KONULAR:
+{topics}
+
+KONU METNİ (dayanak):
+{body}
+"""
+ANY_BLOCK = re.compile(r"^:::yokla\n(.*?)\n---\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+
+def gen_checklist(question: str, topics: dict, body: str, label: str) -> str:
+    listing = "\n".join(f"{no} {title}" for no, title in topics.items())
+    reply = gapi_yaniti(CHECKLIST_PROMPT.format(question=question, topics=listing, body=body[:6000] or "(yok)"), label)
+    lines = [line.strip() for line in reply.splitlines() if line.strip().startswith("-")]
+    ok = 3 <= len(lines) <= 4
+    for line in lines:
+        text = re.sub(r"\s*\[(\d+(?:\.\d+)*)\]\s*$", "", line)
+        ref = re.search(r"\[(\d+(?:\.\d+)*)\]\s*$", line)
+        ok = ok and text.rstrip().endswith("?") and bool(ref) and ref.group(1) in topics and "Cevap" not in line
+    if not ok:
+        raise RuntimeError(f"{label}: kontrol listesi biçimi bozuk")
+    return "\n".join(lines)
+
+
+def open_block(question: str, checklist: str) -> str:
+    return f":::acik\n{question.strip()}\n---\n{checklist}\n:::"
+
+
+def to_checklists(paket: dict, no: str, text: str) -> str:
+    topics = {k["no"]: k["baslik"] for k in paket["konular"] if k["no"].startswith(no.split(".")[0] + ".") and k["no"].count(".") == 2}
+    topics.setdefault(no, next(k["baslik"] for k in paket["konular"] if k["no"] == no))
+    body = ANY_BLOCK.sub("", text)
+    return ANY_BLOCK.sub(lambda m: open_block(m.group(1), gen_checklist(m.group(1), topics, body, no)), text)
+
+
+def rebuild_exercises(paket: dict, unit: int, text: str) -> str:
+    """Çalışma soruları: numbered questions, one Cevapları göster for A and B at the end, C as a self-check list without an answer."""
+    cut = text.find("### Çalışma soruları")
+    head, section = text[:cut].rstrip(), text[cut:]
+    parts = re.split(r"^#### ", section, flags=re.M)[1:]
+    topics = {k["no"]: k["baslik"] for k in paket["konular"] if k["no"].startswith(f"{unit}.") and k["no"].count(".") == 2}
+    out, answers, counter = ["### Çalışma soruları"], [], 0
+    for part in parts:
+        title, _, rest = part.partition("\n")
+        out.append(f"#### {title.strip()}")
+        for m in ANY_BLOCK.finditer(rest):
+            question, answer = m.group(1).strip(), m.group(2).strip()
+            if title.strip().startswith("C."):
+                out.append(open_block(question, gen_checklist(question, topics, "", f"{unit}.4 C")))
+                continue
+            counter += 1
+            stem, *options = question.split("\n")
+            options = [o for o in options if o.strip()]
+            out.append(f"{counter}. {stem.strip()}" + ("\n" + "\n".join(f"   {o.strip()}" for o in options) if options else ""))
+            cevap = re.search(r"\*\*Cevap:\*\*\s*(.*?)(?:\n\s*\n|$)", answer, re.S)
+            aciklama = re.search(r"\*\*Açıklama:\*\*\s*(.*)", answer, re.S)
+            answers.append(f"{counter}. **Cevap:** {cevap.group(1).strip() if cevap else answer}" + (f"\n   **Açıklama:** {aciklama.group(1).strip()}" if aciklama else ""))
+    out.append("#### Cevaplar\n:::cevaplar\n" + "\n".join(answers) + "\n:::")
+    return head + "\n\n" + "\n\n".join(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ders")
@@ -221,6 +293,7 @@ def main() -> None:
     ap.add_argument("--yapili", action="store_true", help="yaprak konuları tanım/önem/örnek/hata/yokla yapısıyla yeniden yaz ve ünite sonu alıştırmalarını ekle")
     ap.add_argument("--rapora-hazirlik", action="store_true", help="x.4 anlatımlarını resmî ders bilgisi tablosundan yeniden kur; alıştırmaları korur")
     ap.add_argument("--yokla-yenile", action="store_true", help="yalnız Kendini yokla bloklarını Cevap ve Açıklama biçiminde yeniden üret")
+    ap.add_argument("--kontrol-yenile", action="store_true", help="açık uçlu Kendini yokla sorularını Cevabını kontrol et listesine, çalışma sorularını toplu cevaplı yapıya çevir")
     ap.add_argument("--model", default="gemini-4-hydrogen", help="Gemini model (Flash class by default)")
     a = ap.parse_args()
     global MODEL
@@ -229,6 +302,24 @@ def main() -> None:
     yol = KOK / "data" / "calisma-odasi" / "anlatim" / f"{a.ders}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     kayit = json.loads(yol.read_text()) if yol.exists() else {}
+    if a.kontrol_yenile:
+        todo = [k["no"] for k in paket["konular"] if k["no"].count(".") != 1 and ":::yokla" in kayit.get(k["no"], "") and ((k["no"] in a.konu) if a.konu else True)]
+        units = [u["no"] for u in paket["uniteler"] if "#### Cevaplar" not in kayit.get(f"{u['no']}.4", "") and "### Çalışma soruları" in kayit.get(f"{u['no']}.4", "") and ((f"{u['no']}.4" in a.konu) if a.konu else True)]
+        print(f"{len(todo)} konu, {len(units)} çalışma soruları bölümü", flush=True)
+        with ThreadPoolExecutor(max_workers=a.paralel) as pool:
+            jobs = {pool.submit(to_checklists, paket, no, kayit[no]): no for no in todo}
+            jobs.update({pool.submit(rebuild_exercises, paket, u, kayit[f"{u}.4"]): f"{u}.4" for u in units})
+            for i, f in enumerate(as_completed(jobs), 1):
+                try:
+                    kayit[jobs[f]] = f.result()
+                    print(f"[{i}/{len(jobs)}] {jobs[f]}", flush=True)
+                except Exception as err:
+                    print(err, file=sys.stderr, flush=True)
+                if i % 10 == 0:
+                    yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        return
+
     if a.yokla_yenile:
         todo = [k for k in paket["konular"] if k["no"].count(".") != 1 and ":::yokla" in kayit.get(k["no"], "") and "**Açıklama:**" not in kayit[k["no"]].split(":::yokla")[1].split(":::")[0] and ((k["no"] in a.konu) if a.konu else True)]
         print(f"{len(todo)} yokla yenilenecek", flush=True)
