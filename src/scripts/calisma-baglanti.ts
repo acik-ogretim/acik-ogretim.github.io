@@ -411,6 +411,11 @@ export class CalismaBaglantisi {
     }
     if (hash === DEVAM_HASH || ESKI_HEDEF.test(hash.slice(1))) history.replaceState(history.state, "", location.pathname + location.search);
     if (hedef) this.git(hedef);
+    // Saved answers come back on every visit and clearing lives in the menu, where a newcomer never looks (Zeki, 4 Dec 2026).
+    const n = Object.keys(this.cevaplar).length;
+    if (n > 0 && !hedef) {
+      bildir({ metin: `Önceki ${n} cevabın duruyor.`, eylem: { etiket: "Baştan çöz", calistir: () => this.dersiTemizle() }, sure: 10000 });
+    }
   }
 
   private cozmeyeGec(hedef: PlayerQuestion | undefined): void {
