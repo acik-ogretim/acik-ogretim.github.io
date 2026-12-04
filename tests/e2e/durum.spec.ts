@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 
 for (const width of [390, 1280])
   test(`İçerik durumu ${width}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("tur-goruldu", "1"));
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -32,6 +33,19 @@ for (const width of [390, 1280])
       page.getByRole("checkbox", { name: "Uzun anlatım dökümü", exact: true }),
     ).toBeChecked();
     await page.getByText("İçerik süzgeçleri (0)", { exact: true }).click();
+    const out = process.env.E2E_EKRAN ?? "/tmp/durum-ekran";
+    mkdirSync(out, { recursive: true });
+    expect(
+      await page.evaluate(() =>
+        [...document.querySelectorAll(".durum-options details[open] label")].every(
+          (el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= window.innerWidth;
+          },
+        ),
+      ),
+    ).toBe(true);
+    await page.screenshot({ path: `${out}/durum-sutun-menusu-${width}.png` });
     await page
       .getByRole("combobox", { name: "Çıkmış sorular", exact: true })
       .selectOption("yok");
@@ -72,8 +86,6 @@ for (const width of [390, 1280])
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    const out = process.env.E2E_EKRAN ?? "/tmp/durum-ekran";
-    mkdirSync(out, { recursive: true });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `${out}/durum-${width}.png` });
     await page.goto("/auzef/cocuk-gelisimi/anne-baba-egitimi/");
@@ -89,7 +101,11 @@ for (const width of [390, 1280])
     const menu = page.getByRole("dialog", { name: "Tüm menü" });
     await expect(async () => {
       if (!(await menu.isVisible())) {
-        if (await page.locator("#btn-mobil-menu").isVisible())
+        if (
+          await page
+            .locator("#quiz-player-bar.visible #btn-mobil-menu")
+            .isVisible()
+        )
           await page.locator("#btn-mobil-menu").click();
         else await page.keyboard.press("m");
       }

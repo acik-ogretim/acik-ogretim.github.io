@@ -85,7 +85,22 @@ export function connect(root, production, content) {
           url: `https://youtu.be/${pkg.video_id}`,
         });
     }
-  writeFileSync(path, JSON.stringify(source, null, 2) + "\n");
+  const writeJsonIfChanged = (targetPath, nextValue, space) => {
+    if (existsSync(targetPath)) {
+      const prevRaw = readFileSync(targetPath, "utf8");
+      try {
+        if (JSON.stringify(JSON.parse(prevRaw)) === JSON.stringify(nextValue))
+          return;
+      } catch {
+        /* Overwrite malformed JSON. */
+      }
+    }
+    writeFileSync(
+      targetPath,
+      (space ? JSON.stringify(nextValue, null, space) : JSON.stringify(nextValue)) + "\n",
+    );
+  };
+  writeJsonIfChanged(path, source, 2);
   let count = 0;
   for (const [key, videos] of Object.entries(source.dersler)) {
     const [uni, ders] = key.split("/");
@@ -101,7 +116,7 @@ export function connect(root, production, content) {
     for (const video of videos)
       contract.medyalar = mergeVideo(contract.medyalar, video);
     mkdirSync(join(root, "data/calisma-odasi-medya"), { recursive: true });
-    writeFileSync(contractPath, JSON.stringify(contract, null, 1) + "\n");
+    writeJsonIfChanged(contractPath, contract, 1);
     const roomPath = join(root, "src/data/calisma-odasi", `${fileKey}.json`);
     if (existsSync(roomPath)) {
       const room = JSON.parse(readFileSync(roomPath, "utf8"));
@@ -119,7 +134,26 @@ export function connect(root, production, content) {
           });
         }
       }
-      writeFileSync(roomPath, JSON.stringify(room) + "\n");
+      writeJsonIfChanged(roomPath, room, 0);
+    }
+    const manifestPath = join(root, "public/calisma", uni, ders, "manifest.json");
+    if (existsSync(manifestPath)) {
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+      for (const video of videos) {
+        const id = videoId(video.url);
+        if (
+          Array.isArray(manifest.medyalar) &&
+          !manifest.medyalar.some((m) => m.tur === "youtube" && m.kaynak === id)
+        ) {
+          const media = contract.medyalar.find((m) => m.kaynak === id);
+          manifest.medyalar.push({
+            ...media,
+            sure: null,
+            konuAraliklari: {},
+          });
+        }
+      }
+      writeJsonIfChanged(manifestPath, manifest, 0);
     }
     count++;
   }
@@ -134,7 +168,7 @@ if (
   const root = resolve(import.meta.dirname, "..");
   connect(
     root,
-    resolve(root, "../auzeff-tui"),
-    resolve(root, "../anadolu-aof-icerik"),
+    resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui"),
+    resolve(root, process.env.ICERIK_DIZINI ?? "../anadolu-aof-icerik"),
   );
 }
