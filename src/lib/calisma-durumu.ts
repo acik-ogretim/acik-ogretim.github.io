@@ -13,6 +13,16 @@ export function dersAnahtari(yol: string): string | null {
   return m ? `${m[1]}/${m[2]}` : null;
 }
 
+/**
+ * "uni-ders" for any path under a course page (/uni/bolum/ders[/...]); "" for other pages. Progress and AI-explanation
+ * records use it as their suffix. Pages that are not course pages get no record at all: an early version fell back
+ * to "default-course" and wrote a shared record that later showed up on /ilerleme (src/lib/eski-ilerleme.ts).
+ */
+export function ilerlemeEki(yol: string): string {
+  const parts = yol.split("/").filter(Boolean);
+  return parts.length >= 3 ? `${parts[0]}-${parts[parts.length - 1]}` : "";
+}
+
 /** "uni-ders": the suffix quiz-progress-<...> already uses. */
 export const dersEki = (ders: string): string => ders.replace("/", "-");
 

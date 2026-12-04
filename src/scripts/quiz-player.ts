@@ -4,7 +4,7 @@ import { VARSAYILAN_SUZGEC, suz, suzgecEtkin, suzgecYaz, toplamUniteOku } from "
 import { renderEmptyState } from "../lib/empty-state";
 import { KIP_OLAYI, KONUM_ISTE_OLAYI, OYNATICI_DURUM_OLAYI, SORU_KONUMU_OLAYI, hizMetni, type OynaticiDurum, type SoruKonumu } from "../lib/ders-olaylari";
 import { CalismaBaglantisi, kartiOdakla, okunanSoru } from "./calisma-baglanti";
-import { depoOku, depoYaz } from "../lib/calisma-durumu";
+import { depoOku, depoYaz, ilerlemeEki } from "../lib/calisma-durumu";
 import { sakla } from "../lib/ozgun-aciklama";
 import { iptalSonra, konus, mobilSes } from "../lib/ses-bekle";
 import { pageChannel } from "../lib/speech-channel";
@@ -54,10 +54,7 @@ export class QuizPlayer {
     // Generate slug using University and Course ID only (skipping department)
     // Common courses are shared across departments within the same university.
     // URL: /anadolu/isletme/genel-muhasebe -> anadolu-genel-muhasebe
-    const pathParts = window.location.pathname.split('/').filter(p => p);
-    this.courseSlug = pathParts.length >= 3
-      ? `${pathParts[0]}-${pathParts[pathParts.length - 1]}`
-      : (pathParts.join('-') || 'default-course');
+    this.courseSlug = ilerlemeEki(window.location.pathname);
 
     this.wrongs = 0;
     this.answeredQuestions = new Set();
@@ -181,6 +178,7 @@ export class QuizPlayer {
   }
 
   loadProgress(): Record<string, boolean[]> {
+    if (!this.courseSlug) return {};
     try {
       const saved = JSON.parse(depoOku(`quiz-progress-${this.courseSlug}`) ?? '{}') as unknown;
       return saved && typeof saved === 'object' && !Array.isArray(saved) ? (saved as Record<string, boolean[]>) : {};
@@ -190,6 +188,7 @@ export class QuizPlayer {
   }
 
   saveProgress(): void {
+    if (!this.courseSlug) return;
     // Full or blocked storage: solving goes on for this visit
     depoYaz(`quiz-progress-${this.courseSlug}`, JSON.stringify(this.progress));
   }

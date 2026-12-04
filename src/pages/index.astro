@@ -186,6 +186,7 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
   <script>
     import { devamBaglantisi, kaldiginYerOku, sonCalisilanlar, yerMetni } from "../lib/calisma-durumu";
     import { ilerlemeOzeti, olc } from "../lib/ilerleme";
+    import { resolveFromRecords } from "../lib/eski-ilerleme";
 
     type FavoriDers = { id: string; name?: string; uniId: string; deptId: string };
     // Every course keeps its own position; the card shows the one studied last (Derslerim lists the rest)
@@ -202,7 +203,8 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
       document.querySelector("#bugun [role=progressbar]")?.setAttribute("aria-valuenow", String(oran));
       (document.getElementById("ky-devam") as HTMLAnchorElement).href = devamBaglantisi(son);
 
-      // Totals come only from quiz-progress-<course> records
+      // Totals come only from quiz-progress-<course> records (the shared legacy record is matched to its courses first)
+      resolveFromRecords();
       const kayitlar: { ders: string; veri: Record<string, unknown> }[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);

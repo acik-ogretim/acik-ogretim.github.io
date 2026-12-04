@@ -7,6 +7,7 @@
 //   - the menu actions clear a unit, the course or the position, each with "Geri al".
 import type { OptionKey, PlayerQuestion, QuizSettings } from "../lib/types";
 import type { SoruKonumu } from "../lib/ders-olaylari";
+import { claimForCourse } from "../lib/eski-ilerleme";
 import { bildir } from "../lib/bildirim";
 import {
   DEVAM_HASH,
@@ -129,6 +130,13 @@ export class CalismaBaglantisi {
     const { veri, degisti } = ilerlemeyiTasi(p.progress, eslesme);
     if (degisti) {
       p.progress = veri;
+      p.saveProgress();
+    }
+    // Answers an early version stored under one shared key move to the course they belong to
+    const ids = p.originalQuestions.flatMap((q) => [q.id, q.el?.dataset.id ?? ""]).filter(Boolean);
+    const claimed = claimForCourse(p.progress, ids);
+    if (claimed) {
+      p.progress = claimed;
       p.saveProgress();
     }
   }

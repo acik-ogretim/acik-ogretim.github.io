@@ -29,10 +29,13 @@ import Layout from "../layouts/Layout.astro";
 
 <script>
   import { ilerlemeOzeti, type DersOzeti } from "../lib/ilerleme";
+  import { OTHER_LABEL, isLegacySlug, resolveFromRecords } from "../lib/eski-ilerleme";
 
   type Katalog = { key: string; name: string; universityShort: string; url: string }[];
   type FavoriDers = { id: string; name?: string; uniId: string; deptId: string };
 
+  // Answers an early version stored under one shared key: matched to real courses where this device knows the owner
+  resolveFromRecords();
   const kayitlar: { ders: string; veri: Record<string, boolean[]> }[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
@@ -131,6 +134,13 @@ import Layout from "../layouts/Layout.astro";
     }
   }
 
+  /** Name of a row the catalog could not name: "Diğer" for the shared legacy record, else the course words (never the raw id). */
+  function satirAdi(ders: string): string {
+    if (isLegacySlug(ders)) return OTHER_LABEL;
+    const sade = ders.replace(/^(anadolu-aof|ataturk-aof|auzef|ankuzef)-/, "").replace(/-/g, " ");
+    return sade.charAt(0).toLocaleUpperCase("tr") + sade.slice(1);
+  }
+
   function ciz(liste: DersOzeti[], ad: Map<string, { ad: string; meta: string; url: string }>) {
     const kap = document.getElementById("dersler") as HTMLElement;
     kap.replaceChildren(
@@ -143,7 +153,7 @@ import Layout from "../layouts/Layout.astro";
         govde.className = "liste-satir-govde";
         const baslik = document.createElement("div");
         baslik.className = "liste-baslik";
-        baslik.textContent = bilgi?.ad ?? d.ders;
+        baslik.textContent = bilgi?.ad ?? satirAdi(d.ders);
         const meta = document.createElement("div");
         meta.className = "liste-meta";
         meta.textContent = [bilgi?.meta, `${d.cozulen} çözüldü`, d.tekrar ? `${d.tekrar} tekrar` : ""].filter(Boolean).join(" · ");

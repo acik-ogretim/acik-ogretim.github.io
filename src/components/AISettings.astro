@@ -5,6 +5,7 @@
 
 <script>
     import { ozgunHtml, ozgunMetni, sakla } from "../lib/ozgun-aciklama";
+    import { ilerlemeEki } from "../lib/calisma-durumu";
     import { SORULAR_HAZIR_OLAYI, sorularHazirMi } from "../lib/ders-olaylari";
 
     // Declare global window extensions
@@ -75,10 +76,8 @@
             contentEl.innerHTML = ozgunHtml(contentEl);
 
             // Remove from storage object
-            const slug =
-                window.location.pathname
-                    .replace(/^\/|\/$/g, "")
-                    .replace(/\//g, "-") || "default-course";
+            const slug = ilerlemeEki(window.location.pathname);
+            if (!slug) return;
             const storageKey = `quiz-ai-explanations-${slug}`;
             const store = JSON.parse(localStorage.getItem(storageKey) || "{}");
 
@@ -126,13 +125,8 @@
 
             // Save to LocalStorage (Grouped by Course)
             // Save to LocalStorage (Grouped by Course)
-            const pathParts = window.location.pathname
-                .split("/")
-                .filter((p) => p);
-            const slug =
-                pathParts.length >= 3
-                    ? `${pathParts[0]}-${pathParts[pathParts.length - 1]}`
-                    : pathParts.join("-") || "default-course";
+            const slug = ilerlemeEki(window.location.pathname);
+            if (!slug) return;
             const storageKey = `quiz-ai-explanations-${slug}`;
             const store = JSON.parse(localStorage.getItem(storageKey) || "{}");
 
@@ -159,11 +153,8 @@
 
     // Restore saved AI explanations on load
     function restoreAIExplanations() {
-        const pathParts = window.location.pathname.split("/").filter((p) => p);
-        const slug =
-            pathParts.length >= 3
-                ? `${pathParts[0]}-${pathParts[pathParts.length - 1]}`
-                : pathParts.join("-") || "default-course";
+        const slug = ilerlemeEki(window.location.pathname);
+        if (!slug) return;
         const storageKey = `quiz-ai-explanations-${slug}`;
         const store = JSON.parse(localStorage.getItem(storageKey) || "{}");
 
