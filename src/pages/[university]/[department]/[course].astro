@@ -5,8 +5,8 @@ import AIMenu from "../../../components/AIMenu.astro";
 import YazdirmaAyarlari from "../../../components/YazdirmaAyarlari.astro";
 import Layout from "../../../layouts/Layout.astro";
 import "../../../styles/soru-karti.css";
-import YouTubeVideolari from "../../../components/YouTubeVideolari.astro";
-import MedyaBaglantilari from "../../../components/MedyaBaglantilari.astro";
+import CourseMedia from "../../../components/CourseMedia.astro";
+import { courseMedia } from "../../../lib/ders-medyasi";
 import { Check, ChevronRight, MessageCircle, MessageSquare, TriangleAlert, Volume2, X } from "lucide-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -17,7 +17,6 @@ const iconSprite = `<svg width="0" height="0" style="position:absolute" aria-hid
 import SohbetCekmece from "../../../components/sohbet/SohbetCekmece.tsx";
 import Suzgec from "../../../components/Suzgec.tsx";
 import Simge from "../../../components/Simge.astro";
-import videoVerisi from "../../../data/youtube-videolar.json";
 import anadoluMaterialsData from "../../../data/anadolu-materials.json";
 import MobilMenu from "../../../components/MobilMenu.tsx";
 import KonuCekmece from "../../../components/KonuCekmece.astro";
@@ -114,7 +113,8 @@ const dersBilgisiHtml = calismaOdasiPaketi?.dersBilgisi ? mdHtml(calismaOdasiPak
 const yilMetni = sinavYillari.length === 0 ? "" : sinavYillari.length === 1
   ? `${sinavYillari[0]} sınavı`
   : `${sinavYillari[0]}-${sinavYillari[sinavYillari.length - 1]} · ${sinavYillari.length} yıl`;
-const videoVar = ((videoVerisi.dersler as Record<string, unknown[]>)[`${university.id}/${course.id}`] ?? []).length > 0;
+const media = courseMedia(university.id, course.id);
+const videoVar = media.videos.length > 0;
 // Search and agent metadata: description from the real counts, breadcrumb, learning resource, Markdown summary
 const cikmisSayisi = questions.filter((q) => q.source === "cikmis-soru").length;
 const dersYolu = `/${university.id}/${department.id}/${course.id}/`;
@@ -213,9 +213,9 @@ const dersJsonLd = graf(
               <Simge ad="Star" size={18} /><span>Yıldızlı kavramlar</span>
             </a>
           )}
-          {videoVar && (
+          {!media.empty && (
             <button type="button" id="video-ac" class="eylem-cip" aria-expanded="false" aria-controls="video-ozet">
-              <Simge ad="Play" size={18} />Video özeti
+              <Simge ad={videoVar ? "Play" : "Headphones"} size={18} />{videoVar ? "Video özeti" : "Ders sesleri"}
             </button>
           )}
           <button
@@ -254,12 +254,11 @@ const dersJsonLd = graf(
         <div id="cevrimdisi-serit" class="indir-serit" role="progressbar" aria-label="İndirme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
         <p id="cevrimdisi-bilgi" class="mt-2 text-[13px] text-ink-muted line-clamp-2" aria-live="polite" hidden></p>
       </section>
-      {videoVar && (
+      {!media.empty && (
         <div id="video-ozet" hidden>
-          <YouTubeVideolari anahtar={`${university.id}/${course.id}`} />
+          <CourseMedia media={media} />
         </div>
       )}
-      <MedyaBaglantilari uni={university.id} ders={course.id} />
       {dersBilgisiHtml && (
         <details class="mt-6 rounded-3xl border border-line bg-card p-4" id="ders-bilgilendirmesi">
           <summary class="cursor-pointer font-semibold">Ders bilgilendirmesi</summary>

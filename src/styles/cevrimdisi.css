@@ -93,3 +93,8 @@ html[data-cevrimdisi] a[data-cevrimdisi-yok]:focus-visible {
 .indir-serit[hidden] {
   display: none;
 }
+
+/* Links to other sites (YouTube, media host) cannot open offline: same quiet look as pages that are not stored. */
+html[data-cevrimdisi] a[data-dis-baglanti] {
+  opacity: 0.5;
+}

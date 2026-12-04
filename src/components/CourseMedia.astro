@@ -1,0 +1,98 @@
+---
+// The one media card of a course page: YouTube summaries (cover, chapters), extra videos, audio tracks and the
+// channel links, from a merged list (src/lib/ders-medyasi.ts). It replaces the old video card and the
+// "Ders sesleri ve videoları" disclosure that showed the same video twice. Links to other sites are marked
+// so they quiet down while offline (src/styles/cevrimdisi.css).
+// Channel link: Zeki, 19 Nov 2026 (grow subscribers from the site); chapters: 22 Nov 2026.
+import Simge from "./Simge.astro";
+import type { CourseMedia } from "../lib/ders-medyasi";
+
+interface Props {
+  media: CourseMedia;
+}
+const { media } = Astro.props;
+const clock = (sec: number) => {
+  const s = sec % 60;
+  const m = Math.floor(sec / 60) % 60;
+  const h = Math.floor(sec / 3600);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return h ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`;
+};
+const playlist = media.videos.find((v) => v.playlist)?.playlist;
+---
+
+{
+  !media.empty && (
+    <section class="mt-6 rounded-3xl border border-line bg-card p-4" aria-labelledby="media-title">
+      <h2 id="media-title" class="mb-3 flex items-center gap-2 text-base font-semibold text-theme">
+        <Simge ad="Play" size={18} />Ders medyası
+      </h2>
+      {media.videos.length > 0 && (
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {media.videos.map((v) => (
+            <li class="min-w-0">
+              <a href={v.url} target="_blank" rel="noopener" data-dis-baglanti class="group flex items-center gap-3">
+                {v.id ? (
+                  <img
+                    src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
+                    alt=""
+                    width="160"
+                    height="90"
+                    loading="lazy"
+                    class="h-18 w-32 shrink-0 rounded-md object-cover"
+                  />
+                ) : (
+                  <span class="grid h-18 w-32 shrink-0 place-items-center rounded-md bg-button text-theme-muted" aria-hidden="true">
+                    <Simge ad="Video" size={28} />
+                  </span>
+                )}
+                <span class="line-clamp-2 text-sm text-theme group-hover:underline">{v.title}</span>
+              </a>
+              {v.chapters && v.chapters.length > 1 && (
+                <details class="mt-2">
+                  <summary class="cursor-pointer text-sm text-muted-theme">Bölümler ({v.chapters.length})</summary>
+                  <ol class="mt-2 grid gap-1">
+                    {v.chapters.map((c) => (
+                      <li>
+                        <a href={`${v.url}?t=${c.sec}`} target="_blank" rel="noopener" data-dis-baglanti class="flex gap-2 text-sm text-theme hover:underline">
+                          <span class="shrink-0 tabular-nums text-muted-theme">{clock(c.sec)}</span>
+                          <span class="line-clamp-2">{c.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {media.audios.length > 0 && (
+        <ul class:list={["grid gap-2 sm:grid-cols-2", media.videos.length > 0 && "mt-4 border-t border-line pt-4"]} aria-label="Ders sesleri">
+          {media.audios.map((a) => (
+            <li class="min-w-0">
+              <a href={a.src} target="_blank" rel="noopener" data-dis-baglanti class="flex min-h-11 items-center gap-3 text-sm text-theme hover:underline">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-button text-theme-muted" aria-hidden="true">
+                  <Simge ad="Headphones" size={18} />
+                </span>
+                <span class="line-clamp-2">{a.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {media.videos.some((v) => v.id) && (
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href={media.channel} target="_blank" rel="noopener" data-dis-baglanti class="btn-secondary">
+            Kanala abone ol
+          </a>
+          {playlist && (
+            <a href={playlist} target="_blank" rel="noopener" data-dis-baglanti class="btn-secondary">
+              Bölümün bütün özetleri
+            </a>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
