@@ -7,6 +7,7 @@ import { CalismaBaglantisi, kartiOdakla, okunanSoru } from "./calisma-baglanti";
 import { depoOku, depoYaz } from "../lib/calisma-durumu";
 import { sakla } from "../lib/ozgun-aciklama";
 import { iptalSonra, konus, mobilSes } from "../lib/ses-bekle";
+import { pageChannel } from "../lib/speech-channel";
 import { iz } from "../lib/hata-ayiklama";
 
 // Player bar icons for the solve-mode button (Lucide play and pause, filled look through currentColor)
@@ -806,7 +807,7 @@ export class QuizPlayer {
       clearTimeout(this.speechTimeout);
       this.speechTimeout = null;
     }
-    this.synth.cancel();
+    pageChannel.cancel();
     this.isPlaying = false;
     this.disableBackgroundAudio();
     // Force reset audio state to clean slate
@@ -852,9 +853,22 @@ export class QuizPlayer {
 
     this.saveProgress();
 
-    // Stop current TTS if speaking
-    this.currentSessionId++; // Invalidate any running queue
-    if (this.synth.speaking) this.synth.cancel();
+    // The answer owns the speech now: the old question queue is invalid, a pending "read the question" timer and a
+    // pending auto-advance of an earlier answer must not fire over the feedback (Zeki, 4 Dec 2026: the explanation
+    // after a wrong answer was sometimes not read). Reading itself goes through the shared channel below, which
+    // waits for a cancel to finish instead of speaking into it.
+    this.currentSessionId++;
+    if (this.gecisZamani) {
+      clearTimeout(this.gecisZamani);
+      this.gecisZamani = null;
+    }
+    if (this.advanceTimer !== null) {
+      clearTimeout(this.advanceTimer);
+      this.advanceTimer = null;
+    }
+    if (!this.settings.readerMode) {
+      pageChannel.cancel();
+    }
 
     // Reveal explanation and correct answer for both cases
     const expBox = questionEl.querySelector('.explanation-box') as HTMLElement;
@@ -878,17 +892,9 @@ export class QuizPlayer {
       item.classList.add('is-correct');
 
       if (this.settings.readerMode) {
-        const utter = this.createUtterance("Doğru!");
-        utter.onend = () => {
-          setTimeout(() => {
-            if (this.isInteractive && this.settings.autoAdvance) this.next(); // stay on the question when auto-advance is off
-          }, 500);
-        };
-        this.synth.speak(utter);
+        this.speakFeedback('Doğru!', this.currentIndex, 500);
       } else {
-        setTimeout(() => {
-          if (this.isInteractive && this.settings.autoAdvance) this.next(); // stay on the question when auto-advance is off
-        }, 5000);
+        this.advanceLater(this.currentIndex, 5000);
       }
     } else {
       item.classList.add('is-wrong');
@@ -900,17 +906,9 @@ export class QuizPlayer {
       const expText = latestExp ? `Açıklama: ${this.cleanText(latestExp)}` : '';
 
       if (this.settings.readerMode) {
-        const utter = this.createUtterance(`Yanlış! Doğru cevap: ${ansText}. ${expText}`);
-        utter.onend = () => {
-          setTimeout(() => {
-            if (this.isInteractive && this.settings.autoAdvance) this.next(); // stay on the question when auto-advance is off
-          }, 1000);
-        };
-        this.synth.speak(utter);
+        this.speakFeedback(`Yanlış! Doğru cevap: ${ansText}. ${expText}`, this.currentIndex, 1000);
       } else {
-        setTimeout(() => {
-          if (this.isInteractive && this.settings.autoAdvance) this.next(); // stay on the question when auto-advance is off
-        }, 5000);
+        this.advanceLater(this.currentIndex, 5000);
       }
     }
   }
@@ -984,6 +982,30 @@ export class QuizPlayer {
   }
 
   private gecisZamani: ReturnType<typeof setTimeout> | null = null;
+
+  /** Pending auto-advance after an answer. One at a time: a newer answer clears the older one. */
+  private advanceTimer: number | null = null;
+
+  /**
+   * Goes to the next question after `delay` ms, but only while the learner is still on question `index`
+   * (an old timer used to fire after a newer answer and cut its explanation).
+   */
+  private advanceLater(index: number, delay: number): void {
+    if (this.advanceTimer !== null) clearTimeout(this.advanceTimer);
+    this.advanceTimer = window.setTimeout(() => {
+      this.advanceTimer = null;
+      if (this.currentIndex === index && this.isInteractive && this.settings.autoAdvance) this.next(); // stay when auto-advance is off
+    }, delay);
+  }
+
+  /** Reads the feedback of an answer on the shared speech channel (one request id, a late cancel cannot cut it). */
+  private speakFeedback(text: string, index: number, delay: number): void {
+    pageChannel.speak(text, {
+      rate: this.rate,
+      voiceURI: this.settings.voiceURI,
+      onEnd: () => this.advanceLater(index, delay),
+    });
+  }
 
   private soruyaGec(): void {
     this.scrollToCurrent();
@@ -1211,7 +1233,7 @@ export class QuizPlayer {
 
   startNewSpeechSession(): void {
     this.currentSessionId++;
-    this.synth.cancel();
+    pageChannel.cancel();
     this.speechQueue = [];
     this.isSpeakingQueue = false;
   }
@@ -1485,10 +1507,7 @@ export class QuizPlayer {
   }
 
   testVoiceSettings(): void {
-    this.synth.cancel();
-    const text = "Bu bir ses denemesidir. Bir, iki, üç.";
-    const utter = this.createUtterance(text);
-    this.synth.speak(utter);
+    pageChannel.speak("Bu bir ses denemesidir. Bir, iki, üç.", { rate: this.rate, voiceURI: this.settings.voiceURI });
   }
 
   getLatestExplanation(q: PlayerQuestion): string {
