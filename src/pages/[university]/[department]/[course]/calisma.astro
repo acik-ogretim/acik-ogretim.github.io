@@ -54,8 +54,19 @@ const veriAdresi = `/calisma/${manifest.uni}/${manifest.ders}/manifest.json`;
 // İlk başlık özet satırına çıkar, gövde açılır kutuda; dış bağlantılar yeni sekmede açılır.
 const dersBilgisiMd = (manifest.dersBilgisi ?? "").trim();
 const dersBilgisiBaslik = dersBilgisiMd.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? "Ders bilgisi";
+// Dar ekranda tablo satırı kart olur: her hücreye sütun başlığı data-label olarak yazılır, CSS onu hücrenin önünde gösterir.
+const tabloKart = (html: string): string =>
+  html.replace(/<table>([\s\S]*?)<\/table>/g, (tablo) => {
+    const basliklar = [...(tablo.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    return tablo.replace(/<tbody>[\s\S]*?<\/tbody>/, (govde) =>
+      govde.replace(/<tr>([\s\S]*?)<\/tr>/g, (_, satir: string) => {
+        let i = 0;
+        return `<tr>${satir.replace(/<td>/g, () => `<td data-label="${(basliklar[i++] ?? "").replace(/"/g, "&quot;")}">`)}</tr>`;
+      }),
+    );
+  });
 const dersBilgisiHtml = dersBilgisiMd
-  ? (new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
+  ? tabloKart(new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
   : "";
 const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
 ---

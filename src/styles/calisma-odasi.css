@@ -2830,7 +2830,49 @@ mark.co-vurgu[title] {
 .co-ders-bilgisi-govde h2 { font-size: 15px; margin: 14px 0 4px; }
 .co-ders-bilgisi-govde h3 { font-size: 14px; margin: 12px 0 4px; }
 .co-ders-bilgisi-govde p { margin: 6px 0; }
-.co-ders-bilgisi-govde table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; display: block; overflow-x: auto; }
+.co-ders-bilgisi-govde table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+/* Telefonda tablo kaydırma çubuğu istemez: her satır alt alta dizilen bir kart olur, sütun adı hücrenin önünde görünür. */
+@media (max-width: 640px) {
+  .co-ders-bilgisi-govde table,
+  .co-ders-bilgisi-govde tbody,
+  .co-ders-bilgisi-govde tr,
+  .co-ders-bilgisi-govde td {
+    display: block;
+    width: 100%;
+  }
+  .co-ders-bilgisi-govde thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .co-ders-bilgisi-govde tr {
+    margin: 0 0 10px;
+    border: 1px solid var(--border-color, rgba(127, 127, 127, 0.3));
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .co-ders-bilgisi-govde td {
+    border: 0;
+    border-top: 1px solid var(--border-color, rgba(127, 127, 127, 0.3));
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+  }
+  .co-ders-bilgisi-govde tr > td:first-child {
+    border-top: 0;
+    font-weight: 600;
+  }
+  .co-ders-bilgisi-govde td[data-label]:not([data-label=""]):not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-secondary, inherit);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
 .co-ders-bilgisi-govde th,
 .co-ders-bilgisi-govde td { border: 1px solid var(--border-color, rgba(127, 127, 127, 0.3)); padding: 4px 8px; text-align: left; vertical-align: top; }
 .co-ders-bilgisi-govde a { color: var(--link-color, #2563b8); text-decoration: underline; }

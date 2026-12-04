@@ -152,16 +152,23 @@ def alistirma(paket: dict, unite: int) -> str:
 def rapora_hazirlik(paket: dict, bilgi: str) -> dict[str, str]:
     """x.4 "Rapora Hazırlık" anlatımları: resmî ders bilgisindeki "gözden geçir" tablosundan, hiçbir model çağrısı olmadan."""
     konular = {k["no"]: k["baslik"] for k in paket["konular"]}
+    # The table is "Konu | Ünite | Kitapta" or "Konu | Hatırla | Kitapta"; the unit always comes from the first number in the Kitapta column.
     satirlar = []
-    for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*(\d)\s*\|\s*([\d., ]+?)\s*\|\s*$", bilgi, re.M):
-        satirlar.append((m.group(1), int(m.group(2)), [x.strip() for x in m.group(3).split(",")]))
+    for m in re.finditer(r"^\|([^|]+)\|([^|]+)\|([^|]+)\|\s*$", bilgi, re.M):
+        topic, middle, refs = (x.strip() for x in m.groups())
+        numbers = [x.strip() for x in refs.split(",") if re.fullmatch(r"\d+(?:\.\d+)+", x.strip())]
+        if not numbers or topic in ("Konu", "---"):
+            continue
+        recall = "" if re.fullmatch(r"\d", middle) else middle
+        satirlar.append((topic, int(numbers[0].split(".")[0]), numbers, recall))
     sonuc = {}
     for u in paket["uniteler"]:
         no = u["no"]
         kendi = [s for s in satirlar if s[1] == no]
         if kendi:
             maddeler = "\n".join(
-                f"- **{ad}:** " + ", ".join(f"{k} {konular[k]}" for k in nolar if k in konular) for ad, _, nolar in kendi
+                f"- **{ad}:** " + (f"{recall} (" if recall else "") + ", ".join(f"{k} {konular[k]}" for k in nolar if k in konular) + (")" if recall else "")
+                for ad, _, nolar, recall in kendi
             )
             sonuc[f"{no}.4"] = (
                 "### Rapora hazırlık\n\nRapor soruları 1-5. ünitelerin konularından gelir. "
