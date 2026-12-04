@@ -192,7 +192,10 @@ const getViewerUrl = (item: any) => {
 };
 ---
 
-<Layout title={`Materyaller: ${course.name}`}>
+<Layout
+    title={`Materyaller: ${course.name}`}
+    description={`${course.name} dersi için ${university.shortName ?? university.name} ${department.name} programının ders kitabı, özet ve çıkmış soru materyallerine bağlantılar.`}
+>
     <div class="py-12 min-h-screen">
         <div class="container-base h-full flex flex-col">
             <!-- Breadcrumbs -->

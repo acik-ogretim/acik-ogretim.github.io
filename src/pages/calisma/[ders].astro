@@ -2,6 +2,7 @@
 // Eski çalışma odası adresi /calisma/<ders>/: üniversite bilgisi taşımadığı için yeni adrese yönlenir:
 // /<üniversite>/<bölüm>/<ders>/calisma/ (src/pages/[university]/[department]/[course]/calisma.astro).
 // YouTube açıklamaları ve basılı kitaplardaki eski bağlantılar kırılmasın diye sayfa kalır; sorgu (?konu=, ?sekme=) korunur.
+import { getCourses } from "../../lib/api";
 import { canonicalDepartments, coursePath } from "../../lib/kanonik";
 
 export async function getStaticPaths() {
@@ -10,20 +11,27 @@ export async function getStaticPaths() {
   const yollar = [];
   for (const p of Object.values(paketler)) {
     const bolum = kanonik.get(`${p.uni}/${p.ders}`);
-    if (bolum) yollar.push({ params: { ders: p.ders }, props: { hedef: `${coursePath(p.uni, bolum, p.ders)}/calisma/` } });
+    if (!bolum) continue;
+    const ders = (await getCourses(p.uni, bolum)).find((c) => c.id === p.ders);
+    yollar.push({ params: { ders: p.ders }, props: { hedef: `${coursePath(p.uni, bolum, p.ders)}/calisma/`, ad: ders?.name ?? p.ders } });
   }
   return yollar;
 }
-const { hedef } = Astro.props;
+const { hedef, ad } = Astro.props;
+const baslik = `Çalışma odası taşındı: ${ad}`;
+const aciklama = `${ad} çalışma odası yeni adresine taşındı; birkaç saniye içinde oraya yönlendirilirsin.`;
 ---
 <!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
 <meta name="robots" content="noindex" />
+<meta name="description" content={aciklama} />
+<meta property="og:title" content={baslik} />
+<meta property="og:description" content={aciklama} />
 <link rel="canonical" href={hedef} />
 <meta http-equiv="refresh" content={`0; url=${hedef}`} />
-<title>Çalışma odası taşındı</title>
+<title>{baslik}</title>
 <script is:inline define:vars={{ hedef }}>location.replace(hedef + location.search + location.hash);</script>
 </head>
 <body><p>Çalışma odası yeni adresinde: <a href={hedef}>{hedef}</a></p></body>
