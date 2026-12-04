@@ -292,12 +292,7 @@ const groupedCourses = semesters.map((sem) => {
       </div>
 
       <!-- No results message -->
-      <div id="noResults" class="hidden py-20 text-center">
-        <div class="text-4xl mb-4"><Simge ad="Search" /></div>
-        <h3 class="text-xl font-medium text-muted-theme">
-          Aradığınız kriterlere uygun ders bulunamadı.
-        </h3>
-      </div>
+      <div id="noResults" hidden></div>
     </div>
   </div>
 </Layout>
@@ -393,6 +388,7 @@ const groupedCourses = semesters.map((sem) => {
   }
 
   import { createFuse, normalizeTurkish } from "../../lib/search";
+  import { renderEmptyState } from "../../lib/empty-state";
 
   const searchInput = document.getElementById(
     "courseSearch",
@@ -477,7 +473,23 @@ const groupedCourses = semesters.map((sem) => {
 
     // Handle no results message
     if (noResults) {
-      noResults.classList.toggle("hidden", visibleCount > 0);
+      renderEmptyState(
+        noResults,
+        visibleCount > 0
+          ? null
+          : {
+              reason: `“${q}” için ders bulunamadı`,
+              icon: "search",
+              total: courseCards.length,
+              unit: "ders",
+              clearLabel: "Aramayı temizle",
+              onClear: () => {
+                searchInput.value = "";
+                applySearch("");
+                searchInput.focus();
+              },
+            },
+      );
     }
 
     // Refresh UI state (favorites icons) for the new clones

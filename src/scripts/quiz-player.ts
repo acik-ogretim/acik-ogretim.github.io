@@ -1,6 +1,7 @@
 import { sesSec } from "../lib/ses-sec";
 import type { OptionKey, PlayerQuestion, PlayerUI, QuizSettings, Source } from "../lib/types";
-import { suz, toplamUniteOku } from "../lib/suzgec";
+import { VARSAYILAN_SUZGEC, suz, suzgecEtkin, suzgecYaz, toplamUniteOku } from "../lib/suzgec";
+import { renderEmptyState } from "../lib/empty-state";
 import { KIP_OLAYI, KONUM_ISTE_OLAYI, OYNATICI_DURUM_OLAYI, SORU_KONUMU_OLAYI, hizMetni, type OynaticiDurum, type SoruKonumu } from "../lib/ders-olaylari";
 import { CalismaBaglantisi, kartiOdakla, okunanSoru } from "./calisma-baglanti";
 import { depoOku, depoYaz } from "../lib/calisma-durumu";
@@ -438,6 +439,7 @@ export class QuizPlayer {
       el.style.display = visibleUnits.has(parseInt(el.dataset.unit || '0')) ? '' : 'none';
     });
     this.updateCountText();
+    this.renderEmpty();
     // Other widgets (top bar unit selector) listen for the visible units
     window.dispatchEvent(new CustomEvent('sorular:filtre', {
       detail: { units: [...visibleUnits].sort((a, b) => a - b), count: this.questions.length, total: this.originalQuestions.length },
@@ -1023,6 +1025,34 @@ export class QuizPlayer {
   }
 
   /** Course header line: total, or how many questions match the active filters. */
+  /** The visible empty state of the question list: no questions at all, or the filters hide every one. */
+  renderEmpty(): void {
+    const host = document.getElementById('soru-bos');
+    if (!host) return;
+    const total = this.originalQuestions.length;
+    if (this.questions.length > 0) {
+      renderEmptyState(host, null);
+      return;
+    }
+    if (total === 0) {
+      renderEmptyState(host, { reason: 'Bu derste henüz soru yok', icon: 'none' });
+      return;
+    }
+    const filtered = suzgecEtkin(this.settings);
+    renderEmptyState(host, {
+      reason: filtered ? 'Süzgeç bütün soruları gizliyor' : 'Gösterilecek soru yok',
+      icon: 'filter',
+      total,
+      unit: 'soru',
+      onClear: filtered
+        ? () => {
+            depoYaz('quiz-settings', suzgecYaz(depoOku('quiz-settings'), VARSAYILAN_SUZGEC));
+            this.syncSettings();
+          }
+        : undefined,
+    });
+  }
+
   updateCountText(): void {
     const el = document.getElementById('soru-sayisi');
     if (!el) return;

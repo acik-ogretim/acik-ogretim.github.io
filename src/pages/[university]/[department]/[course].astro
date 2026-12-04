@@ -307,6 +307,7 @@ const dersJsonLd = graf(
         data-calisma-yolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined}
       >
         <h1 class="sr-only">{course.name} - Tüm Sorular</h1>
+        <div id="soru-bos" class="my-6" hidden></div>
         {
           units.map((unit, idx) => {
             // The unit's first topic: the "Anlatım" link opens the study room there (only courses that have one)
