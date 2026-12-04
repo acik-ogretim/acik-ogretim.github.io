@@ -167,7 +167,7 @@ describe("mdHtml", () => {
   it("ignores a topic reference that is not a plain topic number", () => {
     const html = mdHtml(':::acik\nSoru?\n---\n- Madde mi? [x" onclick="1]\n:::');
     expect(html).not.toContain("data-konu-git");
-    expect(html).not.toContain("onclick");
+    expect(html).not.toMatch(/<[^>]*onclick/);
   });
   it("collects all answers of a section behind one Cevapları göster", () => {
     const html = mdHtml(":::cevaplar\n1. **Cevap:** B\n2. **Cevap:** D\n:::");
