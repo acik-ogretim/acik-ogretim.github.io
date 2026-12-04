@@ -6,7 +6,7 @@
 // second setting. Volume is kept under `okuma-ses-duzeyi`.
 import { depoOku, depoYaz } from "../lib/calisma-durumu";
 import { cumleleriBol, okunacakMetin } from "../lib/konu/cumle";
-import { SpeechChannel, pageChannel, speechSupported } from "../lib/speech-channel";
+import { SpeechChannel, type SpeakOptions, pageChannel, speechSupported } from "../lib/speech-channel";
 
 type Parca = { blok: HTMLElement; text: string; aralik: () => Range | null };
 
@@ -47,6 +47,15 @@ function saveRate(rate: number): void {
   depoYaz("quiz-settings", JSON.stringify({ ...record, playbackRate: rate }));
 }
 
+/** "3, " for an item of a numbered list: the number is drawn by CSS, so it is not in the text the voice reads. */
+export function listeNo(blok: HTMLElement, metin: string): string {
+  const ol = blok.parentElement;
+  if (blok.tagName !== "LI" || ol?.tagName !== "OL" || /^\s*\d/.test(metin)) return "";
+  const start = (ol as HTMLOListElement).start || 1;
+  const i = [...ol.children].filter((c) => c.tagName === "LI").indexOf(blok);
+  return `${start + i}, `;
+}
+
 /** Sentences of the rendered topic text, each tied to a live Range for highlighting. */
 export function splitSentences(kok: HTMLElement): Parca[] {
   const bloklar = [...kok.querySelectorAll<HTMLElement>(`${BLOK}, .konu-box-ad`)].filter(
@@ -73,12 +82,13 @@ export function splitSentences(kok: HTMLElement): Parca[] {
       }
       return null;
     };
+    let no = listeNo(blok, total);
     for (const c of cumleleriBol(total)) {
       const text = okunacakMetin(total.slice(c.bas, c.son));
       if (!/[\p{L}\p{N}]/u.test(text)) continue;
       result.push({
         blok,
-        text,
+        text: no + text,
         aralik: () => {
           const a = konumla(c.bas, false);
           const b = konumla(c.son, true);
@@ -89,6 +99,7 @@ export function splitSentences(kok: HTMLElement): Parca[] {
           return r;
         },
       });
+      no = "";
     }
   }
   return result;
@@ -243,19 +254,50 @@ export class TopicReader {
       return;
     }
     this.vurgula(parca, false);
-    const { hiz, ses } = readSettings();
     this.emit();
-    this.channel.speak(parca.text, {
+    this.kuyruk = this.sira;
+    this.channel.speak(parca.text, this.secenek(this.sira));
+  }
+
+  /** Index of the last sentence handed to the engine; a sentence is queued once. */
+  private kuyruk = -1;
+
+  /**
+   * Sentence i: when it starts, sentence i + 1 is queued behind it, so the engine moves on with no gap; the
+   * highlight moves when the queued sentence starts. If a queued sentence never starts, its end check reads it anew.
+   */
+  private secenek(i: number): SpeakOptions {
+    const { hiz, ses } = readSettings();
+    return {
       rate: hiz,
       volume: readVolume(),
       voiceURI: ses,
+      onStart: () => {
+        if (i !== this.sira) {
+          this.sira = i;
+          const p = this.parcalar[i];
+          if (p) this.vurgula(p, false);
+          this.emit();
+        }
+        const next = this.parcalar[i + 1];
+        if (next && this.kuyruk < i + 1) {
+          this.kuyruk = i + 1;
+          this.channel.enqueue(next.text, this.secenek(i + 1));
+        }
+      },
       onEnd: () => {
-        this.sira++;
-        this.read();
+        const id = this.channel.current;
+        const son = i + 1 >= this.parcalar.length;
+        window.setTimeout(() => {
+          if (this.state === "reading" && this.sira === i && this.channel.current === id) {
+            this.sira = i + 1;
+            this.read();
+          }
+        }, son ? 0 : 1500);
       },
       // The engine gave up on this sentence: keep the place so the play button continues from here.
       onError: () => this.duraklat(),
-    });
+    };
   }
 
   /** The sentence's range, rebuilt from the live text when a redraw detached the old one. */

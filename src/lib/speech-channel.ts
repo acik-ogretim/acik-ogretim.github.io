@@ -70,6 +70,30 @@ export class SpeechChannel {
     return id;
   }
 
+  /**
+   * Queues `text` behind the sentence being read, without cancelling it, under the same request id: the engine
+   * starts it with no idle gap (Zeki, 4 Dec 2026: the pause between sentences and list items was too long).
+   */
+  enqueue(text: string, o: SpeakOptions = {}): void {
+    if (!speechSupported()) return;
+    const id = this.seq;
+    const live = (): boolean => id === this.seq;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = o.rate ?? 1;
+    u.volume = o.volume ?? 1;
+    sesSec(u, o.voiceURI ?? "");
+    u.onstart = () => {
+      if (live()) o.onStart?.();
+    };
+    u.onend = () => {
+      if (live()) o.onEnd?.();
+    };
+    u.onerror = (e) => {
+      if (live() && e.error !== "interrupted" && e.error !== "canceled") o.onError?.(e.error);
+    };
+    konus(u, live);
+  }
+
   /** Stops the reading and makes every pending callback stale. */
   cancel(): void {
     this.seq++;
