@@ -11,6 +11,7 @@ import { ManifestSemasi } from "../../../../lib/calisma-odasi/sema";
 import anadoluMaterialsData from "../../../../data/anadolu-materials.json";
 import type { SimgeAdi } from "../../../../lib/simge";
 import "../../../../styles/calisma-odasi.css";
+import { Marked } from "marked";
 
 export async function getStaticPaths() {
   const manifestler = import.meta.glob("../../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
@@ -49,6 +50,13 @@ const calismaKitabi = manifest.uni === "anadolu-aof"
     )
   : undefined;
 const veriAdresi = `/calisma/${manifest.uni}/${manifest.ders}/manifest.json`;
+// Ders bilgisi (ders-kitaplari canli/ders-bilgisi.md): GİT411U'da kitabın "Bu Dersin Değerlendirmesi" bölümüyle aynı metin.
+// İlk başlık özet satırına çıkar, gövde açılır kutuda; dış bağlantılar yeni sekmede açılır.
+const dersBilgisiMd = (manifest.dersBilgisi ?? "").trim();
+const dersBilgisiBaslik = dersBilgisiMd.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? "Ders bilgisi";
+const dersBilgisiHtml = dersBilgisiMd
+  ? (new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
+  : "";
 const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
 ---
 
@@ -64,6 +72,13 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
       {calismaKitabi ? <a href={calismaKitabi.url} download class="co-ust-dugme" data-calisma-kitabi-indir title={calismaKitabi.title}><Simge ad="BookOpen" size={20} /><span>Çalışma kitabı (PDF)</span></a> : null}
       <button type="button" class="co-ust-dugme" id="co-konular-ac" aria-label="Üniteler"><Simge ad="ListTree" size={22} /><span>Üniteler</span></button>
     </header>
+
+    {dersBilgisiHtml ? (
+      <details class="co-ders-bilgisi" id="co-ders-bilgisi" open data-test="course-evaluation">
+        <summary>{dersBilgisiBaslik}</summary>
+        <div class="co-ders-bilgisi-govde" set:html={dersBilgisiHtml} />
+      </details>
+    ) : null}
 
     <div class="co-ana">
       <!-- Üstte video ve ses sahnesi: BÖPEP LessonReader IntersectionObserver + sağ alt dock uyarlaması -->

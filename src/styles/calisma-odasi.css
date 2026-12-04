@@ -2759,3 +2759,31 @@ mark.co-vurgu[title] {
   background: var(--bg-color);
   pointer-events: none;
 }
+
+/* ---- Ders bilgisi: "Bu Dersin Değerlendirmesi" (manifest.dersBilgisi), başlığın altında açılır kutu ---- */
+.co-ders-bilgisi {
+  margin: 4px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  border: 1px solid var(--border-color, rgba(127, 127, 127, 0.3));
+  border-radius: 12px;
+  background: var(--button-bg);
+}
+.co-ders-bilgisi > summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.co-ders-bilgisi-govde {
+  padding: 0 16px 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  max-height: 60vh;
+  overflow: auto;
+}
+.co-ders-bilgisi-govde h2 { font-size: 15px; margin: 14px 0 4px; }
+.co-ders-bilgisi-govde h3 { font-size: 14px; margin: 12px 0 4px; }
+.co-ders-bilgisi-govde p { margin: 6px 0; }
+.co-ders-bilgisi-govde table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; display: block; overflow-x: auto; }
+.co-ders-bilgisi-govde th,
+.co-ders-bilgisi-govde td { border: 1px solid var(--border-color, rgba(127, 127, 127, 0.3)); padding: 4px 8px; text-align: left; vertical-align: top; }
+.co-ders-bilgisi-govde a { color: var(--link-color, #2563b8); text-decoration: underline; }
