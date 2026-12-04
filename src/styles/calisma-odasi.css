@@ -1550,6 +1550,53 @@ ol.co-ak-liste {
   color: var(--text-secondary, currentColor);
   font-weight: 600;
 }
+.co-yokla {
+  margin: 0 0 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg, transparent);
+}
+.co-yokla summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.co-yokla summary::-webkit-details-marker {
+  display: none;
+}
+.co-yokla-soru {
+  flex: 1 1 260px;
+  font-weight: 600;
+}
+.co-yokla-soru p,
+.co-yokla-soru ul {
+  margin: 0 0 6px;
+}
+.co-yokla-ac {
+  color: var(--primary-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.co-yokla[open] .co-yokla-ac {
+  display: none;
+}
+.co-yokla summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+.co-yokla-cevap {
+  padding: 12px 14px 4px;
+  border-top: 1px solid var(--border-color);
+}
 .co-ak-katlar {
   display: grid;
   margin-top: 16px;

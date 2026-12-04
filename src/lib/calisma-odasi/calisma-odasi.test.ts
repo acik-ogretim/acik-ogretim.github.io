@@ -148,6 +148,14 @@ describe("mdHtml", () => {
     expect(html).toContain('<ol class="co-ak-liste">');
     expect(html).not.toMatch(/\*|###/);
   });
+  it("turns yokla blocks into details elements with the answer inside", () => {
+    const html = mdHtml("Giriş\n\n:::yokla\nLogo markanın tamamı mıdır?\n\n- A) Evet\n- B) Hayır\n---\nHayır, **logo** yalnız bir göstergedir.\n:::\n\nSon paragraf");
+    expect(html).toContain('<details class="co-yokla"><summary>');
+    expect(html).toContain("Logo markanın tamamı mıdır?");
+    expect(html).toContain('<div class="co-yokla-cevap"><p>Hayır, <strong>logo</strong> yalnız bir göstergedir.</p>');
+    expect(html).toContain("Son paragraf");
+    expect(html).not.toMatch(/:::|YOKLAKUTU/);
+  });
   it("shows raw HTML and links from generated text as plain text", () => {
     const html = mdHtml('<script>alert(1)</script> [bağlantı](https://ornek.test) <b onclick="x">kalın</b>');
     expect(html).not.toMatch(/<script|<a |<b /);

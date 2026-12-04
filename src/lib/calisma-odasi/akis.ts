@@ -54,7 +54,19 @@ const anlatimMarked = new Marked({
     },
   },
 });
-export const mdHtml = (md: string): string => anlatimMarked.parse(md, { async: false });
+/** ":::yokla" blocks (question, "---", answer) become native details elements: the answer opens on click and works
+ * from the keyboard. Question and answer go through the same safe renderer as the rest of the text. */
+const YOKLA = /^:::yokla\n([\s\S]*?)\n---\n([\s\S]*?)\n:::[ \t]*$/gm;
+export const mdHtml = (md: string): string => {
+  const kutular: string[] = [];
+  const govde = md.replace(YOKLA, (_, soru: string, cevap: string) => {
+    kutular.push(
+      `<details class="co-yokla"><summary><span class="co-yokla-soru">${anlatimMarked.parse(soru.trim(), { async: false })}</span><span class="co-yokla-ac">Cevabı göster</span></summary><div class="co-yokla-cevap">${anlatimMarked.parse(cevap.trim(), { async: false })}</div></details>`,
+    );
+    return `\n\nYOKLAKUTU${kutular.length - 1}X\n\n`;
+  });
+  return anlatimMarked.parse(govde, { async: false }).replace(/<p>YOKLAKUTU(\d+)X<\/p>/g, (_, i: string) => kutular[Number(i)]);
+};
 
 export const dusunHtml = (k: CalismaKonu): string =>
   k.calisma?.tartismaSorulari?.length
