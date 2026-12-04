@@ -147,9 +147,28 @@ export class CalismaBaglantisi {
   cevapKaydet(el: HTMLElement, secim: string | undefined, dogru: boolean): void {
     const s = (secim ?? "").toUpperCase();
     if (!SECENEK.has(s)) return;
+    const bitmisti = this.hepsiCozuldu();
     this.cevaplar[this.anahtar(el)] = { secim: s as Exclude<OptionKey, "">, dogru, zaman: Date.now() };
     cevaplarYaz(this.ders, this.cevaplar);
     this.sayaciGuncelle();
+    if (!bitmisti && this.hepsiCozuldu()) this.bittiBildir();
+  }
+
+  /** Every question in view (the filter applies) has an answer. */
+  private hepsiCozuldu(): boolean {
+    const qs = this.p.questions;
+    return qs.length > 0 && qs.every((q) => !!this.cevaplar[q.id]);
+  }
+
+  /** The last question was just answered: offer a fresh attempt right there (Zeki, 4 Dec 2026). */
+  private bittiBildir(): void {
+    const ids = new Set(this.p.questions.map((q) => q.id));
+    const dogru = this.p.questions.filter((q) => this.cevaplar[q.id]?.dogru).length;
+    bildir({
+      metin: `Hepsini çözdün: ${dogru}/${ids.size} doğru.`,
+      eylem: { etiket: "Baştan çöz", calistir: () => this.temizle(ids, "Sorular sıfırlandı") },
+      sure: 15000,
+    });
   }
 
   /** The answer of the current question is revealed without choosing ("Cevabı göster", "Açıklamayı oku"). */

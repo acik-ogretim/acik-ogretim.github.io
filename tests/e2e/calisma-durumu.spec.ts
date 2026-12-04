@@ -583,4 +583,24 @@ test.describe('Çalışma durumu', () => {
     await kayitBekle(page, 'test-uni/course-senaryo', once.soru as string);
     await ekran(page, info, '10-menu-kapandiktan-sonra');
   });
+  test('11. Bütün soruları çözünce ve sayfaya dönünce "Baştan çöz" sunulur', async ({ page }, info) => {
+    await hazirla(page);
+    await dersAc(page, DERS2);
+    await cozmeyeGec(page);
+    const bildirim = page.getByTestId('bildirim');
+    const anahtarlar = ['iki-100', 'iki-101', 'iki-102', 'iki-103', 'iki-104', 'iki-105'];
+    for (const a of anahtarlar) await kart(page, a).getByTestId('option-A').click();
+    await expect(bildirim).toContainText('Hepsini çözdün');
+    await ekran(page, info, '11-hepsi-cozuldu');
+
+    // A fresh visit with saved answers offers the restart too
+    await page.goto(DERS2);
+    await bekle(page);
+    await expect(bildirim).toContainText('Önceki 6 cevabın duruyor');
+    await bildirim.getByRole('button', { name: 'Baştan çöz' }).click();
+    await expect(bildirim).toContainText('cevap silindi');
+    await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('cevaplar-test-uni-course-senaryo-2') ?? '{}').cevaplar ?? {}).length)).toBe(0);
+    await expect(kart(page, 'iki-100').locator('.is-correct, .is-wrong')).toHaveCount(0);
+    await ekran(page, info, '11-bastan');
+  });
 });
