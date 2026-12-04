@@ -173,11 +173,12 @@ def main() -> None:
     print(f"{len(hedef)} konu, {len(alistirmalar)} alıştırma üretilecek", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralel) as havuz:
         isler = {havuz.submit(uret, paket, k, kayit.get(k["no"], ""), a.yapili and yaprak(k["no"])): k["no"] for k in hedef}
-        isler.update({havuz.submit(alistirma, paket, u): f"{u}.4" for u in alistirmalar})
+        ekler = {havuz.submit(alistirma, paket, u): f"{u}.4" for u in alistirmalar}
+        isler.update(ekler)
         for i, f in enumerate(as_completed(isler), 1):
             no = isler[f]
             try:
-                if no.endswith(".4") and no.count(".") == 1 and a.yapili:
+                if f in ekler:
                     kayit[no] = kayit[no].rstrip() + "\n\n" + f.result()
                 else:
                     kayit[no] = f.result()
