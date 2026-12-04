@@ -5,6 +5,7 @@
 
 <script>
     import { ozgunHtml, ozgunMetni, sakla } from "../lib/ozgun-aciklama";
+    import { aciklamaBasligiEkle } from "../lib/soru-karti";
     import { ilerlemeEki } from "../lib/calisma-durumu";
     import { SORULAR_HAZIR_OLAYI, sorularHazirMi } from "../lib/ders-olaylari";
 
@@ -122,6 +123,7 @@
                 explanation: ozgunMetni(contentEl),
             });
             contentEl.innerHTML = text;
+            aciklamaBasligiEkle(contentEl.closest(".explanation-card"));
 
             // Save to LocalStorage (Grouped by Course)
             // Save to LocalStorage (Grouped by Course)
@@ -183,6 +185,7 @@
             if (savedContent) {
                 sakla(contentEl);
                 contentEl.innerHTML = savedContent;
+                aciklamaBasligiEkle(expCard);
             }
         });
     }

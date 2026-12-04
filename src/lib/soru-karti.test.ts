@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SourceEnum, ExamTypeEnum } from "./schemas";
 import { KAYNAKLAR, SINAV_TURLERI, paketAdresi, paketUniteSchema, type SoruKaydi } from "./unite-verisi";
 import { UniteSorulariSemasi, paketDosyalari } from "./ders-paketi/sema";
-import { esc, examKeys, kunyeAyrintiHtml, kunyeOzeti, konuYolu, soruKartiHtml, type KartBaglam } from "./soru-karti";
+import { ACIKLAMA_UST, aciklamaBasligiEkle, esc, examKeys, kunyeAyrintiHtml, kunyeOzeti, konuYolu, soruKartiHtml, type KartBaglam } from "./soru-karti";
 
 const q: SoruKaydi = {
   id: "162830",
@@ -41,6 +41,21 @@ describe("soru kartı", () => {
     expect(h).toContain("aciklama-yok");
     expect(h).toContain('data-ai="regenerate"');
     expect(h).toContain('id="content-1-4"');
+  });
+  it("yapay zekâ açıklaması gelen karta başlık ve düğmeler bir kez eklenir", () => {
+    const siniflar = new Set(["explanation-card", "aciklama-yok"]);
+    let html = "";
+    const kart = {
+      classList: { contains: (c: string) => siniflar.has(c), remove: (c: string) => void siniflar.delete(c), add: (...c: string[]) => c.forEach((x) => siniflar.add(x)) },
+      insertAdjacentHTML: (_: string, h: string) => void (html = h + html),
+    };
+    aciklamaBasligiEkle(kart);
+    aciklamaBasligiEkle(kart);
+    expect(siniflar.has("aciklama-yok")).toBe(false);
+    expect(html).toBe(ACIKLAMA_UST);
+    expect(html).toContain("data-seslendir");
+    expect(html).toContain('data-ai="menu"');
+    expect(soruKartiHtml(q, 4, baglam)).toContain(ACIKLAMA_UST);
   });
   it("özgün metin ve kullanıcı alanları kaçışlanır, soru HTML'i olduğu gibi gelir", () => {
     const h = soruKartiHtml({ ...q, id: 'a"b' }, 0, baglam);

@@ -104,6 +104,22 @@ export function kunyeAyrintiHtml(q: SoruKaydi, k: KartBaglam): string {
   return `<dl class="soru-kunye-ayrinti">${satirlar.join("")}</dl>`;
 }
 
+/** Header of an explanation card: title, read aloud, ask the lesson, AI menu. */
+export const ACIKLAMA_UST = `<div class="aciklama-ust"><strong class="flex-1 text-ink font-semibold">Açıklama</strong><button type="button" class="q-ikon print:hidden" data-ikon="ses" data-seslendir aria-label="Açıklamayı seslendir"></button><button type="button" class="q-ikon print:hidden" data-ikon="sohbet" data-ai="ask" aria-label="Derse sor"></button><div class="ai-enrichment-controls hidden relative z-10"><button type="button" class="btn-ai-menu q-ikon" data-ikon="more" data-ai="menu" aria-label="Yapay zekâ işlemleri"></button></div></div>`;
+
+/**
+ * A card drawn without an explanation has no header; once an AI explanation fills it (written now or restored from
+ * the learner's store) it gets the same header as any other card (Zeki, 4 Dec 2026: the buttons were missing).
+ */
+export function aciklamaBasligiEkle(
+  kart: Pick<Element, "insertAdjacentHTML"> & { classList: Pick<DOMTokenList, "contains" | "remove" | "add"> } | null,
+): void {
+  if (!kart?.classList.contains("aciklama-yok")) return;
+  kart.classList.remove("aciklama-yok");
+  kart.classList.add("text-ink-muted", "text-sm", "leading-relaxed");
+  kart.insertAdjacentHTML("afterbegin", ACIKLAMA_UST);
+}
+
 /** The whole card of question number `idx` (0-based) in its unit. */
 export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string {
   const u = k.unit;
@@ -117,7 +133,7 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
     .join("");
   const cid = icerikKimligi(u, idx);
   const aciklama = q.explanation
-    ? `<div class="explanation-card explanation-box text-ink-muted text-sm leading-relaxed relative" data-explanation-id="exp-${u}-${idx}"><div class="aciklama-ust"><strong class="flex-1 text-ink font-semibold">Açıklama</strong><button type="button" class="q-ikon print:hidden" data-ikon="ses" data-seslendir aria-label="Açıklamayı seslendir"></button><button type="button" class="q-ikon print:hidden" data-ikon="sohbet" data-ai="ask" aria-label="Derse sor"></button><div class="ai-enrichment-controls hidden relative z-10"><button type="button" class="btn-ai-menu q-ikon" data-ikon="more" data-ai="menu" aria-label="Yapay zekâ işlemleri"></button></div></div><div class="explanation-content" id="${cid}">${q.explanation}</div></div>`
+    ? `<div class="explanation-card explanation-box text-ink-muted text-sm leading-relaxed relative" data-explanation-id="exp-${u}-${idx}">${ACIKLAMA_UST}<div class="explanation-content" id="${cid}">${q.explanation}</div></div>`
     : `<div class="explanation-card explanation-box aciklama-yok relative" data-explanation-id="exp-${u}-${idx}"><div class="explanation-content" id="${cid}"><button type="button" class="aciklama-yok-satir" data-ai="regenerate"><svg aria-hidden="true"><use href="#i-sohbet"/></svg><span>Açıklama yok · <b>Yapay zekâ ile açıkla</b></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button></div></div>`;
   const attrs = [
     `class="question-card"`,
