@@ -56,7 +56,9 @@ Tam bu biçimde bir soru ve cevabı (cevap sitede tıklayınca açılacak):
 :::yokla
 Soru cümlesi?
 ---
-Cevap, bir ya da iki cümle.
+**Cevap:** Kısa ve doğrudan cevap.
+
+**Açıklama:** Cevabın nedenini anlatan bir ya da iki cümle.
 :::
 
 Kurallar:
@@ -81,7 +83,7 @@ ALISTIRMA_ISTEM = """Sen bir üniversite dersinin ölçme sorularını hazırlay
 Aşağıda bu ünitenin konu metinleri var. Görev: ünite sonuna, rapor ödevindeki soru türlerinde benzer alıştırmalar yaz. Rapor ödevinin gerçek sorularını bilmiyorsun ve tahmin etmeyeceksin; yalnız ünite metninden soru çıkar.
 
 Biçim (tam bu başlıklar ve blok yapısı; her alıştırmanın cevabı sitede tıklayınca açılır):
-### Alıştırmalar
+### Çalışma soruları
 #### A. Çoktan seçmeli
 Üç soru. Her soru bir blok:
 :::yokla
@@ -92,16 +94,18 @@ Soru cümlesi?
 - C) ...
 - D) ...
 ---
-Doğru şık ve bir cümlelik gerekçe.
+**Cevap:** Doğru şıkkın harfi ve metni.
+
+**Açıklama:** Gerekçe, bir ya da iki cümle.
 :::
 #### B. Boşluk doldurma
-İki soru; cümlede boşluk "........" ile gösterilir. Cevap bloğunda yalnız eksik terim ve kısa not.
+İki soru; cümlede boşluk "........" ile gösterilir. Cevap satırında yalnız eksik terim, açıklamada kısa not.
 #### C. Açık uçlu
-Bir soru. Cevap bölümünde tam yanıt yerine 3-5 maddelik bir cevap iskeleti ver (hangi kavramlar, hangi sırayla, hangi örnek).
+Bir soru. Cevap satırında tek cümlelik ana fikir, açıklamada 3-5 maddelik cevap iskeleti ver (hangi kavramlar, hangi sırayla, hangi örnek).
 
 Kurallar:
 - Yalnız ünite metnindeki bilgiyi sor; çizim isteme. Çoktan seçmelide yanlış şıklar makul olsun, doğru şık sırası karışık olsun.
-- Doğal Türkçe yaz, uzun tire ve orta tire kullanma, süreç notu ya da kaynak anlatısı ekleme.
+- Doğal Türkçe yaz, uzun tire ve orta tire kullanma, süreç notu ya da kaynak anlatısı ekleme. "Ünite metnine göre", "metinde", "derste", "kitapta" gibi metin ya da ders üzerine konuşan ifadeler kullanma; soruyu ve açıklamayı bilginin kendisi üzerinden kur.
 - Yalnız Markdown metni döndür; kod bloğu çiti yazma.
 
 ÜNİTE METNİ:
@@ -180,6 +184,35 @@ def rapora_hazirlik(paket: dict, bilgi: str) -> dict[str, str]:
     return sonuc
 
 
+YOKLA_PROMPT = """Aşağıda bir ders konusunun anlatımı var. Konunun anlatımına dayanan, öğrencinin kendini yoklayacağı tek bir soru yaz. Cevabı anlatımdan çıkarılabilir olsun; anlatımda olmayan bilgi sorma.
+
+Yalnız şu biçimde döndür, başka hiçbir şey yazma:
+:::yokla
+Soru cümlesi?
+---
+**Cevap:** Kısa ve doğrudan cevap.
+
+**Açıklama:** Cevabın nedenini anlatan bir ya da iki cümle.
+:::
+
+Doğal Türkçe yaz, uzun tire ve orta tire kullanma; "kitapta", "derste", "bu bölümde" gibi ders ya da kitap üzerine konuşan ifadeler yazma.
+
+KONU: {title}
+
+ANLATIM:
+{body}
+"""
+YOKLA_BLOCK = re.compile(r"^:::yokla\n.*?\n:::[ \t]*$", re.M | re.S)
+
+
+def renew_yokla(topic: dict, current: str) -> str:
+    block = gapi_yaniti(YOKLA_PROMPT.format(title=topic["baslik"], body=YOKLA_BLOCK.sub("", current)), topic["no"])
+    match = YOKLA_BLOCK.search(block)
+    if not match or "**Cevap:**" not in block or "**Açıklama:**" not in block:
+        raise RuntimeError(f"{topic['no']}: yokla bloğu biçimi bozuk")
+    return YOKLA_BLOCK.sub(lambda _: match.group(0), current, count=1)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ders")
@@ -187,6 +220,7 @@ def main() -> None:
     ap.add_argument("--paralel", type=int, default=12)
     ap.add_argument("--yapili", action="store_true", help="yaprak konuları tanım/önem/örnek/hata/yokla yapısıyla yeniden yaz ve ünite sonu alıştırmalarını ekle")
     ap.add_argument("--rapora-hazirlik", action="store_true", help="x.4 anlatımlarını resmî ders bilgisi tablosundan yeniden kur; alıştırmaları korur")
+    ap.add_argument("--yokla-yenile", action="store_true", help="yalnız Kendini yokla bloklarını Cevap ve Açıklama biçiminde yeniden üret")
     ap.add_argument("--model", default="gemini-4-hydrogen", help="Gemini model (Flash class by default)")
     a = ap.parse_args()
     global MODEL
@@ -195,11 +229,27 @@ def main() -> None:
     yol = KOK / "data" / "calisma-odasi" / "anlatim" / f"{a.ders}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     kayit = json.loads(yol.read_text()) if yol.exists() else {}
+    if a.yokla_yenile:
+        todo = [k for k in paket["konular"] if k["no"].count(".") != 1 and ":::yokla" in kayit.get(k["no"], "") and "**Açıklama:**" not in kayit[k["no"]].split(":::yokla")[1].split(":::")[0] and ((k["no"] in a.konu) if a.konu else True)]
+        print(f"{len(todo)} yokla yenilenecek", flush=True)
+        with ThreadPoolExecutor(max_workers=a.paralel) as pool:
+            jobs = {pool.submit(renew_yokla, k, kayit[k["no"]]): k["no"] for k in todo}
+            for i, f in enumerate(as_completed(jobs), 1):
+                try:
+                    kayit[jobs[f]] = f.result()
+                    print(f"[{i}/{len(jobs)}] {jobs[f]}", flush=True)
+                except Exception as err:
+                    print(err, file=sys.stderr, flush=True)
+                if i % 10 == 0:
+                    yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        return
+
     if a.rapora_hazirlik:
         bilgi = (KOK.parent / "ders-kitaplari" / "anadolu-aof" / "tasarim-uygulamasi-i" / "canli" / "ders-bilgisi.md").read_text()
         for no, yeni in rapora_hazirlik(paket, bilgi).items():
             eski = kayit.get(no, "")
-            i = eski.find("### Alıştırmalar")
+            i = eski.find("### Çalışma soruları")
             kayit[no] = yeni + ("\n\n" + eski[i:] if i >= 0 else "")
             print(f"{no}: {len(kayit[no].split())} sözcük", flush=True)
         yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
@@ -213,7 +263,7 @@ def main() -> None:
         if not ATLA.match(k["baslik"].strip()) and (k.get("metin") or dokum_metni(paket, k["no"]))
         and ((k["no"] in a.konu) if a.konu else (k["no"] not in kayit or (a.yapili and yaprak(k["no"]) and ":::yokla" not in kayit[k["no"]])))
     ]
-    alistirmalar = [u["no"] for u in paket["uniteler"] if a.yapili and f"{u['no']}.4" in kayit and "### Alıştırmalar" not in kayit[f"{u['no']}.4"] and (not a.konu or f"{u['no']}.4" in a.konu)]
+    alistirmalar = [u["no"] for u in paket["uniteler"] if a.yapili and f"{u['no']}.4" in kayit and "### Çalışma soruları" not in kayit[f"{u['no']}.4"] and (not a.konu or f"{u['no']}.4" in a.konu)]
     print(f"{len(hedef)} konu, {len(alistirmalar)} alıştırma üretilecek", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralel) as havuz:
         isler = {havuz.submit(uret, paket, k, kayit.get(k["no"], ""), a.yapili and yaprak(k["no"])): k["no"] for k in hedef}
@@ -223,7 +273,10 @@ def main() -> None:
             no = isler[f]
             try:
                 if f in ekler:
-                    kayit[no] = kayit[no].rstrip() + "\n\n" + f.result()
+                    base = kayit[no]
+                    cut = base.find("### Alıştırmalar")
+                    base = base[:cut] if cut >= 0 else base
+                    kayit[no] = base.rstrip() + "\n\n" + f.result()
                 else:
                     kayit[no] = f.result()
                 print(f"[{i}/{len(isler)}] {no}: {len(kayit[no].split())} sözcük", flush=True)
