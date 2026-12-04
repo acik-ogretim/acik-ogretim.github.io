@@ -1,6 +1,7 @@
 // Read-aloud for the topic drawer: Web Speech API (tr-TR), one sentence per utterance, the sentence being
 // read is highlighted (CSS Custom Highlight, whole block as fallback) and scrolled into view.
 // Speed and voice come from the player's own record (quiz-settings: playbackRate, voiceURI): no second setting.
+import { sesSec } from "../lib/ses-sec";
 import { depoOku } from "../lib/calisma-durumu";
 import { cumleleriBol, okunacakMetin } from "../lib/konu/cumle";
 import { iptalSonra, konus } from "../lib/ses-bekle";
@@ -133,11 +134,8 @@ export class KonuOkuma {
     this.vurgula(parca);
     const { hiz, ses } = ayar();
     const u = new SpeechSynthesisUtterance(parca.metin);
-    u.lang = "tr-TR";
     u.rate = hiz;
-    const sesler = speechSynthesis.getVoices();
-    const secilen = (ses && sesler.find((v) => v.voiceURI === ses)) || sesler.find((v) => v.lang.toLowerCase().replace("_", "-").includes("tr-tr"));
-    if (secilen) u.voice = secilen;
+    sesSec(u, ses);
     u.onend = () => {
       if (oturum !== this.oturum) return;
       this.sira++;

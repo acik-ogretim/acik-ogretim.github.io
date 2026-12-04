@@ -114,10 +114,10 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
       window.resetGlobalSettings = function () {
         if (
           confirm(
-            "Tüm ayarları başlangıç değerlerine döndürmek istediğinize emin misiniz?",
+            "Tüm ayarlarını başlangıç değerlerine döndürmek istiyor musun?",
           )
         ) {
-          localStorage.removeItem("quiz-settings");
+          localStorage.setItem("quiz-settings", JSON.stringify({ voiceURI: "" }));
           window.location.reload();
         }
       };
@@ -447,6 +447,8 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
 
     <!-- Bundled (not inline): 8 KB of settings code shared by every page is cached once as a module (23 Nov 2026). -->
     <script>
+      import { sesSec } from "../lib/ses-sec";
+
       document.getElementById("uyari-kapat")?.addEventListener("click", () => {
         try { localStorage.setItem("uyari-kapali", "1"); } catch (e) {}
         document.documentElement.setAttribute("data-uyari-kapali", "");
@@ -595,16 +597,9 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
                 const utter = new SpeechSynthesisUtterance(text);
 
                 // Critical: Explicitly set language/rate
-                utter.lang = "tr-TR";
                 utter.rate = currentSettings.playbackRate || 1.2;
 
-                const voices = synth.getVoices();
-                if (currentSettings.voiceURI) {
-                  const voice = voices.find(
-                    (v) => v.voiceURI === currentSettings.voiceURI,
-                  );
-                  if (voice) utter.voice = voice;
-                }
+                sesSec(utter, currentSettings.voiceURI);
 
                 synth.speak(utter);
               }, 50);
@@ -616,7 +611,6 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
           if (voiceSelect) {
             const populateVoices = () => {
               const voices = window.speechSynthesis.getVoices();
-              if (voices.length === 0) return;
 
               const trVoices = voices.filter((v) =>
                 v.lang.toLowerCase().replace("_", "-").includes("tr-tr"),
@@ -640,7 +634,7 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
               };
 
               voiceSelect.innerHTML =
-                '<option value="">Varsayılan Ses</option>';
+                '<option value="">Cihazın varsayılan sesi</option>';
               if (trVoices.length === 0 && multiVoices.length === 0) {
                 addGroup("Tüm sesler", voices);
               } else {

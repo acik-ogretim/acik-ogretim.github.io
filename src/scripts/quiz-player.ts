@@ -1,3 +1,4 @@
+import { sesSec } from "../lib/ses-sec";
 import type { OptionKey, PlayerQuestion, PlayerUI, QuizSettings, Source } from "../lib/types";
 import { suz, toplamUniteOku } from "../lib/suzgec";
 import { KIP_OLAYI, KONUM_ISTE_OLAYI, OYNATICI_DURUM_OLAYI, SORU_KONUMU_OLAYI, hizMetni, type OynaticiDurum, type SoruKonumu } from "../lib/ders-olaylari";
@@ -615,13 +616,12 @@ export class QuizPlayer {
 
     const voices = this.synth.getVoices();
     iz('[QuizPlayer] populateVoices: Found voices:', voices.length);
-    if (voices.length === 0) return;
 
     // Same list as the layout's settings panel: Turkish voices, then multilingual ones (Edge "...Multilingual" voices
     // read Turkish too). This used to rebuild the select with Turkish voices only and wiped the multilingual group.
     const trVoices = voices.filter(v => v.lang.toLowerCase().replace('_', '-').includes('tr-tr'));
     const multiVoices = voices.filter(v => /multilingual/i.test(v.name) && !trVoices.includes(v));
-    voiceSelect.innerHTML = '<option value="">Varsayılan Ses</option>';
+    voiceSelect.innerHTML = '<option value="">Cihazın varsayılan sesi</option>';
     const addGroup = (label: string, list: SpeechSynthesisVoice[]) => {
       if (!list.length) return;
       const group = document.createElement('optgroup');
@@ -1174,23 +1174,7 @@ export class QuizPlayer {
   createUtterance(text: string): SpeechSynthesisUtterance {
     const utter = new SpeechSynthesisUtterance(text);
     utter.rate = this.rate;
-    utter.lang = 'tr-TR';
-
-    // Apply selected voice
-    if (this.settings.voiceURI) {
-      const voices = this.synth.getVoices();
-      const selected = voices.find(v => v.voiceURI === this.settings.voiceURI);
-      if (selected) {
-        utter.voice = selected;
-      }
-    } else {
-      // Fallback to any Turkish voice if no specific selection
-      const voices = this.synth.getVoices();
-      const trVoice = voices.find(v => v.lang.toLowerCase().replace('_', '-').includes('tr-tr'));
-      if (trVoice) {
-        utter.voice = trVoice;
-      }
-    }
+    sesSec(utter, this.settings.voiceURI);
 
     return utter;
   }

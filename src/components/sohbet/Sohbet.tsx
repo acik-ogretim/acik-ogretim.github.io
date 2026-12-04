@@ -1,5 +1,6 @@
 // Course chat page: BYOK, runs fully in the browser (static site). Layout follows suru's session view:
 // message log, tool steps as quiet rows, raised composer at the bottom. Phone first.
+import { sesSec } from "../../lib/ses-sec";
 import { Dialog } from "@base-ui/react/dialog";
 import { chat, maxIterations } from "@tanstack/ai";
 import { localStoragePersistence, useChat, type ConnectConnectionAdapter, type UIMessage } from "@tanstack/ai-react";
@@ -422,10 +423,8 @@ function seslendir(text: string, onEnd: () => void) {
   }
   const plain = text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_#>`|]/g, "");
   const u = new SpeechSynthesisUtterance(plain);
-  u.lang = "tr-TR";
   u.rate = rate;
-  const v = speechSynthesis.getVoices().find((x) => x.voiceURI === voiceURI);
-  if (v) u.voice = v;
+  sesSec(u, voiceURI);
   u.onend = u.onerror = () => onEnd();
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
