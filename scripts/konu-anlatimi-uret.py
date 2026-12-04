@@ -28,6 +28,7 @@ Kurallar:
 - Kitapta ve dökümde olmayan bilgi, sayı, tarih ya da alıntı ekleme. Döküm yalnız açıklama ve örnek için kaynaktır; konuşma biçimini, soru-cevabı ve konuşmacı adlarını alma.
 - Düzgün biçimlendirilmiş bir ders notu gibi yaz (Markdown): konu uzunsa "### " ile 2-5 alt başlık aç; tanımlanan kavramı ve kişi adını ilk geçtiği yerde **kalın** yaz; türler, aşamalar, özellikler, ilkeler gibi sayılabilen şeyleri "- " ya da "1. " listesiyle ver (her madde bir iki cümle açıklama taşısın); geri kalanı kısa paragraflarla anlat. Bir paragraf tek bir fikri işlesin. Konu başlığını tekrar yazma, tablo ve emoji kullanma.
 - Doğal, akıcı Türkçe kullan: cümle sonlarını çeşitlendir, her cümleyi "-dır/-maktadır" ile bitirme, "bu bölümde", "sonuç olarak", "özetle", "önemlidir" gibi kalıp ve geçiş cümleleri kullanma. Uzun tire ve orta tire kullanma.
+- Okura süreç ya da iç ses anlatma: "bu bölümde", "bu sayfada", "aşağıdaki", "derste", "canlı derste", "hoca şöyle dedi", "kitapta şöyle geçer", "ele alınan" gibi ders, kitap ya da sayfa üzerine konuşan cümleler yazma. Bilgiyi doğrudan ve konunun kendisi olarak anlat; sesli anlatımdaki konuşmacıya ya da dersin hocasına bilgi atfetme. Kitabın yazarına ya da editörüne yalnız bir görüşü ya da tanımı onun adıyla vermek gerekirse atıf yap.
 - Yalnız Markdown metni döndür; başına ya da sonuna açıklama, kod bloğu çiti yazma.
 
 KİTAP METNİ:
@@ -46,8 +47,8 @@ Başlıklar (tam bu adlarla, bu sırayla, "### " ile). Bir başlığın dayanağ
 Kavramın kitaptaki tanımı ve kapsamı. Kavram ya da kişi adını ilk geçtiği yerde **kalın** yaz.
 ### Neden önemli
 Kavramın tasarım pratiğinde ya da kimlik çalışmasında neyi değiştirdiğini, kitabın gerekçesiyle anlat.
-### Kitaptan örnek
-Kitapta adı geçen gerçek kurum, marka ya da vakadan somut örnek. Yalnız kitapta ya da dökümde geçen örneği kullan; ad, tarih ve sayıyı değiştirme.
+### Örnek
+Gerçek kurum, marka ya da vakadan somut örnek. Yalnız kitapta ya da dökümde geçen örneği kullan; ad, tarih ve sayıyı değiştirme.
 ### Sık yapılan hata
 Kitabın uyardığı ya da kitaptaki ayrımdan çıkan yanlış anlama ya da uygulama hatası (ör. logoyu markanın tamamı sanmak). Tek hata, kısa.
 ### Kendini yokla
@@ -63,6 +64,7 @@ Kurallar:
 - Kitapta ve dökümde olmayan bilgi, sayı, tarih, kurum ya da alıntı ekleme. Döküm yalnız açıklama ve örnek için kaynaktır; konuşma biçimini, soru-cevabı ve konuşmacı adlarını alma.
 - Anlatım mevcut olandan kısa olmasın. Kitap metni yaklaşık {kitap_sozcuk} sözcük, mevcut anlatım yaklaşık {mevcut_sozcuk} sözcük.
 - Doğal, akıcı Türkçe kullan: cümle sonlarını çeşitlendir, her cümleyi "-dır/-maktadır" ile bitirme, "bu bölümde", "sonuç olarak", "özetle", "önemlidir" gibi kalıp ve geçiş cümleleri kullanma. Uzun tire ve orta tire kullanma. Süreç notu, "kitapta şöyle denir" gibi kaynak anlatısı yazma; bilgiyi doğrudan anlat. Konu başlığını tekrar yazma, tablo ve emoji kullanma.
+- Okura süreç ya da iç ses anlatma: "bu bölümde", "bu sayfada", "aşağıdaki", "derste", "canlı derste", "hoca şöyle dedi", "kitapta şöyle geçer", "ele alınan" gibi ders, kitap ya da sayfa üzerine konuşan cümleler yazma. Bilgiyi doğrudan ve konunun kendisi olarak anlat; sesli anlatımdaki konuşmacıya ya da dersin hocasına bilgi atfetme. Kitabın yazarına ya da editörüne yalnız bir görüşü ya da tanımı onun adıyla vermek gerekirse atıf yap.
 - Yalnız Markdown metni döndür; başına ya da sonuna açıklama, kod bloğu çiti yazma.
 
 KİTAP METNİ:
