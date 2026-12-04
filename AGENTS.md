@@ -36,6 +36,13 @@ This file serves as the primary instruction manual for AI agents working on this
     *   `src/lib/ajan-araclari.ts` (tool definitions, Zod v4 schemas, JSON Schema via `z.toJSONSchema`) + `src/lib/webmcp.ts` (registration on `document.modelContext`, fallback `navigator.modelContext`): experimental WebMCP tools that wrap `eylemler.ts`, `suzgec.ts` and `calisma-durumu.ts`. Loaded only when the browser has a model context. Clearing actions stay closed to agents.
     *   Preview build for checking heads without the full 2 GB build: `ONIZLEME_BOLUMLERI="uni/dept,..." npx astro build --outDir dist-seo`, then `SEO_DIST=dist-seo npx vitest run scripts/tests/seo-dist.test.ts`; delete `dist-seo` afterwards. `public/google0d22887dbe37facb.html` is the Search Console verification file: keep it.
 
+## Study room, offline and delivery rules (4 Dec 2026)
+Lessons with evidence: suru `docs/dersler/2026-12-04-gece.md`.
+*   **No controls on top of the video, at any width or player state.** The speed button lives in the bar above the video (`#co-medya-ust`) or in the small player's bar (`#co-kucuk-cubuk .co-kucuk-eylemler`); the shrink button is not drawn on the video. A UI fix is checked at 375, 768 and 1280 px and in the large, small and fullscreen player before a card is closed (`tests/e2e/calisma-odasi-mobil.spec.ts` locks the speed button). Why: fcd6cc41 fixed phones only and the desktop small player kept the pills over YouTube's title; Zeki thought the code had regressed.
+*   **A cached file whose name does not change with its content is served network-first** (`src/sw/sw.ts`); the stored copy answers only when the network fails. Why: study-room unit files were cache-first and showed old topic texts online.
+*   **"Dersi indir" stores everything the course needs offline**, including the study room page, its manifest and every unit file (`src/lib/cevrimdisi/paket.ts`, `paket.test.ts`). A new page a course needs offline joins the download in the same commit.
+*   **A delivered file is checked where it lands.** After copying a book PDF or other artifact into `public/`, compare its SHA-256 with the source and with the live URL before calling the work done. Why: the GİT411U book card was closed while the site still served a two-hour-old PDF.
+
 ## 🛠️ Tech Stack & Environment
 *   **Framework:** Astro v5.16.6
 *   **Language:** TypeScript
