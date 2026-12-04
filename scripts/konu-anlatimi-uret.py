@@ -149,12 +149,37 @@ def alistirma(paket: dict, unite: int) -> str:
     return gapi_yaniti(ALISTIRMA_ISTEM.format(ders=paket["ders"], unite=unite, baslik=u["baslik"], metin=" ".join(metin.split()[:6000])), f"alıştırma {unite}")
 
 
+def rapora_hazirlik(paket: dict, bilgi: str) -> dict[str, str]:
+    """x.4 "Rapora Hazırlık" anlatımları: resmî ders bilgisindeki "gözden geçir" tablosundan, hiçbir model çağrısı olmadan."""
+    konular = {k["no"]: k["baslik"] for k in paket["konular"]}
+    satirlar = []
+    for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*(\d)\s*\|\s*([\d., ]+?)\s*\|\s*$", bilgi, re.M):
+        satirlar.append((m.group(1), int(m.group(2)), [x.strip() for x in m.group(3).split(",")]))
+    sonuc = {}
+    for u in paket["uniteler"]:
+        no = u["no"]
+        kendi = [s for s in satirlar if s[1] == no]
+        if kendi:
+            maddeler = "\n".join(
+                f"- **{ad}:** " + ", ".join(f"{k} {konular[k]}" for k in nolar if k in konular) for ad, _, nolar in kendi
+            )
+            sonuc[f"{no}.4"] = (
+                "### Rapora hazırlık\n\nRapor soruları 1-5. ünitelerin konularından gelir. "
+                "Cevaplarını yüklemeden önce bu ünitenin şu konularını alt başlıklarıyla bir kez daha oku ve cevaplarını bu kavramlarla karşılaştır:\n\n"
+                + maddeler
+            )
+        else:
+            sonuc[f"{no}.4"] = "### Rapora hazırlık\n\nRapor soruları 1-5. ünitelerin konularından gelir; bu ünite rapor konularına dahil değildir."
+    return sonuc
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ders")
     ap.add_argument("--konu", nargs="*", default=[])
     ap.add_argument("--paralel", type=int, default=12)
     ap.add_argument("--yapili", action="store_true", help="yaprak konuları tanım/önem/örnek/hata/yokla yapısıyla yeniden yaz ve ünite sonu alıştırmalarını ekle")
+    ap.add_argument("--rapora-hazirlik", action="store_true", help="x.4 anlatımlarını resmî ders bilgisi tablosundan yeniden kur; alıştırmaları korur")
     ap.add_argument("--model", default="gemini-4-hydrogen", help="Gemini model (Flash class by default)")
     a = ap.parse_args()
     global MODEL
@@ -163,6 +188,16 @@ def main() -> None:
     yol = KOK / "data" / "calisma-odasi" / "anlatim" / f"{a.ders}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     kayit = json.loads(yol.read_text()) if yol.exists() else {}
+    if a.rapora_hazirlik:
+        bilgi = (KOK.parent / "ders-kitaplari" / "anadolu-aof" / "tasarim-uygulamasi-i" / "canli" / "ders-bilgisi.md").read_text()
+        for no, yeni in rapora_hazirlik(paket, bilgi).items():
+            eski = kayit.get(no, "")
+            i = eski.find("### Alıştırmalar")
+            kayit[no] = yeni + ("\n\n" + eski[i:] if i >= 0 else "")
+            print(f"{no}: {len(kayit[no].split())} sözcük", flush=True)
+        yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n")
+        return
+
     def yaprak(no: str) -> bool:
         return no.count(".") == 2
 
