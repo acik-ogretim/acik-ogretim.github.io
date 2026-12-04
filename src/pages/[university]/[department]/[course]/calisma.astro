@@ -65,8 +65,25 @@ const tabloKart = (html: string): string =>
       }),
     );
   });
+// Links show their full address: a link whose text is not the address itself gets "text: address".
+const tamAdres = (html: string): string =>
+  html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>([^<]*)<\/a>/g, (_, before: string, url: string, after: string, text: string) => {
+    const link = `<a ${before}href="${url}"${after}>${url}</a>`;
+    return text.trim() === url || text.trim() === "" ? link : `${text.trim()}: ${link}`;
+  });
+// Study links every evaluation page carries: topic explanations, question bank and the summary video. Shown only when the Markdown does not list them already.
+const siteOrigin = "https://acik-ogretim.github.io";
+const ozetVideo = manifest.medyalar.find((m) => m.tur === "youtube" && m.cesit === "kisa-ozet");
+const calismaBaglantilari = [
+  { ad: "Konu anlatımı", url: `${siteOrigin}${dersYolu.replace(/\/$/, "")}/calisma/` },
+  { ad: "Soru bankası", url: `${siteOrigin}${dersYolu.replace(/\/$/, "")}/calisma/#unite-01/sorular` },
+  ...(ozetVideo ? [{ ad: "Vize özeti videosu", url: `https://www.youtube.com/watch?v=${ozetVideo.kaynak}` }] : []),
+].filter((b) => !dersBilgisiMd.includes(b.url));
+const calismaBaglantiHtml = calismaBaglantilari.length
+  ? `<h2>Çalışma bağlantıları</h2><ul>${calismaBaglantilari.map((b) => `<li>${b.ad}: <a href="${b.url}">${b.url}</a></li>`).join("")}</ul>`
+  : "";
 const dersBilgisiHtml = dersBilgisiMd
-  ? tabloKart(new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
+  ? tamAdres(tabloKart(new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')) + calismaBaglantiHtml.replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
   : "";
 const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
 ---
