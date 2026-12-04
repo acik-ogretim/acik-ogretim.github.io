@@ -3,7 +3,8 @@
 // the questions of the topic and read-aloud (konu-okuma.ts).
 import { IndeksSemasi, KonuSemasi, type Indeks, type Konu } from "../lib/konu/sema";
 import { katmanAc } from "../lib/katman";
-import { KonuOkuma, sesDestekli } from "./konu-okuma";
+import { TopicReader } from "./konu-okuma";
+import { speechSupported } from "../lib/speech-channel";
 import { seritCiz, sonCiz } from "./konu-calisma";
 
 export const KONU_AC_OLAYI = "konu:ac";
@@ -40,7 +41,7 @@ export function konuCekmeceBagla(): void {
   let simdiki: string | null = null;
   let istek = 0;
 
-  const okuma = new KonuOkuma(govde, (calisiyor) => {
+  const okuma = new TopicReader(govde, (calisiyor) => {
     okuDugme.setAttribute("aria-pressed", String(calisiyor));
     okuDugme.setAttribute("aria-label", calisiyor ? "Okumayı durdur" : "Konuyu sesli oku");
     okuDugme.querySelector<HTMLElement>('[data-simge="oku"]')!.hidden = calisiyor;
@@ -162,7 +163,7 @@ export function konuCekmeceBagla(): void {
     sonCiz(k.calisma, calismaSon);
     gezinme(k, no);
     okuma.yukle(metin);
-    okuDugme.hidden = !sesDestekli();
+    okuDugme.hidden = !speechSupported();
     okuDugme.disabled = !okuma.var;
     const ind = await indeksGetir();
     if (sira !== istek) return;

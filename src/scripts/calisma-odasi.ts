@@ -40,7 +40,9 @@ import { demirBul, demirle, vurgulariOku, vurgulariYaz, type Vurgu } from "../li
 import { yildizKimligi, yildizlariOku, yildizlariYaz, type Yildiz } from "../lib/calisma-odasi/yildiz";
 import { katmanAc, katmanlariBagla } from "../lib/katman";
 import { pipAcKapat, pipDestekli } from "./calisma-pip";
-import { KonuOkuma, sesDestekli } from "./konu-okuma";
+import { TopicReader } from "./konu-okuma";
+import { speechSupported } from "../lib/speech-channel";
+import { mountReadingBar } from "./okuma-cubugu";
 
 type YTOynatici = {
   getCurrentTime: () => number;
@@ -241,7 +243,23 @@ export async function calismaOdasiBaslat(): Promise<void> {
   let simdiKonu: string | null = null;
   let secKonu: string | null = initialLoc.topicNo;
   let okuyan = "";
-  let okuma: KonuOkuma | null = null;
+  let okuma: TopicReader | null = null;
+  let okumaCubuguKaldir: (() => void) | null = null;
+  /** Bottom edge of the sticky header block: the reading follows only below it. */
+  const okumaUstPay = (): number => document.querySelector<HTMLElement>(".co-ust-yapiskan")?.getBoundingClientRect().bottom ?? 0;
+  /** Height at the bottom covered by the reading bar and the floating video. */
+  const okumaAltPay = (): number => {
+    let kapali = 0;
+    for (const e of [document.getElementById("okuma-cubugu"), document.getElementById("co-video-kab")]) {
+      if (!e || e.hidden || getComputedStyle(e).position !== "fixed") continue;
+      kapali = Math.max(kapali, innerHeight - e.getBoundingClientRect().top);
+    }
+    return Math.max(0, kapali);
+  };
+  /** Video and read-aloud never talk over each other: the video starting pauses the reading (it keeps its place). */
+  const videoBasladi = (): void => {
+    if (okuma?.view.state === "reading") okuma.duraklat();
+  };
   let oynatici: YTOynatici | null = null;
   let ytOynatici: YTOynatici | null = null;
   let sesOynatici: YTOynatici | null = null;
@@ -641,7 +659,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
         playingLineIndex: simdiSatir,
         activeTopicNo: secKonu ?? simdiKonu,
         readingTopicNo: okuma?.calisiyor ? okuyan : null,
-        speechSupported: sesDestekli(),
+        speechSupported: speechSupported(),
         activeMedia: video,
         answers,
         starredSet,
@@ -888,6 +906,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
           },
           onError: () => bildirim(true),
           onStateChange: (e) => {
+            if (e.data === 1) videoBasladi();
             videoKab.toggleAttribute("data-oynuyor", e.data === 1 || e.data === 3);
             dugmeleriGoster();
           },
@@ -973,6 +992,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       sesZamaniYaz();
     });
     for (const ad of ["timeupdate", "play", "pause", "ended", "seeked"]) el.addEventListener(ad, sesZamaniYaz);
+    el.addEventListener("play", videoBasladi);
     const hizUygula = (): void => {
       const hiz = kayitliHiz();
       el.defaultPlaybackRate = hiz;
@@ -1459,6 +1479,11 @@ export async function calismaOdasiBaslat(): Promise<void> {
         renderReactTree();
         return;
       }
+      // Paused on this topic: continue from the same sentence instead of starting over
+      if (okuyan === no && okuma?.view.state === "paused") {
+        okuma.devam();
+        return;
+      }
       try {
         sesEl()?.pause();
         ytOynatici?.pauseVideo?.();
@@ -1466,13 +1491,11 @@ export async function calismaOdasiBaslat(): Promise<void> {
         /* ignore */
       }
       okuma?.dur(true);
-      okuma = new KonuOkuma(
-        document.scrollingElement as HTMLElement,
-        () => renderReactTree(),
-        () => ($("co-unite-cubuk")?.offsetHeight ?? 48) + ($("co-sekmeler")?.offsetHeight ?? 44),
-      );
+      okuma = new TopicReader(document.scrollingElement as HTMLElement, () => renderReactTree(), okumaUstPay, okumaAltPay);
       okuyan = no;
-      okuma.yukle(govde);
+      okuma.yukle(() => document.querySelector<HTMLElement>(`#ak-${CSS.escape(no)} .co-ak-anlatim`));
+      okumaCubuguKaldir?.();
+      okumaCubuguKaldir = mountReadingBar(okuma);
       okuma.baslat();
       renderReactTree();
       return;

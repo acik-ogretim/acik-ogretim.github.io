@@ -1,18 +1,32 @@
-// Read-aloud for the topic drawer: Web Speech API (tr-TR), one sentence per utterance, the sentence being
-// read is highlighted (CSS Custom Highlight, whole block as fallback) and scrolled into view.
-// Speed and voice come from the player's own record (quiz-settings: playbackRate, voiceURI): no second setting.
-import { sesSec } from "../lib/ses-sec";
-import { depoOku } from "../lib/calisma-durumu";
+// Read-aloud for the topic drawer and the study room: Web Speech API (tr-TR), one sentence per request on the shared
+// speech channel (src/lib/speech-channel.ts), the sentence being read is highlighted (CSS Custom Highlight, whole
+// block as fallback). The page follows the reading only while the sentence leaves the visible area and only until
+// the learner scrolls; "Okunan yere dön" (the bar) resumes following (Zeki, 4 Dec 2026: the page jumped up on
+// every sentence). Speed and voice come from the player's own record (quiz-settings: playbackRate, voiceURI): no
+// second setting. Volume is kept under `okuma-ses-duzeyi`.
+import { depoOku, depoYaz } from "../lib/calisma-durumu";
 import { cumleleriBol, okunacakMetin } from "../lib/konu/cumle";
-import { iptalSonra, konus } from "../lib/ses-bekle";
+import { SpeechChannel, pageChannel, speechSupported } from "../lib/speech-channel";
 
-type Parca = { blok: HTMLElement; metin: string; aralik: () => Range | null };
+type Parca = { blok: HTMLElement; text: string; aralik: () => Range | null };
 
 const BLOK = "p, li, h3, h4, h5, h6, th, td";
 const ATLA = ".konu-alinti, .konu-sayfa";
 const VARSAYILAN_HIZ = 1.2;
 
-function ayar(): { hiz: number; ses: string } {
+export const RATES = [0.75, 1, 1.25, 1.5, 2] as const;
+const VOLUME_KEY = "okuma-ses-duzeyi";
+
+/** The next speed in the cycle after `current` (wraps to the slowest). */
+export const nextRate = (current: number): number => RATES.find((r) => r > current + 0.001) ?? RATES[0];
+
+function readVolume(): number {
+  const raw = depoOku(VOLUME_KEY);
+  const v = Number(raw);
+  return raw !== null && Number.isFinite(v) && v >= 0 && v <= 1 ? v : 1;
+}
+
+function readSettings(): { hiz: number; ses: string } {
   try {
     const v = JSON.parse(depoOku("quiz-settings") ?? "{}") as { playbackRate?: unknown; voiceURI?: unknown };
     const hiz = typeof v.playbackRate === "number" && v.playbackRate >= 0.5 && v.playbackRate <= 3 ? v.playbackRate : VARSAYILAN_HIZ;
@@ -22,21 +36,30 @@ function ayar(): { hiz: number; ses: string } {
   }
 }
 
-export const sesDestekli = (): boolean => "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+/** Stores the speed in the player's own record so the question player and the read-aloud share it. */
+function saveRate(rate: number): void {
+  let record: Record<string, unknown> = {};
+  try {
+    record = JSON.parse(depoOku("quiz-settings") ?? "{}") as Record<string, unknown>;
+  } catch {
+    record = {};
+  }
+  depoYaz("quiz-settings", JSON.stringify({ ...record, playbackRate: rate }));
+}
 
 /** Sentences of the rendered topic text, each tied to a live Range for highlighting. */
-export function parcalaYap(kok: HTMLElement): Parca[] {
-  const bloklar = [...kok.querySelectorAll<HTMLElement>(`${BLOK}, .konu-kutu-ad`)].filter(
+export function splitSentences(kok: HTMLElement): Parca[] {
+  const bloklar = [...kok.querySelectorAll<HTMLElement>(`${BLOK}, .konu-box-ad`)].filter(
     (el) => !el.closest(ATLA) && !el.querySelector(BLOK),
   );
-  const sonuc: Parca[] = [];
+  const result: Parca[] = [];
   for (const blok of bloklar) {
     const dugumler: { node: Text; bas: number }[] = [];
-    let toplam = "";
+    let total = "";
     const yuru = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT);
     for (let n = yuru.nextNode(); n; n = yuru.nextNode()) {
-      dugumler.push({ node: n as Text, bas: toplam.length });
-      toplam += n.nodeValue ?? "";
+      dugumler.push({ node: n as Text, bas: total.length });
+      total += n.nodeValue ?? "";
     }
     const konumla = (ofset: number, sonda: boolean): [Text, number] | null => {
       for (let i = dugumler.length - 1; i >= 0; i--) {
@@ -50,12 +73,12 @@ export function parcalaYap(kok: HTMLElement): Parca[] {
       }
       return null;
     };
-    for (const c of cumleleriBol(toplam)) {
-      const metin = okunacakMetin(toplam.slice(c.bas, c.son));
-      if (!/[\p{L}\p{N}]/u.test(metin)) continue;
-      sonuc.push({
+    for (const c of cumleleriBol(total)) {
+      const text = okunacakMetin(total.slice(c.bas, c.son));
+      if (!/[\p{L}\p{N}]/u.test(text)) continue;
+      result.push({
         blok,
-        metin,
+        text,
         aralik: () => {
           const a = konumla(c.bas, false);
           const b = konumla(c.son, true);
@@ -68,26 +91,52 @@ export function parcalaYap(kok: HTMLElement): Parca[] {
       });
     }
   }
-  return sonuc;
+  return result;
 }
 
-export class KonuOkuma {
+export type ReadingState = "idle" | "reading" | "paused";
+export interface ReadingView {
+  state: ReadingState;
+  index: number;
+  total: number;
+  rate: number;
+  volume: number;
+  /** False after the learner scrolled away: the "Okunan yere dön" button shows. */
+  following: boolean;
+}
+
+const EDGE = 24;
+
+export class TopicReader {
   private parcalar: Parca[] = [];
   private sira = 0;
-  private oturum = 0;
-  private tekrar = false;
-  calisiyor = false;
+  private state: ReadingState = "idle";
+  private following = true;
+  private root: () => HTMLElement | null = () => null;
+  private channel: SpeechChannel = pageChannel;
+  private stopWatching: (() => void) | null = null;
+  /** The bar (okuma-cubugu.ts) listens here. */
+  onChange: ((v: ReadingView) => void) | null = null;
 
   constructor(
     private kaydirma: HTMLElement,
     private durum: (calisiyor: boolean) => void,
     /** pixels covered at the top by sticky bars when the page itself scrolls (study room on a phone) */
     private ustPay: () => number = () => 0,
+    /** pixels covered at the bottom by fixed bars and the floating video */
+    private altPay: () => number = () => 0,
   ) {}
 
-  yukle(kok: HTMLElement): void {
+  /**
+   * Prepares the sentences of a topic. Pass a function when a framework may redraw the text: the sentence ranges
+   * hold text nodes and a redraw detaches them (the highlight then sat at 0,0 and the page scrolled to the top on
+   * every sentence). A detached range is rebuilt from the live element before it is highlighted.
+   */
+  yukle(kok: HTMLElement | (() => HTMLElement | null)): void {
     this.dur(true);
-    this.parcalar = parcalaYap(kok);
+    this.root = typeof kok === "function" ? kok : () => kok;
+    const first = this.root();
+    this.parcalar = first ? splitSentences(first) : [];
     this.sira = 0;
   }
 
@@ -95,77 +144,164 @@ export class KonuOkuma {
     return this.parcalar.length > 0;
   }
 
+  get calisiyor(): boolean {
+    return this.state === "reading";
+  }
+
+  get view(): ReadingView {
+    return { state: this.state, index: this.sira, total: this.parcalar.length, rate: readSettings().hiz, volume: readVolume(), following: this.following };
+  }
+
+  private emit(): void {
+    this.onChange?.(this.view);
+  }
+
   baslat(): void {
-    if (!sesDestekli() || !this.var) return;
+    if (!speechSupported() || !this.var) return;
     if (this.sira >= this.parcalar.length) this.sira = 0;
-    this.oturum++;
-    this.calisiyor = true;
+    this.state = "reading";
+    this.following = true;
+    this.watchScroll();
     this.durum(true);
-    speechSynthesis.cancel();
-    const oturum = this.oturum;
-    // Phone engines drop a speak() issued right after cancel(): start once the cancel has finished.
-    iptalSonra(() => this.oku(oturum));
+    this.repaintSoon();
+    this.emit();
+    this.read();
+  }
+
+  /** Pause keeps the place: playing again starts the same sentence. */
+  duraklat(): void {
+    if (this.state !== "reading") return;
+    this.channel.cancel();
+    this.state = "paused";
+    this.durum(false);
+    this.repaintSoon();
+    this.emit();
+  }
+
+  devam(): void {
+    if (this.state === "paused") this.baslat();
   }
 
   /** Stops speaking; `basa` also returns to the first sentence and clears the highlight. */
   dur(basa = false): void {
-    this.oturum++;
-    if (sesDestekli()) speechSynthesis.cancel();
+    const was = this.state;
+    if (was !== "idle") this.channel.cancel();
+    this.state = "idle";
+    this.stopWatching?.();
+    this.stopWatching = null;
     if (basa) {
       this.sira = 0;
       this.vurguSil();
     }
-    if (this.calisiyor) {
-      this.calisiyor = false;
-      this.durum(false);
+    if (was === "reading") this.durum(false);
+    if (was !== "idle") this.emit();
+  }
+
+  /** Previous or next sentence; while paused the highlight moves and the reading stays paused. */
+  atla(fark: -1 | 1): void {
+    const hedef = this.sira + fark;
+    if (hedef < 0 || hedef >= this.parcalar.length) return;
+    this.sira = hedef;
+    this.following = true;
+    if (this.state === "reading") this.read();
+    else {
+      this.vurgula(this.parcalar[this.sira]!, true);
+      this.emit();
     }
   }
 
-  private oku(oturum: number): void {
-    if (oturum !== this.oturum) return;
+  setRate(rate: number): void {
+    saveRate(rate);
+    if (this.state === "reading") this.read();
+    else this.emit();
+  }
+
+  setVolume(volume: number): void {
+    depoYaz(VOLUME_KEY, String(Math.min(1, Math.max(0, volume))));
+    if (this.state === "reading") this.read();
+    else this.emit();
+  }
+
+  /** "Okunan yere dön": follows the reading again and brings the sentence into view. */
+  followAgain(): void {
+    this.following = true;
+    const parca = this.parcalar[this.sira];
+    if (parca) this.vurgula(parca, true);
+    this.emit();
+  }
+
+  private read(): void {
     const parca = this.parcalar[this.sira];
     if (!parca) {
       this.sira = 0;
       this.vurguSil();
-      this.calisiyor = false;
+      this.state = "idle";
+      this.stopWatching?.();
+      this.stopWatching = null;
       this.durum(false);
+      this.emit();
       return;
     }
-    this.vurgula(parca);
-    const { hiz, ses } = ayar();
-    const u = new SpeechSynthesisUtterance(parca.metin);
-    u.rate = hiz;
-    sesSec(u, ses);
-    u.onend = () => {
-      if (oturum !== this.oturum) return;
-      this.sira++;
-      this.oku(oturum);
-    };
-    u.onerror = (e) => {
-      if (oturum !== this.oturum) return;
-      if ((e.error === "interrupted" || e.error === "canceled") && !this.tekrar) {
-        // A late cancel hit the live session: read the same sentence once more instead of going silent.
-        this.tekrar = true;
-        iptalSonra(() => this.oku(oturum));
-        return;
-      }
-      this.dur();
-    };
-    u.onstart = () => {
-      this.tekrar = false;
-    };
-    konus(u, () => oturum === this.oturum);
+    this.vurgula(parca, false);
+    const { hiz, ses } = readSettings();
+    this.emit();
+    this.channel.speak(parca.text, {
+      rate: hiz,
+      volume: readVolume(),
+      voiceURI: ses,
+      onEnd: () => {
+        this.sira++;
+        this.read();
+      },
+      // The engine gave up on this sentence: keep the place so the play button continues from here.
+      onError: () => this.duraklat(),
+    });
   }
 
-  private vurgula(parca: Parca): void {
+  /** The sentence's range, rebuilt from the live text when a redraw detached the old one. */
+  private freshRange(parca: Parca): { parca: Parca; range: Range | null } {
+    const range = parca.aralik();
+    if (range?.startContainer.isConnected) return { parca, range };
+    const root = this.root();
+    if (root?.isConnected) {
+      const fresh = splitSentences(root);
+      const same = fresh[this.sira];
+      if (same && fresh.length === this.parcalar.length) {
+        this.parcalar = fresh;
+        return { parca: same, range: same.aralik() };
+      }
+    }
+    return { parca, range: null };
+  }
+
+  private vurgula(original: Parca, force: boolean): void {
     this.vurguSil();
-    const r = parca.aralik();
+    const { parca, range: r } = this.freshRange(original);
     if (r && "highlights" in CSS && typeof Highlight !== "undefined") {
       CSS.highlights.set("konu-okunan", new Highlight(r));
     } else {
       parca.blok.classList.add("konu-okunan-blok");
     }
-    this.gorunur(r?.getBoundingClientRect() ?? parca.blok.getBoundingClientRect());
+    const rect = r?.getBoundingClientRect() ?? parca.blok.getBoundingClientRect();
+    // A rectangle with no size means the text is detached or hidden: never scroll towards (0, 0).
+    if (rect.width === 0 && rect.height === 0) return;
+    this.gorunur(rect, force);
+  }
+
+  /**
+   * The state callbacks redraw the study room, which replaces the text nodes under the highlight (a paused
+   * sentence lost its highlight). Repaint the current sentence once the redraw is done; no scrolling.
+   */
+  private repaintSoon(): void {
+    window.setTimeout(() => {
+      if (this.state === "idle") return;
+      const parca = this.parcalar[this.sira];
+      if (!parca) return;
+      const { parca: live, range } = this.freshRange(parca);
+      this.vurguSil();
+      if (range && "highlights" in CSS && typeof Highlight !== "undefined") CSS.highlights.set("konu-okunan", new Highlight(range));
+      else live.blok.classList.add("konu-okunan-blok");
+    }, 60);
   }
 
   private vurguSil(): void {
@@ -173,15 +309,43 @@ export class KonuOkuma {
     document.querySelector(".konu-okunan-blok")?.classList.remove("konu-okunan-blok");
   }
 
-  private gorunur(r: DOMRect): void {
+  /** Learner scrolling (wheel, finger, keys) stops following; programmatic scrolling never fires these events. */
+  private watchScroll(): void {
+    if (this.stopWatching) return;
+    const stop = (e: Event): void => {
+      if ((e.target as Element | null)?.closest?.("[data-okuma-cubugu]")) return;
+      if (e instanceof KeyboardEvent) {
+        if (!["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown", " "].includes(e.key)) return;
+        if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, button, [contenteditable]")) return;
+      }
+      if (!this.following) return;
+      this.following = false;
+      this.emit();
+    };
+    const opts = { passive: true } as const;
+    window.addEventListener("wheel", stop, opts);
+    window.addEventListener("touchmove", stop, opts);
+    window.addEventListener("keydown", stop);
+    this.stopWatching = () => {
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }
+
+  /** Scrolls only when the sentence has left the visible area (nearest-edge logic); never while the learner scrolls. */
+  private gorunur(r: DOMRect, force: boolean): void {
+    if (!force && !this.following) return;
     const sayfa = this.kaydirma === document.scrollingElement;
-    const k = sayfa ? new DOMRect(0, this.ustPay(), innerWidth, innerHeight - this.ustPay()) : this.kaydirma.getBoundingClientRect();
-    const pay = 40;
-    let fark = 0;
-    if (r.top < k.top + pay) fark = r.top - (k.top + pay);
-    else if (r.bottom > k.bottom - pay) fark = r.bottom - (k.bottom - pay);
-    if (fark === 0) return;
+    const box = sayfa ? null : this.kaydirma.getBoundingClientRect();
+    const alan = sayfa
+      ? { top: this.ustPay(), bottom: innerHeight - this.altPay() }
+      : { top: box!.top, bottom: box!.bottom - this.altPay() };
+    if (r.top >= alan.top + EDGE && r.bottom <= alan.bottom - EDGE) return;
+    // Out of view: bring the sentence to a quarter of the visible height from the top, so the next few sentences
+    // read without another scroll (a taller block aligns its top).
+    const wanted = alan.top + Math.max(EDGE, (alan.bottom - alan.top) * 0.25);
     const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (sayfa ? window : this.kaydirma).scrollBy({ top: fark + (fark > 0 ? k.height / 4 : -k.height / 4), behavior: sakin ? "auto" : "smooth" });
+    (sayfa ? window : this.kaydirma).scrollBy({ top: r.top - wanted, behavior: sakin ? "auto" : "smooth" });
   }
 }

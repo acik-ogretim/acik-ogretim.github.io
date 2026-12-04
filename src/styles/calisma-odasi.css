@@ -2878,3 +2878,107 @@ mark.co-vurgu[title] {
 .co-ders-bilgisi-govde a { color: var(--link-color, #2563b8); text-decoration: underline; }
 .co-ders-bilgisi-govde ul { list-style: disc; padding-left: 22px; margin: 6px 0; }
 .co-ders-bilgisi-govde li { margin: 2px 0; }
+
+/* Read-aloud bar (src/scripts/okuma-cubugu.ts): one fixed bar above the bottom edge and the safe area. While it shows,
+   the page gets room at the end and the floating video moves up, so neither covers the text being read. */
+.okuma-cubugu {
+  position: fixed;
+  z-index: 70;
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  max-width: 520px;
+  margin-inline: auto;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--glass);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.2);
+  color: var(--text-color);
+}
+.okuma-cubugu[hidden],
+.okuma-dugme[hidden],
+.okuma-ses-panel[hidden] {
+  display: none;
+}
+html[data-keyboard] .okuma-cubugu {
+  display: none;
+}
+.okuma-dugme {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s cubic-bezier(0.2, 0, 0, 1), transform 0.12s cubic-bezier(0.2, 0, 0, 1);
+}
+.okuma-dugme:hover:not(:disabled) {
+  background: var(--button-bg-hover);
+}
+.okuma-dugme:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.okuma-dugme:disabled {
+  opacity: 0.35;
+}
+.okuma-dugme:focus-visible,
+.okuma-ses-panel input:focus-visible {
+  outline: 2px solid var(--primary-color, #f0a533);
+  outline-offset: 2px;
+}
+.okuma-oynat {
+  min-width: 52px;
+  height: 52px;
+  background: var(--primary-color, #f0a533);
+  color: var(--bg-color);
+}
+.okuma-oynat:hover:not(:disabled) {
+  background: var(--primary-color, #f0a533);
+  filter: brightness(1.08);
+}
+.okuma-don {
+  color: var(--primary-text, var(--text-color));
+}
+.okuma-ses-panel {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 8px);
+  width: min(240px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--card-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+.okuma-ses-panel input {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--primary-color, #f0a533);
+}
+body[data-okuma-acik] {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 88px);
+}
+/* the floating video rule above is !important, so this one is too: the video sits above the bar, never behind it */
+body[data-okuma-acik] .co-video-kab[data-floating="true"],
+body[data-okuma-acik] .co-video-kab[data-kucuk] {
+  bottom: calc(env(safe-area-inset-bottom) + 82px) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .okuma-dugme {
+    transition: none;
+  }
+  .okuma-dugme:active:not(:disabled) {
+    transform: none;
+  }
+}
