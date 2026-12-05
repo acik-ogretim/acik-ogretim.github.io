@@ -343,7 +343,10 @@ export class CalismaBaglantisi {
   private yerYaz(q: PlayerQuestion, k: SoruKonumu): void {
     const ad = document.getElementById("ders-adi")?.textContent?.trim();
     if (!ad || k.unite === null) return;
-    const bolum = new URLSearchParams(location.search).get("bolum");
+    const geriHref = document.querySelector<HTMLAnchorElement>("a[data-geri-bolum]")?.getAttribute("href") ?? "";
+    const sayfaBolumu = location.pathname.split("/")[2] ?? "";
+    const geriBolum = geriHref.split("/")[2] ?? "";
+    const bolum = new URLSearchParams(location.search).get("bolum") ?? (geriBolum && geriBolum !== sayfaBolumu ? geriBolum : null);
     const yer: Yer = {
       yol: location.pathname.replace(/\/$/, ""),
       ...(bolum && /^[\w-]+$/.test(bolum) ? { bolum } : {}),

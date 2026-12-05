@@ -2,7 +2,7 @@
 import Simge from "../../../../components/Simge.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
-import { canonicalDepartments, coursePath } from "../../../../lib/kanonik";
+import { ORTAK_BOLUM_ID, coursePath, ortakHedefler } from "../../../../lib/kanonik";
 import type {
     Course,
     Department,
@@ -15,7 +15,7 @@ import kitapUniteAdlari from "../../../../data/kitap-unite-adlari.json";
 
 export async function getStaticPaths() {
     const universities = await getUniversities();
-    const canonical = await canonicalDepartments();
+    const ortak = await ortakHedefler();
     const paths = [];
 
     for (const uni of universities) {
@@ -29,7 +29,12 @@ export async function getStaticPaths() {
                         department: dept.id,
                         course: course.id,
                     },
-                    props: { university: uni, department: dept, course, canonicalDept: canonical.get(`${uni.id}/${course.id}`) ?? dept.id },
+                    props: {
+                        university: uni,
+                        department: dept,
+                        course,
+                        ortakHedef: dept.id !== ORTAK_BOLUM_ID ? ortak.get(`${uni.id}/${course.id}`) : undefined,
+                    },
                 });
             }
         }
@@ -41,11 +46,11 @@ interface Props {
     university: University;
     department: Department;
     course: Course;
-    canonicalDept: string;
+    ortakHedef?: string;
 }
 
-const { university, department, course, canonicalDept } = Astro.props;
-if (canonicalDept !== department.id) return Astro.redirect(`${coursePath(university.id, canonicalDept, course.id)}/materyaller`);
+const { university, department, course, ortakHedef } = Astro.props;
+if (ortakHedef) return Astro.redirect(`${coursePath(university.id, ORTAK_BOLUM_ID, ortakHedef)}/materyaller?bolum=${department.id}`);
 const automationId = course.automationId;
 
 const isAtaAof = university.id === "ataturk-aof" && !!automationId;
@@ -203,6 +208,7 @@ const getViewerUrl = (item: any) => {
                 <a
                     href={`/${university.id}/${department.id}/${course.id}`}
                     class="hover:text-accent-ink"
+                    data-derse-don
                 >
                     Derse Dön
                 </a>
@@ -222,6 +228,7 @@ const getViewerUrl = (item: any) => {
                 <a
                     href={`/${university.id}/${department.id}/${course.id}`}
                     class="btn-secondary text-sm"
+                    data-derse-don
                 >
                     Teslere Dön
                 </a>
@@ -485,4 +492,13 @@ const getViewerUrl = (item: any) => {
         .forEach((t) => {
             t.classList.add("is-active");
         });
+
+    const bolumParam = new URLSearchParams(location.search).get("bolum");
+    if (bolumParam && /^[\w-]+$/.test(bolumParam)) {
+        document.querySelectorAll<HTMLAnchorElement>("a[data-derse-don]").forEach((a) => {
+            const u = new URL(a.href, location.origin);
+            u.searchParams.set("bolum", bolumParam);
+            a.href = u.pathname + u.search;
+        });
+    }
 </script>

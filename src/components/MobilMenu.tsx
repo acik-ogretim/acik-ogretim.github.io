@@ -159,7 +159,7 @@ export default function MobilMenu({ dersAdi, uniteler: tumUniteler, uni, ders, b
   // Shared course: go back to the department the learner came from, not the page's canonical one
   const [geriBolum, setGeriBolum] = useState(bolum);
   useEffect(() => {
-    if (bolumler.length > 1) setGeriBolum(geriBolumu(uni, ders, bolumler, bolum, location.search));
+    if (bolumler.length > 0) setGeriBolum(geriBolumu(uni, ders, bolumler, bolum, location.search));
   }, [uni, ders, bolumler, bolum]);
   const geri = `/${uni}/${geriBolum.id}`;
   const geriEtiket = geriBolum.ad;

@@ -153,32 +153,43 @@ export function inventory(root, bookRoot, productionRoot) {
     ).courses_config ?? {},
   );
   const courses = new Map();
-  for (const uni of universities)
+  const ortakMap = new Map();
+  for (const uni of universities) {
+    if (uni.id.startsWith("test-")) continue;
+    for (const c of read(join(root, `data/courses/${uni.id}/ortak.json`), [])) {
+      ortakMap.set(`${uni.id}/${c.id}`, c.id);
+      for (const alias of c.aliases ?? []) ortakMap.set(`${uni.id}/${alias}`, c.id);
+    }
     for (const dept of uni.departments ?? []) {
-      if (uni.id.startsWith("test-")) continue;
+      if (dept.id === "ortak") continue;
       for (const course of read(
         join(root, `data/courses/${uni.id}/${dept.id}.json`),
         [],
       )) {
-        const id = `${uni.id}/${course.id}`;
+        const canonicalCourseId = ortakMap.get(`${uni.id}/${course.id}`) ?? course.id;
+        const id = `${uni.id}/${canonicalCourseId}`;
         if (!courses.has(id))
           courses.set(id, {
             id,
             university: uni.id,
             universityName: uni.shortName,
-            course: course.id,
+            course: canonicalCourseId,
             name: course.name,
             code: course.code,
             departments: [],
             expected: course.unitCount ?? null,
           });
-        courses.get(id).departments.push({
-          id: dept.id,
-          name: dept.name,
-          pool: ["secmeli", "alan-disi-secmeli"].includes(course.kategori),
-        });
+        const row = courses.get(id);
+        if (!row.departments.some((d) => d.id === dept.id)) {
+          row.departments.push({
+            id: dept.id,
+            name: dept.name,
+            pool: ["secmeli", "alan-disi-secmeli"].includes(course.kategori),
+          });
+        }
       }
     }
+  }
   const rows = [];
   for (const row of courses.values()) {
     const key = contractKey(row);
@@ -305,7 +316,9 @@ export function inventory(root, bookRoot, productionRoot) {
       contract,
     );
     const dept = row.departments.find((d) => !d.pool) ?? row.departments[0];
-    const page = `/${row.university}/${dept.id}/${row.course}/`;
+    const page = ortakMap.has(row.id)
+      ? `/${row.university}/ortak/${row.course}/`
+      : `/${row.university}/${dept.id}/${row.course}/`;
     const changed = paths.map((p) => history.get(p));
     for (const [p, date] of bookHistory)
       if (p.startsWith(`${row.id}/kitap/`)) changed.push(date);

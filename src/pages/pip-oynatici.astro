@@ -3,18 +3,20 @@
 // YouTube's embed needs a real Referer (error 153 "Video player configuration error" otherwise), and an iframe moved
 // into the blank PiP document sends none; this same-origin page hosts the player instead, so the opener can drive it
 // directly through window.pipOynatici (Zeki, 23 Nov 2026).
+import SeoHead from "../components/SeoHead.astro";
 ---
 <!doctype html>
 <html lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Ders videosu penceresi</title>
-    <meta name="description" content="Çalışma odasında ders videosunu diğer uygulamaların üstünde ayrı küçük pencerede oynatan sayfa." />
-    <meta property="og:title" content="Ders videosu penceresi" />
-    <meta property="og:description" content="Çalışma odasında ders videosunu diğer uygulamaların üstünde ayrı küçük pencerede oynatan sayfa." />
+    <SeoHead
+      baslik="Ders videosu penceresi"
+      aciklama="Çalışma odasında ders videosunu diğer uygulamaların üstünde ayrı küçük pencerede oynatan sayfa."
+      noindex
+    />
     <style is:global>
       html,
       body {

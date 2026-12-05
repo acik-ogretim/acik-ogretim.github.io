@@ -40,6 +40,7 @@ s = [
 ]
 os.makedirs(f"{R}/questions/test-uni", exist_ok=True)
 json.dump(s, open(f"{R}/questions/test-uni/course-senaryo.json", "w"), ensure_ascii=False, indent=1)
+json.dump(s, open(f"{R}/questions/test-uni/course-ortak.json", "w"), ensure_ascii=False, indent=1)
 s2 = [soru(100 + i, 1 + i // 3, f"{1 + i // 3}.{i % 3 + 1}", [], "ABCDE"[i % 5]) for i in range(6)]
 for q in s2: q["id"] = q["id"].replace("sen-", "iki-")
 json.dump(s2, open(f"{R}/questions/test-uni/course-senaryo-2.json", "w"), ensure_ascii=False, indent=1)
@@ -48,11 +49,13 @@ def ders(id, dept, ad, kod, n):
     return {"id": id, "universityId": "test-uni", "departmentId": dept, "name": ad, "code": kod, "semester": 1,
             "credits": 3, "unitCount": 3, "questionCount": n, "automationId": kod, "lastUpdated": "2026-11-21T00:00:00Z"}
 
-for dept, dersler in [("test-dept-active", [("course-senaryo", "Senaryo Dersi", "SEN101", len(s)), ("course-senaryo-2", "İkinci Senaryo Dersi", "SEN102", len(s2))]),
-                      ("test-dept-passive", [("course-senaryo", "Senaryo Dersi", "SEN101", len(s))])]:
+json.dump([ders("course-ortak", "ortak", "Ortak Senaryo Dersi", "ORT101", len(s))], open(f"{R}/courses/test-uni/ortak.json", "w"), ensure_ascii=False, indent=4)
+
+for dept, dersler in [("test-dept-active", [("course-senaryo", "Senaryo Dersi", "SEN101", len(s)), ("course-senaryo-2", "İkinci Senaryo Dersi", "SEN102", len(s2)), ("course-ortak", "Ortak Senaryo Dersi", "ORT101", len(s))]),
+                      ("test-dept-passive", [("course-senaryo", "Senaryo Dersi", "SEN101", len(s)), ("course-ortak", "Ortak Senaryo Dersi", "ORT101", len(s))])]:
     p = f"{R}/courses/test-uni/{dept}.json"
     liste = json.load(open(p))
-    liste = [c for c in liste if not c["id"].startswith("course-senaryo")]
+    liste = [c for c in liste if not c["id"].startswith("course-senaryo") and c["id"] != "course-ortak"]
     liste += [ders(i, dept, a, k, n) for i, a, k, n in dersler]
     json.dump(liste, open(p, "w"), ensure_ascii=False, indent=4)
 print("yazildi", len(s), len(s2))

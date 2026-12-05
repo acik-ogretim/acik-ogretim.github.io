@@ -24,9 +24,10 @@ try {
 // WE USE data/universities.json AS SOURCE OF TRUTH
 const universityData = allUniversitiesData.map((uni: University) => {
   const activeDepartments = (uni.departments || []).filter((d: Department) => d.active !== false);
+  const realCount = (uni.departments || []).filter((d: Department) => d.id !== 'ortak').length;
   return {
     ...uni,
-    totalDepartmentCount: uni.departments?.length || 0,
+    totalDepartmentCount: realCount,
     departments: activeDepartments
   };
 }).filter(uni => uni.departments.length > 0)
@@ -38,7 +39,10 @@ async function getStats() {
   let questionCount = 0;
 
   // Use the already loaded data for department count
-  const departmentCount = allUniversitiesData.reduce((acc, uni) => acc + (uni.departments?.length || 0), 0);
+  const departmentCount = allUniversitiesData.reduce(
+    (acc, uni) => acc + (uni.departments || []).filter((d) => d.id !== 'ortak').length,
+    0,
+  );
 
   try {
     // Count Courses
@@ -51,7 +55,7 @@ async function getStats() {
       const deptFiles = await fs.readdir(uniPath).catch(() => []);
 
       for (const file of deptFiles) {
-        if (!file.endsWith('.json')) continue;
+        if (!file.endsWith('.json') || file === 'ortak.json') continue;
         try {
           const content = await fs.readFile(path.join(uniPath, file), 'utf-8');
           const courses = JSON.parse(content);

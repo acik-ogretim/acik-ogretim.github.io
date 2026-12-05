@@ -3,13 +3,13 @@
 import Layout from "../../layouts/Layout.astro";
 import Simge from "../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../lib/api";
-import { canonicalDepartments, courseDepartments, coursePath } from "../../lib/kanonik";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath } from "../../lib/kanonik";
 
 const paketler = import.meta.glob<{ ders: string; uni: string; konuSayisi?: number; konular?: unknown[]; video?: unknown; videolar?: unknown[]; medyalar?: unknown[] }>("../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
 const kanonik = await canonicalDepartments();
 const dersBolumleri = await courseDepartments();
 const universiteler = await getUniversities();
-type Kart = { ders: string; ad: string; kod: string; bolum: string; ortak: number; yol: string; video: number; konu: number };
+type Kart = { ders: string; ad: string; kod: string; bolumId: string; bolum: string; ortak: number; yol: string; video: number; konu: number };
 // Aynı ders kimliği birden çok üniversitede ve bölümde geçer: odalar üniversiteye göre gruplanır, kartta bölüm ve ders kodu yazar
 const gruplar = new Map<string, { ad: string; kartlar: Kart[] }>();
 for (const p of Object.values(paketler)) {
@@ -22,6 +22,7 @@ for (const p of Object.values(paketler)) {
     ders: p.ders,
     ad: ders?.name ?? p.ders,
     kod: ders?.code ?? "",
+    bolumId: bolum,
     bolum: (uni.departments ?? []).find((d) => d.id === bolum)?.name ?? bolum,
     ortak: (dersBolumleri.get(`${p.uni}/${p.ders}`) ?? []).length,
     yol: `${coursePath(p.uni, bolum, p.ders)}/calisma/`,
@@ -48,7 +49,7 @@ for (const [, g] of siraliGruplar) g.kartlar.sort((a, b) => a.ad.localeCompare(b
                 <li>
                   <a href={k.yol} class="flex h-full flex-col gap-1 rounded-2xl border border-line bg-card p-4 no-underline transition-colors hover:bg-control">
                     <span class="line-clamp-2 text-[17px] font-bold leading-snug text-ink">{k.ad}</span>
-                    <span class="line-clamp-2 text-[13px] text-ink-muted">{k.kod ? `${k.kod} · ` : ""}{k.bolum}{k.ortak > 1 ? ` ve ${k.ortak - 1} bölümde daha` : ""}</span>
+                    <span class="line-clamp-2 text-[13px] text-ink-muted">{k.kod ? `${k.kod} · ` : ""}{k.bolumId === ORTAK_BOLUM_ID && k.ortak > 0 ? `${k.ortak} bölümde ortak ders` : `${k.bolum}${k.ortak > 1 ? ` ve ${k.ortak - 1} bölümde daha` : ""}`}</span>
                     <span class="mt-2 flex items-center gap-3 text-[13px] font-semibold text-accent-ink">
                       <span class="inline-flex items-center gap-1"><Simge ad="Play" size={14} />{k.video ? `${k.video} video` : "Video yok"}</span>
                       <span class="inline-flex items-center gap-1"><Simge ad="BookOpen" size={14} />{k.konu} konu</span>

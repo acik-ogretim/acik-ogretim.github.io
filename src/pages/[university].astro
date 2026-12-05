@@ -66,6 +66,7 @@ const degreeGroups: Record<
   string,
   { title: string; icon: SimgeAdi; departments: typeof activeDepartments }
 > = {
+  ortak: { title: "Ortak Dersler", icon: "Library", departments: [] },
   lisans: { title: "Lisans Programları", icon: "GraduationCap", departments: [] },
   onlisans: { title: "Ön Lisans Programları", icon: "BookText", departments: [] },
   "lisans-tamamlama": {
@@ -87,7 +88,9 @@ const degreeGroups: Record<
 
 activeDepartments.forEach((dept) => {
   const degree = dept.degree || "lisans";
-  if (degree === "uzem-lisans-tamamlama") {
+  if (degree === "ortak" || dept.id === "ortak") {
+    degreeGroups["ortak"].departments.push(dept);
+  } else if (degree === "uzem-lisans-tamamlama") {
     degreeGroups["uzem-lisans-tamamlama"].departments.push(dept);
   } else if (degree === "tezsiz-yuksek-lisans") {
     degreeGroups["tezsiz-yuksek-lisans"].departments.push(dept);
@@ -121,11 +124,12 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
 const style = uniStyles[university.id] || {
   icon: "Library",
 };
+const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length || departmentsWithData.length;
 ---
 
 <Layout
   title={university.name}
-  description={`${university.name} ${university.faculty ?? ""} öğrencileri için ${departmentsWithData.length} programın çıkmış soruları, ünite ünite alıştırmaları ve açıklamalı çözümleri. Ücretsiz ve üyeliksiz.`.replace(/\s+/g, " ")}
+  description={`${university.name} ${university.faculty ?? ""} öğrencileri için ${programCount} programın çıkmış soruları, ünite ünite alıştırmaları ve açıklamalı çözümleri. Ücretsiz ve üyeliksiz.`.replace(/\s+/g, " ")}
   jsonLd={graf(kirintiListesi(Astro.site, [{ ad: "Ana Sayfa", yol: "/" }, { ad: university.shortName, yol: `/${university.id}/` }]))}
 >
   <div class="py-8">

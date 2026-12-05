@@ -22,7 +22,9 @@ export function geriBolumu(uni: string, ders: string, bolumler: DersBolumu[], va
   const hafiza = oku(DERS_BOLUMU_ANAHTARI);
   const kayitlar: Record<string, string> = hafiza && typeof hafiza === "object" ? (hafiza as Record<string, string>) : {};
 
-  const istenen = bul(new URLSearchParams(arama).get("bolum"));
+  const param = new URLSearchParams(arama).get("bolum");
+  if (param === varsayilan.id) return varsayilan;
+  const istenen = bul(param);
   if (istenen) {
     if (kayitlar[anahtar] !== istenen.id) {
       try {

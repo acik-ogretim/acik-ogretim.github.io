@@ -5,7 +5,7 @@ import Layout from "../../layouts/Layout.astro";
 import { graf, kirintiListesi } from "../../lib/yapisal-veri";
 import { getUniversities, getDepartments, getCourses, sorusuOlanDersler } from "../../lib/api";
 import { dersSimgesi, KATEGORI_ADI } from "../../lib/ders-simge";
-import { canonicalDepartments } from "../../lib/kanonik";
+import { ORTAK_BOLUM_ID, ortakHedefler } from "../../lib/kanonik";
 
 export async function getStaticPaths() {
   const universities = await getUniversities();
@@ -24,11 +24,12 @@ export async function getStaticPaths() {
 }
 
 const { university, department } = Astro.props;
-const allCourses = await sorusuOlanDersler(university.id, await getCourses(university.id, department.id));
-const canonical = await canonicalDepartments();
+const ortak = await ortakHedefler();
+const allCourses = await sorusuOlanDersler(university.id, await getCourses(university.id, department.id), ortak);
 const courseHref = (id: string) => {
-  const dept = canonical.get(university.id + "/" + id) ?? department.id;
-  return "/" + university.id + "/" + dept + "/" + id;
+  const ortakId = department.id !== ORTAK_BOLUM_ID ? ortak.get(`${university.id}/${id}`) : undefined;
+  if (ortakId) return `/${university.id}/${ORTAK_BOLUM_ID}/${ortakId}?bolum=${encodeURIComponent(department.id)}`;
+  return `/${university.id}/${department.id}/${id}`;
 };
 
 // Group by semester and sort each group alphabetically
@@ -91,7 +92,7 @@ const groupedCourses = semesters.map((sem) => {
             <span class="block mt-2 text-base font-semibold text-muted-theme">{dereceAdi(department.degree)}</span>
           </h1>
           <p class="text-xl text-muted-theme">
-            Dönemlere göre ayrılmış ders listesi.
+            {department.id === ORTAK_BOLUM_ID ? "Birden çok programda ortak okutulan derslerin dönemlere göre listesi." : "Dönemlere göre ayrılmış ders listesi."}
           </p>
           {department.active === false && (
             <p class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-warn-soft text-warn text-sm font-semibold">

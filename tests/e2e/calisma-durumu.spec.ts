@@ -10,7 +10,9 @@ import path from 'node:path';
 
 const DERS = '/test-uni/test-dept-active/course-senaryo';
 const DERS2 = '/test-uni/test-dept-active/course-senaryo-2';
-const ORTAK = '/test-uni/test-dept-passive/course-senaryo';
+const ORTAK_BOLUM_YOLU = '/test-uni/test-dept-passive/course-ortak';
+const ORTAK_HEDEF = '/test-uni/ortak/course-ortak';
+const IKI_BOLUMLU = '/test-uni/test-dept-passive/course-senaryo';
 const EKRAN = process.env.E2E_EKRAN ?? path.join(os.tmpdir(), 'acik-ogretim-e2e');
 const TEMALAR = ['dark', 'light', 'sepia'] as const;
 
@@ -388,22 +390,36 @@ test.describe('Çalışma durumu', () => {
     });
   }
 
-  test('8. Ortak derste geri bağlantısı ve devam bağlantısı gelinen bölümü korur', async ({ page }, info) => {
+  test('8. Ortak derste geri bağlantısı ve devam bağlantısı gelinen bölümü korur; iki bölümlü ders yönlenmez', async ({ page }, info) => {
     await hazirla(page);
-    await page.goto(ORTAK);
-    await page.waitForURL((u) => u.pathname === DERS && u.searchParams.get('bolum') === 'test-dept-passive');
+    // Department page links shared course directly to /ortak/<course>?bolum=<dept>
+    await page.goto('/test-uni/test-dept-passive');
+    await expect(page.locator('[data-testid="course-card-course-ortak"] a')).toHaveAttribute(
+      'href',
+      `${ORTAK_HEDEF}?bolum=test-dept-passive`,
+    );
+
+    // Direct visit to /<uni>/<dept>/<ortak-course> also redirects to /<uni>/ortak/<course>?bolum=<dept>
+    await page.goto(ORTAK_BOLUM_YOLU);
+    await page.waitForURL((u) => u.pathname === ORTAK_HEDEF && u.searchParams.get('bolum') === 'test-dept-passive');
     await bekle(page);
     await expect(page.locator('a[data-geri-bolum]').first()).toHaveAttribute('href', '/test-uni/test-dept-passive');
     await soruyaGel(page, 'sen-6');
-    await expect.poll(async () => (await kayit(page))?.dersler['test-uni/course-senaryo']?.bolum).toBe('test-dept-passive');
+    await expect.poll(async () => (await kayit(page))?.dersler['test-uni/course-ortak']?.bolum).toBe('test-dept-passive');
 
     await page.goto('/');
-    await expect(page.locator('#ky-devam')).toHaveAttribute('href', `${DERS}?bolum=test-dept-passive#kaldigin-yer`);
+    await expect(page.locator('#ky-devam')).toHaveAttribute('href', `${ORTAK_HEDEF}?bolum=test-dept-passive#kaldigin-yer`);
     await page.locator('#ky-devam').click();
     await bekle(page);
     await expect(page.locator('a[data-geri-bolum]').first()).toHaveAttribute('href', '/test-uni/test-dept-passive');
     await ekrandaVeAcik(page, 'sen-6');
     await ekran(page, info, '8-ortak-ders');
+
+    // A course taught in only 2 departments stays in its own department without redirecting
+    await page.goto(IKI_BOLUMLU);
+    await bekle(page);
+    expect(new URL(page.url()).pathname).toBe(IKI_BOLUMLU);
+    await expect(page.locator('a[data-geri-bolum]').first()).toHaveAttribute('href', '/test-uni/test-dept-passive');
   });
 
   test('9. Yedek dosyası ve Google eşitlemesi cevapları ve kaldığın yeri korur', async ({ page, context }, info) => {

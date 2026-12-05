@@ -24,7 +24,7 @@ import Icindekiler, { type IcKonu, type IcUnite } from "../../../components/Icin
 import { getCourses, getToplamUnite, getUniversities, type KitapKonu } from "../../../lib/api";
 import { dersBaglami } from "../../../lib/ders-baglami";
 import { kitapSirala } from "../../../lib/soru-siralama";
-import { canonicalDepartments, courseDepartments, coursePath } from "../../../lib/kanonik";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../lib/kanonik";
 import { dereceAdi } from "../../../lib/derece";
 import { dersAciklamasi } from "../../../lib/seo";
 import { dersKaynagi, graf, kirintiListesi } from "../../../lib/yapisal-veri";
@@ -33,6 +33,7 @@ import { mdHtml } from "../../../lib/calisma-odasi/akis";
 export async function getStaticPaths() {
   const universities = await getUniversities();
   const canonical = await canonicalDepartments();
+  const ortak = await ortakHedefler();
   const dersBolumleri = await courseDepartments();
   const paths = [];
 
@@ -41,13 +42,21 @@ export async function getStaticPaths() {
     for (const dept of departments) {
       const courses = await getCourses(uni.id, dept.id);
       for (const course of courses) {
+        const key = `${uni.id}/${course.id}`;
         paths.push({
           params: {
             university: uni.id,
             department: dept.id,
             course: course.id,
           },
-          props: { university: uni, department: dept, course, canonicalDept: canonical.get(`${uni.id}/${course.id}`) ?? dept.id, bolumler: dersBolumleri.get(`${uni.id}/${course.id}`) ?? [{ id: dept.id, ad: dept.name }] },
+          props: {
+            university: uni,
+            department: dept,
+            course,
+            ortakHedef: dept.id !== ORTAK_BOLUM_ID ? ortak.get(key) : undefined,
+            primaryDept: canonical.get(key) ?? dept.id,
+            bolumler: dept.id === ORTAK_BOLUM_ID ? (dersBolumleri.get(key) ?? []) : [],
+          },
         });
       }
     }
@@ -62,13 +71,14 @@ interface Props {
   university: University;
   department: Department;
   course: Course;
-  canonicalDept: string;
+  ortakHedef?: string;
+  primaryDept: string;
   bolumler: { id: string; ad: string }[];
 }
 
-const { university, department, course, canonicalDept, bolumler } = Astro.props;
-// Shared course: send the learner to the single page but keep the department they came from
-if (canonicalDept !== department.id) return Astro.redirect(`${coursePath(university.id, canonicalDept, course.id)}?bolum=${department.id}`);
+const { university, department, course, ortakHedef, primaryDept, bolumler } = Astro.props;
+// Shared course (6+ programs): send the learner to the single "Ortak" page while keeping the department they came from
+if (ortakHedef) return Astro.redirect(`${coursePath(university.id, ORTAK_BOLUM_ID, ortakHedef)}?bolum=${department.id}`);
 // Questions, unit titles and topic names are shared with the unit files (src/lib/ders-baglami.ts)
 const baglam = await dersBaglami(university.id, course);
 const { questions, icerik, uniteAdi, konuAdi, kitap, units } = baglam;
@@ -159,7 +169,7 @@ const dersJsonLd = graf(
   description={sayfaAciklamasi}
   noindex={questions.length === 0}
   jsonLd={dersJsonLd}
-  markdown={questions.length > 0 ? `${dersYolu}ozet.md` : undefined}
+  markdown={questions.length > 0 ? `${coursePath(university.id, primaryDept, course.id)}/ozet.md` : undefined}
   sekmeler={false}
 >
   <Fragment set:html={iconSprite} />
@@ -194,7 +204,7 @@ const dersJsonLd = graf(
           </div>
         )}
         <div class="mt-3 flex flex-wrap gap-2 print:hidden">
-          <a href={`/${university.id}/${department.id}/${course.id}/materyaller`} class="eylem-cip">
+          <a href={`/${university.id}/${department.id}/${course.id}/materyaller`} class="eylem-cip" data-materyaller>
             <Simge ad="BookOpen" size={18} />Materyaller
           </a>
           {calismaKitabi && (
@@ -359,7 +369,7 @@ const dersJsonLd = graf(
   <Icindekiler client:idle uniteler={icindekiler} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} videoVar={!!videoVar} />
   <KonuCekmece uni={university.id} ders={course.id} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} />
   <MobilMenu client:idle dersAdi={course.name} uniteler={mobilUniteler} uni={university.id} ders={course.id} bolumler={bolumler} bolum={{ id: department.id, ad: department.name }} />
-  {bolumler.length > 1 && (
+  {bolumler.length > 0 && (
     <script type="application/json" id="ders-bolumleri" set:html={JSON.stringify({ uni: university.id, ders: course.id, bolumler, bolum: { id: department.id, ad: department.name } })} />
   )}
   <Suzgec client:idle ders={`${university.id}-${course.id}`} />
@@ -435,6 +445,13 @@ const dersJsonLd = graf(
         for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-geri-bolum]")) {
           a.href = `/${uni}/${b.id}`;
           a.textContent = b.ad;
+        }
+        if (b.id !== bolum.id) {
+          for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-materyaller], a[data-ders-anlatimi], a[data-yildizli], a.unite-anlatim")) {
+            const u = new URL(a.href, location.origin);
+            u.searchParams.set("bolum", b.id);
+            a.href = u.pathname + u.search + u.hash;
+          }
         }
       }
     }

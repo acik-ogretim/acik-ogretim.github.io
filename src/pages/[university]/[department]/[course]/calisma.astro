@@ -6,7 +6,7 @@
 import Layout from "../../../../layouts/Layout.astro";
 import Simge from "../../../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
-import { canonicalDepartments, courseDepartments, coursePath } from "../../../../lib/kanonik";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../../lib/kanonik";
 import { ManifestSemasi } from "../../../../lib/calisma-odasi/sema";
 import anadoluMaterialsData from "../../../../data/anadolu-materials.json";
 import type { SimgeAdi } from "../../../../lib/simge";
@@ -16,34 +16,78 @@ import { Marked } from "marked";
 export async function getStaticPaths() {
   const manifestler = import.meta.glob("../../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
   const kanonik = await canonicalDepartments();
+  const ortak = await ortakHedefler();
   const dersBolumleri = await courseDepartments();
   const universiteler = await getUniversities();
   const yollar = [];
   for (const ham of Object.values(manifestler)) {
     const manifest = ManifestSemasi.parse(ham);
-    const bolum = kanonik.get(`${manifest.uni}/${manifest.ders}`);
-    if (!bolum) continue; // ders katalogda yoksa oda üretilmez: üniversitesi ve bölümü belirsiz bir sayfa yayımlanmaz
+    const anahtar = `${manifest.uni}/${manifest.ders}`;
+    const birincilBolum = kanonik.get(anahtar);
+    if (!birincilBolum) continue; // ders katalogda yoksa oda üretilmez: üniversitesi ve bölümü belirsiz bir sayfa yayımlanmaz
     const uni = universiteler.find((u) => u.id === manifest.uni);
-    const ders = (await getCourses(manifest.uni, bolum)).find((c) => c.id === manifest.ders);
-    const bolumler = dersBolumleri.get(`${manifest.uni}/${manifest.ders}`) ?? [];
-    yollar.push({
-      params: { university: manifest.uni, department: bolum, course: manifest.ders },
-      props: {
-        manifest,
-        dersAdi: ders?.name ?? manifest.ders,
-        dersKodu: ders?.code ?? "",
-        uniAdi: uni?.name ?? manifest.uni,
-        bolumAdi: (uni?.departments ?? []).find((d) => d.id === bolum)?.name ?? bolum,
-        bolumSayisi: bolumler.length,
-        dersYolu: coursePath(manifest.uni, bolum, manifest.ders),
-      },
-    });
+    const bolumler = dersBolumleri.get(anahtar) ?? [];
+    const ortakMi = ortak.has(anahtar);
+
+    if (ortakMi) {
+      const ders = (await getCourses(manifest.uni, ORTAK_BOLUM_ID)).find((c) => c.id === manifest.ders);
+      const bolumAdi = (uni?.departments ?? []).find((d) => d.id === ORTAK_BOLUM_ID)?.name ?? "Ortak Dersler";
+      yollar.push({
+        params: { university: manifest.uni, department: ORTAK_BOLUM_ID, course: manifest.ders },
+        props: {
+          manifest,
+          dersAdi: ders?.name ?? manifest.ders,
+          dersKodu: ders?.code ?? "",
+          uniAdi: uni?.name ?? manifest.uni,
+          bolumId: ORTAK_BOLUM_ID,
+          bolumAdi,
+          bolumSayisi: bolumler.length,
+          dersYolu: coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders),
+        },
+      });
+      // Keep redirects from each listing program's old study-room path so YouTube/book links never 404.
+      for (const b of bolumler) {
+        yollar.push({
+          params: { university: manifest.uni, department: b.id, course: manifest.ders },
+          props: {
+            manifest,
+            dersAdi: ders?.name ?? manifest.ders,
+            dersKodu: ders?.code ?? "",
+            uniAdi: uni?.name ?? manifest.uni,
+            bolumId: b.id,
+            bolumAdi: b.ad,
+            bolumSayisi: bolumler.length,
+            dersYolu: coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders),
+            yonlendirHedef: `${coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders)}/calisma/?bolum=${encodeURIComponent(b.id)}`,
+          },
+        });
+      }
+    } else {
+      const hedefler = bolumler.length > 0 ? bolumler : [{ id: birincilBolum, ad: (uni?.departments ?? []).find((d) => d.id === birincilBolum)?.name ?? birincilBolum }];
+      for (const b of hedefler) {
+        const ders = (await getCourses(manifest.uni, b.id)).find((c) => c.id === manifest.ders);
+        yollar.push({
+          params: { university: manifest.uni, department: b.id, course: manifest.ders },
+          props: {
+            manifest,
+            dersAdi: ders?.name ?? manifest.ders,
+            dersKodu: ders?.code ?? "",
+            uniAdi: uni?.name ?? manifest.uni,
+            bolumId: b.id,
+            bolumAdi: b.ad,
+            bolumSayisi: bolumler.length,
+            dersYolu: coursePath(manifest.uni, b.id, manifest.ders),
+          },
+        });
+      }
+    }
   }
   return yollar;
 }
 
-const { dersKodu, uniAdi, bolumAdi, bolumSayisi } = Astro.props;
+const { dersKodu, uniAdi, bolumId, bolumAdi, bolumSayisi, yonlendirHedef } = Astro.props;
 const { manifest, dersAdi, dersYolu } = Astro.props;
+if (yonlendirHedef) return Astro.redirect(yonlendirHedef);
 const calismaKitabi = manifest.uni === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[manifest.ders] ?? []).find(
       (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
@@ -94,7 +138,7 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
       <a href={dersYolu} class="co-geri" aria-label="Ders sayfasına dön"><Simge ad="ChevronLeft" size={22} /></a>
       <div class="co-baslik">
         <h1>{dersAdi}</h1>
-        <p class="co-kimlik">{uniAdi} · {bolumSayisi > 1 ? `${bolumAdi} ve ${bolumSayisi - 1} bölümde daha ortak ders` : bolumAdi}{dersKodu ? ` · ${dersKodu}` : ""}</p>
+        <p class="co-kimlik">{uniAdi} · {bolumId === ORTAK_BOLUM_ID && bolumSayisi > 0 ? `${bolumSayisi} bölümde ortak ders` : bolumSayisi > 1 ? `${bolumAdi} ve ${bolumSayisi - 1} bölümde daha ortak ders` : bolumAdi}{dersKodu ? ` · ${dersKodu}` : ""}</p>
       </div>
       {manifest.medyalar.length ? <button type="button" class="co-ust-ikon" id="co-medya-gizle" data-test="lesson-read-only-toggle" aria-pressed="false" aria-label="Videoyu ve sesi kapat, yalnız metni oku"><span class="co-medya-acik"><Simge ad="PanelTopClose" size={20} /></span><span class="co-medya-kapali"><Simge ad="PanelTopOpen" size={20} /></span></button> : null}
       {calismaKitabi ? <a href={calismaKitabi.url} download class="co-ust-dugme" data-calisma-kitabi-indir title={calismaKitabi.title}><Simge ad="BookOpen" size={20} /><span>Çalışma kitabı (PDF)</span></a> : null}
@@ -211,5 +255,14 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
 
 <script>
   import { calismaOdasiBaslat } from "../../../../scripts/calisma-odasi";
+  const bolumParam = new URLSearchParams(location.search).get("bolum");
+  if (bolumParam && /^[\w-]+$/.test(bolumParam)) {
+    const geri = document.querySelector<HTMLAnchorElement>("a.co-geri");
+    if (geri) {
+      const u = new URL(geri.href, location.origin);
+      u.searchParams.set("bolum", bolumParam);
+      geri.href = u.pathname + u.search;
+    }
+  }
   void calismaOdasiBaslat();
 </script>

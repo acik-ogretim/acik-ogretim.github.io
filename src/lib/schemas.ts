@@ -4,6 +4,7 @@ import { z } from 'astro:content';
  * Shared Enums
  */
 export const DegreeEnum = z.enum([
+    'ortak',
     'onlisans',
     'lisans',
     'yukseklisans',
@@ -88,6 +89,7 @@ export const courseSchema = z.object({
     questionCount: z.number().default(0),
     automationId: z.string().default(''),
     kategori: z.enum(['zorunlu', 'secmeli', 'alan-disi-secmeli', 'yabanci-dil']).optional(),
+    aliases: z.array(z.string()).optional(),
     lastUpdated: z.string().optional().default(() => new Date().toISOString()),
 });
 
