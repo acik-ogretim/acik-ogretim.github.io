@@ -139,6 +139,8 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
   };
   const html: string[] = [];
   const metin: string[] = [];
+  const alintiMetin: string[] = [];
+  let icerikVar = false;
   let kutu: { tur: string; html: string[]; metin: string[] } | null = null;
   let tampon = "";
   let sonSayfa = ilkSayfa;
@@ -152,6 +154,7 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
     }
     for (const k of kavramAyikla(tampon)) ekle(k);
     const h = mdHtml(tampon);
+    if (h.trim()) icerikVar = true;
     hedefHtml().push(h);
     hedefMetin().push(htmlMetne(h));
     tampon = "";
@@ -160,6 +163,7 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
     if (!kutu) return;
     const k = kutu;
     kutu = null;
+    icerikVar = true;
     ekle(k.tur);
     html.push(`<aside class="konu-kutu" data-tur="${esc(k.tur)}"><p class="konu-kutu-ad">${esc(k.tur)}</p>${k.html.join("")}</aside>`);
     metin.push([k.tur + ".", ...k.metin].join("\n"));
@@ -179,7 +183,12 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
     } else if (m[0].startsWith("<Altyazi")) {
       bosalt();
       const ic = mdHtml(m[2].trim()).replace(/^<p>|<\/p>\s*$/g, "");
-      hedefHtml().push(`<blockquote class="konu-alinti">${ic}</blockquote>`); // pull quote: not read aloud, it repeats the text
+      if (ic.trim()) {
+        icerikVar = true;
+        const duz = htmlMetne(ic);
+        if (duz) alintiMetin.push(duz);
+      }
+      hedefHtml().push(`<blockquote class="konu-alinti">${ic}</blockquote>`); // pull quote: not read aloud unless the topic has no other text
     } else if (m[0].startsWith("<Kutu")) {
       bosalt();
       kutuKapat();
@@ -192,9 +201,14 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
   tampon += temiz.slice(son);
   bosalt();
   kutuKapat();
+  if (!icerikVar) {
+    html.length = 0;
+  } else if (!metin.filter(Boolean).length && alintiMetin.length) {
+    metin.push(...alintiMetin);
+  }
   void baslik;
   void no;
-  return { html: html.join("\n"), metin: metin.join("\n"), kavramlar: [...kavramlar.values()] };
+  return { html: html.join("\n"), metin: metin.filter(Boolean).join("\n"), kavramlar: [...kavramlar.values()] };
 }
 
 // ---- Course ----

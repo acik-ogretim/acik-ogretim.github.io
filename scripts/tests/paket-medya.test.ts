@@ -61,6 +61,7 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
           KITAP_DIZINI: join(tmp, "books"),
           DOKUM_DIZINI: transcripts,
           CALISMA_CIKTI: join(tmp, "output"),
+          CALISMA_EK_DIZINI: join(tmp, "ek"),
           CALISMA_GEMINI: "0",
         },
         stdio: "pipe",
@@ -82,6 +83,75 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
         (m: { kaynak: string }) => m.kaynak === "L4dXF_mRzcA",
       ),
     ).toBe(false);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+it("drops empty leaf stubs and merges multi-line headings while keeping parent heading nodes", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "paket-yaprak-"));
+  try {
+    const dir = join(tmp, "books", "ataturk-aof", "yabanci-dil-i", "kitap");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, "unite-01.mdx"),
+      [
+        "---",
+        "unite: 1",
+        'baslik: "Giriş"',
+        "---",
+        '<Konu id="k-1.1" no="1.1" baslik={"KONUŞMA"} sayfa={1}>',
+        "## 1.1 KONUŞMA",
+        "</Konu>",
+        '<Konu id="k-1.1.1" no="1.1.1" baslik={"Çeviri (Diyalog)"} sayfa={2}>',
+        "### 1.1.1 Çeviri (Diyalog)",
+        "<Gorsel sayfa={3} />",
+        "</Konu>",
+        '<Konu id="k-1.1.2" no="1.1.2" baslik={"İnsanlarla tanışma"} sayfa={2}>',
+        "### 1.1.2 İnsanlarla tanışma",
+        "Merhaba, tanıştığımıza memnun oldum.",
+        "</Konu>",
+        '<Konu id="k-1.2" no="1.2" baslik={"GERÇEK KİŞİLER"} sayfa={4}>',
+        "## 1.2 GERÇEK KİŞİLER",
+        "GERÇEK KİŞİLER DURUMLAR VE YERLEŞİM YERİ",
+        "</Konu>",
+        '<Konu id="k-1.3" no="1.3" baslik={"DURUMLAR VE YERLEŞİM"} sayfa={4}>',
+        "## 1.3 DURUMLAR VE YERLEŞİM",
+        "</Konu>",
+        '<Konu id="k-1.4" no="1.4" baslik={"YERİ"} sayfa={4}>',
+        "## 1.4 YERİ",
+        "Yerleşim yeri kişinin sürekli kalma niyetiyle oturduğu yerdir.",
+        "</Konu>",
+        '<Konu id="k-1.5" no="1.5" baslik={"Özet(devamı)"} sayfa={5}>',
+        "## 1.5 Özet(devamı)",
+        "</Konu>",
+      ].join("\n"),
+    );
+    const ekAnlatim = join(tmp, "ek", "anlatim");
+    mkdirSync(ekAnlatim, { recursive: true });
+    writeFileSync(
+      join(ekAnlatim, "yabanci-dil-i.json"),
+      JSON.stringify({
+        "1.2":
+          "Sağlanan kaynaklarda sınava hazırlanan bir öğrencinin konuyu eksiksiz öğrenebileceği bir konu anlatımı yazmak için gereken içerik bulunmamaktadır.",
+      }),
+    );
+    execFileSync(process.execPath, ["scripts/calisma-odasi-paketle.mjs", "yabanci-dil-i"], {
+      env: {
+        ...process.env,
+        KITAP_DIZINI: join(tmp, "books"),
+        DOKUM_DIZINI: join(tmp, "none"),
+        CALISMA_CIKTI: join(tmp, "output"),
+        CALISMA_EK_DIZINI: join(tmp, "ek"),
+        CALISMA_GEMINI: "0",
+      },
+      stdio: "pipe",
+      timeout: 30000,
+    });
+    const out = JSON.parse(readFileSync(join(tmp, "output/yabanci-dil-i.json"), "utf8"));
+    expect(out.konular.map((k: { no: string }) => k.no)).toEqual(["1.1", "1.1.2", "1.4"]);
+    expect(out.konular[1].baslik).toBe("Çeviri (Diyalog): İnsanlarla tanışma");
+    expect(out.konular[2].baslik).toBe("GERÇEK KİŞİLER DURUMLAR VE YERLEŞİM YERİ");
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

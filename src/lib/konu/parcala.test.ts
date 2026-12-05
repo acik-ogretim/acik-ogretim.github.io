@@ -89,6 +89,16 @@ describe("konuGovdesi", () => {
     expect(b.html).not.toContain("<a ");
     expect(b.metin).toContain("bağlantı");
   });
+
+  it("uses caption text when a topic has no body paragraphs and drops page-only stubs", () => {
+    const captionOnly = konuGovdesi("## 3.5.3 Başlık\n\n<Altyazi>Amasya Görüşmesi heyeti</Altyazi>", "Başlık", "3.5.3", 10);
+    expect(captionOnly.html).toContain('<blockquote class="konu-alinti">Amasya Görüşmesi heyeti</blockquote>');
+    expect(captionOnly.metin).toBe("Amasya Görüşmesi heyeti");
+
+    const imageOnly = konuGovdesi("## 1.7.2 Çeviri\n\n<Gorsel sayfa={18} />", "Çeviri", "1.7.2", 17);
+    expect(imageOnly.html).toBe("");
+    expect(imageOnly.metin).toBe("");
+  });
 });
 
 describe("kavramAyikla / htmlMetne", () => {

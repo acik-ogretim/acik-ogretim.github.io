@@ -61,7 +61,10 @@ const logTopla = (a, b) => (a > b ? a + Math.log1p(Math.exp(b - a)) : b + Math.l
 
 export function uygunKonular(konular) {
   // Atlanan: kaynakça/değerlendirme başlıkları, çok kısa ve malzemesiz parçalar (başlık kırıntıları)
-  return konular.map((k) => !ATLA_RE.test(tr(k.baslik)) && ((k.metin?.length ?? 0) >= 120 || k.calisma));
+  const ilk = konular.map((k) => !ATLA_RE.test(tr(k.baslik)) && ((k.metin?.length ?? 0) >= 120 || k.calisma));
+  if (ilk.some(Boolean)) return ilk;
+  const yedek = konular.map((k) => !ATLA_RE.test(tr(k.baslik)) && Boolean((k.metin ?? "").trim() || k.calisma));
+  return yedek.some(Boolean) ? yedek : konular.map(() => true);
 }
 
 // BM25: satır (pencere) sorgu, konu belgesi doküman. Uzun konular uzunluk normalleştirmesiyle cezalandırılır.

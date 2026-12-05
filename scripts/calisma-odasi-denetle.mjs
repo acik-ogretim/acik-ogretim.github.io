@@ -19,12 +19,28 @@ const KISA_OZET = 40;
 const MIN_METIN = 200; // etkinlik_uret.py ile aynı: bundan kısa konu için malzeme üretilmez
 
 const rapor = [];
+let toplamBosYaprak = 0;
+let toplamBosBaslik = 0;
 for (const ders of dersler) {
   const p = JSON.parse(readFileSync(join(paketDizin, `${ders}.json`), "utf8"));
   const idx = new Map(p.konular.map((k, i) => [k.no, i]));
-  const uygun = (k) => !ATLA_RE.test(tr(k.baslik)) && (k.metin.length >= MIN_METIN || k.calisma);
-  const uretilebilir = (k) => !ATLA_RE.test(tr(k.baslik)) && k.metin.length >= MIN_METIN;
-  const r = { ders, konuSayisi: p.konular.length, uygunKonu: p.konular.filter(uygun).length, videolar: [] };
+  const baslikDugumu = (k) => p.konular.some((x) => x.no.startsWith(k.no + "."));
+  const icerikVar = (k) => Boolean((k.metin ?? "").trim() || (k.html ?? "").trim() || (k.anlatim ?? "").trim() || k.calisma || k.gorsel);
+  const bosBaslik = p.konular.filter((k) => baslikDugumu(k) && !icerikVar(k)).map((k) => k.no);
+  const bosYaprak = p.konular.filter((k) => !baslikDugumu(k) && !icerikVar(k)).map((k) => k.no);
+  toplamBosYaprak += bosYaprak.length;
+  toplamBosBaslik += bosBaslik.length;
+  const uygun = (k) => !baslikDugumu(k) && !ATLA_RE.test(tr(k.baslik)) && ((k.metin?.length ?? 0) >= MIN_METIN || k.calisma || k.anlatim);
+  const uretilebilir = (k) => !baslikDugumu(k) && !ATLA_RE.test(tr(k.baslik)) && (k.metin?.length ?? 0) >= MIN_METIN;
+  const r = {
+    ders,
+    konuSayisi: p.konular.length,
+    baslikSayisi: p.konular.filter(baslikDugumu).length,
+    bosBaslik,
+    bosYaprak,
+    uygunKonu: p.konular.filter(uygun).length,
+    videolar: [],
+  };
 
   // medyalar: current packages (calisma-odasi-paketle.mjs); videolar: packages built before the media contract
   for (const v of p.medyalar ?? p.videolar ?? []) {
@@ -106,17 +122,30 @@ for (const ders of dersler) {
 
 mkdirSync(join(kok, "docs", "denetim"), { recursive: true });
 const jsonYol = join(kok, "docs", "denetim", `calisma-odasi-${tarih}.json`);
-writeFileSync(jsonYol, JSON.stringify({ tarih, esikler: { dusukGuven: ESIK_DUSUK_G, kisaOzet: KISA_OZET, minMetin: MIN_METIN }, dersler: rapor }, null, 1) + "\n");
+writeFileSync(
+  jsonYol,
+  JSON.stringify(
+    {
+      tarih,
+      esikler: { dusukGuven: ESIK_DUSUK_G, kisaOzet: KISA_OZET, minMetin: MIN_METIN },
+      ozet: { dersSayisi: rapor.length, bosYaprak: toplamBosYaprak, bosBaslik: toplamBosBaslik },
+      dersler: rapor,
+    },
+    null,
+    1,
+  ) + "\n",
+);
 
 const liste = (a, n = 12) => (a.length ? a.slice(0, n).join(", ") + (a.length > n ? `, ... (+${a.length - n})` : "") : "yok");
-let md = `# Çalışma odası denetimi (${tarih})\n\nSayılar hata listesi değil, durum göstergesidir. Konusuz satır: konu atanamayan; bağlı: güven çok düşük olduğu için en yakın konuya bağlanan; düşük güven: güven puanı < ${ESIK_DUSUK_G}; hakem: bağımsız Gemini etiketiyle uyuşma (tam, kavram akrabası dahil).\n\n`;
+let md = `# Çalışma odası denetimi (${tarih})\n\nSayılar hata listesi değil, durum göstergesidir. Başlık düğümleri (alt konusu olan konular) boş sayılmaz. Konusuz satır: konu atanamayan; bağlı: güven çok düşük olduğu için en yakın konuya bağlanan; düşük güven: güven puanı < ${ESIK_DUSUK_G}; hakem: bağımsız Gemini etiketiyle uyuşma (tam, kavram akrabası dahil).\n\n`;
 md += `## Özet\n\n`;
+md += `**Genel konu anlatımı durumu**: ${rapor.length} ders; boş yaprak konu: ${toplamBosYaprak} (başlık düğümleri: ${toplamBosBaslik}), ${toplamBosYaprak === 0 ? "sorun yok" : `${toplamBosYaprak} yaprak konu boş`}.\n\n`;
 for (const r of rapor) {
   const v = r.videolar[0];
-  md += `**${r.ders}**: ${r.konuSayisi} konu, ${v?.satir ?? 0} satır; konusuz ${v?.konusuz ?? 0}, bağlı ${v?.konusuzBagli ?? 0}, düşük güven ${v?.dusukGuven ?? 0}, geri geçiş ${v?.geriGecis ?? 0}; hakem uyuşma ${v?.hakem ? `${Math.round(v.hakem.tam * 100)}% (akraba dahil ${Math.round(v.hakem.akraba * 100)}%)` : "yok"}; malzemesiz ${r.calisma.eksik.length}, zayıf özet ${r.calisma.ozetZayif.length}, uzunluğa göre yetersiz ${r.calisma.yetersiz.length}, testsiz ${r.calisma.testsiz.length}, kavramsız ${r.calisma.kavramsiz.length}.\n\n`;
+  md += `**${r.ders}**: ${r.konuSayisi} konu (${r.baslikSayisi} başlık, boş yaprak ${r.bosYaprak.length}), ${v?.satir ?? 0} satır; konusuz ${v?.konusuz ?? 0}, bağlı ${v?.konusuzBagli ?? 0}, düşük güven ${v?.dusukGuven ?? 0}, geri geçiş ${v?.geriGecis ?? 0}; hakem uyuşma ${v?.hakem ? `${Math.round(v.hakem.tam * 100)}% (akraba dahil ${Math.round(v.hakem.akraba * 100)}%)` : "yok"}; malzemesiz ${r.calisma.eksik.length}, zayıf özet ${r.calisma.ozetZayif.length}, uzunluğa göre yetersiz ${r.calisma.yetersiz.length}, testsiz ${r.calisma.testsiz.length}, kavramsız ${r.calisma.kavramsiz.length}.\n\n`;
 }
 for (const r of rapor) {
-  md += `\n## ${r.ders}\n\nKonu ${r.konuSayisi} (uygun ${r.uygunKonu}).\n`;
+  md += `\n## ${r.ders}\n\nKonu ${r.konuSayisi} (uygun ${r.uygunKonu}, başlık düğümü ${r.baslikSayisi}, boş yaprak ${r.bosYaprak.length}${r.bosYaprak.length ? `: ${liste(r.bosYaprak)}` : ""}).\n`;
   for (const v of r.videolar) {
     md += `\n**Video ${v.kod}**: ${v.satir} satır, ${v.gecis} konu geçişi (${v.geriGecis} geri, ${v.uniteGeriGecis} ünite geri), Gemini etiketli ${v.geminiEtiketli}, tekrar kipinde ${v.tekrarKipiSatiri}.\n`;
     md += `\n- Videoda hiç geçmeyen konu: ${v.videodaGecmeyenKonu.length} (${liste(v.videodaGecmeyenKonu)})\n`;

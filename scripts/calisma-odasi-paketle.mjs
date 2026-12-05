@@ -18,7 +18,10 @@ const UNI = process.env.CALISMA_UNI ?? "ataturk-aof";
 // Vize dersleri: kendi YouTube videosu olan Atatürk AÖF dersleri (src/data/youtube-videolar.json) ve döküm dosyası olanlar.
 // Per-course extra data (anlatim, gorsel, adlar) is named like the package: "<ders>" for ATA AÖF, "<uni>--<ders>" for
 // the other universities, so an ATA file with the same course id is never read for another university.
-const ekVeriYolu = (tur, ders) => join(kok, "data", "calisma-odasi", tur, `${UNI === "ataturk-aof" ? ders : `${UNI}--${ders}`}.json`);
+const ekKok = process.env.CALISMA_EK_DIZINI ? resolve(kok, process.env.CALISMA_EK_DIZINI) : join(kok, "data", "calisma-odasi");
+const ekVeriYolu = (tur, ders) => join(ekKok, tur, `${UNI === "ataturk-aof" ? ders : `${UNI}--${ders}`}.json`);
+const RED_ANLATIM_RE =
+  /^\s*(?:verilen|sağlanan|paylaşılan|bu görevi?|mevcut\s+(?:girdi|kaynak))[^\n]{0,260}(?:mümkün değildir|yerine getirileme|tamamlanamama|oluşturulamama|hazırlanamama|bulunmamakta|bulunmadığı|bulunmuyor|yeterli değildir|eksiksiz\s+öğrenebileceği)/i;
 const videoKaydi = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8")).dersler ?? {};
 const videolu = Object.keys(videoKaydi).filter((k) => k.startsWith(`${UNI}/`)).map((k) => k.split("/")[1]);
 const DERSLER = [...new Set(videolu)];
@@ -296,7 +299,12 @@ async function paketle(ders) {
       }
       // the same video may also be listed in youtube-videolar.json (course page); keep one entry
       const onceki = videolar.findIndex((v) => v.yt === x.kaynak);
-      if (onceki >= 0 && !satirlar.length) continue;
+      if (onceki >= 0 && !satirlar.length) {
+        if (x.baslik && (!videolar[onceki].baslik || Object.values(TUR_ADLARI).includes(videolar[onceki].baslik))) {
+          videolar[onceki].baslik = x.baslik;
+        }
+        continue;
+      }
       if (onceki >= 0) {
         kullanilan.delete(videolar[onceki].kod);
         videolar.splice(onceki, 1);
@@ -304,22 +312,98 @@ async function paketle(ders) {
       videolar.push({ kod: x.id, tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: `https://youtu.be/${x.kaynak}`, sure: x.sure ?? kayma, satirlar });
     }
   }
-  // Book headings split over two lines become two topics ("1.2 ... VE" + "1.3 ANLAMAK"); empty "Özet (devamı)" topics carry nothing.
-  // Merge the heading into the next topic and drop the empty ones. Ids stay as they are (questions, transcripts and records
-  // are keyed by them); only the printed number (goster) is renumbered so the list has no gaps.
+  // Written topic explanations: data/calisma-odasi/anlatim/<ders>.json ({no: markdown}) from scripts/konu-anlatimi-uret.py.
+  const anlatimYolu = ekVeriYolu("anlatim", ders);
+  if (existsSync(anlatimYolu)) {
+    const anlatimlar = oku(anlatimYolu);
+    for (const k of konuListesi) {
+      const a = anlatimlar[k.no];
+      if (typeof a === "string" && a.trim() && !RED_ANLATIM_RE.test(a)) k.anlatim = a;
+    }
+    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.anlatim).length} konuda yazılı konu anlatımı`);
+  }
+  // Topic drawings: data/calisma-odasi/gorsel/<ders>.json ({no: url}) written with the image files by auzeff-tui's
+  // scripts/konu-gorseli-aktar.py into public/calisma/<ders>/gorsel/.
+  const gorselYolu = ekVeriYolu("gorsel", ders);
+  if (existsSync(gorselYolu)) {
+    const gorseller = oku(gorselYolu);
+    for (const k of konuListesi) if (typeof gorseller[k.no] === "string") k.gorsel = gorseller[k.no];
+    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.gorsel).length} konuda görsel`);
+  }
+
+  // Book headings split over multiple lines become separate topics ("1.2 ... VE" + "1.3 ANLAMAK" or 3+ parts);
+  // empty "Özet (devamı)" topics and textless leaf stubs (diagram/table/speaker labels from PDF extraction) carry nothing.
+  // Merge into the neighbour topic and drop the empty leaf stubs while keeping parent heading nodes (topics with children).
+  // Ids stay as they are (questions, transcripts and records are keyed by them); only printed number (goster) is renumbered.
   const bosluk = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  const doluKonu = (k) => Boolean(bosluk(k.metin) || bosluk(k.html) || bosluk(k.anlatim) || k.gorsel);
+  const ustDal = (no) => (no.includes(".") ? no.slice(0, no.lastIndexOf(".")) : "");
   const takma = new Map();
   for (let i = 0; i < konuListesi.length; i++) {
     const a = konuListesi[i];
-    const b = konuListesi[i + 1];
     const govde = bosluk(a.metin);
-    if (a.calisma) continue;
-    if (b && b.unite === a.unite && govde && govde === bosluk(`${a.baslik} ${b.baslik}`)) {
-      b.baslik = govde;
-      takma.set(a.no, b.no);
-    } else if (!govde && /^özet \(devamı\)$/i.test(bosluk(a.baslik))) {
+    if (!a.calisma && !a.gorsel && govde) {
+      let eslesenSon = -1;
+      for (let j = i + 1; j < Math.min(konuListesi.length, i + 6); j++) {
+        if (konuListesi[j].unite !== a.unite) break;
+        const parcalar = konuListesi.slice(i, j + 1);
+        const araBos = parcalar.slice(1, -1).every((x) => !doluKonu(x) && !x.calisma);
+        if (!araBos) break;
+        if (govde === bosluk(parcalar.map((x) => x.baslik).join(" "))) {
+          eslesenSon = j;
+          break;
+        }
+      }
+      if (eslesenSon > i) {
+        const hedef = konuListesi[eslesenSon];
+        hedef.baslik = govde;
+        for (let k = i; k < eslesenSon; k++) takma.set(konuListesi[k].no, hedef.no);
+        i = eslesenSon;
+        continue;
+      }
+    }
+    if (!doluKonu(a) && !a.calisma && /^özet\s*\(?\s*devamı\s*\)?$/i.test(bosluk(a.baslik))) {
       takma.set(a.no, konuListesi[i - 1]?.no ?? a.no);
     }
+  }
+  let degisti = true;
+  while (degisti) {
+    degisti = false;
+    const aktif = konuListesi.filter((k) => !takma.has(k.no));
+    for (let idx = 0; idx < aktif.length; idx++) {
+      const a = aktif[idx];
+      if (doluKonu(a)) continue;
+      if (aktif.some((x) => x.no.startsWith(a.no + "."))) continue; // parent heading node: keep
+      const aDal = ustDal(a.no);
+      const ayniUnite = (x) => x.unite === a.unite && x.no !== a.no && doluKonu(x);
+      const sonrakiKardes = aktif.slice(idx + 1).find((x) => ayniUnite(x) && ustDal(x.no) === aDal);
+      const ebeveyn = aDal ? aktif.find((x) => ayniUnite(x) && x.no === aDal) : null;
+      const oncekiKardes = [...aktif.slice(0, idx)].reverse().find((x) => ayniUnite(x) && ustDal(x.no) === aDal);
+      const sonrakiDolu = aktif.slice(idx + 1).find(ayniUnite);
+      const oncekiDolu = [...aktif.slice(0, idx)].reverse().find(ayniUnite);
+      const hedef = sonrakiKardes ?? ebeveyn ?? oncekiKardes ?? sonrakiDolu ?? oncekiDolu;
+      if (!hedef) continue;
+      if (
+        hedef === sonrakiKardes &&
+        aktif[idx + 1] === sonrakiKardes &&
+        /^çeviri\b/i.test(bosluk(a.baslik)) &&
+        !tr(sonrakiKardes.baslik).includes("çeviri")
+      ) {
+        sonrakiKardes.baslik = `${bosluk(a.baslik)}: ${sonrakiKardes.baslik}`;
+      }
+      if (!hedef.calisma && a.calisma) hedef.calisma = a.calisma;
+      takma.set(a.no, hedef.no);
+      degisti = true;
+    }
+  }
+  for (const [k, v] of takma) {
+    let cur = v;
+    const goruldu = new Set([k]);
+    while (takma.has(cur) && !goruldu.has(cur)) {
+      goruldu.add(cur);
+      cur = takma.get(cur);
+    }
+    takma.set(k, cur);
   }
   for (let i = konuListesi.length - 1; i >= 0; i--) if (takma.has(konuListesi[i].no)) konuListesi.splice(i, 1);
   for (const v of kavramlar.values()) if (takma.has(v.konu)) v.konu = takma.get(v.konu);
@@ -334,21 +418,6 @@ async function paketle(ders) {
     for (let d = derinlik; d < say.length; d++) say[d] = 0;
     sayac.set(k.unite, say);
     k.goster = [k.unite, ...Array.from(say.slice(1, derinlik), (n) => n || 1)].join("."); // Array.from fills holes left by skipped levels
-  }
-  // Written topic explanations: data/calisma-odasi/anlatim/<ders>.json ({no: markdown}) from scripts/konu-anlatimi-uret.py.
-  const anlatimYolu = ekVeriYolu("anlatim", ders);
-  if (existsSync(anlatimYolu)) {
-    const anlatimlar = oku(anlatimYolu);
-    for (const k of konuListesi) if (typeof anlatimlar[k.no] === "string") k.anlatim = anlatimlar[k.no];
-    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.anlatim).length} konuda yazılı konu anlatımı`);
-  }
-  // Topic drawings: data/calisma-odasi/gorsel/<ders>.json ({no: url}) written with the image files by auzeff-tui's
-  // scripts/konu-gorseli-aktar.py into public/calisma/<ders>/gorsel/.
-  const gorselYolu = ekVeriYolu("gorsel", ders);
-  if (existsSync(gorselYolu)) {
-    const gorseller = oku(gorselYolu);
-    for (const k of konuListesi) if (typeof gorseller[k.no] === "string") k.gorsel = gorseller[k.no];
-    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.gorsel).length} konuda görsel`);
   }
   if (takma.size) console.log(`[calisma-odasi] ${ders}: ${takma.size} bölünmüş başlık ya da boş konu birleştirildi (${[...takma.keys()].join(", ")})`);
   // Proper names (people, civilizations, places, events, works...): data/calisma-odasi/adlar/<ders>.json from scripts/adlar-uret.py.
@@ -431,10 +500,10 @@ async function paketle(ders) {
   console.log(
     `[calisma-odasi] ${ders}: ${veri.konular.length} konu (${calismali} çalışma malzemeli, ${etkinlikDosya} etkinlik dosyası), ${videolar.length} medya, ${satirSayisi} satır, ${veri.kavramlar.length} kavram, ${kb} KB`,
   );
-  await unitePaketleriniYaz(veri);
+  await unitePaketleriniYaz(veri, takma);
 }
 
-async function unitePaketleriniYaz(hamVeri) {
+async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
   const veri = eskiPaketiNormallestir(hamVeri);
   const dersDizini = join(publicCikti, veri.uni, veri.ders);
   mkdirSync(dersDizini, { recursive: true });
@@ -522,7 +591,7 @@ async function unitePaketleriniYaz(hamVeri) {
           explanation: aciklama,
           sinav: soruKunyeOzeti(q),
           ...(sl ? { sinavlar: sl } : {}),
-          ...(q.section ? { konu: String(q.section) } : {}),
+          ...(q.section ? { konu: takma.get(String(q.section)) ?? String(q.section) } : {}),
         };
       });
 
