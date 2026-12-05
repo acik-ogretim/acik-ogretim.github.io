@@ -52,6 +52,61 @@ export function examStats(questions) {
 const read = (p, fallback = null) =>
   existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback;
 const files = (p) => (existsSync(p) ? readdirSync(p) : []);
+const contractKey = ({ university, course }) =>
+  university === "ataturk-aof" ? course : `${university}--${course}`;
+
+function videoFields(records, contract) {
+  const candidates = [
+    ...records
+      .filter((v) => !/soru/i.test(v.baslik))
+      .map((v) => ({ url: v.url, long: /uzun/i.test(v.baslik) })),
+    ...(contract.medyalar ?? [])
+      .filter((m) => m.tur === "youtube" && m.cesit !== "soru-cozum")
+      .map((m) => ({
+        url: `https://youtu.be/${m.kaynak}`,
+        long: m.cesit === "uzun-anlatim",
+      })),
+    ...(contract.dosyalar ?? [])
+      .filter((m) => m.tur === "video" && m.cesit !== "soru-cozum")
+      .map((m) => ({ url: m.kaynak, long: m.cesit === "uzun-anlatim" })),
+  ];
+  const videos = [...new Map(candidates.map((v) => [v.url, v])).values()];
+  return {
+    videos,
+    shortVideo: metric(
+      videos.filter(
+        (v) =>
+          !v.long && /^https:\/\/(?:youtu\.be|www\.youtube\.com)\//.test(v.url),
+      ).length,
+    ),
+    longVideo: metric(videos.filter((v) => v.long).length),
+  };
+}
+
+export function refreshInventoryVideos(root, inventory, courseIds) {
+  const records = read(join(root, "src/data/youtube-videolar.json")).dersler;
+  const pending = new Set(courseIds);
+  const rows = inventory.rows.map((row) => {
+    if (!pending.delete(row.id)) return row;
+    const contract = read(
+      join(root, "data/calisma-odasi-medya", `${contractKey(row)}.json`),
+      {},
+    );
+    const { videos, shortVideo, longVideo } = videoFields(
+      records[row.id] ?? [],
+      contract,
+    );
+    return {
+      ...row,
+      videos,
+      metrics: { ...row.metrics, shortVideo, longVideo },
+    };
+  });
+  if (pending.size)
+    throw new Error(`Durum tablosunda ders yok: ${[...pending].join(", ")}`);
+  return { ...inventory, rows };
+}
+
 function dates(root, added = false) {
   if (!existsSync(join(root, ".git"))) return new Map();
   const log = execFileSync(
@@ -126,10 +181,7 @@ export function inventory(root, bookRoot, productionRoot) {
     }
   const rows = [];
   for (const row of courses.values()) {
-    const key =
-      row.university === "ataturk-aof"
-        ? row.course
-        : `${row.university}--${row.course}`;
+    const key = contractKey(row);
     const paths = [
       `data/questions/${row.id}.json`,
       `src/data/calisma-odasi/${key}.json`,
@@ -248,27 +300,10 @@ export function inventory(root, bookRoot, productionRoot) {
     const total = contents.length || row.expected || configured || null;
     const unitList = [...units.values()].sort((a, b) => a.no - b.no);
     const count = (k) => unitList.filter((u) => u[k]).length;
-    const videoUrls = [
-      ...(videoRecords[row.id] ?? [])
-        .filter((v) => !/soru/i.test(v.baslik))
-        .map((v) => ({ url: v.url, long: /uzun/i.test(v.baslik) })),
-      ...(contract.medyalar ?? [])
-        .filter((m) => m.tur === "youtube" && m.cesit !== "soru-cozum")
-        .map((m) => ({
-          url: `https://youtu.be/${m.kaynak}`,
-          long: m.cesit === "uzun-anlatim",
-        })),
-    ];
-    const videos = [
-      ...new Map(
-        [
-          ...videoUrls,
-          ...(contract.dosyalar ?? [])
-            .filter((m) => m.tur === "video" && m.cesit !== "soru-cozum")
-            .map((m) => ({ url: m.kaynak, long: m.cesit === "uzun-anlatim" })),
-        ].map((v) => [v.url, v]),
-      ).values(),
-    ];
+    const { videos, shortVideo, longVideo } = videoFields(
+      videoRecords[row.id] ?? [],
+      contract,
+    );
     const dept = row.departments.find((d) => !d.pool) ?? row.departments[0];
     const page = `/${row.university}/${dept.id}/${row.course}/`;
     const changed = paths.map((p) => history.get(p));
@@ -315,14 +350,8 @@ export function inventory(root, bookRoot, productionRoot) {
         ),
         audio: metric(count("audio"), total),
         transcript: metric(count("transcript"), total),
-        shortVideo: metric(
-          videos.filter(
-            (v) =>
-              !v.long &&
-              /^https:\/\/(?:youtu\.be|www\.youtube\.com)\//.test(v.url),
-          ).length,
-        ),
-        longVideo: metric(videos.filter((v) => v.long).length),
+        shortVideo,
+        longVideo,
         questions: metric(stats.count),
         explained: metric(stats.explained, stats.count),
       },
@@ -349,13 +378,22 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const root = resolve(import.meta.dirname, "..");
-  const output = inventory(
-    root,
-    resolve(root, process.env.KITAP_DIZINI ?? "../ders-kitaplari"),
-    resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui"),
-  );
+  const target = join(root, "public/durum.json");
+  const [mode, ...courses] = process.argv.slice(2);
+  if (mode && (mode !== "--yalniz-video" || !courses.length)) {
+    throw new Error(
+      "Kullanım: durum-uret.mjs [--yalniz-video <kurum/ders> ...]",
+    );
+  }
+  const output = mode
+    ? refreshInventoryVideos(root, read(target), courses)
+    : inventory(
+        root,
+        resolve(root, process.env.KITAP_DIZINI ?? "../ders-kitaplari"),
+        resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui"),
+      );
   mkdirSync(join(root, "public"), { recursive: true });
-  writeFileSync(join(root, "public/durum.json"), JSON.stringify(output) + "\n");
+  writeFileSync(target, JSON.stringify(output) + "\n");
   console.log(
     `Durum: ${output.rows.length} ders, kaynaklar: ${JSON.stringify(output.sources)}`,
   );
