@@ -34,7 +34,68 @@ export function assetTitle(name) {
 const read = (p, fallback = {}) =>
   existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback;
 const list = (p) => (existsSync(p) ? readdirSync(p) : []);
+export const normalizeQuestionText = (text) =>
+  he
+    .decode(String(text ?? "").replace(/<[^>]*>/g, " "))
+    .replace(/[.…]{2,}/g, "...")
+    .replace(/\s+/g, " ")
+    .trim();
+export const isRichExplanation = (explanation) => {
+  const text = String(explanation ?? "").trim();
+  return (
+    text.length >= 60 &&
+    !text.includes("kapsamında doğru cevap:") &&
+    !text.includes("None")
+  );
+};
+const hasQuestionExplanation = (question) =>
+  Boolean(
+    String(question?.explanation ?? "")
+      .replace(/<[^>]*>|&nbsp;/g, "")
+      .trim(),
+  );
+export function mergeAuzefExplanations(root, source) {
+  const packageRoot = join(source, "data/auzef-paket");
+  const updated = [];
+  for (const slug of list(packageRoot).sort()) {
+    const packageFile = join(packageRoot, slug, "resmi-cikmis-sorular.json");
+    const questionPath = join(root, `data/questions/auzef/${slug}.json`);
+    if (!existsSync(packageFile) || !existsSync(questionPath)) continue;
+    const packageQuestions = read(packageFile, []);
+    const questions = read(questionPath, []);
+    if (!Array.isArray(packageQuestions) || !Array.isArray(questions)) continue;
+    const explanations = new Map();
+    for (const item of packageQuestions) {
+      const key = normalizeQuestionText(item?.text);
+      const explanation = String(item?.explanation ?? "").trim();
+      if (key && isRichExplanation(explanation) && !explanations.has(key)) {
+        explanations.set(key, explanation);
+      }
+    }
+    let added = 0;
+    for (const question of questions) {
+      if (hasQuestionExplanation(question)) continue;
+      const explanation = explanations.get(
+        normalizeQuestionText(question?.text),
+      );
+      if (explanation) {
+        question.explanation = explanation;
+        added++;
+      }
+    }
+    if (added > 0) {
+      writeFileSync(questionPath, JSON.stringify(questions, null, 2) + "\n");
+      const explained = questions.filter(hasQuestionExplanation).length;
+      updated.push({ slug, added, explained, total: questions.length });
+      console.log(
+        `${slug}: +${added} soru açıklaması eşitlendi (${explained}/${questions.length})`,
+      );
+    }
+  }
+  return updated;
+}
 export async function importAuzef(root, source, upload = false) {
+  mergeAuzefExplanations(root, source);
   const project = join(source, "data/projects/auzeff_child_development");
   const catalog = read(
     join(root, "data/courses/auzef/cocuk-gelisimi.json"),
@@ -249,9 +310,10 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const root = resolve(import.meta.dirname, "..");
-  await importAuzef(
-    root,
-    resolve(root, "../auzeff-tui"),
-    process.argv.includes("--yukle"),
-  );
+  const source = resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui");
+  if (process.argv.includes("--yalniz-soru")) {
+    mergeAuzefExplanations(root, source);
+  } else {
+    await importAuzef(root, source, process.argv.includes("--yukle"));
+  }
 }
