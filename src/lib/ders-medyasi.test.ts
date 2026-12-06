@@ -22,14 +22,20 @@ describe("mergeMedia", () => {
   });
   it("adds extra videos, files and audio from the contract", () => {
     const m = mergeMedia(summaries, {
-      medyalar: [{ tur: "youtube", "baslik": "Final Özeti", kaynak: "AAAAAAAAAAA" }],
+      medyalar: [
+        { tur: "youtube", "baslik": "Final Özeti", kaynak: "AAAAAAAAAAA" },
+        { tur: "ses", "baslik": "Ünite 1 özeti", kaynak: "https://medya.zeki.website/u1.mp3" },
+      ],
       dosyalar: [
         { tur: "ses", "baslik": "1. Ünite", kaynak: "https://medya.zeki.website/a.mp3" },
         { tur: "video", "baslik": "Anlatım", kaynak: "https://medya.zeki.website/b.mp4" },
       ],
     });
     expect(m.videos.map((v) => v.title)).toEqual(["Vize Özeti", "Final Özeti", "Anlatım"]);
-    expect(m.audios).toEqual([{ title: "1. Ünite", src: "https://medya.zeki.website/a.mp3" }]);
+    expect(m.audios).toEqual([
+      { title: "Ünite 1 özeti", src: "https://medya.zeki.website/u1.mp3" },
+      { title: "1. Ünite", src: "https://medya.zeki.website/a.mp3" },
+    ]);
     expect(m.empty).toBe(false);
   });
   it("rejects a contract with foreign hosts and reports empty when nothing is left", () => {

@@ -30,7 +30,7 @@ describe("kanonik ve ortak ders yönlendirmesi", () => {
     expect(ortak.get("auzef/turk-dili-i")).toBe("turk-dili-i");
     expect(ortak.get("auzef/istatistik")).toBe("istatistik");
     expect(ortak.get("auzef/istatistik-acgol201")).toBe("istatistik");
-    expect(ortak.not?.has?.("auzef/yabanci-ogrenciler-icin-turk-dili-i") ?? !ortak.has("auzef/yabanci-ogrenciler-icin-turk-dili-i")).toBe(true);
+    expect(ortak.has("auzef/yabanci-ogrenciler-icin-turk-dili-i")).toBe(false);
   });
 
   it("yalnız 2-3 bölümde okutulan dersleri ortakHedefler içine almaz", async () => {

@@ -89,14 +89,12 @@ for (const width of [390, 1280])
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `${out}/durum-${width}.png` });
     await page.goto("/auzef/cocuk-gelisimi/anne-baba-egitimi/");
-    const media = page
-      .locator("summary")
-      .filter({ hasText: /^Ders sesleri ve videoları/ });
+    const media = page.locator("#video-ac");
     await media.click();
     await expect(
       page.locator('a[href*="medya.zeki.website/auzef/anne-baba-egitimi/"]'),
     ).toHaveCount(17);
-    await media.scrollIntoViewIfNeeded();
+    await page.locator("#video-ozet").scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${out}/auzef-medya-${width}.png` });
     const menu = page.getByRole("dialog", { name: "Tüm menü" });
     await expect(async () => {

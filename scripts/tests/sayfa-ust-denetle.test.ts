@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error plain .mjs script without type declarations
 import { fallbackDescription, findProblems, isGeneratedRedirect, readHead } from "../sayfa-ust-denetle.mjs";
 
 const FALLBACK = "Anadolu AÖF, Atatürk AÖF, İstanbul AUZEF ve Ankara ANKUZEF öğrencileri için ücretsiz çalışma portalı: çıkmış sorular.";

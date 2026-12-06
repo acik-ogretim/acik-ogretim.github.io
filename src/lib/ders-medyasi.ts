@@ -52,7 +52,10 @@ const fileSchema = z.object({
   tur: z.enum(["ses", "video"]),
 });
 const youtubeSchema = z.object({ kaynak: z.string().regex(/^[\w-]{11}$/), "baslik": z.string(), tur: z.literal("youtube") });
-const contractSchema = z.object({ medyalar: z.array(z.unknown()).default([]), dosyalar: z.array(fileSchema).default([]) });
+const contractSchema = z.object({
+  medyalar: z.array(z.unknown()).default([]),
+  dosyalar: z.array(z.unknown()).default([]),
+});
 
 export function youtubeId(url: string): string {
   return url.split("?")[0]!.split("/").pop() ?? "";
@@ -74,9 +77,15 @@ export function mergeMedia(summaries: unknown[], contract: unknown): CourseMedia
       seen.add(r.data.kaynak);
       videos.push({ title: r.data["baslik"], url: `https://youtu.be/${r.data.kaynak}`, id: r.data.kaynak });
     }
-    for (const f of parsed.data.dosyalar) {
-      if (f.tur === "ses") audios.push({ title: f["baslik"], src: f.kaynak });
-      else if (!videos.some((v) => v.url === f.kaynak)) videos.push({ title: f["baslik"], url: f.kaynak });
+    for (const item of [...parsed.data.medyalar, ...parsed.data.dosyalar]) {
+      const r = fileSchema.safeParse(item);
+      if (!r.success) continue;
+      const f = r.data;
+      if (f.tur === "ses") {
+        if (!audios.some((a) => a.src === f.kaynak)) audios.push({ title: f["baslik"], src: f.kaynak });
+      } else if (!videos.some((v) => v.url === f.kaynak)) {
+        videos.push({ title: f["baslik"], url: f.kaynak });
+      }
     }
   }
   return { videos, audios, channel: raw.kanal, empty: videos.length + audios.length === 0 };
