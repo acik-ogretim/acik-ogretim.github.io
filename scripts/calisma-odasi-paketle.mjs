@@ -30,6 +30,13 @@ const turBul = (baslik, ad = "") => (/soru/i.test(baslik + ad) ? "soru-cozum" : 
 // Last unit packed. ATA study rooms keep the vize range (1-7) they were built with; other universities pack the whole
 // book: Zeki (22 Nov 2026): "8 ünitelik dersin 7 ünitesi hazırlanmışsa çöpe atılır". Override with CALISMA_SON_UNITE.
 const SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? (UNI === "ataturk-aof" ? 7 : 99));
+// A media belongs to a unit when its unite field matches, or its title range "(6-10. Ünite)" covers it,
+// so a final summary never shows on a vize unit (6 Dec 2026).
+export const kapsar = (m, no) => {
+  if (m.unite) return m.unite === no;
+  const r = /(\d+)-(\d+)\. Ünite/.exec(m.baslik ?? "");
+  return !r || (no >= Number(r[1]) && no <= Number(r[2]));
+};
 
 const parcala = await import("../src/lib/konu/parcala.ts");
 const { calismaCoz } = await import("../src/lib/konu/calisma.ts");
@@ -550,7 +557,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
 
     const uniteMedyalari = [];
     for (const m of veri.medyalar) {
-      if (m.unite && m.unite !== u.no) continue;
+      if (!kapsar(m, u.no)) continue;
       const satirlar = medyaUniteSatirlari.get(m.id)?.get(u.no) ?? [];
       const konuAraliklari = {};
       for (const k of uniteKonulari) {
@@ -669,7 +676,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
       adres,
       boyut,
       sure,
-      videoId: ilkMedya?.kaynak ?? veri.medyalar[0]?.kaynak ?? null,
+      videoId: ilkMedya?.kaynak ?? veri.medyalar.find((m) => kapsar(m, u.no))?.kaynak ?? null,
       konular: u.konular,
       konuBasliklari: uniteKonulari
         .filter((k) => k.no.split(".").length <= 2)
