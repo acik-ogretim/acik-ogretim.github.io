@@ -38,9 +38,6 @@ it("merges only rich non-template explanations into empty questions after stripp
   const dir = mkdtempSync(join(tmpdir(), "auzef-soru-"));
   try {
     mkdirSync(join(dir, "root/data/questions/auzef"), { recursive: true });
-    mkdirSync(join(dir, "source/data/auzef-paket/ornek-ders"), {
-      recursive: true,
-    });
     writeFileSync(
       join(dir, "root/data/questions/auzef/ornek-ders.json"),
       JSON.stringify([
@@ -71,12 +68,8 @@ it("merges only rich non-template explanations into empty questions after stripp
     );
     const rich =
       "Metinde okul öncesi eğitim kurumuna devam eden çocukların anne-babalarına hem kurumda hem evde eğitim verilmesi açıklanmaktadır.";
-    writeFileSync(
-      join(
-        dir,
-        "source/data/auzef-paket/ornek-ders/resmi-cikmis-sorular.json",
-      ),
-      JSON.stringify([
+    const incoming = {
+      "ornek-ders": [
         {
           text: ".... yaklaşımı hangisidir?",
           explanation: rich,
@@ -91,12 +84,9 @@ it("merges only rich non-template explanations into empty questions after stripp
           explanation:
             "2. Ünite kapsamında doğru cevap: Üç seçeneği olarak belirtilmiştir ve şablondur.",
         },
-      ]),
-    );
-    const result = mergeAuzefExplanations(
-      join(dir, "root"),
-      join(dir, "source"),
-    );
+      ],
+    };
+    const result = mergeAuzefExplanations(join(dir, "root"), incoming);
     expect(result).toEqual([
       { slug: "ornek-ders", added: 1, explained: 2, total: 3 },
     ]);

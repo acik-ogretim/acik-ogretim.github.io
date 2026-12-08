@@ -54,26 +54,48 @@ const hasQuestionExplanation = (question) =>
       .replace(/<[^>]*>|&nbsp;/g, "")
       .trim(),
   );
-export function mergeAuzefExplanations(root, source) {
-  const packageRoot = join(source, "data/auzef-paket");
+export function mergeAuzefExplanations(root, incomingByCourse = null) {
+  const questionRoot = join(root, "data/questions/auzef");
   const updated = [];
-  for (const slug of list(packageRoot).sort()) {
-    const packageFile = join(packageRoot, slug, "resmi-cikmis-sorular.json");
-    const questionPath = join(root, `data/questions/auzef/${slug}.json`);
-    if (!existsSync(packageFile) || !existsSync(questionPath)) continue;
-    const packageQuestions = read(packageFile, []);
+  const incomingMap =
+    incomingByCourse instanceof Map
+      ? incomingByCourse
+      : incomingByCourse && typeof incomingByCourse === "object"
+        ? new Map(Object.entries(incomingByCourse))
+        : new Map();
+  const slugs = new Set([
+    ...list(questionRoot)
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => name.slice(0, -5)),
+    ...incomingMap.keys(),
+  ]);
+  for (const slug of [...slugs].sort()) {
+    const questionPath = join(questionRoot, `${slug}.json`);
+    if (!existsSync(questionPath)) continue;
     const questions = read(questionPath, []);
-    if (!Array.isArray(packageQuestions) || !Array.isArray(questions)) continue;
+    if (!Array.isArray(questions)) continue;
+    const incomingList = incomingMap.get(slug);
     const explanations = new Map();
-    for (const item of packageQuestions) {
-      const key = normalizeQuestionText(item?.text);
-      const explanation = String(item?.explanation ?? "").trim();
-      if (key && isRichExplanation(explanation) && !explanations.has(key)) {
-        explanations.set(key, explanation);
+    if (Array.isArray(incomingList)) {
+      for (const item of incomingList) {
+        const key = normalizeQuestionText(item?.text);
+        const explanation = String(item?.explanation ?? "").trim();
+        if (key && isRichExplanation(explanation) && !explanations.has(key)) {
+          explanations.set(key, explanation);
+        }
       }
     }
     let added = 0;
+    let cleaned = 0;
     for (const question of questions) {
+      const current = String(question?.explanation ?? "").trim();
+      if (
+        current &&
+        (current.includes("kapsamında doğru cevap:") || current === "None")
+      ) {
+        delete question.explanation;
+        cleaned++;
+      }
       if (hasQuestionExplanation(question)) continue;
       const explanation = explanations.get(
         normalizeQuestionText(question?.text),
@@ -83,7 +105,7 @@ export function mergeAuzefExplanations(root, source) {
         added++;
       }
     }
-    if (added > 0) {
+    if (added > 0 || cleaned > 0) {
       writeFileSync(questionPath, JSON.stringify(questions, null, 2) + "\n");
       const explained = questions.filter(hasQuestionExplanation).length;
       updated.push({ slug, added, explained, total: questions.length });
@@ -95,7 +117,7 @@ export function mergeAuzefExplanations(root, source) {
   return updated;
 }
 export async function importAuzef(root, source, upload = false) {
-  mergeAuzefExplanations(root, source);
+  mergeAuzefExplanations(root);
   const project = join(source, "data/projects/auzeff_child_development");
   const catalog = read(
     join(root, "data/courses/auzef/cocuk-gelisimi.json"),
@@ -312,7 +334,7 @@ if (
   const root = resolve(import.meta.dirname, "..");
   const source = resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui");
   if (process.argv.includes("--yalniz-soru")) {
-    mergeAuzefExplanations(root, source);
+    mergeAuzefExplanations(root);
   } else {
     await importAuzef(root, source, process.argv.includes("--yukle"));
   }
