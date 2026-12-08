@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "s-a636bd8e5fd8",
+    "unitNumber": 0,
+    "text": "Java kaynak kodu javac derleyicisi ile derlendiğinde aşağıdakilerden hangisi üretilir?",
+    "options": {
+      "A": "Bytecode içeren .class uzantılı dosya",
+      "B": "Doğrudan işlemcinin çalıştırdığı makine kodu",
+      "C": ".exe uzantılı çalıştırılabilir dosya",
+      "D": ".dll uzantılı kitaplık dosyası",
+      "E": ".java uzantılı yeni bir kaynak dosya"
+    },
+    "correctAnswer": "A",
+    "explanation": "javac, .java kaynak kodunu JVM tarafından çalıştırılacak bytecode içeren .class dosyasına çevirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e61f587b5ce9",
+    "unitNumber": 0,
+    "text": "Java Sanal Makinesi (JVM) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca kod yazmayı sağlayan bir editördür.",
+      "B": "Yalnızca Windows işletim sisteminde çalışan bir araçtır.",
+      "C": "Bytecode'u çalıştıran ve platform bağımsızlığını sağlayan yazılım katmanıdır.",
+      "D": "Kaynak kodu doğrudan makine koduna çeviren derleyicidir.",
+      "E": "Programın söz dizimi hatalarını derleme öncesinde düzelten araçtır."
+    },
+    "correctAnswer": "C",
+    "explanation": "JVM, bytecode'u bulunduğu platformda çalıştırır; böylece aynı bytecode farklı platformlarda çalışabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8c173b853272",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi bir Java uygulamasının başlangıç noktası olan main metodunun doğru bildirimidir?",
+    "options": {
+      "A": "public static void main(String[] args)",
+      "B": "void static public main(args)",
+      "C": "public void main(String args)",
+      "D": "static public int main(String[] args)",
+      "E": "public static main(String[] args)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Java'da giriş noktası public static void main(String[] args) biçimindedir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-89151ef9c658",
+    "unitNumber": 0,
+    "text": "Merhaba.java dosyasındaki Merhaba sınıfı komut satırında nasıl derlenir ve çalıştırılır?",
+    "options": {
+      "A": "java Merhaba.java ve ardından javac Merhaba",
+      "B": "javac Merhaba ve ardından java Merhaba.class",
+      "C": "javac Merhaba.java ve ardından java Merhaba",
+      "D": "java Merhaba.class ve ardından javac Merhaba.java",
+      "E": "compile Merhaba.java ve ardından run Merhaba"
+    },
+    "correctAnswer": "C",
+    "explanation": "Önce javac ile Merhaba.java derlenir, sonra java komutuyla sınıf adı verilerek çalıştırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ce7e0390154c",
+    "unitNumber": 0,
+    "text": "JDK ile JRE arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "JRE geliştirme araçlarını, JDK yalnızca çalışma ortamını içerir.",
+      "B": "JDK, JRE'ye ek olarak javac gibi geliştirme araçlarını içerir.",
+      "C": "JDK ve JRE aynı bileşenleri içerir, yalnızca adları farklıdır.",
+      "D": "JRE, JDK'nın içermediği javac derleyicisini barındırır.",
+      "E": "JDK yalnızca Linux için, JRE yalnızca Windows için hazırlanmıştır."
+    },
+    "correctAnswer": "B",
+    "explanation": "JDK, çalışma ortamının yanında derleyici (javac) gibi geliştirme araçlarını da içerir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c744829144b0",
+    "unitNumber": 0,
+    "text": "Nesne yönelimli programlamada verilerin ve bu verilere erişen metotların bir arada tutulup verilere erişimin kontrol edilmesi kavramına ne ad verilir?",
+    "options": {
+      "A": "Kalıtım",
+      "B": "Derleme",
+      "C": "Yorumlama",
+      "D": "Çok biçimlilik",
+      "E": "Kapsülleme"
+    },
+    "correctAnswer": "E",
+    "explanation": "Kapsülleme, verileri ve metotları birlikte tutarak veriye erişimi kontrol altında tutma ilkesidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-55730f988b63",
+    "unitNumber": 0,
+    "text": "Java'nın \"bir kez yaz, her yerde çalıştır\" özelliği aşağıdakilerden hangisi sayesinde sağlanır?",
+    "options": {
+      "A": "Programların yalnızca tek bir işletim sisteminde derlenmesi",
+      "B": "Kaynak kodun her platformda yeniden yazılması",
+      "C": "Programın doğrudan donanım üzerinde çalışması",
+      "D": "Değişken tiplerinin olmaması",
+      "E": "Bytecode'un her platformdaki JVM tarafından çalıştırılabilmesi"
+    },
+    "correctAnswer": "E",
+    "explanation": "Platformdan bağımsız bytecode, her platformdaki JVM tarafından çalıştırılabildiği için aynı program farklı sistemlerde çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9f9ccefa2529",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekran çıktısı nasıl olur?<br><br>System.out.print(\"A\");<br>System.out.println(\"B\");<br>System.out.print(\"C\");",
+    "options": {
+      "A": "A satırı, ardından BC satırı",
+      "B": "ABC (tek satırda)",
+      "C": "AB satırı, ardından C satırı",
+      "D": "A B C (alt alta üç satır)",
+      "E": "Derleme hatası oluşur."
+    },
+    "correctAnswer": "C",
+    "explanation": "print satır sonu eklemez, println ekler; bu yüzden AB yazılır, satır sonu gelir ve C alt satırda yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-63568c2ea23f",
+    "unitNumber": 0,
+    "text": "Java'da kullanılmayan nesnelerin kapladığı belleğin otomatik olarak geri kazanılmasını sağlayan mekanizma aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Çöp toplayıcı (garbage collector)",
+      "B": "Derleyici (javac)",
+      "C": "Önişlemci",
+      "D": "Bağlayıcı (linker)",
+      "E": "Hata ayıklayıcı (debugger)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Java'da çöp toplayıcı, artık kullanılmayan nesnelerin bellek alanını otomatik olarak serbest bırakır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4626c7f68e61",
+    "unitNumber": 0,
+    "text": "Nesne yönelimli programlamada sınıf ve nesne ilişkisi için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Sınıf, nesnelerin özelliklerini ve davranışlarını tanımlayan şablondur.",
+      "B": "Sınıf ile nesne aynı kavramdır.",
+      "C": "Bir sınıftan yalnızca bir nesne türetilebilir.",
+      "D": "Nesneler sınıf olmadan da oluşturulabilir.",
+      "E": "Nesne, sınıfın oluşturulmasında kullanılan şablondur."
+    },
+    "correctAnswer": "A",
+    "explanation": "Sınıf, nesnelerin özellik ve davranışlarını tanımlayan şablondur; aynı sınıftan birden fazla nesne oluşturulabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-21ddb70e751a",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasının çalıştırılması sonucunda x değişkeninin değeri kaç olur?<br><br>int x = 7 / 2;",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "3.5",
+      "D": "3",
+      "E": "Derleme hatası oluşur."
+    },
+    "correctAnswer": "D",
+    "explanation": "İki tamsayının bölümü tamsayı bölmesidir; 7 / 2 işleminin sonucu 3 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fe94e06ffeab",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu kaçtır?<br><br>17 % 5",
+    "options": {
+      "A": "4",
+      "B": "3",
+      "C": "1",
+      "D": "2",
+      "E": "3.4"
+    },
+    "correctAnswer": "D",
+    "explanation": "% operatörü bölmeden kalanı verir; 17'nin 5'e bölümünden kalan 2'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3a688f786a62",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi Java'da bir referans tipidir?",
+    "options": {
+      "A": "int",
+      "B": "char",
+      "C": "boolean",
+      "D": "String",
+      "E": "double"
+    },
+    "correctAnswer": "D",
+    "explanation": "int, boolean, double ve char ilkel tiplerdir; String ise bir sınıftır ve referans tipidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9907ce2610f6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında b değişkeninin değeri kaç olur?<br><br>int a = 5;<br>int b = a++ + ++a;",
+    "options": {
+      "A": "11",
+      "B": "13",
+      "C": "10",
+      "D": "12",
+      "E": "14"
+    },
+    "correctAnswer": "D",
+    "explanation": "a++ ifadesi 5 değerini verir ve a 6 olur; ++a ifadesi a'yı 7 yapıp 7 verir. Toplam 5 + 7 = 12 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-90a7a7d5b53e",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasının sonunda i değişkeninin değeri kaçtır?<br><br>double d = 9.7;<br>int i = (int) d;",
+    "options": {
+      "A": "10",
+      "B": "9.7",
+      "C": "Derleme hatası oluşur.",
+      "D": "8",
+      "E": "9"
+    },
+    "correctAnswer": "E",
+    "explanation": "double değerin int tipine dönüştürülmesinde ondalık kısım yuvarlanmadan atılır; sonuç 9 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c30f569ed753",
+    "unitNumber": 0,
+    "text": "Scanner nesnesi ile klavyeden bir tamsayı okumak için hangi metot kullanılır?",
+    "options": {
+      "A": "inputInt()",
+      "B": "nextLine().toInt()",
+      "C": "getInt()",
+      "D": "nextInt()",
+      "E": "readInt()"
+    },
+    "correctAnswer": "D",
+    "explanation": "java.util.Scanner sınıfında tamsayı okumak için nextInt() metodu kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9108be71296e",
+    "unitNumber": 0,
+    "text": "Bir değişkenin bildirimde final anahtar sözcüğüyle tanımlanması ne anlama gelir?",
+    "options": {
+      "A": "Değişkenin değeri bir kez atandıktan sonra değiştirilemeyeceği",
+      "B": "Değişkenin yalnızca metot içinde kullanılabileceği",
+      "C": "Değişkenin programın sonunda silineceği",
+      "D": "Değişkenin birden fazla kez tanımlanabileceği",
+      "E": "Değişkenin yalnızca tamsayı tutabileceği"
+    },
+    "correctAnswer": "A",
+    "explanation": "final ile tanımlanan değişken sabit gibi davranır; değeri bir kez atandıktan sonra değiştirilemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a947163bf700",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun ekran çıktısı nedir?<br><br>char c = 'A';<br>c++;<br>System.out.println(c);",
+    "options": {
+      "A": "A",
+      "B": "Derleme hatası oluşur.",
+      "C": "66",
+      "D": "C",
+      "E": "B"
+    },
+    "correctAnswer": "E",
+    "explanation": "char tipi sayısal olarak artırılabilir; 'A' değerinin bir fazlası 'B' karakteridir ve char olarak yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f63f814983f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu kaçtır?<br><br>2 + 3 * 4",
+    "options": {
+      "A": "24",
+      "B": "20",
+      "C": "10",
+      "D": "9",
+      "E": "14"
+    },
+    "correctAnswer": "E",
+    "explanation": "Çarpma toplamadan önceliklidir; önce 3 * 4 = 12, sonra 2 + 12 = 14 hesaplanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-67d356672548",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu nedir?<br><br>boolean r = (5 &gt; 3) &amp;&amp; (2 &gt; 4) || (1 &lt; 2);",
+    "options": {
+      "A": "true",
+      "B": "Derleme hatası oluşur.",
+      "C": "1",
+      "D": "false",
+      "E": "null"
+    },
+    "correctAnswer": "A",
+    "explanation": "&amp;&amp; işlemi || işleminden önce yapılır: (true &amp;&amp; false) = false; false || true sonucu true olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a81e6e40e227",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun çıktısı nedir?<br><br>int x = 5;<br>double y = x / 2;<br>System.out.println(y);",
+    "options": {
+      "A": "Derleme hatası oluşur.",
+      "B": "2.5",
+      "C": "2.0",
+      "D": "3.0",
+      "E": "2"
+    },
+    "correctAnswer": "C",
+    "explanation": "x / 2 işlemi tamsayı bölmesi olduğundan 2 olur; double değişkene atanınca 2.0 yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e6b20f4068c0",
+    "unitNumber": 0,
+    "text": "Aşağıdaki atama ifadelerinden hangisi derleme hatasına neden olur?",
+    "options": {
+      "A": "long l = 10;",
+      "B": "float f = 2;",
+      "C": "int k = 'a';",
+      "D": "int n = 3.5;",
+      "E": "double d = 5;"
+    },
+    "correctAnswer": "D",
+    "explanation": "double türündeki 3.5 değeri açık tip dönüşümü olmadan int'e atanamaz; veri kaybı olacağından derleme hatası verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-861d3b647a73",
+    "unitNumber": 0,
+    "text": "if deyimiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "if deyiminde koşul ifadesi her zaman sayısal bir değer olmak zorundadır.",
+      "B": "Bir programda yalnızca bir tane if deyimi kullanılabilir.",
+      "C": "Koşul ifadesi doğru (true) ise if'e bağlı deyim çalıştırılır, yanlış ise bu deyim atlanır.",
+      "D": "Koşul ifadesi yanlış (false) olsa bile if bloğu bir kez çalışır.",
+      "E": "if deyimi yalnızca else ile birlikte kullanılabilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "if deyimi koşulu değerlendirir; koşul doğruysa bağlı deyim çalışır, değilse atlanır. else zorunlu değildir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-48a40454a098",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra x değişkeninin değeri kaç olur?<br><br>int x = 7;<br>if (x % 2 == 0) x = x / 2;<br>else x = x * 3 + 1;",
+    "options": {
+      "A": "3",
+      "B": "21",
+      "C": "8",
+      "D": "7",
+      "E": "22"
+    },
+    "correctAnswer": "E",
+    "explanation": "7 tek sayı olduğundan x % 2 == 0 koşulu yanlıştır ve else çalışır: 7 * 3 + 1 = 22.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6f81ac033132",
+    "unitNumber": 0,
+    "text": "switch-case yapısında case etiketlerinden hiçbiri ifadenin değeriyle eşleşmezse hangi bölüm çalıştırılır?",
+    "options": {
+      "A": "default bölümü (varsa)",
+      "B": "Son case bölümü",
+      "C": "break bölümü",
+      "D": "Program hata vererek sonlanır",
+      "E": "İlk case bölümü"
+    },
+    "correctAnswer": "A",
+    "explanation": "Hiçbir case eşleşmezse varsa default bölümü çalışır; yoksa switch içinde hiçbir şey yapılmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-61fbf4c6955b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasında m değişkeninin değeri kaç olur?<br><br>int a = 4, b = 9;<br>int m = (a &gt; b) ? a : b;",
+    "options": {
+      "A": "5",
+      "B": "9",
+      "C": "0",
+      "D": "4",
+      "E": "13"
+    },
+    "correctAnswer": "B",
+    "explanation": "a &gt; b koşulu yanlıştır; bu nedenle ?: operatörü ':' işaretinden sonraki ifadeyi, yani b'yi (9) döndürür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-11d1e3fae8a0",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra s değişkeninin değeri kaç olur?<br><br>int a = 5, s = 0;<br>if (a &gt; 3)<br>  if (a &gt; 10) s = 1;<br>  else s = 2;",
+    "options": {
+      "A": "5",
+      "B": "1",
+      "C": "3",
+      "D": "2",
+      "E": "0"
+    },
+    "correctAnswer": "D",
+    "explanation": "else, kendisine en yakın if'e (a &gt; 10) aittir. a &gt; 3 doğru, a &gt; 10 yanlış olduğundan else çalışır ve s = 2 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f215dcc9a526",
+    "unitNumber": 0,
+    "text": "Koşul (üçlü) operatörü ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "switch deyiminin yerine geçemez ancak if deyimiyle hiçbir ilişkisi yoktur.",
+      "B": "Üç işlenen alır: bir koşul ile koşulun doğru ve yanlış olduğu durumlarda döndürülecek iki ifade.",
+      "C": "Koşul ifadesi yazılmadan kullanılabilir.",
+      "D": "Yalnızca sayısal değerler döndürebilir.",
+      "E": "İki işlenen alır ve yalnızca döngülerde kullanılır."
+    },
+    "correctAnswer": "B",
+    "explanation": "?: operatörü koşul ? ifade1 : ifade2 biçiminde üç işlenen alır ve if-else yapısının kısa bir karşılığıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3330ca6467b2",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra a değişkeninin değeri kaç olur? (|| operatörü kısa devre davranışı gösterir.)<br><br>int a = 8;<br>if (a &gt; 5 || ++a &gt; 20) a += 1;",
+    "options": {
+      "A": "10",
+      "B": "8",
+      "C": "7",
+      "D": "9",
+      "E": "11"
+    },
+    "correctAnswer": "D",
+    "explanation": "a &gt; 5 doğru olduğundan || operatörünün sağ tarafı hiç değerlendirilmez ve ++a çalışmaz. if gövdesindeki a += 1 ile a = 9 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a010b009aaa7",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra x değişkeninin değeri kaç olur?<br><br>int x = 0;<br>if (x &gt; 5);<br>x = 10;",
+    "options": {
+      "A": "0",
+      "B": "5",
+      "C": "Kod hiçbir koşulda çalışmaz",
+      "D": "10",
+      "E": "15"
+    },
+    "correctAnswer": "D",
+    "explanation": "if (x &gt; 5) satırının sonundaki noktalı virgül boş bir deyim oluşturur. x = 10 ataması if'e bağlı değildir ve her durumda çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a814460ce5cc",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra r değişkeninin değeri kaç olur?<br><br>int d = 3, r = 0;<br>switch (d) {<br> case 2: r = 20; break;<br> case 3: r = 30; break;<br> default: r = 99; break; }",
+    "options": {
+      "A": "3",
+      "B": "20",
+      "C": "0",
+      "D": "99",
+      "E": "30"
+    },
+    "correctAnswer": "E",
+    "explanation": "d = 3 olduğundan case 3 etiketi eşleşir, r = 30 atanır ve break ile switch'ten çıkılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ac59f23dce44",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra g değişkeninin değeri kaç olur?<br><br>int p = 80, g = 0;<br>if (p &gt;= 50) g = 1;<br>else if (p &gt;= 70) g = 2;<br>else g = 3;",
+    "options": {
+      "A": "0",
+      "B": "80",
+      "C": "2",
+      "D": "3",
+      "E": "1"
+    },
+    "correctAnswer": "E",
+    "explanation": "p &gt;= 50 koşulu doğru olduğundan g = 1 atanır; else if ve else kolları değerlendirilmez. Koşulların sırası sonucu belirler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cfc99fbaab90",
+    "unitNumber": 0,
+    "text": "while döngüsüyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Koşul her yinelemeden önce denetlenir; ilk denetimde koşul yanlışsa gövde hiç çalışmaz.",
+      "B": "Yalnızca sayaç değişkeni olan döngülerde kullanılabilir.",
+      "C": "Döngü gövdesi çalıştırıldıktan sonra koşul denetlenir, bu nedenle gövde en az bir kez çalışır.",
+      "D": "Gövdesinde break deyimi bulunamaz.",
+      "E": "Koşul ifadesi yalnızca bir kez, döngüye girerken denetlenir."
+    },
+    "correctAnswer": "A",
+    "explanation": "while döngüsünde koşul gövdeden önce denetlenir; koşul baştan yanlışsa gövde hiç çalışmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-903a7ea9ccc6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra i değişkeninin değeri kaç olur?<br><br>int i = 10;<br>do { i++; } while (i &lt; 5);",
+    "options": {
+      "A": "11",
+      "B": "5",
+      "C": "10",
+      "D": "6",
+      "E": "12"
+    },
+    "correctAnswer": "A",
+    "explanation": "do-while döngüsünde gövde koşuldan önce bir kez çalışır: i = 11 olur. i &lt; 5 yanlış olduğundan döngü tekrarlanmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7ab51574b653",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra s değişkeninin değeri kaç olur?<br><br>int s = 0;<br>for (int i = 1; i &lt;= 5; i++) s += i;",
+    "options": {
+      "A": "21",
+      "B": "120",
+      "C": "10",
+      "D": "5",
+      "E": "15"
+    },
+    "correctAnswer": "E",
+    "explanation": "s = 1 + 2 + 3 + 4 + 5 = 15 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ad4499ec3c0c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki for döngüsünün gövdesi kaç kez çalıştırılır?<br><br>for (int i = 0; i &lt; 10; i += 3) { ... }",
+    "options": {
+      "A": "9",
+      "B": "4",
+      "C": "3",
+      "D": "5",
+      "E": "10"
+    },
+    "correctAnswer": "B",
+    "explanation": "i sırasıyla 0, 3, 6 ve 9 değerlerini alır; 12 için koşul yanlış olur. Gövde 4 kez çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8166aa5f280a",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra s değişkeninin değeri kaç olur?<br><br>int s = 0;<br>for (int i = 1; i &lt;= 10; i++) {<br>  if (i == 4) break;<br>  s += i;<br>}",
+    "options": {
+      "A": "15",
+      "B": "4",
+      "C": "55",
+      "D": "10",
+      "E": "6"
+    },
+    "correctAnswer": "E",
+    "explanation": "i = 4 olduğunda break ile döngü sonlanır. Toplanan değerler 1, 2 ve 3'tür; s = 6 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0a777061601f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra s değişkeninin değeri kaç olur?<br><br>int s = 0;<br>for (int i = 1; i &lt;= 6; i++) {<br>  if (i % 2 == 0) continue;<br>  s += i;<br>}",
+    "options": {
+      "A": "15",
+      "B": "21",
+      "C": "12",
+      "D": "6",
+      "E": "9"
+    },
+    "correctAnswer": "E",
+    "explanation": "continue, çift sayılar için döngünün o turunun kalan kısmını atlar. Yalnızca 1, 3 ve 5 toplanır: s = 9.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-495ed691faea",
+    "unitNumber": 0,
+    "text": "Aşağıdaki iç içe döngülerde c değişkeninin son değeri kaç olur?<br><br>int c = 0;<br>for (int i = 1; i &lt;= 3; i++)<br>  for (int j = 1; j &lt;= 4; j++)<br>    c++;",
+    "options": {
+      "A": "16",
+      "B": "3",
+      "C": "10",
+      "D": "7",
+      "E": "12"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dıştaki döngü 3 kez, içteki döngü her seferinde 4 kez çalışır; toplam 3 x 4 = 12 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4c5b50528616",
+    "unitNumber": 0,
+    "text": "Aşağıdaki döngüyle ilgili hangisi doğrudur?<br><br>int i = 1, s = 0;<br>while (i &lt; 5) { s += i; }",
+    "options": {
+      "A": "Derleme sırasında sözdizimi hatası oluşur.",
+      "B": "Döngü 4 kez çalışır ve s = 10 olur.",
+      "C": "Döngü hiç çalışmaz.",
+      "D": "i değeri döngü içinde artırılmadığından koşul hep doğru kalır ve döngü sonsuza kadar sürer.",
+      "E": "Döngü 5 kez çalışır."
+    },
+    "correctAnswer": "D",
+    "explanation": "Gövdede i değiştirilmediği için i &lt; 5 koşulu her zaman doğrudur ve döngü sonsuz döngüye dönüşür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fe33b9d5d789",
+    "unitNumber": 0,
+    "text": "for (;;) { ... } biçiminde yazılan bir for döngüsü için aşağıdakilerden hangisi söylenebilir?",
+    "options": {
+      "A": "Gövde hiç çalışmaz.",
+      "B": "Koşul bölümü boş olduğundan döngü sonsuza kadar sürer; yalnızca break gibi bir deyimle sonlandırılabilir.",
+      "C": "Döngü 10 kez çalışır.",
+      "D": "Sözdizimi hatası verir.",
+      "E": "Gövde yalnızca bir kez çalışır."
+    },
+    "correctAnswer": "B",
+    "explanation": "for döngüsünde koşul bölümü boş bırakılırsa koşul her zaman doğru kabul edilir; döngü break gibi bir deyim olmadıkça sürer.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-71c41ea4619d",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra c değişkeninin değeri kaç olur?<br><br>int c = 0;<br>for (int i = 1; i &lt;= 4; i++)<br>  for (int j = 1; j &lt;= i; j++)<br>    c++;",
+    "options": {
+      "A": "16",
+      "B": "10",
+      "C": "8",
+      "D": "12",
+      "E": "4"
+    },
+    "correctAnswer": "B",
+    "explanation": "İç döngü sırasıyla 1, 2, 3 ve 4 kez çalışır; toplam 1 + 2 + 3 + 4 = 10 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d64c294f3291",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra f değişkeninin değeri kaç olur?<br><br>int f = 1;<br>for (int i = 1; i &lt;= 4; i++) f *= i;",
+    "options": {
+      "A": "24",
+      "B": "120",
+      "C": "10",
+      "D": "4",
+      "E": "16"
+    },
+    "correctAnswer": "A",
+    "explanation": "f = 1 x 2 x 3 x 4 = 24 olur; bu işlem 4! değerini hesaplar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9bc8703534fb",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra c değişkeninin değeri kaç olur? (Tamsayı bölmesi yapılmaktadır.)<br><br>int n = 20, c = 0;<br>while (n &gt; 1) { n = n / 2; c++; }",
+    "options": {
+      "A": "4",
+      "B": "10",
+      "C": "3",
+      "D": "5",
+      "E": "20"
+    },
+    "correctAnswer": "A",
+    "explanation": "n sırasıyla 20, 10, 5, 2, 1 değerlerini alır. Dört bölme işlemi yapıldığından c = 4 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fb0ed7b7cf91",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldıktan sonra c değişkeninin değeri kaç olur?<br><br>int c = 0;<br>for (int i = 1; i &lt;= 3; i++) {<br>  for (int j = 1; j &lt;= 3; j++) {<br>    if (j == 2) break;<br>    c++;<br>  }<br>}",
+    "options": {
+      "A": "2",
+      "B": "9",
+      "C": "1",
+      "D": "6",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "break yalnızca içteki döngüyü sonlandırır. İç döngü her dış turda j = 1 için bir kez c++ çalıştırır; dış döngü 3 kez döndüğünden c = 3 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ff61130d50d7",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasının çıktısı nedir?<br>int[] a = {4, 8, 15, 16};<br>int t = 0;<br>for (int x : a) t += x;<br>System.out.println(t);",
+    "options": {
+      "A": "27",
+      "B": "43",
+      "C": "35",
+      "D": "41",
+      "E": "16"
+    },
+    "correctAnswer": "B",
+    "explanation": "for-each döngüsü tüm elemanları dolaşır: 4+8+15+16 = 43.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e46eecf59f2b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "String nesnesinin karakter sayısı length özelliğiyle bulunur.",
+      "B": "Hem dizide hem String'te eleman sayısı length() metoduyla bulunur.",
+      "C": "Dizinin eleman sayısı size() metoduyla bulunur.",
+      "D": "Dizinin eleman sayısı length özelliğiyle, String nesnesinin karakter sayısı length() metoduyla bulunur.",
+      "E": "Hem dizide hem String'te eleman sayısı length özelliğiyle bulunur."
+    },
+    "correctAnswer": "D",
+    "explanation": "Dizilerde length parantezsiz bir özelliktir; String sınıfında ise length() bir metottur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-85cb401a748c",
+    "unitNumber": 0,
+    "text": "String s = \"Programlama\"; olarak tanımlandığında s.substring(3, 7) ifadesinin değeri nedir?",
+    "options": {
+      "A": "gram",
+      "B": "gramm",
+      "C": "ogra",
+      "D": "ramla",
+      "E": "gra"
+    },
+    "correctAnswer": "A",
+    "explanation": "substring(3, 7), 3. indisten başlar ve 7. indisten önceki karaktere kadar alır; 3-6 indisleri \"gram\" eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-69ce60e903a6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun çıktısı nedir?<br>StringBuilder sb = new StringBuilder(\"abc\");<br>sb.append(\"de\");<br>sb.reverse();<br>System.out.println(sb);",
+    "options": {
+      "A": "cbaed",
+      "B": "edcab",
+      "C": "deabc",
+      "D": "abcde",
+      "E": "edcba"
+    },
+    "correctAnswer": "E",
+    "explanation": "Önce nesne \"abcde\" olur, reverse() ile tersine çevrilince \"edcba\" elde edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8e6a48915fc0",
+    "unitNumber": 0,
+    "text": "int[] a = new int[3]; a[3] = 5; kodu çalıştırıldığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "ClassCastException oluşur.",
+      "B": "ArrayIndexOutOfBoundsException oluşur.",
+      "C": "NullPointerException oluşur.",
+      "D": "NumberFormatException oluşur.",
+      "E": "ArithmeticException oluşur."
+    },
+    "correctAnswer": "B",
+    "explanation": "Geçerli indisler 0-2'dir; 3. indise erişim çalışma zamanında ArrayIndexOutOfBoundsException üretir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-226c92083c49",
+    "unitNumber": 0,
+    "text": "int[][] m = new int[3][4]; tanımına göre m.length ve m[0].length ifadelerinin değerleri sırasıyla nedir?",
+    "options": {
+      "A": "4 ve 3",
+      "B": "3 ve 4",
+      "C": "3 ve 3",
+      "D": "4 ve 4",
+      "E": "12 ve 4"
+    },
+    "correctAnswer": "B",
+    "explanation": "m.length satır sayısını (3), m[0].length ilk satırdaki sütun sayısını (4) verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-13f3d53fbb4b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun çıktısı nedir?<br>String a = new String(\"java\");<br>String b = new String(\"java\");<br>System.out.println((a == b) + \" \" + a.equals(b));",
+    "options": {
+      "A": "true true",
+      "B": "true false",
+      "C": "Derleme hatası oluşur.",
+      "D": "false false",
+      "E": "false true"
+    },
+    "correctAnswer": "E",
+    "explanation": "new ile iki ayrı nesne oluşturulduğundan == referansları karşılaştırır ve false verir; equals içeriği karşılaştırır ve true verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e153448c8a7d",
+    "unitNumber": 0,
+    "text": "Bir dizide ikili arama (binary search) algoritmasının doğru çalışabilmesi için aşağıdakilerden hangisi gereklidir?",
+    "options": {
+      "A": "Dizinin en az 100 elemanlı olması",
+      "B": "Dizinin String türünde olması",
+      "C": "Dizinin başlangıçta boş olması",
+      "D": "Dizinin sıralı olması",
+      "E": "Dizinin eleman sayısının çift olması"
+    },
+    "correctAnswer": "D",
+    "explanation": "İkili arama, aranan değeri ortadaki elemanla karşılaştırarak aralığı yarıya indirir; bu yüzden dizinin sıralı olması gerekir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2e92d6cec900",
+    "unitNumber": 0,
+    "text": "Kabarcık sıralama (bubble sort) algoritmasıyla {5, 3, 1} dizisi artan sırada sıralanırken, komşu elemanlar karşılaştırılarak yapılan ilk geçiş tamamlandığında dizinin durumu ne olur?",
+    "options": {
+      "A": "1, 5, 3",
+      "B": "3, 5, 1",
+      "C": "5, 3, 1",
+      "D": "1, 3, 5",
+      "E": "3, 1, 5"
+    },
+    "correctAnswer": "E",
+    "explanation": "5 ile 3 yer değiştirir (3,5,1), sonra 5 ile 1 yer değiştirir (3,1,5); en büyük eleman sona taşınır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4a8ab23d511d",
+    "unitNumber": 0,
+    "text": "Gelişmiş for (for-each) döngüsüyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Dizinin sondan başa doğru dolaşılmasını sağlar.",
+      "B": "Yalnızca tek boyutlu dizilerde kullanılabilir.",
+      "C": "Kullanılabilmesi için dizi uzunluğunun önceden bir değişkene atanması gerekir.",
+      "D": "İlkel türlü bir dizide döngü değişkenine yeni değer atamak dizideki elemanı değiştirmez.",
+      "E": "Dizi elemanlarına indis kullanılarak erişilir."
+    },
+    "correctAnswer": "D",
+    "explanation": "For-each döngüsünde döngü değişkeni eleman değerinin bir kopyasını tutar; ona atama yapmak ilkel türlü dizideki asıl elemanı değiştirmez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6d5253a16494",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun çıktısı nedir?<br>String s = \"  Ders  \";<br>System.out.println(s.trim().length());",
+    "options": {
+      "A": "8",
+      "B": "4",
+      "C": "2",
+      "D": "5",
+      "E": "6"
+    },
+    "correctAnswer": "B",
+    "explanation": "trim() baştaki ve sondaki boşlukları siler; elde edilen \"Ders\" dizgisinin uzunluğu 4'tür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-94bf133a780d",
+    "unitNumber": 0,
+    "text": "Java'da bir değer döndürmeyen metodun bildiriminde dönüş türü olarak hangi anahtar sözcük kullanılır?",
+    "options": {
+      "A": "null",
+      "B": "empty",
+      "C": "static",
+      "D": "void",
+      "E": "int"
+    },
+    "correctAnswer": "D",
+    "explanation": "Değer döndürmeyen metotların dönüş türü void olarak belirtilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5907874b83a6",
+    "unitNumber": 0,
+    "text": "static int topla(int a, int b) { return a + b; } metodu verildiğine göre System.out.println(topla(3, topla(4, 5))); ifadesinin çıktısı nedir?",
+    "options": {
+      "A": "12",
+      "B": "7",
+      "C": "9",
+      "D": "15",
+      "E": "8"
+    },
+    "correctAnswer": "A",
+    "explanation": "İçteki çağrı topla(4, 5) = 9 döndürür; dıştaki çağrı topla(3, 9) = 12 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b49ed134b18b",
+    "unitNumber": 0,
+    "text": "static int f(int a) metodunun aşırı yüklenmiş (overload) hali olabilecek bildirim aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "static int f(double a)",
+      "B": "static int f(int a)",
+      "C": "static long f(int a)",
+      "D": "static double f(int b)",
+      "E": "static void f(int x)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Aşırı yüklemede metot adı aynı, parametre listesi farklı olmalıdır. Yalnızca dönüş türü ya da parametre adı farklıysa aşırı yükleme olmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2d275793d054",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun çıktısı nedir?<br>static void art(int x) { x++; }<br>public static void main(String[] args) {<br>  int n = 5;<br>  art(n);<br>  System.out.println(n);<br>}",
+    "options": {
+      "A": "5",
+      "B": "0",
+      "C": "6",
+      "D": "4",
+      "E": "Derleme hatası oluşur."
+    },
+    "correctAnswer": "A",
+    "explanation": "İlkel türler metoda değer olarak geçirilir; metot içindeki x değişkeninin artması main içindeki n'yi etkilemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e47765ded36b",
+    "unitNumber": 0,
+    "text": "main metodunda int[] a = {1, 2, 3}; tanımlanmış ve aşağıdaki metot çağrılmıştır: ikile(a); Metot şöyledir:<br>static void ikile(int[] d) {<br>  for (int i = 0; i &lt; d.length; i++) d[i] *= 2;<br>}<br>Çağrıdan sonra System.out.println(a[2]); ifadesinin çıktısı nedir?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "6",
+      "D": "12",
+      "E": "4"
+    },
+    "correctAnswer": "C",
+    "explanation": "Diziler metoda referansla geçirilir; metot içinde yapılan değişiklik asıl diziyi etkiler. a[2] değeri 3*2 = 6 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b6e5ca551638",
+    "unitNumber": 0,
+    "text": "f(n) metodu n &lt;= 1 ise 1, aksi halde n * f(n - 1) değerini döndürmektedir. f(5) çağrısının sonucu nedir?",
+    "options": {
+      "A": "60",
+      "B": "720",
+      "C": "24",
+      "D": "120",
+      "E": "15"
+    },
+    "correctAnswer": "D",
+    "explanation": "Bu metot faktöriyel hesaplar: 5 * 4 * 3 * 2 * 1 = 120.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-16e4e25a3ec3",
+    "unitNumber": 0,
+    "text": "f(n) metodu n &lt; 2 ise n, aksi halde f(n-1) + f(n-2) değerini döndürmektedir. f(6) çağrısının sonucu nedir?",
+    "options": {
+      "A": "13",
+      "B": "8",
+      "C": "5",
+      "D": "21",
+      "E": "6"
+    },
+    "correctAnswer": "B",
+    "explanation": "Fibonacci dizisi: f(0)=0, f(1)=1, f(2)=1, f(3)=2, f(4)=3, f(5)=5, f(6)=8.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-81296672135a",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası derlenmeye çalışıldığında ne olur?<br>for (int i = 0; i &lt; 3; i++) {<br>}<br>System.out.println(i);",
+    "options": {
+      "A": "Çalışma zamanında istisna oluşur.",
+      "B": "0 yazdırılır.",
+      "C": "2 yazdırılır.",
+      "D": "3 yazdırılır.",
+      "E": "Derleme hatası oluşur."
+    },
+    "correctAnswer": "E",
+    "explanation": "for başlığında tanımlanan i değişkeninin kapsamı yalnızca döngüyle sınırlıdır; döngü dışında kullanılması derleme hatası verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-68d8d14972e8",
+    "unitNumber": 0,
+    "text": "Özyinelemeli (recursive) bir metotta sonlanma (temel) durumu hiç tanımlanmazsa çalışma zamanında genellikle hangi hata ile karşılaşılır?",
+    "options": {
+      "A": "Metot 0 değeri döndürerek normal biçimde sonlanır.",
+      "B": "ArithmeticException",
+      "C": "NullPointerException",
+      "D": "ArrayIndexOutOfBoundsException",
+      "E": "StackOverflowError"
+    },
+    "correctAnswer": "E",
+    "explanation": "Metot kendini sonsuza kadar çağırır ve çağrı yığını dolar; bu da StackOverflowError ile sonuçlanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ee5e0623f094",
+    "unitNumber": 0,
+    "text": "Java'da bir metodun imzası (signature) aşağıdakilerden hangisini kapsar?",
+    "options": {
+      "A": "Erişim belirleyicisi ve metot adı",
+      "B": "Dönüş türü ve parametre listesi",
+      "C": "Metot adı ve dönüş türü",
+      "D": "Metot adı ve parametre listesi",
+      "E": "Yalnızca dönüş türü"
+    },
+    "correctAnswer": "D",
+    "explanation": "Metot imzası, metodun adı ile parametre listesinden (tür, sayı ve sıra) oluşur; dönüş türü imzaya dahil değildir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1ed1c0a4cd5c",
+    "unitNumber": 0,
+    "text": "public static void main(String[] args) metodunda static anahtar sözcüğünün bulunmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Program başlarken sınıftan nesne oluşturulmadan çağrılabilmesi",
+      "B": "Değer döndürebilmesi",
+      "C": "Aşırı yüklenebilmesi",
+      "D": "Özyinelemeli olarak çağrılabilmesi",
+      "E": "Dizi parametresi alabilmesi"
+    },
+    "correctAnswer": "A",
+    "explanation": "static metotlar nesne oluşturulmadan sınıf adıyla çağrılabilir; JVM programı başlatırken main metodunu bu şekilde çalıştırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9278ac678d17",
+    "unitNumber": 0,
+    "text": "f(n) metodu n == 0 ise 0, aksi halde n + f(n - 1) değerini döndürmektedir. f(4) çağrısının sonucu nedir?",
+    "options": {
+      "A": "6",
+      "B": "24",
+      "C": "4",
+      "D": "0",
+      "E": "10"
+    },
+    "correctAnswer": "E",
+    "explanation": "f(4) = 4 + 3 + 2 + 1 + 0 = 10.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-24038beaf2bd",
+    "unitNumber": 0,
+    "text": "Aşağıdaki iki metot aynı sınıfta tanımlıdır:<br>static void yaz(int a) { System.out.println(\"int\"); }<br>static void yaz(double a) { System.out.println(\"double\"); }<br>yaz(7L) çağrısının çıktısı nedir?",
+    "options": {
+      "A": "int ve double",
+      "B": "Derleme hatası oluşur.",
+      "C": "int",
+      "D": "double",
+      "E": "long"
+    },
+    "correctAnswer": "D",
+    "explanation": "long türü örtük olarak double'a genişletilebilir ama int'e dönüştürülemez; bu nedenle double parametreli metot çağrılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a16cfd4c0754",
+    "unitNumber": 0,
+    "text": "Java'da bir sınıftan nesne (örnek) oluşturmak için aşağıdaki anahtar sözcüklerden hangisi kullanılır?",
+    "options": {
+      "A": "this",
+      "B": "static",
+      "C": "class",
+      "D": "super",
+      "E": "new"
+    },
+    "correctAnswer": "E",
+    "explanation": "Bir sınıftan nesne oluşturmak için new işleci kullanılır; örneğin new Ogrenci() ifadesi bellekte yeni bir nesne yaratır ve yapılandırıcıyı çağırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e2a5b4dcc16d",
+    "unitNumber": 0,
+    "text": "Java'da yapılandırıcı (constructor) ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir sınıfta en fazla bir tane yapılandırıcı tanımlanabilir.",
+      "B": "Dönüş türü her zaman void olarak yazılır.",
+      "C": "Nesne oluşturulduktan sonra programcı tarafından ayrıca çağrılması gerekir.",
+      "D": "Mutlaka static olarak tanımlanmak zorundadır.",
+      "E": "Adı sınıf adıyla aynıdır ve dönüş türü belirtilmez."
+    },
+    "correctAnswer": "E",
+    "explanation": "Yapılandırıcının adı sınıf adıyla aynı olur ve dönüş türü yazılmaz. Nesne new ile oluşturulurken otomatik çağrılır ve aşırı yüklenerek birden fazla tanımlanabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-28be6a57df90",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasının çıktısı nedir?<br><br>class Nokta { int x; Nokta(int x) { x = x; } }<br>// main içinde:<br>Nokta p = new Nokta(7);<br>System.out.println(p.x);",
+    "options": {
+      "A": "0",
+      "B": "7",
+      "C": "Çalışma zamanı hatası oluşur.",
+      "D": "null",
+      "E": "Derleme hatası oluşur."
+    },
+    "correctAnswer": "A",
+    "explanation": "Yapılandırıcıda x = x ifadesi parametreyi kendisine atar; this.x kullanılmadığı için alan x'e değer aktarılmaz ve int alanın varsayılan değeri olan 0 yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-99cc11428abc",
+    "unitNumber": 0,
+    "text": "Bir sınıfta private olarak tanımlanmış bir üyeye aşağıdakilerden hangisinden doğrudan erişilebilir?",
+    "options": {
+      "A": "Sınıfın herhangi bir nesnesi üzerinden her yerden",
+      "B": "Aynı paketteki tüm sınıflardan",
+      "C": "Yalnızca tanımlandığı sınıfın içinden",
+      "D": "Aynı projedeki tüm sınıflardan",
+      "E": "Sınıfın tüm alt sınıflarından"
+    },
+    "correctAnswer": "C",
+    "explanation": "private erişim belirleyicisi, üyenin yalnızca tanımlandığı sınıfın içinden doğrudan erişilebilir olmasını sağlar; bu, kapsüllemenin temelidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-58f818b40c7b",
+    "unitNumber": 0,
+    "text": "Java'da static bir üye (alan veya metot) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca yapılandırıcı içinde kullanılabilir.",
+      "B": "Nesne oluşturulmadan sınıf adıyla erişilebilir.",
+      "C": "Değeri hiçbir zaman değiştirilemez.",
+      "D": "Alt sınıflarda tanımlanamaz.",
+      "E": "Her nesne için ayrı bir kopyası oluşturulur."
+    },
+    "correctAnswer": "B",
+    "explanation": "static üyeler sınıfa aittir, nesneye değil. Bu nedenle nesne oluşturulmadan SinifAdi.uye biçiminde erişilebilir ve tüm nesneler tarafından paylaşılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a2356224d566",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class S { static int n = 0; S() { n++; } }<br>// main içinde:<br>new S(); new S(); new S();<br>System.out.println(S.n);",
+    "options": {
+      "A": "1",
+      "B": "0",
+      "C": "2",
+      "D": "3",
+      "E": "4"
+    },
+    "correctAnswer": "D",
+    "explanation": "n static olduğundan tüm nesneler tarafından paylaşılır. Üç nesne oluşturulurken yapılandırıcı üç kez çalışır ve n değeri 3 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-04fed1589fc2",
+    "unitNumber": 0,
+    "text": "Java'da sınıflar arası kalıtım (extends) ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir sınıf aynı anda birden fazla sınıfı extends edebilir.",
+      "B": "Alt sınıf, üst sınıfın private üyelerine doğrudan erişebilir.",
+      "C": "Üst sınıf, alt sınıfın özelliklerini miras alır.",
+      "D": "Bir sınıf extends ile yalnızca tek bir sınıftan türetilebilir.",
+      "E": "Sınıftan sınıfa kalıtım için implements anahtar sözcüğü kullanılır."
+    },
+    "correctAnswer": "D",
+    "explanation": "Java'da sınıflar için çoklu kalıtım yoktur; bir sınıf extends ile yalnızca tek bir üst sınıftan türetilebilir. Çoklu yapı arayüzlerle sağlanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ddc051454bf6",
+    "unitNumber": 0,
+    "text": "Alt sınıfın yapılandırıcısında üst sınıfın yapılandırıcısını çağırmak için super(...) kullanılacaksa bu çağrı nerede bulunmalıdır?",
+    "options": {
+      "A": "Yapılandırıcı içinde herhangi bir satırda",
+      "B": "Yapılandırıcının ilk deyimi olarak",
+      "C": "Yalnızca sınıfın dışındaki bir metotta",
+      "D": "Yalnızca static bir blok içinde",
+      "E": "Yapılandırıcının son deyimi olarak"
+    },
+    "correctAnswer": "B",
+    "explanation": "super(...) çağrısı, alt sınıf yapılandırıcısının ilk deyimi olmak zorundadır; aksi halde derleme hatası oluşur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bf2bda152832",
+    "unitNumber": 0,
+    "text": "Soyut (abstract) sınıflar ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "final anahtar sözcüğüyle birlikte tanımlanmalıdır.",
+      "B": "Doğrudan new ile nesnesi oluşturulamaz.",
+      "C": "Başka bir sınıftan türetilemez.",
+      "D": "Yapılandırıcı içeremez.",
+      "E": "Yalnızca soyut metotlar içerebilir, normal metot içeremez."
+    },
+    "correctAnswer": "B",
+    "explanation": "Soyut sınıftan doğrudan nesne oluşturulamaz; yalnızca alt sınıfları aracılığıyla kullanılır. Soyut sınıf normal metotlar ve yapılandırıcılar da içerebilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-95f00ae1a656",
+    "unitNumber": 0,
+    "text": "Java'da arayüzler (interface) ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir sınıf birden fazla arayüzü implements edebilir.",
+      "B": "Bir sınıf bir arayüzü extends ile uygular.",
+      "C": "Bir sınıf yalnızca bir arayüzü uygulayabilir.",
+      "D": "Arayüzde tanımlanan metotlar private olmak zorundadır.",
+      "E": "Arayüzlerden new ile doğrudan nesne oluşturulabilir."
+    },
+    "correctAnswer": "A",
+    "explanation": "Bir sınıf implements anahtar sözcüğüyle birden fazla arayüzü uygulayabilir; Java'da çoklu kalıtıma benzer yapı bu yolla sağlanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cd0db38c51cf",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class A { void f() { System.out.print(\"A\"); } }<br>class B extends A { void f() { System.out.print(\"B\"); } }<br>A a = new B();<br>a.f();",
+    "options": {
+      "A": "Derleme hatası oluşur.",
+      "B": "Çalışma zamanı hatası oluşur.",
+      "C": "AB",
+      "D": "A",
+      "E": "B"
+    },
+    "correctAnswer": "E",
+    "explanation": "Çok biçimlilik gereği, A türündeki değişken B nesnesine başvurduğunda çalışma zamanında nesnenin gerçek türüne ait f() metodu çağrılır ve B yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-aa7912ab78d4",
+    "unitNumber": 0,
+    "text": "Kapsülleme (encapsulation) ilkesine en uygun yaklaşım aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Alanları private yapıp erişimi public get ve set metotlarıyla sağlamak",
+      "B": "Tüm metotları static tanımlamak",
+      "C": "Her sınıfı tek bir üst sınıftan türetmek",
+      "D": "Sınıfları yalnızca soyut yapmak",
+      "E": "Tüm alanları public yapıp doğrudan erişmek"
+    },
+    "correctAnswer": "A",
+    "explanation": "Kapsülleme, verilerin private tutulup dışarıya kontrollü biçimde get/set metotlarıyla açılmasıdır; böylece veri bütünlüğü korunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5de96e54be6e",
+    "unitNumber": 0,
+    "text": "Soyut (abstract) metotlarla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca static metot olarak tanımlanabilir.",
+      "B": "Soyut olmayan normal bir sınıfta tanımlanabilir.",
+      "C": "Gövdesi yoktur ve soyut olmayan alt sınıflarda gerçekleştirilmelidir.",
+      "D": "private olarak tanımlanması zorunludur.",
+      "E": "Gövdesi boş süslü parantezlerle yazılmak zorundadır."
+    },
+    "correctAnswer": "C",
+    "explanation": "Soyut metot yalnızca imzadan oluşur, gövdesi yoktur. Soyut olmayan alt sınıflar bu metodu geçersiz kılarak gerçekleştirmek zorundadır; soyut metot içeren sınıf da abstract olmalıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2da82722fbfb",
+    "unitNumber": 0,
+    "text": "Java'da istisna (exception) kavramı aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Programın çalışması sırasında normal akışı bozan olay",
+      "B": "Programın daha hızlı çalışmasını sağlayan yapı",
+      "C": "Derleyicinin ürettiği uyarı mesajları",
+      "D": "Program kaynak kodundaki yazım hataları",
+      "E": "Bir değişkenin tanımlanmamış olması"
+    },
+    "correctAnswer": "A",
+    "explanation": "İstisna, program çalışırken ortaya çıkan ve normal akışı bozan olaydır; örneğin sıfıra bölme veya var olmayan dosyayı açmaya çalışma.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-944810731a27",
+    "unitNumber": 0,
+    "text": "try-catch yapısında catch bloğu ne zaman çalıştırılır?",
+    "options": {
+      "A": "try bloğunda ilgili türde bir istisna oluştuğunda",
+      "B": "Yalnızca finally bloğundan sonra",
+      "C": "Program derlenirken",
+      "D": "Her zaman, istisna olsun olmasın",
+      "E": "try bloğu hatasız tamamlandığında"
+    },
+    "correctAnswer": "A",
+    "explanation": "catch bloğu, try bloğunda catch'te belirtilen türde (veya alt türünde) bir istisna oluşursa çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6e9f711ad9d5",
+    "unitNumber": 0,
+    "text": "finally bloğuyla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir try bloğundan sonra birden fazla kez yazılmalıdır.",
+      "B": "İstisna oluşsun ya da oluşmasın çalışır.",
+      "C": "catch bloğu olmadan hiçbir zaman kullanılamaz.",
+      "D": "Yalnızca istisna oluştuğunda çalışır.",
+      "E": "Yalnızca istisna oluşmadığında çalışır."
+    },
+    "correctAnswer": "B",
+    "explanation": "finally bloğu, istisna oluşsun veya oluşmasın çalışır; bu nedenle dosya kapatma gibi temizlik işlemleri için kullanılır. try ile doğrudan da kullanılabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f31ccb32ffaf",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>try {<br>  int a = 5 / 0;<br>  System.out.print(\"A\");<br>} catch (ArithmeticException e) { System.out.print(\"B\"); }<br>finally { System.out.print(\"C\"); }",
+    "options": {
+      "A": "B",
+      "B": "AC",
+      "C": "ABC",
+      "D": "BC",
+      "E": "A"
+    },
+    "correctAnswer": "D",
+    "explanation": "5 / 0 işlemi ArithmeticException oluşturur, A yazdırılmadan catch bloğuna geçilir ve B yazılır; ardından finally çalışarak C yazdırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6cf9ef8704cd",
+    "unitNumber": 0,
+    "text": "throw ve throws anahtar sözcükleriyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "throw metot imzasında, throws metot gövdesinde kullanılır.",
+      "B": "throw yalnızca Java'nın hazır istisnalarıyla kullanılabilir.",
+      "C": "throw bir istisna nesnesi fırlatır, throws metodun fırlatabileceği istisnaları imzada bildirir.",
+      "D": "throws yalnızca catch bloğu içinde kullanılabilir.",
+      "E": "İkisi de aynı işi yapar ve birbirinin yerine kullanılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "throw, gövde içinde bir istisna nesnesini fırlatmak için kullanılır; throws ise metot imzasında o metodun fırlatabileceği istisna türlerini bildirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-46ccfa655240",
+    "unitNumber": 0,
+    "text": "Kullanıcı tanımlı (özel) bir denetlenen istisna sınıfı oluşturmak için genellikle aşağıdakilerden hangisi yapılır?",
+    "options": {
+      "A": "Sınıf Scanner sınıfından türetilir.",
+      "B": "Sınıf static olarak tanımlanır.",
+      "C": "Sınıf içinde finally bloğu yazılır.",
+      "D": "Sınıf Exception sınıfından türetilir.",
+      "E": "Sınıf, ArrayList arayüzünü uygular."
+    },
+    "correctAnswer": "D",
+    "explanation": "Kullanıcı tanımlı istisnalar, Exception (veya alt sınıflarından biri) sınıfından extends ile türetilerek oluşturulur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f5c2b5b8116d",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi denetlenen (checked) bir istisnadır; yani ele alınması veya throws ile bildirilmesi derleyici tarafından zorunlu tutulur?",
+    "options": {
+      "A": "NumberFormatException",
+      "B": "IOException",
+      "C": "ArithmeticException",
+      "D": "ArrayIndexOutOfBoundsException",
+      "E": "NullPointerException"
+    },
+    "correctAnswer": "B",
+    "explanation": "IOException denetlenen bir istisnadır. Diğer seçenekler RuntimeException'dan türeyen denetlenmeyen istisnalardır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-991cb9f63d02",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası için ne söylenebilir?<br><br>try { int a = 5 / 0; }<br>catch (Exception e) { System.out.print(\"1\"); }<br>catch (ArithmeticException e) { System.out.print(\"2\"); }",
+    "options": {
+      "A": "Hiçbir şey yazılmaz.",
+      "B": "Ekrana 12 yazılır.",
+      "C": "Derleme hatası oluşur.",
+      "D": "Ekrana 1 yazılır.",
+      "E": "Ekrana 2 yazılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "Üst sınıf olan Exception önce yakalandığı için ArithmeticException catch bloğuna hiçbir zaman ulaşılamaz ve derleyici hata verir. Alt sınıf catch blokları önce yazılmalıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6007bb6406ce",
+    "unitNumber": 0,
+    "text": "new Scanner(new File(\"veri.txt\")) ifadesi kullanılırken dosya bulunamazsa hangi istisna oluşur?",
+    "options": {
+      "A": "FileNotFoundException",
+      "B": "ClassCastException",
+      "C": "IndexOutOfBoundsException",
+      "D": "NumberFormatException",
+      "E": "ArithmeticException"
+    },
+    "correctAnswer": "A",
+    "explanation": "Belirtilen dosya bulunamazsa Scanner nesnesi oluşturulurken FileNotFoundException oluşur; bu yüzden try-catch veya throws gerekir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b43cc976fd82",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sınıflardan hangisi bir metin dosyasına yazmak için kullanılabilir?",
+    "options": {
+      "A": "Math",
+      "B": "PrintWriter",
+      "C": "Exception",
+      "D": "Scanner",
+      "E": "ArrayList"
+    },
+    "correctAnswer": "B",
+    "explanation": "PrintWriter, print ve println metotlarıyla metin dosyasına yazmayı sağlar; işlem sonunda close() ile kapatılmalıdır. Scanner ise okuma için kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-21d412952b06",
+    "unitNumber": 0,
+    "text": "ArrayList sınıfıyla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Eleman ekledikçe boyutu otomatik olarak büyür.",
+      "B": "Doğrudan ArrayList&lt;int&gt; biçiminde tanımlanabilir.",
+      "C": "Eleman sayısı length özelliğiyle bulunur.",
+      "D": "Boyutu oluşturulduktan sonra değiştirilemez.",
+      "E": "Yalnızca String türünde eleman tutabilir."
+    },
+    "correctAnswer": "A",
+    "explanation": "ArrayList dinamik boyutludur; eleman eklendikçe kapasitesi kendiliğinden artar. Eleman sayısı size() ile bulunur ve ilkel türler yerine Integer gibi sarmalayıcı sınıflar kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-37019cad2525",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>ArrayList&lt;String&gt; l = new ArrayList&lt;&gt;();<br>l.add(\"a\"); l.add(\"b\"); l.add(\"c\");<br>l.remove(1);<br>System.out.println(l);",
+    "options": {
+      "A": "[a, b, c]",
+      "B": "[a, b]",
+      "C": "[a, c]",
+      "D": "[c]",
+      "E": "[b, c]"
+    },
+    "correctAnswer": "C",
+    "explanation": "remove(1), indeksi 1 olan elemanı (b) siler. Geriye kalan liste [a, c] olarak yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bc495385f1e1",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ne olur?<br><br>ArrayList&lt;Integer&gt; l = new ArrayList&lt;&gt;();<br>l.add(10);<br>l.add(20);<br>l.add(30);<br>System.out.println(l.get(3));",
+    "options": {
+      "A": "0 yazdırılır.",
+      "B": "IndexOutOfBoundsException oluşur.",
+      "C": "null yazdırılır.",
+      "D": "Derleme hatası oluşur.",
+      "E": "30 yazdırılır."
+    },
+    "correctAnswer": "B",
+    "explanation": "Listede üç eleman vardır ve geçerli indeksler 0, 1, 2'dir. get(3) geçersiz indekse erişmeye çalıştığı için çalışma zamanında IndexOutOfBoundsException oluşur.",
+    "source": "deneme"
+  }
+]

@@ -1692,5 +1692,1490 @@
       "E": "Modelde yapılan değişiklikler veritabanına anında yansıtılmaz."
     },
     "explanation": "Sayfa 281 “Model, veritabanı işlemlerinin yapıldığı, tablo ve alan bilgilerinin tutulduğu sayfalardır. Kullanıcı için arka planda CRUD işlemlerini gerçekleştirdiği için SQL sorguları yazılmasına gerek kalmaz.” Bu çalışma biçim sayfa 266-267’de verilen örnekten de çıkarsanabilir."
+  },
+  {
+    "id": "s-eeb36d9d1984",
+    "unitNumber": 0,
+    "text": "Nesne yönelimli programlamada, bir sınıftan bellekte oluşturulan somut örneğe ne ad verilir?",
+    "options": {
+      "A": "Operatör",
+      "B": "Paket",
+      "C": "Metot",
+      "D": "Nesne",
+      "E": "Sabit"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sınıf bir şablondur; bu şablondan new ile üretilen somut örneğe nesne (object) denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f79001c8f0ce",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi yapıcı (constructor) metotların özelliklerinden biridir?",
+    "options": {
+      "A": "Yalnızca bir kez yazılabilirler, aşırı yüklenemezler",
+      "B": "Nesne oluşturulduktan sonra isteğe bağlı çağrılırlar",
+      "C": "Sınıfın adıyla aynı adı taşırlar ve dönüş tipi belirtilmez",
+      "D": "Dönüş tipleri her zaman void olmalıdır",
+      "E": "Her zaman static olarak tanımlanırlar"
+    },
+    "correctAnswer": "C",
+    "explanation": "Yapıcı metot sınıf adıyla aynı adı taşır, dönüş tipi yazılmaz ve nesne oluşturulurken new ile otomatik çağrılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c191b8dd3271",
+    "unitNumber": 0,
+    "text": "Kapsülleme (encapsulation) ilkesini en iyi yansıtan uygulama aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tüm alanları public tanımlayıp doğrudan erişmek",
+      "B": "Her nesne için ayrı bir sınıf yazmak",
+      "C": "Alanları private tanımlayıp erişimi public get/set metotlarıyla sağlamak",
+      "D": "Bütün metotları static yapmak",
+      "E": "Bir sınıfın içinde başka bir sınıf tanımlamamak"
+    },
+    "correctAnswer": "C",
+    "explanation": "Kapsülleme, verilerin gizlenmesi ve erişimin kontrollü metotlar üzerinden yapılması demektir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3c6ed03cfb01",
+    "unitNumber": 0,
+    "text": "Bir sınıfta private olarak tanımlanmış bir alana nereden erişilebilir?",
+    "options": {
+      "A": "Yalnızca main metodundan",
+      "B": "Yalnızca aynı pakette bulunan sınıflardan",
+      "C": "Yalnızca başka bir nesne üzerinden doğrudan",
+      "D": "Yalnızca tanımlandığı sınıfın içinden",
+      "E": "Programdaki tüm sınıflardan"
+    },
+    "correctAnswer": "D",
+    "explanation": "private erişim belirleyicisi, üyeye yalnızca tanımlandığı sınıf içinden erişime izin verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-26819f3b66e5",
+    "unitNumber": 0,
+    "text": "Bir sınıfın metotları nesne yönelimli programlamada neyi tanımlar?",
+    "options": {
+      "A": "Programın derlenme sırasını",
+      "B": "Nesnenin yapabileceği davranışları ve işlemleri",
+      "C": "Sınıfın bellekteki adresini",
+      "D": "Nesnenin tutacağı sabit değerleri",
+      "E": "Nesnenin sahip olduğu verileri"
+    },
+    "correctAnswer": "B",
+    "explanation": "Alanlar nesnenin durumunu, metotlar ise nesnenin davranışlarını tanımlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-85f223f93de8",
+    "unitNumber": 0,
+    "text": "Java'da Kisi sınıfında yalnızca Kisi(String ad) yapıcısı tanımlanmıştır. Aşağıdaki satır için ne söylenebilir?<br><br>Kisi k = new Kisi();",
+    "options": {
+      "A": "Derleme hatası oluşur, çünkü parametresiz yapıcı otomatik oluşturulmaz",
+      "B": "Program çalışır ve nesne oluşur",
+      "C": "Ad alanına otomatik olarak boş metin atanır",
+      "D": "Parametreli yapıcı otomatik olarak çağrılır",
+      "E": "Çalışma zamanında hata verir ancak derlenir"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sınıfta en az bir yapıcı yazılmışsa derleyici varsayılan parametresiz yapıcıyı eklemez; bu yüzden derleme hatası olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-931eb00d201e",
+    "unitNumber": 0,
+    "text": "Bir metodun içinde kullanılan this anahtar sözcüğü neyi ifade eder?",
+    "options": {
+      "A": "Programın main metodunu",
+      "B": "Metodun dönüş değerini",
+      "C": "İçinde bulunulan geçerli nesneyi",
+      "D": "Sınıfın üst sınıfını",
+      "E": "Bir önceki nesneyi"
+    },
+    "correctAnswer": "C",
+    "explanation": "this, kodun çalıştığı geçerli nesneye başvurur; örneğin parametre ile alan adı aynıysa alanı ayırt etmek için kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-16298ada9f19",
+    "unitNumber": 0,
+    "text": "Java'da new operatörünün görevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kullanıcıdan veri almak",
+      "B": "Bir değişkenin değerini sıfırlamak",
+      "C": "Bir metodu static yapmak",
+      "D": "Sınıfı derlemek",
+      "E": "Nesne için bellekte yer ayırıp yapıcı metodu çağırmak"
+    },
+    "correctAnswer": "E",
+    "explanation": "new, nesne için bellekte yer ayırır ve ilgili yapıcı metodu çalıştırarak nesneyi oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7c36e0f1bf25",
+    "unitNumber": 0,
+    "text": "Sınıf içinde tanımlanan ve nesnenin durumunu (özelliklerini) saklayan değişkenlere ne ad verilir?",
+    "options": {
+      "A": "Paket",
+      "B": "Arayüz",
+      "C": "Nitelik (alan)",
+      "D": "Operatör",
+      "E": "Yapıcı"
+    },
+    "correctAnswer": "C",
+    "explanation": "Nesnenin durumunu tutan değişkenlere nitelik ya da alan (field) denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-879aa2180501",
+    "unitNumber": 0,
+    "text": "Entegre geliştirme ortamı (IDE) için aşağıdakilerden hangisi söylenebilir?",
+    "options": {
+      "A": "Yalnızca programı çalıştıran donanımdır",
+      "B": "Kod yazma, derleme ve hata ayıklama araçlarını bir arada sunan yazılımdır",
+      "C": "Yalnızca veri tabanı yönetim sistemidir",
+      "D": "Programlama diline ait bir veri tipidir",
+      "E": "İşletim sisteminin çekirdeğidir"
+    },
+    "correctAnswer": "B",
+    "explanation": "IDE; editör, derleyici ve hata ayıklayıcı gibi araçları tek ortamda toplayan geliştirme yazılımıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-53605a5c4d65",
+    "unitNumber": 0,
+    "text": "Java'da bir konsol uygulamasının çalışmaya başladığı standart metot imzası aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "public static void main(String[] args)",
+      "B": "private void run(String args)",
+      "C": "public class main(String[] args)",
+      "D": "public void start()",
+      "E": "static int main()"
+    },
+    "correctAnswer": "A",
+    "explanation": "Java uygulaması public static void main(String[] args) metodundan başlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2aece5b62da3",
+    "unitNumber": 0,
+    "text": "Sınıf ile nesne arasındaki ilişkiyi en doğru ifade eden seçenek hangisidir?",
+    "options": {
+      "A": "Sınıf ile nesne aynı kavramdır",
+      "B": "Sınıf yalnızca bellekte yer kaplar, nesne kaplamaz",
+      "C": "Bir nesneden birden fazla sınıf üretilir",
+      "D": "Nesne, sınıfların şablonudur",
+      "E": "Sınıf, nesne oluşturmak için kullanılan şablondur"
+    },
+    "correctAnswer": "E",
+    "explanation": "Sınıf bir şablon (tasarım) iken nesne bu şablondan üretilen somut örnektir; bir sınıftan çok sayıda nesne üretilebilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-65b6263abac0",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class Sayac { private int d = 0; void artir() { d++; } int al() { return d; } }<br>Sayac s = new Sayac();<br>s.artir();<br>s.artir();<br>System.out.println(s.al());",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "Derleme hatası",
+      "D": "3",
+      "E": "2"
+    },
+    "correctAnswer": "E",
+    "explanation": "d başlangıçta 0'dır, artir() iki kez çağrıldığı için 2 olur ve al() bu değeri döndürür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ccfe9f841f4e",
+    "unitNumber": 0,
+    "text": "Java'da aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>int x = 7 / 2;<br>System.out.println(x);",
+    "options": {
+      "A": "3.5",
+      "B": "2",
+      "C": "3.0",
+      "D": "4",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "İki tam sayının bölümü tam sayı bölmesidir; sonuç 3 olur, ondalık kısım atılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-413681b0102c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu nedir?<br><br>int k = 17 % 5;",
+    "options": {
+      "A": "2",
+      "B": "3.4",
+      "C": "3",
+      "D": "4",
+      "E": "12"
+    },
+    "correctAnswer": "A",
+    "explanation": "% operatörü kalanı verir; 17 ÷ 5 işleminde bölüm 3, kalan 2'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-463819b11394",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>double d = 7 / 2;<br>System.out.println(d);",
+    "options": {
+      "A": "3",
+      "B": "Derleme hatası oluşur",
+      "C": "3.5",
+      "D": "3.0",
+      "E": "4.0"
+    },
+    "correctAnswer": "D",
+    "explanation": "7 / 2 önce tam sayı bölmesiyle 3 olur, sonra double'a dönüştürülerek 3.0 şeklinde yazdırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ea542eaec813",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu kaçtır?<br><br>int s = 2 + 3 * 4;",
+    "options": {
+      "A": "20",
+      "B": "10",
+      "C": "24",
+      "D": "14",
+      "E": "9"
+    },
+    "correctAnswer": "D",
+    "explanation": "Çarpma toplamadan önce yapılır: 3 * 4 = 12, 2 + 12 = 14.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ea169dff1f68",
+    "unitNumber": 0,
+    "text": "Aşağıdaki ifadenin sonucu nedir?<br><br>boolean b = true &amp;&amp; false || true;",
+    "options": {
+      "A": "null",
+      "B": "Derleme hatası",
+      "C": "true",
+      "D": "false",
+      "E": "0"
+    },
+    "correctAnswer": "C",
+    "explanation": "&amp;&amp; işleci || işlecinden önceliklidir: (true &amp;&amp; false) = false, false || true = true.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9845de8878ae",
+    "unitNumber": 0,
+    "text": "Java'da değeri program boyunca değiştirilemeyen bir sabit tanımlamak için hangi anahtar sözcük kullanılır?",
+    "options": {
+      "A": "void",
+      "B": "final",
+      "C": "const değişkeni olarak var",
+      "D": "private",
+      "E": "static"
+    },
+    "correctAnswer": "B",
+    "explanation": "Java'da final ile tanımlanan değişkene bir kez değer atanır ve sonradan değiştirilemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1cfda003592b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>double d = 3.9;<br>int i = (int) d;<br>System.out.println(i);",
+    "options": {
+      "A": "0",
+      "B": "3.9",
+      "C": "4",
+      "D": "3",
+      "E": "Derleme hatası"
+    },
+    "correctAnswer": "D",
+    "explanation": "double'dan int'e açık tip dönüşümünde ondalık kısım yuvarlanmadan atılır; sonuç 3 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-40775403a12e",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>String s = \"Merhaba\";<br>System.out.println(s.substring(0, 3));",
+    "options": {
+      "A": "Merh",
+      "B": "erh",
+      "C": "Me",
+      "D": "Merhaba",
+      "E": "Mer"
+    },
+    "correctAnswer": "E",
+    "explanation": "substring(0, 3), 0. indeksten başlayıp 3. indeksten önceye kadar olan karakterleri verir: \"Mer\".",
+    "source": "deneme"
+  },
+  {
+    "id": "s-779b35aac1e6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>String a = \"5\";<br>System.out.println(a + 3);",
+    "options": {
+      "A": "8",
+      "B": "53",
+      "C": "5 3",
+      "D": "Derleme hatası",
+      "E": "15"
+    },
+    "correctAnswer": "B",
+    "explanation": "+ işleci bir String ile kullanıldığında birleştirme yapar; sonuç \"53\" olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a05b772bb710",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>System.out.println(5 + 3 + \"a\");",
+    "options": {
+      "A": "8a",
+      "B": "a8",
+      "C": "5 3 a",
+      "D": "Derleme hatası",
+      "E": "53a"
+    },
+    "correctAnswer": "A",
+    "explanation": "İfade soldan sağa işlenir: önce 5 + 3 = 8 toplanır, sonra \"a\" ile birleştirilerek \"8a\" elde edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-37d8f3e06113",
+    "unitNumber": 0,
+    "text": "Java'da Scanner sınıfı ile klavyeden tam sayı okumak için hangi metot kullanılır?",
+    "options": {
+      "A": "inputInt()",
+      "B": "readInt()",
+      "C": "nextInt()",
+      "D": "nextLine() yalnızca sayı döndürür",
+      "E": "getNumber()"
+    },
+    "correctAnswer": "C",
+    "explanation": "Scanner sınıfının nextInt() metodu klavyeden girilen tam sayıyı okur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-30a3058f9923",
+    "unitNumber": 0,
+    "text": "Aşağıdaki atamalardan hangisi açık tip dönüşümü (cast) gerektirir?",
+    "options": {
+      "A": "long a = 5; (int değerden)",
+      "B": "float d = 2; (int değerden)",
+      "C": "int c = 3.5; (double değerden)",
+      "D": "double b = 10; (int değerden)",
+      "E": "int e = 'A'; (char değerden)"
+    },
+    "correctAnswer": "C",
+    "explanation": "double değerden int'e geçiş veri kaybı olabileceği için açık dönüşüm gerektirir: int c = (int) 3.5. Diğerleri otomatik genişletme dönüşümleridir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-74d862bdcb46",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçası çalıştırıldığında ekrana ne yazılır?<br>int x = 7;<br>if (x % 2 == 0) Console.Write(\"Çift\");<br>else Console.Write(\"Tek\");",
+    "options": {
+      "A": "Tek",
+      "B": "Hiçbir şey yazılmaz",
+      "C": "7",
+      "D": "Çift",
+      "E": "ÇiftTek"
+    },
+    "correctAnswer": "A",
+    "explanation": "7 sayısının 2'ye bölümünden kalan 1'dir; koşul yanlış olduğundan else bloğu çalışır ve \"Tek\" yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-626b119ccecb",
+    "unitNumber": 0,
+    "text": "C# dilinde switch-case yapısında bir case bloğunun sonlandırılması ve diğer case'lere geçilmemesi için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "break",
+      "B": "stop",
+      "C": "end",
+      "D": "continue",
+      "E": "exit"
+    },
+    "correctAnswer": "A",
+    "explanation": "C#'ta her case bloğu break (veya return, goto gibi bir atlama deyimi) ile bitmelidir; en yaygın kullanılanı break deyimidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-059a5fb7b304",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında toplam değişkeninin son değeri kaç olur?<br>int toplam = 0;<br>for (int i = 1; i &lt;= 5; i++)<br>  toplam += i;",
+    "options": {
+      "A": "15",
+      "B": "25",
+      "C": "21",
+      "D": "10",
+      "E": "5"
+    },
+    "correctAnswer": "A",
+    "explanation": "1+2+3+4+5 işlemi 15 sonucunu verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fba546a72df7",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana yazılan değer nedir?<br>int i = 10;<br>while (i &gt; 5)<br>{ i -= 2; }<br>Console.Write(i);",
+    "options": {
+      "A": "10",
+      "B": "5",
+      "C": "3",
+      "D": "6",
+      "E": "4"
+    },
+    "correctAnswer": "E",
+    "explanation": "i sırasıyla 10, 8, 6, 4 değerlerini alır; i=4 olduğunda i&gt;5 koşulu yanlış olur ve döngü biter, ekrana 4 yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0a70346051ba",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana kaç kez \"A\" yazılır?<br>int k = 10;<br>do<br>{ Console.Write(\"A\"); k++; }<br>while (k &lt; 5);",
+    "options": {
+      "A": "1 kez",
+      "B": "Sonsuz kez",
+      "C": "5 kez",
+      "D": "0 kez",
+      "E": "10 kez"
+    },
+    "correctAnswer": "A",
+    "explanation": "do-while döngüsünde koşul sonda denetlendiğinden gövde koşul yanlış olsa bile en az bir kez çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-30dc60555a9c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>for (int i = 1; i &lt;= 10; i++)<br>{<br>  if (i == 4) break;<br>  Console.Write(i);<br>}",
+    "options": {
+      "A": "123567891 0",
+      "B": "123",
+      "C": "12345678910",
+      "D": "1234",
+      "E": "4"
+    },
+    "correctAnswer": "B",
+    "explanation": "i=4 olduğunda break döngüyü tamamen sonlandırır; bu nedenle yalnızca 1, 2 ve 3 yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8ffda67ba161",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>for (int i = 1; i &lt;= 5; i++)<br>{<br>  if (i % 2 == 0) continue;<br>  Console.Write(i);<br>}",
+    "options": {
+      "A": "1",
+      "B": "135",
+      "C": "12345",
+      "D": "15",
+      "E": "24"
+    },
+    "correctAnswer": "B",
+    "explanation": "continue, çift sayılarda döngünün o turunun geri kalanını atlar; yalnızca tek sayılar olan 1, 3 ve 5 yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1cc651aef7fe",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodda count++ ifadesi toplam kaç kez çalışır?<br>int count = 0;<br>for (int i = 0; i &lt; 3; i++)<br>  for (int j = 0; j &lt; 4; j++)<br>    count++;",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "7",
+      "D": "16",
+      "E": "12"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dış döngü 3 kez, her turda iç döngü 4 kez çalıştığından toplam 3 x 4 = 12 kez çalışır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ba41462fd928",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>for (int i = 0; i &lt; 10; i += 3)<br>  Console.Write(i + \" \");",
+    "options": {
+      "A": "0 3 6 9 12",
+      "B": "3 6 9",
+      "C": "0 3 6 9",
+      "D": "0 3 6",
+      "E": "0 1 2 3"
+    },
+    "correctAnswer": "C",
+    "explanation": "i değeri 0, 3, 6, 9 olur; 12 değeri i&lt;10 koşulunu sağlamadığından döngü biter.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b19d2cd98556",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasının sonsuz döngüye girmesinin nedeni nedir?<br>int i = 0;<br>while (i &lt; 5)<br>{ Console.Write(i); }",
+    "options": {
+      "A": "i değişkeni döngü içinde değiştirilmediği için koşul hep doğru kalır",
+      "B": "while döngüsü en az bir kez çalışmak zorundadır",
+      "C": "i değişkeni int türünde tanımlanmıştır",
+      "D": "Döngü koşulunda &lt; işleci kullanılmıştır",
+      "E": "Console.Write yerine WriteLine kullanılmamıştır"
+    },
+    "correctAnswer": "A",
+    "explanation": "i değeri döngü gövdesinde artırılmadığından i&lt;5 koşulu sürekli doğru kalır ve döngü hiç bitmez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6e4652777b7f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>int not = 75;<br>if (not &gt;= 90) Console.Write(\"AA\");<br>else if (not &gt;= 70) Console.Write(\"BB\");<br>else Console.Write(\"CC\");",
+    "options": {
+      "A": "AABB",
+      "B": "AA",
+      "C": "CC",
+      "D": "BB",
+      "E": "BBCC"
+    },
+    "correctAnswer": "D",
+    "explanation": "75 değeri ilk koşulu sağlamaz, ikinci koşulu (&gt;=70) sağlar; bu nedenle yalnızca BB yazılır ve zincirin geri kalanı atlanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-712bd4ec859a",
+    "unitNumber": 0,
+    "text": "C# dilinde int[] d = new int[5]; ifadesiyle tanımlanan dizinin son elemanına erişmek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "d[-1]",
+      "B": "d[6]",
+      "C": "d[5]",
+      "D": "d[0]",
+      "E": "d[4]"
+    },
+    "correctAnswer": "E",
+    "explanation": "C#'ta dizi indeksleri 0'dan başlar; 5 elemanlı dizinin son indeksi 4'tür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-439c7b6bf020",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodda m[1,2] ifadesinin değeri kaçtır?<br>int[,] m = { {1, 2, 3}, {4, 5, 6} };",
+    "options": {
+      "A": "2",
+      "B": "5",
+      "C": "4",
+      "D": "6",
+      "E": "3"
+    },
+    "correctAnswer": "D",
+    "explanation": "m[1,2], ikinci satırın (indeks 1) üçüncü sütunundaki (indeks 2) elemandır; bu değer 6'dır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-795d124408ea",
+    "unitNumber": 0,
+    "text": "int[,] m = new int[3,4]; ifadesiyle oluşturulan dizinin Length özelliği hangi değeri verir?",
+    "options": {
+      "A": "4",
+      "B": "7",
+      "C": "3",
+      "D": "2",
+      "E": "12"
+    },
+    "correctAnswer": "E",
+    "explanation": "Çok boyutlu dizilerde Length, tüm boyutlardaki toplam eleman sayısını verir: 3 x 4 = 12.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1f705c50de46",
+    "unitNumber": 0,
+    "text": "C# dilinde int[] a = new int[3]; ifadesiyle oluşturulan dizinin elemanlarının başlangıç değeri nedir?",
+    "options": {
+      "A": "0",
+      "B": "-1",
+      "C": "Dizi eleman atanmadan oluşturulamaz",
+      "D": "Rastgele sayı",
+      "E": "null"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sayısal türdeki dizi elemanlarına, atama yapılmadığında varsayılan değer olan 0 atanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e3daecaadadc",
+    "unitNumber": 0,
+    "text": "n elemanlı sıralanmamış bir dizide doğrusal (ardışık) arama yapılırken aranan eleman dizide yoksa en fazla kaç karşılaştırma yapılır?",
+    "options": {
+      "A": "log n",
+      "B": "n",
+      "C": "n x n",
+      "D": "n / 2",
+      "E": "1"
+    },
+    "correctAnswer": "B",
+    "explanation": "Aranan eleman bulunamazsa dizinin tüm n elemanı tek tek karşılaştırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c770111bea61",
+    "unitNumber": 0,
+    "text": "İkili (binary) arama algoritmasının doğru çalışabilmesi için dizinin hangi özelliği taşıması gerekir?",
+    "options": {
+      "A": "Yalnızca pozitif sayılardan oluşması",
+      "B": "Tekrar eden eleman içermemesi ve 10'dan küçük olması",
+      "C": "Sıralı olması",
+      "D": "Çok boyutlu olması",
+      "E": "Eleman sayısının çift olması"
+    },
+    "correctAnswer": "C",
+    "explanation": "İkili arama, her adımda ortadaki elemanla karşılaştırıp aralığı yarıya indirdiğinden dizinin sıralı olmasını gerektirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d329674ba214",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>int[] a = { 5, 2, 9, 1 };<br>Array.Sort(a);<br>Console.Write(a[0] + \" \" + a[3]);",
+    "options": {
+      "A": "9 1",
+      "B": "1 5",
+      "C": "2 9",
+      "D": "5 1",
+      "E": "1 9"
+    },
+    "correctAnswer": "E",
+    "explanation": "Array.Sort diziyi küçükten büyüğe sıralar: {1, 2, 5, 9}. a[0]=1 ve a[3]=9 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4946b9dac92b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>var l = new List&lt;int&gt;();<br>l.Add(3); l.Add(5); l.Add(7);<br>l.RemoveAt(1);<br>Console.Write(l[1]);",
+    "options": {
+      "A": "3",
+      "B": "5",
+      "C": "1",
+      "D": "7",
+      "E": "Hata oluşur"
+    },
+    "correctAnswer": "D",
+    "explanation": "Liste {3,5,7} iken RemoveAt(1) indeksi 1 olan 5'i siler; liste {3,7} olur ve l[1] değeri 7'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5739b49a985f",
+    "unitNumber": 0,
+    "text": "C# dilinde Dictionary&lt;TKey, TValue&gt; koleksiyonuna daha önce eklenmiş bir anahtarla Add metodu tekrar çağrılırsa ne olur?",
+    "options": {
+      "A": "ArgumentException hatası oluşur",
+      "B": "Her iki değer de aynı anahtar altında saklanır",
+      "C": "Koleksiyon otomatik olarak sıralanır",
+      "D": "Eski değerin üzerine yazılır",
+      "E": "Yeni değer sessizce yok sayılır"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sözlükte anahtarlar benzersiz olmalıdır; var olan anahtarla Add çağrılırsa ArgumentException fırlatılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7a37b1ebeae7",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>var s = new Stack&lt;int&gt;();<br>s.Push(1); s.Push(2); s.Push(3);<br>s.Pop();<br>Console.Write(s.Peek());",
+    "options": {
+      "A": "3",
+      "B": "2",
+      "C": "Hata oluşur",
+      "D": "1",
+      "E": "6"
+    },
+    "correctAnswer": "B",
+    "explanation": "Yığında son giren ilk çıkar; Pop en üstteki 3'ü çıkarır, Peek ise yeni en üstteki eleman olan 2'yi döndürür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b63e0e70f397",
+    "unitNumber": 0,
+    "text": "Queue (kuyruk) koleksiyonu hangi çalışma ilkesine göre işler?",
+    "options": {
+      "A": "İlk giren ilk çıkar (FIFO)",
+      "B": "Yalnızca benzersiz elemanları saklama",
+      "C": "Anahtar-değer eşleşmesi",
+      "D": "Elemanları otomatik büyükten küçüğe sıralama",
+      "E": "Son giren ilk çıkar (LIFO)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Kuyruk yapısında Enqueue ile eklenen ilk eleman Dequeue ile ilk olarak çıkarılır; bu ilkeye FIFO denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ba1de5925e08",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br>int[] a = { 1, 2, 3, 4 };<br>int t = 0;<br>foreach (int x in a)<br>  if (x % 2 == 0) t += x;<br>Console.Write(t);",
+    "options": {
+      "A": "2",
+      "B": "6",
+      "C": "4",
+      "D": "3",
+      "E": "10"
+    },
+    "correctAnswer": "B",
+    "explanation": "Yalnızca çift elemanlar olan 2 ve 4 toplanır; sonuç 6'dır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-02421e2403a1",
+    "unitNumber": 0,
+    "text": "C# dilinde foreach döngüsünün yineleme değişkeni ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Değişkene yeni değer atanırsa dizinin ilgili elemanı da değişir",
+      "B": "Yineleme değişkenine döngü içinde değer atanamaz, atama derleme hatası verir",
+      "C": "Değişken dizinin indeksini tutar",
+      "D": "Değişken yalnızca string türünde olabilir",
+      "E": "foreach yalnızca tek boyutlu dizilerde kullanılabilir"
+    },
+    "correctAnswer": "B",
+    "explanation": "foreach döngüsünde yineleme değişkeni salt okunurdur; ona değer atamaya çalışmak derleme hatasına neden olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-708e520ed13c",
+    "unitNumber": 0,
+    "text": "C# dilinde bir değer döndürmeyen metot tanımlanırken geri dönüş türü yerine aşağıdakilerden hangisi yazılır?",
+    "options": {
+      "A": "empty",
+      "B": "null",
+      "C": "none",
+      "D": "void",
+      "E": "static"
+    },
+    "correctAnswer": "D",
+    "explanation": "Değer döndürmeyen metotların geri dönüş türü void anahtar sözcüğü ile belirtilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bc730ce69b2c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>static int Topla(int a, int b) { return a + b; }<br>Console.WriteLine(Topla(3, 4) * 2);",
+    "options": {
+      "A": "34",
+      "B": "10",
+      "C": "14",
+      "D": "11",
+      "E": "12"
+    },
+    "correctAnswer": "C",
+    "explanation": "Topla(3,4) 7 döndürür, 7*2 = 14 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4690148ecc57",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>static void Art(int x) { x++; }<br>int s = 5;<br>Art(s);<br>Console.WriteLine(s);",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "0",
+      "D": "5",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "D",
+    "explanation": "Değer türleri varsayılan olarak değer ile geçirilir; metot kopya üzerinde çalışır, s değişmez ve 5 kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-72c7542f8a76",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>static void Art(ref int x) { x++; }<br>int s = 5;<br>Art(ref s);<br>Console.WriteLine(s);",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "0",
+      "D": "6",
+      "E": "Derleme hatası"
+    },
+    "correctAnswer": "D",
+    "explanation": "ref ile değişkenin kendisi metoda geçirilir, bu yüzden metottaki artış s'yi 6 yapar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-98e59c7b6af5",
+    "unitNumber": 0,
+    "text": "C# dilinde out anahtar sözcüğü ile tanımlanan parametre için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca void metotlarda kullanılabilir.",
+      "B": "Parametre her zaman değer ile geçirilir.",
+      "C": "Parametre metoda geçirilmeden önce mutlaka ilk değer almış olmalıdır.",
+      "D": "Bir metotta en fazla bir kez kullanılabilir.",
+      "E": "Metot sona ermeden önce bu parametreye mutlaka değer atanmalıdır."
+    },
+    "correctAnswer": "E",
+    "explanation": "out parametresine çağrılan metot içinde, metottan çıkılmadan önce değer atanması zorunludur; çağıran tarafta ilk değer verilmesi gerekmez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2aa9639e2fa7",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi aynı sınıf içinde metot aşırı yükleme (overloading) için tek başına yeterli bir ayrım DEĞİLDİR?",
+    "options": {
+      "A": "Hem sayı hem türün farklı olması",
+      "B": "Yalnızca geri dönüş türünün farklı olması",
+      "C": "Parametre sayısının farklı olması",
+      "D": "Parametre türlerinin sıralamasının farklı olması",
+      "E": "Parametre türlerinin farklı olması"
+    },
+    "correctAnswer": "B",
+    "explanation": "Aşırı yüklemede metot imzası (ad ve parametre listesi) farklı olmalıdır; yalnızca geri dönüş türü farkı yeterli değildir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-98b20f77523c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod parçasında hangi satırda derleme hatası oluşur?<br><br>for (int i = 0; i &lt; 3; i++) { }<br>Console.WriteLine(i);",
+    "options": {
+      "A": "Hata oluşmaz, 0 yazılır",
+      "B": "Hata oluşur; i değişkeni for döngüsünün kapsamı dışında tanımsızdır",
+      "C": "Hata oluşmaz, 3 yazılır",
+      "D": "Hata oluşur; WriteLine metoduna sayı verilemez",
+      "E": "Hata oluşur; for döngüsünde int kullanılamaz"
+    },
+    "correctAnswer": "B",
+    "explanation": "Döngü başlığında tanımlanan değişken yalnızca o döngünün kapsamında geçerlidir, dışında kullanılamaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d9572979adb6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki metot için F(4) çağrısının sonucu nedir?<br><br>static int F(int n) {<br>  if (n &lt;= 1) return 1;<br>  return n * F(n - 1);<br>}",
+    "options": {
+      "A": "4",
+      "B": "12",
+      "C": "16",
+      "D": "24",
+      "E": "10"
+    },
+    "correctAnswer": "D",
+    "explanation": "F(4)=4*3*2*1=24; metot faktöriyel hesaplar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d005721099e9",
+    "unitNumber": 0,
+    "text": "Özyinelemeli (recursive) bir metotta sonlanma (temel) koşulu yazılmazsa aşağıdakilerden hangisi beklenir?",
+    "options": {
+      "A": "Metot kendini sürekli çağırır ve sonunda yığın taşması oluşur.",
+      "B": "Metot yalnızca void olarak çalışır.",
+      "C": "Metot yalnızca bir kez çalışır.",
+      "D": "Derleyici koşulu kendiliğinden ekler.",
+      "E": "Metot 0 döndürerek sonlanır."
+    },
+    "correctAnswer": "A",
+    "explanation": "Temel durum yoksa çağrılar durmaz; çağrı yığını dolar ve yığın taşması (StackOverflow) oluşur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2d6fff8a532b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki metot için Fib(6) çağrısının sonucu nedir?<br><br>static int Fib(int n) {<br>  if (n &lt; 2) return n;<br>  return Fib(n - 1) + Fib(n - 2);<br>}",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "13",
+      "D": "21",
+      "E": "8"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dizi 0,1,1,2,3,5,8 şeklinde ilerler; Fib(6)=8 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9909d9c8aa04",
+    "unitNumber": 0,
+    "text": "Metot tanımında yer alan değişkenler ile metot çağrılırken verilen değerler için kullanılan terimler sırasıyla aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Argüman – parametre",
+      "B": "Alan – özellik",
+      "C": "Sabit – değişken",
+      "D": "Parametre – argüman",
+      "E": "Yapıcı – yıkıcı"
+    },
+    "correctAnswer": "D",
+    "explanation": "Tanımdaki değişkenlere parametre, çağrıda gönderilen değerlere argüman denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a6ab1e40346a",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>static void Sifirla(int[] d) { d[0] = 0; }<br>int[] a = { 5, 6 };<br>Sifirla(a);<br>Console.WriteLine(a[0]);",
+    "options": {
+      "A": "0",
+      "B": "11",
+      "C": "5",
+      "D": "6",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "Diziler referans türüdür; metoda adres kopyası geçer ve aynı diziyi değiştirir, bu yüzden a[0] 0 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-af1d02805753",
+    "unitNumber": 0,
+    "text": "Aşağıdaki metot sırasıyla Y(5) ve Y(1) şeklinde çağrılırsa ekrana ne yazılır?<br><br>static void Y(int n) {<br>  if (n &gt; 2) return;<br>  Console.Write(\"A\");<br>  Console.Write(\"B\");<br>}",
+    "options": {
+      "A": "AB",
+      "B": "BA",
+      "C": "ABAB",
+      "D": "Hiçbir şey yazılmaz",
+      "E": "A"
+    },
+    "correctAnswer": "A",
+    "explanation": "Y(5) return ile hemen sonlanır ve yazdırmaz; Y(1) ise AB yazdırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b0667f643b18",
+    "unitNumber": 0,
+    "text": "C# dilinde kalıtım ve arayüzlerle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir sınıf yalnızca bir arayüz uygulayabilir.",
+      "B": "Arayüzler new ile doğrudan örneklenebilir.",
+      "C": "Arayüzler yalnızca static üyeler içerebilir.",
+      "D": "Bir sınıf birden fazla sınıftan türetilebilir.",
+      "E": "Bir sınıf tek bir sınıftan türetilebilir ancak birden fazla arayüz uygulayabilir."
+    },
+    "correctAnswer": "E",
+    "explanation": "C# sınıflar için çoklu kalıtımı desteklemez; ancak bir sınıf birden fazla arayüzü uygulayabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2c6224a1ea94",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class A { public virtual string Ad() { return \"A\"; } }<br>class B : A { public override string Ad() { return \"B\"; } }<br>A x = new B();<br>Console.WriteLine(x.Ad());",
+    "options": {
+      "A": "BA",
+      "B": "AB",
+      "C": "B",
+      "D": "Derleme hatası",
+      "E": "A"
+    },
+    "correctAnswer": "C",
+    "explanation": "Metot virtual olarak tanımlanıp alt sınıfta override edildiği için çalışma anında nesnenin gerçek türü olan B'nin metodu çağrılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-362a159efecc",
+    "unitNumber": 0,
+    "text": "Soyut (abstract) sınıflarla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Hiçbir üyesi gövdeli olamaz.",
+      "B": "new anahtar sözcüğü ile doğrudan nesne oluşturulamaz.",
+      "C": "Başka bir sınıftan türetilemez.",
+      "D": "Yapıcı metot içeremez.",
+      "E": "Kendisinden sınıf türetilemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "Soyut sınıftan doğrudan nesne üretilemez; yalnızca türetilen sınıflar aracılığıyla kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-63f5a7952de9",
+    "unitNumber": 0,
+    "text": "Bir sınıf bir arayüzü uyguladığında, sınıf soyut değilse aşağıdakilerden hangisi gerekir?",
+    "options": {
+      "A": "Sınıfın sealed olarak işaretlenmesi",
+      "B": "Sınıfa yalnızca bir yapıcı eklenmesi",
+      "C": "Arayüzün sınıf içinde yeniden tanımlanması",
+      "D": "Arayüz üyelerinin static yapılması",
+      "E": "Arayüzdeki üyelerin sınıfta gerçekleştirilmesi (uygulanması)"
+    },
+    "correctAnswer": "E",
+    "explanation": "Somut bir sınıf, uyguladığı arayüzün tüm üyelerini gerçekleştirmek zorundadır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4465a14fd765",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class S { public static int n; public S() { n++; } }<br>new S(); new S();<br>Console.WriteLine(S.n);",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "3",
+      "D": "Derleme hatası",
+      "E": "0"
+    },
+    "correctAnswer": "A",
+    "explanation": "static alan sınıfa aittir ve tüm nesnelerce paylaşılır; iki nesne oluşturulunca n iki kez artar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b7519a12d59e",
+    "unitNumber": 0,
+    "text": "C# dilinde this anahtar sözcüğü ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Üst sınıfın üyelerine erişmek için kullanılır.",
+      "B": "Sınıfın türetilmesini engeller.",
+      "C": "Yeni bir nesne oluşturur.",
+      "D": "Static metotların içinde nesne alanlarına doğrudan erişmeyi sağlar.",
+      "E": "Üzerinde çalışılan geçerli nesneye başvurur; örneğin parametre ile alan adı aynıysa alanı belirtmede kullanılır."
+    },
+    "correctAnswer": "E",
+    "explanation": "this, kodun çalıştığı geçerli nesneyi temsil eder; alan ile aynı adlı parametreyi ayırt etmek için sıkça kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4ff4d3b3d5dc",
+    "unitNumber": 0,
+    "text": "Alt sınıfın yapıcı metodundan üst sınıfın parametreli yapıcısını çağırmak için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "public B(int x) { A(x); }",
+      "B": "public B(int x) : this.base(x) { }",
+      "C": "public B(int x) : parent(x) { }",
+      "D": "public B(int x) { super(x); }",
+      "E": "public B(int x) : base(x) { }"
+    },
+    "correctAnswer": "E",
+    "explanation": "C# dilinde üst sınıf yapıcısı yapıcı başlığında : base(...) ifadesiyle çağrılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a3db787df72c",
+    "unitNumber": 0,
+    "text": "Aynı üst sınıftan türeyen farklı nesnelerin aynı metot çağrısına kendi türlerine özgü biçimde yanıt vermesi aşağıdaki kavramlardan hangisiyle ifade edilir?",
+    "options": {
+      "A": "Aşırı yükleme (yalnızca)",
+      "B": "Özyineleme",
+      "C": "Çok biçimlilik (polymorphism)",
+      "D": "Soyutlama olmayan ilkel tür",
+      "E": "Kapsülleme"
+    },
+    "correctAnswer": "C",
+    "explanation": "Çok biçimlilik, üst sınıf türündeki bir başvuru üzerinden çağrılan metodun nesnenin gerçek türüne göre davranmasıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-14c2563d75a6",
+    "unitNumber": 0,
+    "text": "C# dilinde bir sınıf sealed olarak tanımlanırsa aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "Sınıfın tüm üyeleri static olur.",
+      "B": "Sınıfın metotları override edilmek zorundadır.",
+      "C": "Sınıftan nesne oluşturulamaz.",
+      "D": "Sınıf yalnızca arayüz olarak kullanılabilir.",
+      "E": "Sınıftan başka bir sınıf türetilemez."
+    },
+    "correctAnswer": "E",
+    "explanation": "sealed sınıflar kalıtıma kapalıdır; bu sınıftan yeni sınıf türetilemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4c1982f08bd3",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>class A { public A() { Console.Write(\"A\"); } }<br>class B : A { public B() { Console.Write(\"B\"); } }<br>new B();",
+    "options": {
+      "A": "Hiçbir şey yazılmaz",
+      "B": "A",
+      "C": "BA",
+      "D": "AB",
+      "E": "B"
+    },
+    "correctAnswer": "D",
+    "explanation": "Alt sınıf nesnesi oluşturulurken önce üst sınıfın yapıcısı, sonra alt sınıfın yapıcısı çalışır; çıktı AB olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-690703f67f8c",
+    "unitNumber": 0,
+    "text": "Soyut (abstract) bir metotla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Alt sınıflarda override edilmesi yasaktır.",
+      "B": "private erişim belirleyicisiyle tanımlanması zorunludur.",
+      "C": "Gövdesi bulunur ve her sınıfta tanımlanabilir.",
+      "D": "Gövdesi yoktur; soyut olmayan alt sınıf bu metodu override ederek gerçekleştirmek zorundadır.",
+      "E": "Yalnızca static sınıflarda tanımlanabilir."
+    },
+    "correctAnswer": "D",
+    "explanation": "Soyut metot yalnızca bildirilir; soyut sınıftan türeyen somut sınıf onu override ederek gövde sağlamak zorundadır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-02a368ba967b",
+    "unitNumber": 0,
+    "text": "Bir sınıfın static üyesine dışarıdan erişmenin doğru yolu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sınıfın bir nesnesi oluşturulup nesne adıyla erişilir.",
+      "B": "this anahtar sözcüğü ile erişilir.",
+      "C": "static üyelere dışarıdan erişilemez.",
+      "D": "base anahtar sözcüğü ile erişilir.",
+      "E": "Sınıf adı ile erişilir (SinifAdi.Uye)."
+    },
+    "correctAnswer": "E",
+    "explanation": "static üyeler nesneye değil sınıfa aittir ve SinifAdi.Uye biçiminde erişilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e8934e3e32b6",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi bir sözdizimi (syntax) hatası örneğidir?",
+    "options": {
+      "A": "Bir deyimin sonundaki noktalı virgülün unutulması",
+      "B": "Toplama yerine yanlışlıkla çıkarma işlecinin kullanılması",
+      "C": "Bir sayının sıfıra bölünmesi",
+      "D": "Var olmayan bir dosyanın açılmaya çalışılması",
+      "E": "Dizinin sınırları dışındaki bir elemana erişilmesi"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sözdizimi hataları dil kurallarına uyulmamasından doğar ve derleme sırasında yakalanır. Diğer seçenekler mantık hatası ya da çalışma zamanı hatasıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-27bfcef48a08",
+    "unitNumber": 0,
+    "text": "Bir program hatasız derlenip çalışmakta, ancak iki sayının ortalaması (a + b) / 2 yerine a + b / 2 işlemiyle hesaplanmaktadır. Bu hata hangi türdendir?",
+    "options": {
+      "A": "Derleme zamanı hatası",
+      "B": "Sözdizimi hatası",
+      "C": "Mantık hatası",
+      "D": "Çalışma zamanı (istisna) hatası",
+      "E": "Bağlantı hatası"
+    },
+    "correctAnswer": "C",
+    "explanation": "Program çalışır ancak yanlış sonuç üretir. Böyle hatalara mantık hatası denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4b25d517180b",
+    "unitNumber": 0,
+    "text": "try-catch-finally yapısında finally bloğu ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "catch bloğu olmadan hiçbir zaman kullanılamaz.",
+      "B": "Yalnızca hata oluşmadığında çalışır.",
+      "C": "Bir yapıda birden fazla finally bloğu bulunabilir.",
+      "D": "Yalnızca hata oluştuğunda çalışır.",
+      "E": "Hata oluşsa da oluşmasa da çalışır."
+    },
+    "correctAnswer": "E",
+    "explanation": "finally bloğu istisna olsun ya da olmasın çalışır ve genellikle kaynakları serbest bırakmak için kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e9b70973c31c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kod çalıştırıldığında ekrana ne yazılır?<br><br>int a = 0;<br>try { Console.Write(10 / a); }<br>catch (DivideByZeroException) { Console.Write(\"X\"); }<br>finally { Console.Write(\"Y\"); }",
+    "options": {
+      "A": "10Y",
+      "B": "X",
+      "C": "Y",
+      "D": "YX",
+      "E": "XY"
+    },
+    "correctAnswer": "E",
+    "explanation": "Sıfıra bölme istisnası catch bloğunda yakalanıp X yazılır, ardından finally bloğu çalışarak Y yazılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fd4ed78e7bfc",
+    "unitNumber": 0,
+    "text": "Var olan bir metin dosyasının içeriğini silmeden, dosyanın sonuna yeni metin eklemek için aşağıdaki yöntemlerden hangisi kullanılır?",
+    "options": {
+      "A": "File.WriteAllText",
+      "B": "File.AppendAllText",
+      "C": "File.Exists",
+      "D": "File.ReadAllText",
+      "E": "File.Delete"
+    },
+    "correctAnswer": "B",
+    "explanation": "File.AppendAllText mevcut içeriği korur ve metni dosyanın sonuna ekler. WriteAllText ise var olan içeriğin üzerine yazar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f428f436f923",
+    "unitNumber": 0,
+    "text": "StreamReader nesnesinin ReadLine metodu, dosyanın sonuna ulaşıldığında ne döndürür?",
+    "options": {
+      "A": "Boş dize (\"\")",
+      "B": "null",
+      "C": "false",
+      "D": "0",
+      "E": "-1"
+    },
+    "correctAnswer": "B",
+    "explanation": "ReadLine okunacak satır kalmadığında null döndürür. Okuma döngüleri bu değere göre sonlandırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cc52527d36b6",
+    "unitNumber": 0,
+    "text": "C# dilinde kullanıcının kendi özel istisna sınıfını oluşturabilmesi için sınıfın hangi sınıftan türetilmesi gerekir?",
+    "options": {
+      "A": "Stream",
+      "B": "File",
+      "C": "Object sınıfından türetilmesi yeterlidir, ayrıca bir koşul yoktur",
+      "D": "Exception",
+      "E": "Console"
+    },
+    "correctAnswer": "D",
+    "explanation": "Özel istisna sınıfları Exception sınıfından (ya da onun alt sınıflarından) türetilir. Böylece throw ile fırlatılabilir ve catch ile yakalanabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6a5e89f7e14d",
+    "unitNumber": 0,
+    "text": "Bir try bloğunun ardından önce catch (Exception) sonra catch (DivideByZeroException) bloğu yazılırsa ne olur?",
+    "options": {
+      "A": "Program derlenir fakat ikinci catch bloğu hiç çalışmaz, uyarı vermez.",
+      "B": "Program çalışma zamanında hata verir.",
+      "C": "Program sorunsuz derlenir ve ikinci catch bloğu önce çalışır.",
+      "D": "Derleme hatası oluşur, çünkü genel istisna özel istisnadan önce yakalanamaz.",
+      "E": "İki blok da sırayla çalışır."
+    },
+    "correctAnswer": "D",
+    "explanation": "Catch blokları özelden genele doğru sıralanmalıdır. Genel Exception bloğu önce yazılırsa sonraki özel blok erişilemez olur ve derleyici hata verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-60414cbcbb32",
+    "unitNumber": 0,
+    "text": "int.Parse(\"abc\") ifadesi çalıştırıldığında hangi istisna oluşur?",
+    "options": {
+      "A": "FormatException",
+      "B": "FileNotFoundException",
+      "C": "DivideByZeroException",
+      "D": "IndexOutOfRangeException",
+      "E": "NullReferenceException"
+    },
+    "correctAnswer": "A",
+    "explanation": "\"abc\" metni sayı biçimine uygun olmadığı için int.Parse FormatException fırlatır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d4d03683994f",
+    "unitNumber": 0,
+    "text": "File.Exists(yol) metodu hangi türde bir değer döndürür?",
+    "options": {
+      "A": "bool",
+      "B": "StreamReader",
+      "C": "void",
+      "D": "int",
+      "E": "string"
+    },
+    "correctAnswer": "A",
+    "explanation": "File.Exists belirtilen yolda dosya olup olmadığını true ya da false olarak bildirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8ad6311bc824",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi yeni bir klasör oluşturmak için kullanılır?",
+    "options": {
+      "A": "Directory.Exists",
+      "B": "Directory.CreateDirectory",
+      "C": "File.Create",
+      "D": "Directory.Delete",
+      "E": "Path.Combine"
+    },
+    "correctAnswer": "B",
+    "explanation": "Directory.CreateDirectory belirtilen yolda klasör oluşturur. Directory.Exists yalnızca varlığını denetler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-68b60092e0c6",
+    "unitNumber": 0,
+    "text": "C# dilinde bir istisnayı program içinde bilinçli olarak oluşturmak (fırlatmak) için hangi anahtar sözcük kullanılır?",
+    "options": {
+      "A": "throw",
+      "B": "catch",
+      "C": "try",
+      "D": "finally",
+      "E": "using"
+    },
+    "correctAnswer": "A",
+    "explanation": "throw anahtar sözcüğü, throw new Exception(\"mesaj\"); biçiminde bir istisna nesnesi fırlatır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e10d33154868",
+    "unitNumber": 0,
+    "text": "Dosya işlemlerinde akış (stream) kavramı en doğru biçimde nasıl tanımlanır?",
+    "options": {
+      "A": "Veri kaynağı ile program arasında verinin ardışık olarak aktarılmasını sağlayan yapıdır.",
+      "B": "Yalnızca ekrana yazı yazmayı sağlayan yapıdır.",
+      "C": "Dosyanın diskteki fiziksel konumunu belirten adrestir.",
+      "D": "Bir klasördeki dosyaların listesini tutan koleksiyondur.",
+      "E": "Hata ayıklama sırasında kullanılan bir araçtır."
+    },
+    "correctAnswer": "A",
+    "explanation": "Akış, dosya gibi bir kaynak ile program arasında verinin ardışık bayt ya da karakterler halinde okunması ve yazılması için kullanılan yapıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-175a15acaa62",
+    "unitNumber": 0,
+    "text": "Windows Forms uygulamalarında kullanıcıya sabit bir açıklama metni göstermek için en uygun denetim hangisidir?",
+    "options": {
+      "A": "MenuStrip",
+      "B": "Button",
+      "C": "Label",
+      "D": "TextBox",
+      "E": "ListBox"
+    },
+    "correctAnswer": "C",
+    "explanation": "Label denetimi, kullanıcının doğrudan düzenleyemediği açıklayıcı metinleri göstermek için kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-237c09c0c03b",
+    "unitNumber": 0,
+    "text": "Bir TextBox denetimine kullanıcı tarafından girilen metne program kodunda hangi özellik ile erişilir?",
+    "options": {
+      "A": "Name",
+      "B": "Enabled",
+      "C": "Visible",
+      "D": "Items",
+      "E": "Text"
+    },
+    "correctAnswer": "E",
+    "explanation": "TextBox içindeki metin Text özelliğinde tutulur. Örneğin textBox1.Text ile okunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0a98e55408a5",
+    "unitNumber": 0,
+    "text": "Bir Button denetimine fare ile tıklandığında çalışacak kodu yazmak için varsayılan olarak hangi olay kullanılır?",
+    "options": {
+      "A": "Resize",
+      "B": "KeyPress",
+      "C": "TextChanged",
+      "D": "Load",
+      "E": "Click"
+    },
+    "correctAnswer": "E",
+    "explanation": "Button denetiminin varsayılan olayı Click olayıdır ve fare ile tıklandığında tetiklenir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-63b2d6a168eb",
+    "unitNumber": 0,
+    "text": "Olay güdümlü programlamada olay işleyici (event handler) metot ne zaman çalışır?",
+    "options": {
+      "A": "Yalnızca formdaki ilk denetim için",
+      "B": "Yalnızca program kapanırken",
+      "C": "Program her başladığında, olaydan bağımsız olarak",
+      "D": "Derleme sırasında",
+      "E": "İlgili olay gerçekleştiğinde"
+    },
+    "correctAnswer": "E",
+    "explanation": "Olay işleyici metotlar, bağlı oldukları olay (tıklama, metin değişimi vb.) gerçekleştiğinde çağrılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-edd797aaab04",
+    "unitNumber": 0,
+    "text": "Bir ListBox denetimine kod ile \"Ankara\" öğesini eklemek için hangi ifade kullanılır?",
+    "options": {
+      "A": "listBox1.Checked = \"Ankara\";",
+      "B": "listBox1.Text = \"Ankara\";",
+      "C": "listBox1.Items.Add(\"Ankara\");",
+      "D": "listBox1.Clear(\"Ankara\");",
+      "E": "listBox1.Add.Items(\"Ankara\");"
+    },
+    "correctAnswer": "C",
+    "explanation": "ListBox öğeleri Items koleksiyonunda tutulur ve Items.Add metodu ile yeni öğe eklenir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-465ab46d7b5c",
+    "unitNumber": 0,
+    "text": "Windows Forms formunda menü çubuğu oluşturmak için hangi denetim kullanılır?",
+    "options": {
+      "A": "MenuStrip",
+      "B": "Label",
+      "C": "RadioButton",
+      "D": "ProgressBar",
+      "E": "PictureBox"
+    },
+    "correctAnswer": "A",
+    "explanation": "MenuStrip denetimi formun üst kısmında Dosya, Düzen gibi menü başlıklarını ve alt menü öğelerini oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-afdc2e7fe01e",
+    "unitNumber": 0,
+    "text": "İlişkisel bir veritabanında bir tablodaki satır ve sütun için kullanılan karşılıklar aşağıdakilerden hangisinde doğru verilmiştir?",
+    "options": {
+      "A": "Satır: kayıt, sütun: alan",
+      "B": "Satır: anahtar, sütun: indeks",
+      "C": "Satır: tablo, sütun: veritabanı",
+      "D": "Satır: alan, sütun: kayıt",
+      "E": "Satır: sorgu, sütun: form"
+    },
+    "correctAnswer": "A",
+    "explanation": "Tablodaki her satır bir kaydı, her sütun ise o kaydın bir alanını (özelliğini) temsil eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0658a0fedeb2",
+    "unitNumber": 0,
+    "text": "Ogrenci tablosuna yeni bir kayıt eklemek için aşağıdaki SQL komutlarından hangisi kullanılır?",
+    "options": {
+      "A": "INSERT INTO Ogrenci (Ad, Soyad) VALUES ('Ali', 'Can')",
+      "B": "CREATE Ogrenci VALUES ('Ali', 'Can')",
+      "C": "UPDATE Ogrenci SET Ad = 'Ali'",
+      "D": "ADD Ogrenci (Ad, Soyad) VALUES ('Ali', 'Can')",
+      "E": "SELECT Ogrenci INTO ('Ali', 'Can')"
+    },
+    "correctAnswer": "A",
+    "explanation": "Tabloya kayıt eklemek için INSERT INTO ... VALUES ... söz dizimi kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-94a5fe739710",
+    "unitNumber": 0,
+    "text": "DELETE FROM Ogrenci komutu WHERE koşulu olmadan çalıştırılırsa ne olur?",
+    "options": {
+      "A": "Yalnızca ilk kayıt silinir.",
+      "B": "Tablonun kendisi veritabanından kaldırılır.",
+      "C": "Tablodaki tüm kayıtlar silinir.",
+      "D": "Hiçbir kayıt silinmez.",
+      "E": "Yalnızca son kayıt silinir."
+    },
+    "correctAnswer": "C",
+    "explanation": "WHERE koşulu olmayan DELETE komutu tablodaki tüm kayıtları siler, ancak tablo yapısı kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1817ee6a8ead",
+    "unitNumber": 0,
+    "text": "Ogrenci tablosunda numarası 5 olan öğrencinin adını \"Veli\" olarak değiştirmek için hangi SQL komutu kullanılır?",
+    "options": {
+      "A": "SELECT Ad = 'Veli' FROM Ogrenci WHERE No = 5",
+      "B": "INSERT Ogrenci SET Ad = 'Veli' WHERE No = 5",
+      "C": "CHANGE Ogrenci Ad = 'Veli' WHERE No = 5",
+      "D": "UPDATE Ogrenci SET Ad = 'Veli' WHERE No = 5",
+      "E": "DELETE Ad FROM Ogrenci WHERE No = 5"
+    },
+    "correctAnswer": "D",
+    "explanation": "Mevcut kayıtları değiştirmek için UPDATE tablo SET alan = değer WHERE koşul söz dizimi kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-07ebea03b502",
+    "unitNumber": 0,
+    "text": "C# ile SqlConnection nesnesi kullanılarak veritabanına bağlanırken, bağlantı dizesi (connection string) tanımlandıktan sonra bağlantıyı gerçekten açan metot hangisidir?",
+    "options": {
+      "A": "Fill()",
+      "B": "Close()",
+      "C": "Open()",
+      "D": "ExecuteReader()",
+      "E": "Dispose()"
+    },
+    "correctAnswer": "C",
+    "explanation": "SqlConnection nesnesinin Open() metodu bağlantıyı açar. Close() ise bağlantıyı kapatır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-eaa1228e0e85",
+    "unitNumber": 0,
+    "text": "SELECT komutuyla elde edilen kayıtları formda tablo biçiminde görüntülemek için aşağıdaki denetimlerden hangisi en uygundur?",
+    "options": {
+      "A": "DataGridView",
+      "B": "CheckBox",
+      "C": "Label",
+      "D": "Button",
+      "E": "RadioButton"
+    },
+    "correctAnswer": "A",
+    "explanation": "DataGridView, veri kaynağından gelen kayıtları satır ve sütunlar halinde tablo olarak gösteren denetimdir.",
+    "source": "deneme"
   }
 ]
