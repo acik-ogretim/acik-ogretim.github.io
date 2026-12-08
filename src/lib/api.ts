@@ -75,10 +75,9 @@ export async function getQuestions(uniId: string, courseId: string): Promise<Que
     }
 }
 
-/** Courses whose question file has at least one question. Empty courses are listed in the coverage
- *  report (acik-ogretim-mcp docs/soru-kapsami.md) and left out of department lists. */
-export async function sorusuOlanDersler(uniId: string, courses: Course[], eslesme?: ReadonlyMap<string, string>): Promise<Course[]> {
-    const sonuc: Course[] = [];
+/** Course ids whose question file (directly or via shared `ortak` target) has at least one question. */
+export async function soruluDersIdleri(uniId: string, courses: Course[], eslesme?: ReadonlyMap<string, string>): Promise<Set<string>> {
+    const dolu = new Set<string>();
     for (const c of courses) {
         const adaylar = [c.id];
         const ortakId = eslesme?.get(`${uniId}/${c.id}`);
@@ -89,7 +88,7 @@ export async function sorusuOlanDersler(uniId: string, courses: Course[], eslesm
                 const st = await fs.stat(filePath);
                 // "[]" with whitespace is a few bytes; a single question is far larger
                 if (st.size > 16) {
-                    sonuc.push(c);
+                    dolu.add(c.id);
                     break;
                 }
             } catch {
@@ -97,7 +96,13 @@ export async function sorusuOlanDersler(uniId: string, courses: Course[], eslesm
             }
         }
     }
-    return sonuc;
+    return dolu;
+}
+
+/** Courses whose question file has at least one question (used by sitemaps and canonical course indexing). */
+export async function sorusuOlanDersler(uniId: string, courses: Course[], eslesme?: ReadonlyMap<string, string>): Promise<Course[]> {
+    const dolu = await soruluDersIdleri(uniId, courses, eslesme);
+    return courses.filter(c => dolu.has(c.id));
 }
 
 

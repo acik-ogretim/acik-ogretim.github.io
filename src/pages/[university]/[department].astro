@@ -3,7 +3,7 @@ import { dereceAdi } from "../../lib/derece";
 import Simge from "../../components/Simge.astro";
 import Layout from "../../layouts/Layout.astro";
 import { graf, kirintiListesi } from "../../lib/yapisal-veri";
-import { getUniversities, getDepartments, getCourses, sorusuOlanDersler } from "../../lib/api";
+import { getUniversities, getDepartments, getCourses, soruluDersIdleri } from "../../lib/api";
 import { dersSimgesi, KATEGORI_ADI } from "../../lib/ders-simge";
 import { ORTAK_BOLUM_ID, ortakHedefler } from "../../lib/kanonik";
 
@@ -25,39 +25,51 @@ export async function getStaticPaths() {
 
 const { university, department } = Astro.props;
 const ortak = await ortakHedefler();
-const allCourses = await sorusuOlanDersler(university.id, await getCourses(university.id, department.id), ortak);
+const allCourses = await getCourses(university.id, department.id);
+const soruluIdler = await soruluDersIdleri(university.id, allCourses, ortak);
+const ISSUE_CHOOSE_URL = "https://github.com/acik-ogretim/acik-ogretim.github.io/issues/new/choose";
 const courseHref = (id: string) => {
   const ortakId = department.id !== ORTAK_BOLUM_ID ? ortak.get(`${university.id}/${id}`) : undefined;
   if (ortakId) return `/${university.id}/${ORTAK_BOLUM_ID}/${ortakId}?bolum=${encodeURIComponent(department.id)}`;
   return `/${university.id}/${department.id}/${id}`;
 };
 
-// Group by semester and sort each group alphabetically
+// Semester lists include compulsory and in-field elective (kategori: secmeli) courses.
+// Foreign language (yabanci-dil) and out-of-field elective (alan-disi-secmeli) pools are rendered after all semesters.
+const HAVUZ_KATEGORILERI = ["yabanci-dil", "alan-disi-secmeli"] as const;
+const isHavuzKategori = (kat?: string) =>
+  kat === "yabanci-dil" || kat === "alan-disi-secmeli";
+
 const semesters = Array.from({ length: department.duration }, (_, i) => i + 1);
-// Elective pools (alan içi / alan dışı seçmeli) are listed under their semester in a collapsed block
-// Foreign language options (İngilizce, Almanca, Fransızca ...) form a pool when a semester offers more than one
-const groupedCourses = semesters.map((sem) => {
-  const inSem = allCourses
-    .filter((c) => c.semester === sem)
-    .sort((a, b) => a.name.localeCompare(b.name, "tr"));
-  const dilSayisi = inSem.filter((c) => c.kategori === "yabanci-dil").length;
-  const EK_KATEGORI = dilSayisi > 1 ? ["yabanci-dil", "secmeli", "alan-disi-secmeli"] : ["secmeli", "alan-disi-secmeli"];
-  return {
-    number: sem,
-    courses: inSem.filter((c) => !EK_KATEGORI.includes(c.kategori ?? "")),
-    pools: EK_KATEGORI.map((k) => ({
-      kategori: k,
-      ad: KATEGORI_ADI[k],
-      courses: inSem.filter((c) => c.kategori === k),
-    })).filter((g) => g.courses.length > 0),
-  };
-});
+const semesterSections = semesters
+  .map((sem) => ({
+    key: `sem-${sem}`,
+    title: `${sem}. Dönem`,
+    semester: sem,
+    kategori: undefined as string | undefined,
+    courses: allCourses
+      .filter((c) => c.semester === sem && !isHavuzKategori(c.kategori))
+      .sort((a, b) => a.name.localeCompare(b.name, "tr")),
+  }))
+  .filter((s) => s.courses.length > 0);
+
+const poolSections = HAVUZ_KATEGORILERI.map((kategori) => ({
+  key: `pool-${kategori}`,
+  title: KATEGORI_ADI[kategori],
+  semester: undefined as number | undefined,
+  kategori: kategori as string | undefined,
+  courses: allCourses
+    .filter((c) => c.kategori === kategori)
+    .sort((a, b) => a.name.localeCompare(b.name, "tr")),
+})).filter((s) => s.courses.length > 0);
+
+const pageSections = [...semesterSections, ...poolSections];
 ---
 
 <Layout
   title={`${department.name} (${dereceAdi(department.degree)}) - ${university.shortName}`}
   description={`${university.name} ${department.name} (${dereceAdi(department.degree)}) programının ${allCourses.length} dersi için dönem dönem çıkmış sorular, alıştırmalar ve açıklamalı çözümler. Ücretsiz çalışma portalı.`}
-  noindex={allCourses.length === 0}
+  noindex={soruluIdler.size === 0}
   jsonLd={graf(
     kirintiListesi(Astro.site, [
       { ad: "Ana Sayfa", yol: "/" },
@@ -146,6 +158,14 @@ const groupedCourses = semesters.map((sem) => {
         </div>
       </div>
 
+      <!-- Flat Search Results Container -->
+      <div
+        id="searchResultsContainer"
+        class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-12"
+      >
+        <!-- Search results will be injected here -->
+      </div>
+
       <!-- Favorites Section -->
       <div id="favorites-section" class="mb-12 hidden">
         <h2 class="text-xl font-bold text-theme flex items-center gap-2 mb-6">
@@ -161,65 +181,77 @@ const groupedCourses = semesters.map((sem) => {
         </div>
       </div>
 
-      <!-- Flat Search Results Container -->
-      <div
-        id="searchResultsContainer"
-        class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-12"
-      >
-        <!-- Search results will be injected here -->
-      </div>
-
       <div class="space-y-16" id="semesterContainer">
         {
-          groupedCourses.map(
-            (group) =>
-              (group.courses.length > 0 || group.pools.length > 0) && (
-                <section class="semester-section" data-semester={group.number}>
-                  <div class="flex items-center gap-4 mb-8">
-                    <h2 class="text-2xl font-bold text-theme">
-                      {group.number}. Dönem
-                    </h2>
-                    <div class="flex-1 h-px bg-theme/50" />
-                    <span class="text-xs font-medium text-muted-theme uppercase tracking-widest">
-                      {group.courses.length} Ders
-                    </span>
-                  </div>
+          pageSections.map((section) => (
+            <section
+              class="semester-section"
+              data-semester={section.semester}
+              data-kategori={section.kategori}
+            >
+              <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl font-bold text-theme">
+                  {section.title}
+                </h2>
+                <div class="flex-1 h-px bg-theme/50" />
+                <span class="text-xs font-medium text-muted-theme uppercase tracking-widest">
+                  {section.courses.length} Ders
+                </span>
+              </div>
 
-                  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
-                    {group.courses.map((course) => (
-                      <div
-                        class="course-card-wrapper dept-card group"
-                        data-course-id={course.id}
-                        data-course-name={course.name}
-                        data-course-code={course.code}
-                        data-university-id={university.id}
-                        data-department-id={department.id}
-                        data-testid={`course-card-${course.id}`}
-                      >
-                        <div class="relative glass p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all h-full">
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
+                {section.courses.map((course) => {
+                  const hasQuestions = soruluIdler.has(course.id);
+                  const isSecmeli = course.kategori === "secmeli";
+                  return (
+                    <div
+                      class="course-card-wrapper dept-card group"
+                      data-course-id={course.id}
+                      data-course-name={course.name}
+                      data-course-code={course.code}
+                      data-university-id={university.id}
+                      data-department-id={department.id}
+                      data-kategori={course.kategori || "zorunlu"}
+                      data-has-questions={hasQuestions ? "true" : "false"}
+                      aria-disabled={hasQuestions ? undefined : "true"}
+                      data-testid={`course-card-${course.id}`}
+                    >
+                      {hasQuestions ? (
+                        <div class="relative glass p-2.5 sm:p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all h-full">
                           <button
+                            type="button"
                             class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
                             title="Favorilere ekle"
+                            aria-label="Favorilere ekle"
                           >
                             <Simge ad="Star" size={12} class="fav-icon" />
                           </button>
 
                           <a
                             href={courseHref(course.id)}
-                            class="flex items-center gap-3 h-full"
+                            class="flex items-center gap-2 sm:gap-3 h-full"
                           >
-                            <div class="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-xl flex-shrink-0 group-hover:bg-accent/25">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-accent-soft flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:bg-accent/25">
                               <Simge ad={dersSimgesi(course.name)} />
                             </div>
                             <div class="flex-1 min-w-0">
                               <div
-                                class="text-[10px] font-mono text-accent-ink opacity-70 mb-0.5 truncate"
+                                class="flex items-center gap-1 pr-5 text-[10px] font-mono text-accent-ink opacity-80 mb-0.5 min-w-0"
                                 data-code={course.code?.toLowerCase() || ""}
                               >
-                                {course.code}
+                                <span class="truncate">{course.code}</span>
+                                {isSecmeli && (
+                                  <span
+                                    class="inline-flex items-center gap-0.5 px-1 py-px rounded bg-accent-soft text-accent-ink font-sans text-[9px] font-semibold flex-shrink-0"
+                                    title="Alan seçmeli ders"
+                                  >
+                                    <Simge ad="Bookmark" size={10} />
+                                    <span class="sr-only sm:not-sr-only">Seçmeli</span>
+                                  </span>
+                                )}
                               </div>
                               <h3
-                                class="text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-2 leading-snug"
+                                class="text-xs sm:text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-2 leading-snug"
                                 data-name={course.name.toLowerCase()}
                               >
                                 {course.name}
@@ -227,68 +259,61 @@ const groupedCourses = semesters.map((sem) => {
                             </div>
                           </a>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                  {group.pools.map((pool) => (
-                    <details class="mt-6 group/pool" data-kategori={pool.kategori}>
-                      <summary class="cursor-pointer select-none flex items-center gap-3 text-sm font-semibold text-muted-theme hover:text-accent-ink">
-                        <Simge ad="ChevronRight" size={16} class="transition-transform group-open/pool:rotate-90" />
-                        {pool.ad}
-                        <span class="text-xs font-normal">({pool.courses.length})</span>
-                      </summary>
-                      <div class="mt-4">
-                  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
-                          {pool.courses.map((course) => (
-                            <div
-                              class="course-card-wrapper dept-card group"
-                              data-course-id={course.id}
-                              data-course-name={course.name}
-                              data-course-code={course.code}
-                              data-university-id={university.id}
-                              data-department-id={department.id}
-                              data-testid={`course-card-${course.id}`}
-                            >
-                              <div class="relative glass p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all h-full">
-                                <button
-                                  class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
-                                  title="Favorilere ekle"
-                                >
-                                  <Simge ad="Star" size={12} class="fav-icon" />
-                                </button>
+                      ) : (
+                        <div
+                          class="relative p-2.5 sm:p-4 rounded-xl border border-dashed border-theme bg-card-theme/60 h-full"
+                          aria-disabled="true"
+                        >
+                          <a
+                            href={ISSUE_CHOOSE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="kaynak-gonder-link absolute top-2 right-2 w-6 h-6 rounded-full bg-control hover:bg-accent-soft text-muted-theme hover:text-accent-ink flex items-center justify-center z-10 transition-colors"
+                            title="Kaynak gönder"
+                            aria-label="Kaynak gönder"
+                          >
+                            <Simge ad="FilePlus2" size={12} />
+                          </a>
 
-                                <a
-                                  href={courseHref(course.id)}
-                                  class="flex items-center gap-3 h-full"
-                                >
-                                  <div class="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-xl flex-shrink-0 group-hover:bg-accent/25">
-                                    <Simge ad={dersSimgesi(course.name)} />
-                                  </div>
-                                  <div class="flex-1 min-w-0">
-                                    <div
-                                      class="text-[10px] font-mono text-accent-ink opacity-70 mb-0.5 truncate"
-                                      data-code={course.code?.toLowerCase() || ""}
-                                    >
-                                      {course.code}
-                                    </div>
-                                    <h3
-                                      class="text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-2 leading-snug"
-                                      data-name={course.name.toLowerCase()}
-                                    >
-                                      {course.name}
-                                    </h3>
-                                  </div>
-                                </a>
-                              </div>
+                          <div
+                            class="flex items-center gap-2 sm:gap-3 h-full opacity-65 select-none cursor-default"
+                            aria-disabled="true"
+                          >
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-control text-muted-theme flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
+                              <Simge ad={dersSimgesi(course.name)} />
                             </div>
-                          ))}
+                            <div class="flex-1 min-w-0">
+                              <div
+                                class="flex items-center gap-1 pr-5 text-[10px] font-mono text-muted-theme mb-0.5 min-w-0"
+                                data-code={course.code?.toLowerCase() || ""}
+                              >
+                                <span class="truncate">{course.code}</span>
+                                {isSecmeli && (
+                                  <span
+                                    class="inline-flex items-center gap-0.5 px-1 py-px rounded bg-control border border-line text-muted-theme font-sans text-[9px] font-semibold flex-shrink-0"
+                                    title="Alan seçmeli ders"
+                                  >
+                                    <Simge ad="Bookmark" size={10} />
+                                    <span class="sr-only sm:not-sr-only">Seçmeli</span>
+                                  </span>
+                                )}
+                              </div>
+                              <h3
+                                class="text-xs sm:text-sm font-medium text-muted-theme line-clamp-2 leading-snug"
+                                data-name={course.name.toLowerCase()}
+                              >
+                                {course.name}
+                              </h3>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </details>
-                  ))}
-                </section>
-              ),
-          )
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))
         }
       </div>
 
@@ -356,16 +381,19 @@ const groupedCourses = semesters.map((sem) => {
 
     if (favGrid && favSection && favCount) {
       const deptFavs = favs.filter((f) => f.deptId === currentDeptId);
+      const isSearching = Boolean(
+        (document.getElementById("courseSearch") as HTMLInputElement | null)?.value.trim(),
+      );
 
       if (deptFavs.length > 0) {
-        favSection.classList.remove("hidden");
+        favSection.classList.toggle("hidden", isSearching);
         favCount.textContent = `(${deptFavs.length})`;
         favGrid.innerHTML = "";
 
         deptFavs.forEach((fav) => {
           // Find original card or create one
           const original = document.querySelector(
-            `[data-course-id="${fav.id}"][data-department-id="${fav.deptId}"]`,
+            `#semesterContainer [data-course-id="${fav.id}"][data-department-id="${fav.deptId}"]`,
           );
           if (original) {
             const clone = original.cloneNode(true) as HTMLElement;
@@ -395,9 +423,10 @@ const groupedCourses = semesters.map((sem) => {
     "courseSearch",
   ) as HTMLInputElement;
   const courseCards = Array.from(
-    document.querySelectorAll(".course-card-wrapper"),
+    document.querySelectorAll("#semesterContainer .course-card-wrapper"),
   ) as HTMLElement[];
   const semesterContainer = document.getElementById("semesterContainer");
+  const favoritesSection = document.getElementById("favorites-section");
   const searchResultsContainer = document.getElementById(
     "searchResultsContainer",
   );
@@ -409,11 +438,16 @@ const groupedCourses = semesters.map((sem) => {
     name: card.dataset.courseName || "",
     normalizedName: normalizeTurkish(card.dataset.courseName || ""),
     code: card.dataset.courseCode || "",
+    normalizedCode: normalizeTurkish(card.dataset.courseCode || ""),
     id: index, // Track original index to map back to DOM
     element: card,
   }));
 
-  const fuse = createFuse(searchData, ["name", "code", "normalizedName"], 0.4);
+  const fuse = createFuse(
+    searchData,
+    ["name", "code", "normalizedName", "normalizedCode"],
+    0.4,
+  );
 
   function applySearch(query: string) {
     const q = query.trim();
@@ -428,10 +462,12 @@ const groupedCourses = semesters.map((sem) => {
       visibleCount = courseCards.length;
     } else {
       // Perform search
-      const results = fuse.search(q);
+      const normQ = normalizeTurkish(q);
+      const results = fuse.search(normQ || q);
 
-      // Hide original grouped container
+      // Hide original grouped container and favorites section while searching
       semesterContainer?.classList.add("hidden");
+      favoritesSection?.classList.add("hidden");
 
       // Show search container and populate it
       searchResultsContainer?.classList.remove("hidden");
