@@ -4113,5 +4113,4453 @@
     "correctAnswer": "C",
     "explanation": "Zincirleme yönteminde tablonun her gözü bir bağlı listenin başıdır. Aynı özet değerini veren anahtarlar bu listede tutulur.",
     "source": "deneme"
+  },
+  {
+    "id": "s-d4877edab030",
+    "text": "Bir algoritmanın zaman karmaşıklığının O(1) olması ne anlama gelir?",
+    "options": {
+      "A": "İşlem sayısı girdi boyutuyla doğrusal olarak artar.",
+      "B": "İşlem sayısı girdi boyutunun logaritmasıyla artar.",
+      "C": "İşlem sayısı girdi boyutunun karesiyle artar.",
+      "D": "İşlem girdi boyutundan bağımsız olarak sabit sürede tamamlanır.",
+      "E": "İşlem sayısı girdi boyutuyla üstel olarak artar."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-314df722fbf0",
+    "text": "Bir yazıcıya gönderilen işlerin geliş sırasına göre yürütülmesi için aşağıdaki veri yapılarından hangisi en uygundur?",
+    "options": {
+      "A": "Yığın",
+      "B": "Kuyruk",
+      "C": "Küme",
+      "D": "Sözlük",
+      "E": "İkili ağaç"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2c8bb7f89cc2",
+    "text": "Boş bir yığından pop (eleman çıkarma) işlemi yapılmaya çalışılırsa hangi durum ortaya çıkar?",
+    "options": {
+      "A": "Yığın otomatik olarak büyür.",
+      "B": "Yığına 0 değeri eklenir.",
+      "C": "Yığın taşması (overflow) oluşur.",
+      "D": "İşlem sorunsuz tamamlanır ve herhangi bir hata oluşmaz.",
+      "E": "Alt taşma (underflow) hatası oluşur."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-bf46a8a5e7ff",
+    "text": "Eklemeli sıralama (insertion sort) algoritması hangi durumda en iyi performansı gösterir?",
+    "options": {
+      "A": "Dizi ters sıralıysa",
+      "B": "Dizideki tüm elemanlar birbirinden farklıysa",
+      "C": "Dizi zaten sıralıysa",
+      "D": "Dizi çok büyükse",
+      "E": "Dizi yalnızca negatif sayılar içeriyorsa"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-8be577076717",
+    "text": "Kabarcık sıralama ile [5, 2, 4, 1] dizisi küçükten büyüğe sıralanırken ilk geçiş tamamlandığında dizi nasıl görünür?",
+    "options": {
+      "A": "[2, 4, 1, 5]",
+      "B": "[2, 5, 4, 1]",
+      "C": "[1, 2, 4, 5]",
+      "D": "[5, 2, 4, 1]",
+      "E": "[1, 5, 4, 2]"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-7883ff54c44e",
+    "text": "Hızlı sıralama (quick sort) algoritmasında dizi, bölme işlemi sırasında hangi elemana göre iki parçaya ayrılır?",
+    "options": {
+      "A": "Kök",
+      "B": "Pivot",
+      "C": "Yaprak",
+      "D": "Anahtar",
+      "E": "İşaretçi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-33828ce19c26",
+    "text": "Kabarcık sıralama algoritmasının en kötü durumdaki zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n)",
+      "D": "O(n²)",
+      "E": "O(n³)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-bf447c6b854d",
+    "text": "Her adımda dizinin henüz sıralanmamış kısmındaki en küçük elemanı bulup doğru konuma yerleştiren sıralama algoritması hangisidir?",
+    "options": {
+      "A": "Seçmeli sıralama",
+      "B": "Kabarcık sıralama",
+      "C": "Birleştirmeli sıralama",
+      "D": "Hızlı sıralama",
+      "E": "Doğrusal sıralama"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-b6b3c72c2a6b",
+    "text": "Komşu elemanları sırayla karşılaştırıp gerektiğinde yer değiştirerek en büyük elemanı her geçişte dizinin sonuna taşıyan sıralama algoritması hangisidir?",
+    "options": {
+      "A": "Seçmeli sıralama",
+      "B": "Eklemeli sıralama",
+      "C": "Birleştirmeli sıralama",
+      "D": "Hızlı sıralama",
+      "E": "Kabarcık sıralama"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-7e0bf6f743e1",
+    "text": "Boş bir kuyruğa sırasıyla 4, 7 ve 9 değerleri eklenip (enqueue) ardından bir kez dequeue uygulanırsa kuyrukta baştan sona hangi elemanlar kalır?",
+    "options": {
+      "A": "4, 7",
+      "B": "4, 9",
+      "C": "9, 7",
+      "D": "9, 4",
+      "E": "7, 9"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a78ecd3ce349",
+    "text": "Kuyruk (queue) veri yapısında başındaki elemanı silip döndüren işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "dequeue",
+      "B": "enqueue",
+      "C": "push",
+      "D": "peek",
+      "E": "append"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-62244fb7d041",
+    "text": "Boş bir yığına sırasıyla 5, 8 ve 3 değerleri eklenip ardından bir kez pop işlemi uygulanırsa hangi değer yığından çıkar?",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "5 ve 8",
+      "D": "3",
+      "E": "Hiçbir değer çıkmaz"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a8f467363ea0",
+    "text": "Aşağıdaki veri yapılarından hangisi &#8220;son giren ilk çıkar&#8221; (LIFO) ilkesiyle çalışır?",
+    "options": {
+      "A": "Kuyruk",
+      "B": "Yığın",
+      "C": "Sözlük",
+      "D": "Küme",
+      "E": "İkili arama ağacı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-599495888e0c",
+    "text": "Küme (set) veri yapısıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Elemanlara indeks numarasıyla erişilir.",
+      "B": "Aynı eleman birden çok kez bulunabilir.",
+      "C": "Aynı eleman yalnızca bir kez tutulur.",
+      "D": "Elemanlar her zaman küçükten büyüğe sıralı saklanır.",
+      "E": "Yalnızca sayısal değerler saklanabilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-6f9a7266c2ea",
+    "text": "Python&#8217;da verilere anahtar–değer çiftleri halinde erişmeyi sağlayan veri yapısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Küme (set)",
+      "B": "Liste (list)",
+      "C": "Demet (tuple)",
+      "D": "Dizgi (str)",
+      "E": "Sözlük (dict)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-61874d06a59c",
+    "text": "Bir dizide indeks numarası bilinen bir elemana erişmenin zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-bae088bb545e",
+    "text": "Her biri n kez tekrarlanan iki döngünün iç içe yazıldığı bir algoritmanın zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(2n)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e2642168db3f",
+    "text": "Bir dizinin elemanları üzerinde tek bir döngüyle bir kez gezinen algoritmanın zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n²)",
+      "D": "O(log n)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4a3e6bbb0290",
+    "text": "Verilerin bilgisayar belleğinde verimli biçimde saklanmasını, düzenlenmesini ve işlenmesini sağlayan yapılara ne ad verilir?",
+    "options": {
+      "A": "Derleyici",
+      "B": "İşletim sistemi",
+      "C": "Veri yapısı",
+      "D": "Ağ protokolü",
+      "E": "Donanım sürücüsü"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-244c36015c4a",
+    "text": "n köşeli bir grafın komşuluk matrisi (adjacency matrix) hangi boyuttadır?",
+    "options": {
+      "A": "n × 1",
+      "B": "n × n",
+      "C": "2 × n",
+      "D": "n × log n",
+      "E": "1 × n"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e73d253615fa",
+    "text": "Graflarda derinlik öncelikli arama (DFS) algoritması yinelemesiz (iteratif) olarak yazılırken hangi veri yapısı kullanılır?",
+    "options": {
+      "A": "Kuyruk",
+      "B": "Küme",
+      "C": "Sözlük",
+      "D": "Yığın",
+      "E": "Dairesel liste"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-15434244cf05",
+    "text": "Graflarda genişlik öncelikli arama (BFS) algoritması düğümleri sırayla ziyaret ederken hangi veri yapısını kullanır?",
+    "options": {
+      "A": "Yığın",
+      "B": "Küme",
+      "C": "Sözlük",
+      "D": "İkili ağaç",
+      "E": "Kuyruk"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-84d64b277711",
+    "text": "Graf (çizge) veri yapısı aşağıdakilerden hangisiyle tanımlanır?",
+    "options": {
+      "A": "Düğümler (köşeler) ve bunları birbirine bağlayan kenarlar",
+      "B": "Yalnızca ardışık bellek hücreleri",
+      "C": "Tek bir giriş noktası olan LIFO yapısı",
+      "D": "Anahtar–değer çiftlerinin tablosu",
+      "E": "Sıralı sayıların doğrusal listesi"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-fb521cc610d4",
+    "text": "Boş bir ikili arama ağacına sırasıyla 8, 3, 10, 1, 6 değerleri eklenirse kökün sol çocuğu hangi değer olur?",
+    "options": {
+      "A": "1",
+      "B": "6",
+      "C": "3",
+      "D": "10",
+      "E": "8"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f706e21c23cb",
+    "text": "Kökü 10, kökün sol çocuğu 5, sağ çocuğu 15; 5&#8217;in sol çocuğu 3, sağ çocuğu 7 olan ikili ağacın sonsıra (postorder) dolaşım sonucu nedir?",
+    "options": {
+      "A": "10, 5, 3, 7, 15",
+      "B": "3, 5, 7, 10, 15",
+      "C": "10, 5, 15, 3, 7",
+      "D": "3, 7, 5, 15, 10",
+      "E": "15, 7, 3, 5, 10"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-eccf33145816",
+    "text": "Kökü 10, kökün sol çocuğu 5, sağ çocuğu 15; 5&#8217;in sol çocuğu 3, sağ çocuğu 7 olan ikili ağacın önsıra (preorder) dolaşım sonucu nedir?",
+    "options": {
+      "A": "3, 5, 7, 10, 15",
+      "B": "10, 5, 3, 7, 15",
+      "C": "3, 7, 5, 15, 10",
+      "D": "10, 15, 5, 7, 3",
+      "E": "5, 3, 7, 10, 15"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-fc1619b8d17c",
+    "text": "İkili arama ağacının sıralı (inorder) dolaşımı sonucunda düğüm değerleri nasıl elde edilir?",
+    "options": {
+      "A": "Rastgele bir sırayla",
+      "B": "Büyükten küçüğe sıralı",
+      "C": "Eklenme sırasına göre",
+      "D": "Yapraklardan köke doğru",
+      "E": "Küçükten büyüğe sıralı"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-52bf168094ee",
+    "text": "İkili arama ağacında (BST) düğümlerin yerleşimiyle ilgili aşağıdaki kurallardan hangisi geçerlidir?",
+    "options": {
+      "A": "Sağ alt ağaçtaki değerler düğümden küçük, sol alt ağaçtaki değerler büyüktür.",
+      "B": "Tüm değerler rastgele yerleştirilir.",
+      "C": "Sol alt ağaçtaki değerler düğümden küçük, sağ alt ağaçtaki değerler düğümden büyüktür.",
+      "D": "Yapraklar her zaman kökten büyüktür.",
+      "E": "Her düğümün çocukları birbirine eşit olmalıdır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c60ba87a1fd7",
+    "text": "Ağaç veri yapısında en üstte yer alan ve ebeveyni bulunmayan düğüme ne ad verilir?",
+    "options": {
+      "A": "Yaprak",
+      "B": "Kök",
+      "C": "Kenar",
+      "D": "Çocuk",
+      "E": "Pivot"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-cea7366414ab",
+    "text": "Dairesel (döngüsel) bağlantılı listeyi diğer bağlantılı listelerden ayıran özellik aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanları her zaman sıralı tutması",
+      "B": "Yalnızca sayısal veri saklaması",
+      "C": "İndeksle erişime izin vermesi",
+      "D": "Düğümün iki çocuğunun olması",
+      "E": "Son düğümün işaretçisinin baş düğümü göstermesi"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-8b91ca9d44d8",
+    "text": "Her düğümünde hem önceki hem de sonraki düğüme işaretçi bulunan bağlantılı liste türü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tek yönlü bağlantılı liste",
+      "B": "Dairesel tek yönlü liste",
+      "C": "Çift yönlü bağlantılı liste",
+      "D": "İkili arama ağacı",
+      "E": "Yığın"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-7afa7ed311a6",
+    "text": "Tek yönlü bağlantılı listede baştan n. sıradaki elemana erişmenin zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(n)",
+      "B": "O(1)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-6180a2a831d4",
+    "text": "Bağlantılı liste, diziye göre hangi açıdan avantajlıdır?",
+    "options": {
+      "A": "İndeksle eleman erişimi O(1) sürede yapılır.",
+      "B": "Bellekte her zaman daha az yer kaplar.",
+      "C": "Eleman aramak her zaman daha hızlıdır.",
+      "D": "Başa eleman eklerken diğer elemanları kaydırmak gerekmez.",
+      "E": "Elemanlar otomatik olarak sıralı tutulur."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c172d08e5da1",
+    "text": "Bağlantılı listede (linked list) her düğüm hangi bileşenlerden oluşur?",
+    "options": {
+      "A": "Yalnızca veri",
+      "B": "Yalnızca indeks numarası",
+      "C": "Veri ve bir sonraki düğüme işaretçi",
+      "D": "Anahtar ve karma değeri",
+      "E": "Sol çocuk ve sağ çocuk"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a2c5cb87c5d7",
+    "text": "Sıralı [3, 8, 12, 17, 23, 31, 40] dizisinde 17 değeri ikili arama ile aranırken ilk olarak hangi elemanla karşılaştırma yapılır?",
+    "options": {
+      "A": "3",
+      "B": "12",
+      "C": "23",
+      "D": "17",
+      "E": "40"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-452d8811369f",
+    "text": "İkili arama (binary search) algoritmasının uygulanabilmesi için dizinin hangi özelliğe sahip olması gerekir?",
+    "options": {
+      "A": "Yalnızca tam sayılardan oluşmalıdır.",
+      "B": "Eleman sayısı çift olmalıdır.",
+      "C": "Tekrarlı eleman içermelidir.",
+      "D": "Bağlantılı liste olarak tutulmalıdır.",
+      "E": "Sıralı olmalıdır."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-d6ce02223d92",
+    "text": "Doğrusal (sıralı) aramanın en kötü durumdaki zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-553257fd6bf3",
+    "text": "Lolonolo Ek Soru : Ham veri ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Tek başına anlam ifade etmediği için yorumlanmaya ihtiyaç duyar.",
+      "B": "Her zaman doğrudan bilgi niteliğindedir.",
+      "C": "Yalnızca sayısal alanlarda kullanılabilir.",
+      "D": "İşlenmeden hiçbir zaman saklanamaz.",
+      "E": "Yorumlanması gerekmeyen kesin sonuçlardır."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9a9c745f9ab5",
+    "text": "Lolonolo Ek Soru : O(LogN) gösterimi aşağıdaki zaman karmaşıklığı türlerinden hangisine karşılık gelir?",
+    "options": {
+      "A": "Sabit zaman karmaşıklığı",
+      "B": "Logaritmik zaman karmaşıklığı",
+      "C": "Doğrusal zaman karmaşıklığı",
+      "D": "Kuadratik zaman karmaşıklığı",
+      "E": "Faktöriyel zaman karmaşıklığı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-6437921d0698",
+    "text": "Lolonolo Ek Soru : Zaman karmaşıklığı hesaplanırken esas alınan ölçü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Saniye cinsinden geçen gerçek süre",
+      "B": "Kod satırı sayısı",
+      "C": "Gerçekleştirilen işlem sayısı",
+      "D": "Program dosyasının boyutu",
+      "E": "Bilgisayarın ekran açık kalma süresi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0463f03f83d9",
+    "text": "Lolonolo Ek Soru : Big O notasyonu ne amaçla kullanılır?",
+    "options": {
+      "A": "Veri tabanı bağlantısı kurmak",
+      "B": "Bir algoritmanın performansını veya zaman karmaşıklığını matematiksel olarak ifade etmek",
+      "C": "Ekran çözünürlüğünü belirlemek",
+      "D": "Dosya biçimini seçmek",
+      "E": "Programın arayüz rengini değiştirmek"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-44008afb4ab7",
+    "text": "Lolonolo Ek Soru : Algoritma tasarlanırken problemin daha küçük parçalara veya adımlara bölünmesinin temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Programın belleğini tamamen silmek",
+      "B": "Çalışma süresini bilerek uzatmak",
+      "C": "Problemin çözülmesini engellemek",
+      "D": "Programcının problemi gerçek bir programa dönüştürmesini kolaylaştırmak",
+      "E": "Girdi ve çıktıyı ortadan kaldırmak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e77e333fdcee",
+    "text": "Lolonolo Ek Soru : Verimli bir veri yapısı seçiminin temel sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yapıyı işlemek için minimum bellek alanı ve yürütme süresinin kullanılması",
+      "B": "Verilerin otomatik olarak silinmesi",
+      "C": "Kod satırı sayısının mutlaka artması",
+      "D": "Donanımın otomatik olarak değiştirilmesi",
+      "E": "Verilerin yalnızca metin olarak saklanması"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-71fa10a13ab1",
+    "text": "Lolonolo Ek Soru : Bir algoritmanın çalışırken tükettiği bellek miktarını ifade eden kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Zaman karmaşıklığı",
+      "B": "Uzay (alan) karmaşıklığı",
+      "C": "Akış şeması",
+      "D": "Kodlama",
+      "E": "Algoritma analizi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-558d1bb7c7fe",
+    "text": "Lolonolo Ek Soru : Aşağıdakilerden hangisi akış diyagramı türlerinden biri değildir?",
+    "options": {
+      "A": "Doğrusal (Sıralı)",
+      "B": "Mantıksal (Koşullu)",
+      "C": "Döngüsel (Tekrarlı)",
+      "D": "Sıralı akış ile koşullu akışın birlikte kullanıldığı yapı",
+      "E": "Hiyerarşik (Ağaç)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7668459b8f0a",
+    "text": "<pre>for (int i = 0; i &lt; n; i++)\n    for (int j = 0; j &lt; n; j++)\n        sayac++;</pre>\n<p>Lolonolo Ek Soru : İç içe iki döngünün her biri 1&#8217;den n&#8217;ye kadar çalışıyor ve içteki döngüde sayac++ işlemi yapılıyor. Bu kod parçasının zaman karmaşıklığı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(N)",
+      "C": "O(LogN)",
+      "D": "O(N²)",
+      "E": "O(N!)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4cf7c0557cd1",
+    "text": "Lolonolo Ek Soru : Aşağıdaki zaman karmaşıklıklarından hangisi, veri sayısı (N) büyüdükçe işlem sayısı en az artan, yani en verimli olandır?",
+    "options": {
+      "A": "O(N²)",
+      "B": "O(N)",
+      "C": "O(1)",
+      "D": "O(NLogN)",
+      "E": "O(N³)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-71e5da055507",
+    "text": "Aşağıdakilerden hangisi yaygın olarak kullanılan Big O notasyonu değildir? (Resmî cevap anahtarına göre E şıkkıdır; O(N^4) de bir polinom karmaşıklığı olduğundan bu soru itiraza açıktır.)",
+    "options": {
+      "A": "O(1) - Sabit Zaman Karmaşıklığı",
+      "B": "O(LogN) - Logaritmik Zaman Karmaşıklığı",
+      "C": "O(NLogN) - Doğrusal Aritmik Zaman Karmaşıklığı",
+      "D": "O(N^c) - Polinom Zaman Karmaşıklığı",
+      "E": "O(N^4) - 4 üncü dereceden Zaman Karmaşıklığı"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-501205b33cdb",
+    "text": "Bir algoritmanın çalışması için gerekli olan süreye denilmektedir. Buradaki süre, saniye olarak geçen zaman değil, gerçekleştirilen işlem sayısına göre hesaplanmaktadır.<br />Yukarıda tanımı verilen kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Zaman karmaşıklığı",
+      "B": "Uzay karmaşıklığı",
+      "C": "O(n²) karmaşıklığı",
+      "D": "Space complexity",
+      "E": "Big O Notasyonu"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ae1c0f882173",
+    "text": "Algoritmanın görsel ve şekilsel olarak ifade edilmesine verilen isim aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kodlama",
+      "B": "İşlem",
+      "C": "Akış diyagramı",
+      "D": "İş akışı",
+      "E": "Analiz"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-81572a5396bf",
+    "text": "……. belirli bir problemi çözmek veya bir hedefe ulaşmak amacıyla izlenmesi gereken yola verilen isimdir.<br />Yukarıdaki cümlede boş bırakılan yeri aşağıdaki seçeneklerden hangisi doğru şekilde tamamlar?",
+    "options": {
+      "A": "Algoritma",
+      "B": "Kodlama",
+      "C": "İşlem",
+      "D": "Çözüm",
+      "E": "Program"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7c6a6eca5818",
+    "text": "I. Kodlama öncesi mantık hataları tespit edilebilir.<br />II. Herkes tarafından kolayca koda çevrilmesini sağlar.<br />III. Takım çalışmasını kolaylaştırır.<br />Yukarıdakilerden hangileri algoritmanın önemini belirtmektedir?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0df16fada219",
+    "text": "Aşağıdakilerden hangisi algoritma hazırlarken dikkat edilmesi gereken hususlardan biri değildir?",
+    "options": {
+      "A": "Sonlu sayıda işlem adımı olması",
+      "B": "Tüm olası durumları içermesi",
+      "C": "İçerisinde mutlaka bir kontrol mekanizması eklenmesi",
+      "D": "İşlem sırasının gözetilmesi",
+      "E": "Adımların net bir şekilde ifade edilmesi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4f6a9bbe56c6",
+    "text": "Veri yapılarının neden gerekli olduğu konusunda aşağıdaki maddelerden hangisi yanlıştır?",
+    "options": {
+      "A": "Çok sayıda isteğe cevap verebilme",
+      "B": "Yüksek işlem hızı",
+      "C": "Veri arama hızı",
+      "D": "Enerji tasarrufu",
+      "E": "Hafızanın verimli kullanılması"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e7595625be87",
+    "text": "I. Veri tipleri değer tutabilir ama veri tutamaz.<br />II. Veri yapısı, farklı veri türlerinin bir koleksiyonudur.<br />III. Veri tiplerine yığın, kuyruk, ağaç vb. örnek verilebilir.<br />Yukarıdaki maddelerde veri tipleri ve veri yapıları ile ilgili verilen bilgilerden hangisi hatalıdır?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "Yalnız III",
+      "D": "I ve II",
+      "E": "II ve III"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b3c1c92135ce",
+    "text": "Aşağıdaki seçeneklerde verilen tanımlardan hangisi yanlıştır?",
+    "options": {
+      "A": "Zaman karmaşıklığı, algoritma tarafından her bir talimat setini yürütmek için geçen zamandır.",
+      "B": "Uzay/Alan karmaşıklığı genellikle algoritma tarafından tüketilen bellek miktarı olarak adlandırılır.",
+      "C": "Veri yapıları, verilerin bilgisayar ortamında yönetilmesi ve depolanmasını sağlayan veri nesneleri koleksiyonudur.",
+      "D": "Ham veriler, verilerin en temel dijital biçiminde tanımlanmasıdır.",
+      "E": "Veri yapısı kullanmadaki amaç, en az bellek tüketen programı hazırlamaktır."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fa7f060f7466",
+    "text": "Tek başlarına anlam ifade etmezler. Bu hâlleriyle bilginin ham maddesi olarak görülmektedir. Sınıflandırılır, çeşitli süreçlere tabi tutularak işlenir ve bilgi seviyesine ulaşır.<br />Yukarıda tanımı verilen kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Veri",
+      "B": "Bilgi",
+      "C": "Değişken",
+      "D": "Veri yapısı",
+      "E": "Koleksiyon"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7c7bc11c423f",
+    "text": "Lolonolo Ek Soru : Hashtable (karma tablo) veri yapısında anahtar için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Tekrar edebilir",
+      "B": "Yalnızca sayı olabilir",
+      "C": "Her zaman sıralı tutulur",
+      "D": "Benzersiz olmalıdır ve boş (null) değer içeremez",
+      "E": "Sonradan serbestçe değiştirilebilir"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-64e805244b26",
+    "text": "Lolonolo Ek Soru : SortedDictionary veri yapısında elemanlar hangi ölçüte göre sıralı tutulur?",
+    "options": {
+      "A": "Değerlere göre",
+      "B": "Anahtarlara göre",
+      "C": "Eklenme zamanına göre",
+      "D": "Anahtar uzunluğuna göre",
+      "E": "Rastgele"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-55f1417375f7",
+    "text": "Lolonolo Ek Soru : A = {1, 2, 3, 4} ve B = {3, 4, 5} kümeleri için A ∆ B (simetrik fark) kümesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{3, 4}",
+      "B": "{1, 2, 3, 4, 5}",
+      "C": "{1, 2}",
+      "D": "{5}",
+      "E": "{1, 2, 5}"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e17ecb7967d9",
+    "text": "Lolonolo Ek Soru : A = {1, 2, 3, 4} ve B = {3, 4, 5} kümeleri için A ∪ B (birleşim) kümesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{3, 4}",
+      "B": "{1, 2}",
+      "C": "{1, 2, 5}",
+      "D": "{1, 2, 3, 4, 5}",
+      "E": "{1, 2, 3, 4, 3, 4, 5}"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1f193a853965",
+    "text": "Lolonolo Ek Soru : HashSet veri yapısının temel özelliği aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanları anahtar-değer çifti olarak saklar",
+      "B": "Yinelenen elemanları kabul etmez, her eleman bir kez bulunur",
+      "C": "Elemanları indeks numarasına göre sıralı tutar",
+      "D": "Yalnızca sayısal değerleri saklar",
+      "E": "Elemanların sırasını her zaman küçükten büyüğe düzenler"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-55c4049b423c",
+    "text": "Lolonolo Ek Soru : Bir sözlükte (Dictionary) belirli bir anahtarın var olup olmadığını denetlemek için hangi yöntem kullanılır?",
+    "options": {
+      "A": "Add",
+      "B": "Remove",
+      "C": "Clear",
+      "D": "ContainsKey",
+      "E": "Sort"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4ced79cb92f2",
+    "text": "Lolonolo Ek Soru : C# dilinde int[] sayilar = new int[5]; ifadesiyle tanımlanan dizinin son elemanına erişmek için hangi ifade kullanılır?",
+    "options": {
+      "A": "sayilar[0]",
+      "B": "sayilar[5]",
+      "C": "sayilar[4]",
+      "D": "sayilar[1]",
+      "E": "sayilar[-1]"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-61f249916a54",
+    "text": "Lolonolo Ek Soru : Aynı türden elemanları sıralı biçimde saklayan ve elemanlara indeks numarasıyla erişilen veri yapısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Dizi (Array)",
+      "B": "HashSet",
+      "C": "Hashtable",
+      "D": "Dictionary",
+      "E": "SortedDictionary"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a4f0049a8f05",
+    "text": "<img alt=\"A ve B kümelerinin simetrik farkını gösteren Venn şeması\" height=\"150\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-2-venn-simetrik-fark.webp\" width=\"260\"></p>\n<p>Yukarıda verilen kümelerde seçili alanın gösterimi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "A \\ B",
+      "B": "B \\ A",
+      "C": "A ∆ B",
+      "D": "A ∪ B",
+      "E": "A ∩ B"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fff2a9979754",
+    "text": "Sıralanmış sözlük sınıfı (Sorted Dictionary) için aşağıdaki özelliklerden hangisi tanımlı değildir?",
+    "options": {
+      "A": "Count",
+      "B": "Add",
+      "C": "ContainsIndex",
+      "D": "ContainsKey",
+      "E": "Remove"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-09a98dc44af5",
+    "text": "Hash tabloları ile ilgili sınıflar, ögelerin sırasını tutmaz. Bu nedenle koleksiyondaki verilere anahtarlara göre sıralanmış şekilde erişmek gerekiyorsa bunların kullanımdan önce sıralanması gerekir.<br />Yukarıda belirtilen sorunu çözmek ve anahtarları her zaman sıralı tutmak için hangi veri yapısı kullanılmalıdır?",
+    "options": {
+      "A": "Hashmap",
+      "B": "Hashtable",
+      "C": "Sorted map",
+      "D": "Sorted table",
+      "E": "Sorted Dictionaries"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ea713a0b07f3",
+    "text": "I. Kod satırının try-catch bloğuna yerleştirilmesi<br />II. ContainKey kullanılarak ögenin var olup olmadığının kontrol edilmesi<br />III. TryGetValue yönteminin kullanılması<br />Sözlük işlemlerinde hatalardan kaçınmak için yukarıdaki maddelerden hangileri uygulanabilir?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız III",
+      "C": "II ve III",
+      "D": "I ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ece14e268e65",
+    "text": "<pre>Hashtable sayi_isim = new Hashtable();\nsayi_isim.Add(1,\"Bir\");\nsayi_isim.Add(2,\"İki\");\nsayi_isim.Add(3,\"Üç\");\nsayi_isim.Add(2, \"İki\");\n\nforeach(DictionaryEntry kvp in sayi_isim)\n    Console.Write(\"Anahtar: {0}, Değer: {1} - \", kvp.Key, kvp.Value);</pre>\n<p>Aşağıda verilen kod parçasının çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Anahtar: 3, Değer: Üç - Anahtar: 2, Değer: İki - Anahtar: 1, Değer: Bir -",
+      "B": "Anahtar: 1, Değer: Bir - Anahtar: 2, Değer: İki - Anahtar: 3, Değer: Üç -",
+      "C": "Anahtar: 1, Değer: Bir - Anahtar: 2, Değer: İki - Anahtar: 3, Değer: Üç - Anahtar: 2, Değer: İki",
+      "D": "Anahtar: 2, Değer: İki, Anahtar: 3, Değer: Üç - Anahtar: 2, Değer: İki - Anahtar: 1, Değer: Bir -",
+      "E": "run-time exception: item has already been added"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8e37e45005a2",
+    "text": "Bu veri yapısının en önemli varsayımlarından biri, Anahtara dayalı bir Değer için çok hızlı arama yapabilen, O(1) işlem karmaşıklığında arama işlemi olması gerekmektedir.<br />Aşağıdaki maddelerden hangisinde bu işlemi yapan veri yapısı bileşeni doğru olarak verilmiştir? (Resmî cevap D&#8217;dir; Hashtable ve Dictionary de O(1) arama sağladığından soru itiraza açıktır.)",
+    "options": {
+      "A": "Hashtable",
+      "B": "Hashset",
+      "C": "Hashmap",
+      "D": "Hash fonksiyonu",
+      "E": "Dictionary"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e5fb28c5fd09",
+    "text": "I. Veriler key-value (anahtar-değer) şeklinde tutulmaktadır.<br />II. Veri türü object&#8217;tir, yani tüm veri türleri kullanılabilir.<br />III. Key değiştirilemez ve boş değer içeremez ama value değiştirilebilir ve boş değer içerebilir.<br />Bir HashTable veri yapısı için yukarıda verilen özelliklerden hangileri doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-6d9b623d88ab",
+    "text": "<pre>int[,] sayilar = new int[,] =\n{\n  { 4, -6, -7 },\n  { -11, 4, 0 },\n  { -12, -9, 15 },\n  { 6, 19, -3 },\n  { 9, -56, 9 },\n};</pre>\n<p>Aşağıda verilen kod parçacığının işlevi aşağıdakilerin hangisinde doğru olarak verilmiştir?",
+    "options": {
+      "A": "Tek boyutlu dizi tanımlaması",
+      "B": "Çift boyutlu dizi tanımlaması",
+      "C": "Küme tanımlaması",
+      "D": "Hashtable tanımlaması",
+      "E": "Hashmap tanımlaması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-22420ca159b0",
+    "text": "Aşağıda verilen dizi tanımlamalarından hangisi yanlıştır?",
+    "options": {
+      "A": "int[] sayi_dizisi = { 13, 4, 26, -7, 0 };",
+      "B": "int[26] notlar;",
+      "C": "int[] film_numalari = new int[44];",
+      "D": "int[] degiskenler = new int[70];",
+      "E": "string[] dizi = new string[56];"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d9ec79863dcd",
+    "text": "I. Aynı türden birçok değişkeni saklamak için kullanılır.<br />II. İçerdiği veriler int, string veya kullanıcı tanımlı bir sınıf olabilir.<br />III. Veriler eklenirken kendi içinde sıralanabilir.<br />Dizi (Array) veri yapısı için yukarıda verilen özelliklerden hangileri doğrudur? (Kitapta C ve D şıkları aynıdır; resmî cevap C&#8217;dir.)",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "I ve II",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-bc8606d8907f",
+    "text": "Lolonolo Ek Soru : Kuyruk yapısında Enqueue işlemi verileri kuyruğun neresine ekler?",
+    "options": {
+      "A": "Kuyruğun başına",
+      "B": "Kuyruğun ortasına",
+      "C": "Kuyruğun sonuna",
+      "D": "Rastgele bir konuma",
+      "E": "Yığının tepesine"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-31bdcdcd332f",
+    "text": "Lolonolo Ek Soru : Aşağıdakilerden hangisi yığın yapısının tipik bir kullanım alanıdır?",
+    "options": {
+      "A": "Yazıcıya gönderilen belgelerin geliş sırasıyla basılması",
+      "B": "Metin düzenleyicide geri al (undo) işlemleri",
+      "C": "Bankada sıra bekleyen müşterilerin hizmet alması",
+      "D": "İşlemci görev sırasının gelen önceliğe göre yürütülmesi",
+      "E": "Mesajların gönderildiği sırayla iletilmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d7b9b00c37d4",
+    "text": "Lolonolo Ek Soru : Boş bir kuyruğa Enqueue(4), Enqueue(7), Enqueue(9) işlemleri uygulanıp ardından Dequeue() yapılıyor. Sonrasında Peek() çağrılırsa hangi değer görüntülenir?",
+    "options": {
+      "A": "4",
+      "B": "7",
+      "C": "9",
+      "D": "20",
+      "E": "0"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-127f95af28d0",
+    "text": "Lolonolo Ek Soru : Boş bir yığına Push(5), Push(8), Pop(), Push(2) işlemleri sırasıyla uygulanıyor. Ardından Peek() çağrılırsa hangi değer görüntülenir?",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "2",
+      "D": "7",
+      "E": "15"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-28e9d3db61c2",
+    "text": "Lolonolo Ek Soru : Peek ve Pop yöntemleri arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Peek veri ekler, Pop veri gösterir",
+      "B": "Peek tepedeki veriyi silmeden gösterir, Pop ise veriyi yığından çıkarır",
+      "C": "Peek tüm yığını temizler, Pop tek veri siler",
+      "D": "Peek yalnızca kuyrukta, Pop yalnızca dizide çalışır",
+      "E": "İkisi tamamen aynı işlevi görür"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b7ca7efaaadd",
+    "text": "Lolonolo Ek Soru : Yığın yapısında Contains yöntemi ne işe yarar?",
+    "options": {
+      "A": "Tüm verileri siler",
+      "B": "Tepedeki veriyi çıkarır",
+      "C": "Verileri diziye aktarır",
+      "D": "Belirli bir değerin yığında bulunup bulunmadığını true ya da false olarak döndürür",
+      "E": "Yığına yeni veri ekler"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-dde3befd719e",
+    "text": "Lolonolo Ek Soru : Boş bir kuyruğa sırasıyla 1, 2 ve 3 değerleri Enqueue ile eklenip ardından bir kez Dequeue yapılırsa Dequeue yönteminin döndürdüğü değer kaçtır?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "0",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ceaef4429103",
+    "text": "Lolonolo Ek Soru : &#8220;İlk giren ilk çıkar&#8221; (FIFO) prensibiyle çalışan veri yapısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yığın (Stack)",
+      "B": "Kuyruk (Queue)",
+      "C": "Dizi (Array)",
+      "D": "Hashtable",
+      "E": "SortedDictionary"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2c897da27402",
+    "text": "Lolonolo Ek Soru : &#8220;Son giren ilk çıkar&#8221; (LIFO) prensibiyle çalışan veri yapısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yığın (Stack)",
+      "B": "Kuyruk (Queue)",
+      "C": "Dizi (Array)",
+      "D": "HashSet",
+      "E": "Dictionary"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3ca77ec906ec",
+    "text": "Aşağıdakilerden hangisi kuyruk yapısında, en öndeki veriyi görüntülemek için kullanılan yöntemdir?",
+    "options": {
+      "A": "Enqueu",
+      "B": "Dequeu",
+      "C": "Pop",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ca895c59c558",
+    "text": "C# dilinde kuyruk yapısı oluşturulmak isteniyor. Kuyruk yapısının başlangıç kapasitesi 25 eleman olacaktır. Kapasite dolduğunda ise bir sonraki kapasite 100 olmalıdır. İstenilen kuyruk yapısını oluşturan kod aşağıdakilerin hangisinde doğru olarak verilmiştir?",
+    "options": {
+      "A": "Stack myStack = new Stack(25,100);",
+      "B": "Stack myStack = new Stack(25,3);",
+      "C": "Queue kuyruk = new Queue(100);",
+      "D": "Queue kuyruk = new Queue(25, 3);",
+      "E": "Queue kuyruk = new Queue(25, 4);"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3dd505c7616c",
+    "text": "Kuyruk yapısında, kuyruğun en önündeki veriyi çıkarmak için kullanılan yöntem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Enqueu",
+      "B": "Dequeu",
+      "C": "Pop",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4ecee952ca87",
+    "text": "Yeni veriyi kuyruk yapısına eklemek için kullanılabilecek yöntem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Enqueu",
+      "B": "Dequeu",
+      "C": "Pop",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1c2c71d7fbaa",
+    "text": "C# dilinde yeni bir yığın yapısı oluşturmak için aşağıdaki yöntemlerden hangisi kullanılır?",
+    "options": {
+      "A": "Yigin yigin = new Yigin();",
+      "B": "PQueue yigin = new PQueue();",
+      "C": "Queue kuyruk = new Queue(100,3);",
+      "D": "Queue kuyruk = new Queue();",
+      "E": "Stack yigin = new Stack(25);"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c2f3600b137f",
+    "text": "Yığın yapısındaki verileri bir diziye aktarmak için kullanılan yöntem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Clear",
+      "B": "Contains",
+      "C": "ToArray",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5fd3df72cfb4",
+    "text": "Yığın yapısında tüm verileri temizlemek için kullanılan yöntem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Clear",
+      "B": "Contains",
+      "C": "Pop",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-6d7cbd4ae630",
+    "text": "Lolonolo Ek Soru : Baloncuk Sıralama algoritmasının en kötü durumdaki zaman karmaşıklığı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n²)",
+      "D": "O(n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-093a760609a4",
+    "text": "Lolonolo Ek Soru : Sıralama algoritmalarının temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Verileri kalıcı olarak silmek",
+      "B": "Verileri şifrelemek",
+      "C": "Verileri rastgele karıştırmak",
+      "D": "Veri kümesindeki elemanları belirli bir düzene (artan ya da azalan) koymak",
+      "E": "Dizinin boyutunu büyütmek"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c324f3b5d571",
+    "text": "Lolonolo Ek Soru : n elemanlı bir diziyi Baloncuk Sıralama ile sıralamak için en fazla kaç tur (geçiş) yapılması gerekir?",
+    "options": {
+      "A": "n - 1",
+      "B": "n",
+      "C": "n + 1",
+      "D": "n x n",
+      "E": "log n"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1b055eeb1d02",
+    "text": "Lolonolo Ek Soru : Hızlı Sıralama algoritması hangi problem çözme yaklaşımını kullanır?",
+    "options": {
+      "A": "Kaba kuvvet",
+      "B": "Açgözlü algoritma",
+      "C": "Dinamik programlama",
+      "D": "Rastgele seçim",
+      "E": "Böl ve yönet"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-47092f4c7b27",
+    "text": "Lolonolo Ek Soru : 4, 3, 2, 1 dizisine Ekleme Sıralama algoritmasının ilk adımı (ikinci elemanın yerine yerleştirilmesi) uygulanırsa dizinin durumu aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "1, 2, 3, 4",
+      "B": "4, 3, 2, 1",
+      "C": "3, 4, 2, 1",
+      "D": "2, 3, 4, 1",
+      "E": "4, 2, 3, 1"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8387c2887c04",
+    "text": "Lolonolo Ek Soru : Hızlı Sıralama algoritmasında pivot eleman nedir?",
+    "options": {
+      "A": "Dizinin her zaman en küçük elemanı",
+      "B": "Dizinin bölünmesinde karşılaştırma için referans alınan eleman",
+      "C": "Dizinin eleman sayısı",
+      "D": "Diziden silinen son eleman",
+      "E": "Sıralama sırasında oluşan hata kodu"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ec043c998ec2",
+    "text": "Lolonolo Ek Soru : Ekleme Sıralama algoritması zaten sıralı olan bir diziye uygulanırsa zaman karmaşıklığı aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n²)",
+      "C": "O(n log n)",
+      "D": "O(n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-213ff84be4cf",
+    "text": "Lolonolo Ek Soru : 5, 1, 4, 2, 8 dizisine Baloncuk Sıralama algoritmasının ilk turu (ilk geçişi) uygulanırsa dizinin durumu aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "1, 4, 2, 5, 8",
+      "B": "1, 2, 4, 5, 8",
+      "C": "1, 5, 4, 2, 8",
+      "D": "5, 1, 4, 2, 8",
+      "E": "8, 5, 4, 2, 1"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-56e18fee3088",
+    "text": "Lolonolo Ek Soru : 64, 25, 12, 22, 11 dizisine Seçerek Sıralama algoritmasının ilk adımı uygulanırsa dizinin son durumu aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "25, 64, 12, 22, 11",
+      "B": "12, 25, 64, 22, 11",
+      "C": "11, 12, 22, 25, 64",
+      "D": "11, 25, 12, 22, 64",
+      "E": "25, 12, 22, 11, 64"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d982e04c8223",
+    "text": "Lolonolo Ek Soru : Hızlı Sıralama algoritmasının ortalama zaman karmaşıklığı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n log n)",
+      "C": "O(n²)",
+      "D": "O(n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-329a8e5400f8",
+    "text": "27, 42, 25, 17, 9 sayılarından oluşan bir dizinin Ekleme Sıralama Algoritmasında sıralanması isteniyor. Algoritmanın çalışma aşamaları aşağıdakilerden hangisinde doğru verilmiştir? (Adımlar soldan sağa verilmiştir.)",
+    "options": {
+      "A": "27 42 25 17 9 → 25 27 42 17 9 → 17 25 27 42 9 → 9 17 25 27 42",
+      "B": "27 42 25 17 9 → 17 25 27 42 9 → 25 27 42 17 9 → 9 17 25 27 42",
+      "C": "17 25 27 42 9 → 27 42 25 17 9 → 25 27 42 17 9 → 9 17 25 27 42",
+      "D": "17 25 27 42 9 → 27 42 25 17 9 → 9 17 25 27 42",
+      "E": "17 25 27 42 9 → 25 27 42 17 9 → 9 17 25 27 42"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b43f9acc6c1f",
+    "text": "25, 33, 22, 13, 10 sayılarından oluşan bir dizinin Ekleme Sıralama Algoritmasında sıralanması isteniyor. Algoritmanın çalışma aşamaları aşağıdakilerden hangisinde doğru verilmiştir? (Her şıkta adımlar soldan sağa verilmiştir.)",
+    "options": {
+      "A": "25 22 13 10 33 → 22 13 10 25 33 → 13 10 22 25 33 → 10 13 22 25 33",
+      "B": "10 33 22 13 25 → 10 13 22 33 25 → 10 13 22 33 25 → 10 13 22 25 33",
+      "C": "25 33 22 13 10 → 22 25 33 13 10 → 10 13 22 25 33 → 13 22 25 33 10",
+      "D": "25 33 22 13 10 → 25 22 33 13 10 → 13 22 25 33 10 → 10 13 22 25 33",
+      "E": "25 33 22 13 10 → 22 25 33 13 10 → 13 22 25 33 10 → 10 13 22 25 33"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-100fcb172178",
+    "text": "25, 33, 22, 13, 10 sayılarından oluşan bir dizinin Seçerek Sıralama Algoritmasında sıralanması isteniyor. Algoritmanın çalışma aşamaları aşağıdakilerden hangisinde doğru verilmiştir? (Her şıkta 1. adımdan 4. adıma kadar dizinin durumu soldan sağa verilmiştir.)",
+    "options": {
+      "A": "25 22 13 10 33 → 22 13 10 25 33 → 13 10 22 25 33 → 10 13 22 25 33",
+      "B": "10 33 22 13 25 → 10 13 22 33 25 → 10 13 22 33 25 → 10 13 22 25 33",
+      "C": "25 33 22 13 10 → 22 25 33 13 10 → 10 13 22 25 33 → 13 22 25 33 10",
+      "D": "25 33 22 13 10 → 22 25 33 13 10 → 13 22 25 33 10 → 10 13 22 25 33",
+      "E": "22 25 33 13 10 → 25 33 22 13 10 → 13 22 25 33 10 → 10 13 22 25 33"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2c7b061b9b05",
+    "text": "Verileri sıralarken en küçük elemanın seçilerek önceki sıralanan elemanlar arasındaki yerine yerleştirildiği sıralama algoritması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Baloncuk Sıralama",
+      "B": "Seçerek Sıralama",
+      "C": "Ekleme Sıralama",
+      "D": "Hızlı Sıralama",
+      "E": "Bubble Sıralama"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2230f3848cb0",
+    "text": "Verileri sıralarken ilk olarak pivot elemanın seçildiği ardından diğer verilerin pivot elemandan büyük veya küçük olmasına göre sıralandığı, sıralama tamamlanana kadar bu işlemlerin devam ettirildiği sıralama algoritması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Baloncuk Sıralama",
+      "B": "Seçerek Sıralama",
+      "C": "Ekleme Sıralama",
+      "D": "Hızlı Sıralama",
+      "E": "Bubble Sıralama"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-34c1a3c33f0e",
+    "text": "Verileri sıralarken, her adımda sıradaki veriyi önceki veriler arasındaki sırasına yerleştirerek yapılan sıralama algoritması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Baloncuk Sıralama",
+      "B": "Seçerek Sıralama",
+      "C": "Ekleme Sıralama",
+      "D": "Hızlı Sıralama",
+      "E": "Bubble Sıralama"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-15fade7480d7",
+    "text": "Verileri, ikili olarak yanındaki ile karşılaştırıp sıralayan algoritma aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Baloncuk Sıralama",
+      "B": "Seçerek Sıralama",
+      "C": "Ekleme Sıralama",
+      "D": "Hızlı Sıralama",
+      "E": "Selection Sıralama"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f2893bc000b5",
+    "text": "Sıralama algoritmasının zaman karmaşıklığı incelenirken O(1) olması aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Algoritmanın çalışma süresinin veri sayısı ile doğrusal olarak arttığını",
+      "B": "Sıralama süresinin sabit olduğunu",
+      "C": "Sıralama süresinin veri sayısından bağımsız olduğunu",
+      "D": "Sıralama çalışma süresinin veri türünden bağımsız olduğunu",
+      "E": "Algoritmaya, verilen verilerin sıralı bir şekilde verildiğini"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5ae24646c5b9",
+    "text": "Aşağıdakilerden hangisi başarılı bir sıralama algoritmasında istenmeyen durumlardandır?",
+    "options": {
+      "A": "Kaynak tüketiminin az olması",
+      "B": "İşlem süresinin veri boyutuyla doğrusal olarak artması",
+      "C": "Sıralama süresinin uzun olması",
+      "D": "Veri setindeki verilerin farklılaşmasının algoritma performansını olabildiğince az etkilemesi",
+      "E": "Sıralanacak veri setine göre algoritmanın uyumlu çalışması"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-367edfa67dda",
+    "text": "Lolonolo Ek Soru : Arama algoritmalarının temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Veri kümesindeki elemanları sıralamak",
+      "B": "Veri kümesinden eleman silmek",
+      "C": "Veriyi şifrelemek",
+      "D": "Bir veri kümesinde belirli bir elemanın bulunup bulunmadığını ve konumunu belirlemek",
+      "E": "Veriyi sıkıştırmak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-79681952b5c1",
+    "text": "Lolonolo Ek Soru : Sıralanmamış (karışık) bir listede arama yapılacaksa aşağıdaki algoritmalardan hangisi doğrudan kullanılabilir?",
+    "options": {
+      "A": "Sıralı (doğrusal) arama",
+      "B": "İkili arama",
+      "C": "Aralıklı arama",
+      "D": "Üçlü arama",
+      "E": "Hiçbiri kullanılamaz"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4771c3f57313",
+    "text": "Lolonolo Ek Soru : İkili arama algoritması hangi problem çözme yaklaşımını kullanır?",
+    "options": {
+      "A": "Kaba kuvvet",
+      "B": "Rastgele seçim",
+      "C": "Yığın kullanımı",
+      "D": "Böl ve yönet",
+      "E": "Sıralı gezinme"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-321fdbb56cdc",
+    "text": "Lolonolo Ek Soru : Aranan değer 10 elemanlı bir listede bulunmuyorsa doğrusal arama kaç elemanı kontrol eder?",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "5",
+      "D": "9",
+      "E": "10"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-69234beae6f2",
+    "text": "Lolonolo Ek Soru : Yaklaşık 1000 elemanlı sıralı bir dizide ikili arama ile bir değer aranırken en kötü durumda yaklaşık kaç karşılaştırma yapılır?",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "100",
+      "D": "500",
+      "E": "1000"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-49bf9e635f5b",
+    "text": "Lolonolo Ek Soru : {8, 3, 9, 1} listesinde 9 değeri doğrusal arama ile aranırsa kaç eleman kontrol edilir?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "0"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-bb5987d76041",
+    "text": "Lolonolo Ek Soru : Sıralı dizi {1, 3, 5, 7, 9, 11, 13} içinde 11 değeri ikili arama ile aranırsa kaç karşılaştırma (işlem) yapılır? (Orta eleman, sol ve sağ sınırın ortasındaki indeks olarak alınır.)",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "5",
+      "E": "6"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-611ed0a4193d",
+    "text": "Lolonolo Ek Soru : İkili (aralıklı) arama algoritmasının çalışabilmesi için veri kümesinde hangi koşul sağlanmalıdır?",
+    "options": {
+      "A": "Eleman sayısı çift olmalıdır",
+      "B": "Tüm değerler pozitif olmalıdır",
+      "C": "Veri kümesi sıralı olmalıdır",
+      "D": "Veri kümesinde tekrarlanan eleman bulunmalıdır",
+      "E": "Veri kümesi bir yığın olmalıdır"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3db8cf3f9990",
+    "text": "<pre>int[] dizi= {2,4,7,12, 23,26,49,68,74};</pre>\n<p>Aşağıda verilen liste üzerinde yapılacak bir aralıklı arama için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "1 indisinde bulunan 2 değerinin aranmasında karmaşıklık O(1)'dir.",
+      "B": "Ortalama durum karmaşıklığı O(9n)'dir.",
+      "C": "7 sayısının bulunması için 3 kez işlem yapılması gereklidir.",
+      "D": "26 sayısının bulunması işleminin karmaşıklığı O(2n)'dir.",
+      "E": "12 sayısının bulunması işleminde listenin kalanında da aramaya devam edilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9f2306431812",
+    "text": "Aralıklı arama algoritmalarının karmaşıklığı için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Aranan eleman listenin başında bulunduğunda en iyi durumdur.",
+      "B": "En iyi durumdaki karmaşıklık o(1)'dir.",
+      "C": "Ortalama durum karmaşıklığı O(n)'dir.",
+      "D": "En kötü durumda aranan eleman en sondadır.",
+      "E": "En kötü durum karmaşıklığı O(2n)'dir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ab07f2f0deba",
+    "text": "Aranan elemanın listenin orta ögesiyle karşılaştırıldığı, sıralanmış elemanlar üzerinde verimli bir şekilde çalışan bir böl ve yönet algoritmasıdır. hedef &lt; orta öge veya hedef &gt; orta öge olmasına bağlı olarak listenin sol ve sağ yarısından herhangi birine ikili arama uygulanır. Yukarıda tanımı verilen arama algoritması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sıralı arama",
+      "B": "Özyinelemeli arama",
+      "C": "Aralıklı arama",
+      "D": "İkili arama",
+      "E": "Üçlü arama"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-14d684348ef4",
+    "text": "I. İlk aramada bulunması hâlinde karmaşıklığı O(1)&#8217;dir.<br />II. En kötü durumdaki karmaşıklığı O(log n (taban 2)) olarak bulunur.<br />III. Algoritmanın kullandığı alan O(1)&#8217;dir.<br />Yukarıdaki maddelerden hangisi/hangileri Aralıklı Arama algoritması için doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-af1b92127682",
+    "text": "I. Sıralanmış elemanlar üzerinde çalışan bir tür aralıklı arama algoritmasıdır.<br />II. Aranan elemanın listenin orta ögesiyle karşılaştırıldığı bir böl ve yönet algoritmasıdır.<br />III. Bir eşleşme bulunana veya dizinin boyutu 1&#8217;e ulaşana kadar bu işleme devam edilir.<br />Yukarıdaki maddelerden hangisi/hangileri Aralıklı Arama algoritması için doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "Yalnız III",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a2cb68232dee",
+    "text": "<pre>int[] liste = {26,45,68,23,68,7,49 };</pre>\n<p>Aşağıda verilen liste üzerinde yapılacak bir doğrusal arama için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "1 indisinde bulunan 45 değerinin aranmasında karmaşıklık O(1)'dir.",
+      "B": "Ortalama durum karmaşıklığı O(7n)'dir.",
+      "C": "23 sayısının bulunması için 4 kez işlem yapılması gereklidir.",
+      "D": "56 sayısının bulunması işleminin karmaşıklığı O(2n)'dir.",
+      "E": "68 sayısının bulunması işleminde listenin kalanında da aramaya devam edilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ef8a2fcf9816",
+    "text": "Listenin bir ucundaki elemandan başlayan ve listenin her bir elemanını istenen eleman bulunana kadar geçen, bulunamadığı durumda aramaya veri kümesinin sonuna kadar devam eden bir arama algoritmasıdır. Yukarıda tanımı verilen arama algoritması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sıralı arama",
+      "B": "Özyinelemeli arama",
+      "C": "Aralıklı arama",
+      "D": "İkili arama",
+      "E": "Üçlü arama"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3c4ab521aa74",
+    "text": "I. Sadece sıralı listelerde arama yapabilir.<br />II. Sıralı ve sırasız listelerde arama yapabilir.<br />III. Arama yaparken başka bir alana ihtiyaç duymaz.<br />Yukarıdaki maddelerden hangisi/hangileri Sıralı/Ardışık Arama için doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "Yalnız III",
+      "D": "II ve III",
+      "E": "I ve III"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d6d82674a020",
+    "text": "Lolonolo Ek Soru : Bağlantılı listelerin bellek kullanımıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Boyut önceden sabitlenmek zorundadır",
+      "B": "Düğümler bellekte ardışık hücrelerde tutulmak zorundadır",
+      "C": "Referanslar bellek harcamaz",
+      "D": "Liste boyutu ihtiyaç olduğunca büyürür, önceden bellek ayırmaya gerek yoktur",
+      "E": "Liste büyüdükçe tüm veriler yeniden kopyalanır"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-95ec6b44c337",
+    "text": "Lolonolo Ek Soru : Dairesel bağlantılı listede gezinirken dikkatli kodlama yapılmazsa hangi sorunla karşılaşılabilir?",
+    "options": {
+      "A": "Dizi sınırının aşılması",
+      "B": "Sonsuz döngü",
+      "C": "Veri tipi uyumsuzluğu",
+      "D": "Verilerin kendiliğinden sıralanması",
+      "E": "Başlık düğümünün silinmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4b2f58ab8051",
+    "text": "Lolonolo Ek Soru : Çift yönlü bağlantılı listenin tek yönlü listeye göre dezavantajı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca tek yönde gezinebilmesi",
+      "B": "Boyutunun önceden belirlenmesi gerekmesi",
+      "C": "Rastgele erişime izin vermemesi",
+      "D": "Verilerin sıralı olmak zorunda olması",
+      "E": "Her düğümde fazladan bir referans tutulduğu için bellek kullanımı ve işlem karmaşıklığı artar"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2c44298e82a6",
+    "text": "Lolonolo Ek Soru : Aşağıdaki veri yapılarından hangisinde indeksle doğrudan (rastgele) erişim mümkündür?",
+    "options": {
+      "A": "Dizi",
+      "B": "Tek yönlü bağlantılı liste",
+      "C": "Çift yönlü bağlantılı liste",
+      "D": "Dairesel bağlantılı liste",
+      "E": "Hiçbiri"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1af6d18d0d7c",
+    "text": "Lolonolo Ek Soru : Tek yönlü bağlantılı listeden bir düğüm silinirken yapılması gereken temel işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tüm listeyi yeniden oluşturmak",
+      "B": "Sonraki tüm elemanları bir adet sola kaydırmak",
+      "C": "Silinecek düğümün öncesindeki düğümün Link'ini silinen düğümün sonrasına bağlamak",
+      "D": "Başlık düğümünü de silmek",
+      "E": "Listeyi tersine çevirmek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-936f97dbdcbe",
+    "text": "Lolonolo Ek Soru : Bir dizinin ortasına yeni eleman eklemekle bağlantılı listenin ortasına yeni düğüm eklemek arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Listede tüm düğümler yeniden oluşturulur, dizide yalnızca bir eleman eklenir",
+      "B": "Dizide sonraki elemanlar kaydırılır, listede ise yalnızca referanslar değiştirilir",
+      "C": "Her ikisinde de sonraki tüm veriler kaydırılır",
+      "D": "Dizide ekleme yapılamaz, listede yapılabilir",
+      "E": "Fark yoktur"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4ee8558326e0",
+    "text": "Lolonolo Ek Soru : Çift yönlü bağlantılı listede her düğüm kaç referans tutar ve bunlar nelerdir?",
+    "options": {
+      "A": "Sıfır referans",
+      "B": "Tek referans: yalnızca sonraki düğüm",
+      "C": "Üç referans: önceki, sonraki ve başlık",
+      "D": "İki referans: önceki ve sonraki düğüm",
+      "E": "Düğüm sayısı kadar referans"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-29185fb1cad8",
+    "text": "Lolonolo Ek Soru : Tek yönlü bağlantılı listede son düğümün Link (sonraki) referansı neyi gösterir?",
+    "options": {
+      "A": "Başlık düğümünü",
+      "B": "Önceki düğümü",
+      "C": "null (hiçbir düğümü göstermez)",
+      "D": "Kendisini",
+      "E": "Listedeki herhangi bir düğümü"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-918e2f27b735",
+    "text": "Lolonolo Ek Soru : Bağlantılı listelerde başlık düğümü (header) nedir?",
+    "options": {
+      "A": "Listenin başlangıcını gösteren ilk düğümdür",
+      "B": "Listenin en son düğümüdür",
+      "C": "Düğüm silme yöntemidir",
+      "D": "Veri türünü belirten ifadedir",
+      "E": "Listeden ayrı tutulan bir dizidir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f602370a3bb0",
+    "text": "Lolonolo Ek Soru : Tek yönlü bağlantılı listede bir düğüm (node) hangi bilgileri tutar?",
+    "options": {
+      "A": "Yalnızca veriyi",
+      "B": "Veriyi ve bir sonraki düğümün referansını",
+      "C": "Veriyi, önceki ve sonraki düğümün referansını",
+      "D": "Yalnızca önceki düğümün referansını",
+      "E": "Listenin toplam eleman sayısını"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4bd7e71d82b0",
+    "text": "Çift yönlü bağlantılı listedeki ögeleri tersten ekranda yazdırmak isteyen bir kullanıcı aşağıdaki kod bloklarından hangisini kullanabilir? (Her şıkta TersYazdır() yönteminin gövdesi özetlenmiştir.)",
+    "options": {
+      "A": "mevcut = baslik; while (!(mevcut.Link == baslik)) { Console.WriteLine(mevcut.Link.Oge); mevcut = mevcut.Link; }",
+      "B": "mevcut = baslik; while (!(mevcut.Link == null)) { Console.WriteLine(mevcut.Link.Oge); mevcut = mevcut.Link; }",
+      "C": "mevcut = baslik; while (!(mevcut.Onceki == null)) { Console.WriteLine(mevcut.Link.Oge); mevcut = mevcut.SLink; }",
+      "D": "mevcut = SonDugumuBul(); while (!(mevcut.OLink == null)) { Console.WriteLine(mevcut.Oge); mevcut = current.OLink; }",
+      "E": "Node yeniDugum = new Dugum(oge); if (mevcut == baslik) throw new BaslikOnuneEklemeHatasi(); else { yeniDugum.Link = onceki.Link; onceki.Link = YeniDugum; mevcut = yeniDugum; }"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3ff14e6cc390",
+    "text": "Liste üzerinde çift yönlü gezinmeye imkân sağlayan bağlantılı liste tasarımı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tek yönlü bağlantılı liste",
+      "B": "Çift Yönlü bağlantılı liste",
+      "C": "Yığın",
+      "D": "Kuyruk",
+      "E": "Dairesel bağlantılı liste"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d25cad04b31b",
+    "text": "Aşağıdakilerden hangisi bağlantılı listelerin dezavantajlarından biri değildir?",
+    "options": {
+      "A": "Dairesel bir listede herhangi bir düğüm, başlangıç noktası olabilir. Herhangi bir düğümden başlayarak, tüm liste taranabilir.",
+      "B": "Dikkatli kodlama yapılmadığı takdirde program sonsuz döngüye girer.",
+      "C": "Listenin sonunu ve döngü kontrolünü bulmak daha zordur.",
+      "D": "Tek yönlü bağlantılı listelere göre daha komplekstir.",
+      "E": "Dairesel bağlantılı listeyi tersine çevirmek diğer yapılara göre daha zordur."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f1d7280ac239",
+    "text": "Son düğümün başlık düğümünü referans gösterdiği veri yapısı, aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tek yönlü bağlantılı liste",
+      "B": "Çift Yönlü bağlantılı liste",
+      "C": "Yığın",
+      "D": "Kuyruk",
+      "E": "Dairesel bağlantılı liste"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5d2b367b1773",
+    "text": "Tek yönlü bağlantılı listeden bir ögenin kaldırılmasını isteyen geliştirici aşağıdaki kod bloklarından hangisini kullanabilir? (Her şıkta kod özetlenmiştir.)",
+    "options": {
+      "A": "oncekiniBul: while (!(mevcut.OLink == null) &amp;&amp; (mevcut.OLink.oge != oge)) mevcut = mevcut.Link; Kaldir: if (!(onceki.OLink == null)) onceki.SLink = onceki.SLink.SLink;",
+      "B": "Kaldir: mevcut = baslik; while (!(mevcut.Link == null)) { Console.WriteLine(mevcut.Link.Oge); mevcut = mevcut.Link; }",
+      "C": "Kaldir: mevcut = Bul(onceki); yeniDugum.Slink = mevcut.Link; yeniDugum.Olink = mevcut; mevcut.Flink = yeniDugum;",
+      "D": "oncekiniBul: while (!(mevcut.Link == null) &amp;&amp; (mevcut.Link.oge != oge)) mevcut = mevcut.Link; Kaldir: onceki = oncekiniBul(oge); if (!(onceki.Link == null)) onceki.Link = onceki.Link.Link;",
+      "E": "Kaldir: mevcut = SonDugumuBul(); while (!(mevcut.OLink == null)) { Console.WriteLine(mevcut.Oge); mevcut = current.OLink; }"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-082f89a169d4",
+    "text": "Bağlantılı listeler ile ilgili aşağıdakilerden hangisi yanlıştır?",
+    "options": {
+      "A": "Veriler düğüm denilen yapılarda tutulur.",
+      "B": "Düğümler, sonraki düğümü referans göstermelidir.",
+      "C": "Listenin ilk düğümü başlık düğümüdür.",
+      "D": "Listedeki verilere rastgele erişim mümkündür.",
+      "E": "Düğümler bellek üzerinde rastgele bir adreste oluşturulur."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2ca22ca5012f",
+    "text": "Bağlantılı listeler ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yeni ögeler her zaman listenin sonuna eklenir.",
+      "B": "Listeden ilk çıkarılacak öge en son eklenen ögedir.",
+      "C": "Listeden ilk çıkarılacak öge ilk eklenen ögedir.",
+      "D": "Listedeki düğümler, verileri ve bir sonraki düğümün referansını tutmak zorundadır.",
+      "E": "Liste oluştururken en fazla kaç öge alacağı belirtilmelidir."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-bf3daab7014d",
+    "text": "Lolonolo Ek Soru : İkili arama ağacında arama işlemi neden hızlıdır?",
+    "options": {
+      "A": "Tüm düğümler sırayla gezildiği için",
+      "B": "Düğümler rastgele dağıtıldığı için",
+      "C": "Ağaç her zaman tek bir zincir olduğu için",
+      "D": "Verilerin tamamı kök düğümde saklanıldığı için",
+      "E": "Her karşılaştırmada aranan kısmın yaklaşık yarısı elenir, çünkü küçükler solda büyükler sağda tutulur"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9b328ab9d645",
+    "text": "Lolonolo Ek Soru : Kök-Sol-Sağ sırasıyla yapılan ağaç gezintisine ne ad verilir?",
+    "options": {
+      "A": "Inorder gezinti",
+      "B": "Postorder gezinti",
+      "C": "Seviye sırası gezinti",
+      "D": "Preorder (ön sıralı) gezinti",
+      "E": "Rastgele gezinti"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-07882eac6d2f",
+    "text": "Lolonolo Ek Soru : Ağaç veri yapısı hangi tür bir veri yapısıdır?",
+    "options": {
+      "A": "Doğrusal bir veri yapısıdır",
+      "B": "Yalnızca sıralı verileri tutan bir dizidir",
+      "C": "Hiyerarşik (doğrusal olmayan) bir veri yapısıdır",
+      "D": "Yığının bir türüdür",
+      "E": "Kuyruğun bir türüdür"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e571a75dc113",
+    "text": "Lolonolo Ek Soru : Kök düğümün derinliği kaçtır?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "Ağacın yüksekliğine eşittir",
+      "E": "Düğüm sayısına eşittir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-85c0e56c2a62",
+    "text": "Lolonolo Ek Soru : Ağaç yapısında bir düğümün hemen üstündeki, ona bağlı olan düğüme ne ad verilir?",
+    "options": {
+      "A": "Kök",
+      "B": "Ebeveyn",
+      "C": "Yaprak",
+      "D": "Kenar",
+      "E": "Derinlik"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9529f36e821e",
+    "text": "Lolonolo Ek Soru : Boş bir ikili arama ağacına sırasıyla 50, 30, 70, 20 değerleri ekleniyor. 20 değeri hangi düğümün çocuğu olur?",
+    "options": {
+      "A": "50 düğümünün sağ çocuğu",
+      "B": "30 düğümünün sol çocuğu",
+      "C": "30 düğümünün sağ çocuğu",
+      "D": "70 düğümünün sol çocuğu",
+      "E": "50 düğümünün sol çocuğu"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-868921256518",
+    "text": "Lolonolo Ek Soru : İkili arama ağacında en büyük değer nerede bulunur?",
+    "options": {
+      "A": "Ağacın en solundaki düğümde",
+      "B": "Ağacın en sağındaki düğümde",
+      "C": "Kök düğümde",
+      "D": "Herhangi bir yaprakta",
+      "E": "Ağacın ortasında"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a526c597f3ad",
+    "text": "Lolonolo Ek Soru : İkili ağaçta bir düğümün en fazla kaç çocuğu olabilir?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3",
+      "E": "Sınırsız"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d0ed0936d8ea",
+    "text": "Lolonolo Ek Soru : Ağaç yapısında hiç çocuğu olmayan düğüme ne ad verilir?",
+    "options": {
+      "A": "Kök",
+      "B": "Ebeveyn",
+      "C": "Kenar",
+      "D": "Yaprak",
+      "E": "Çocuk"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-852b8d4bcfc1",
+    "text": "Lolonolo Ek Soru : İkili arama ağacında Sol-Kök-Sağ (inorder) sırasıyla gezilirse veriler nasıl elde edilir?",
+    "options": {
+      "A": "Küçükten büyüğe sıralı",
+      "B": "Büyükten küçüğe sıralı",
+      "C": "Rastgele sıralı",
+      "D": "Ekleme sırasına göre",
+      "E": "Seviye sırasına göre"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-49f4a6b9a11b",
+    "text": "İkili arama ağacında bulunan verilerden en küçük değeri bulmak için yapılması gereken aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ağacın en ortasındaki düğüme gidilmelidir.",
+      "B": "Ağacın en sağında bulunan düğüme gidilmelidir.",
+      "C": "Ağacın en solunda bulunan düğüme gidilmelidir.",
+      "D": "Kök düğümüne gidilmelidir.",
+      "E": "Sağ alttaki yaprak düğümün ebeveyn düğümüne gidilmelidir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b131b2530351",
+    "text": "İkili arama ağacındaki verileri büyükten küçüğe doğru hizalı olarak sıralamak için kullanılacak gezinme yöntemi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kök-Sol-Sağ",
+      "B": "Sağ-Sol-Kök",
+      "C": "Sol-Kök-Sağ",
+      "D": "Sağ-Kök-Sol",
+      "E": "Kök-Sağ-Sol"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-6044e2705d9a",
+    "text": "Aşağıdakilerden hangisi İkili Arama Ağacının avantajlarından biri değildir?",
+    "options": {
+      "A": "Ağacın temsili basit ve kolaydır.",
+      "B": "Veri setinde mevcut olan yapısal ilişkileri yansıtır.",
+      "C": "Arama işlemi çok hızlıdır.",
+      "D": "Düğüm silme işlemi zordur.",
+      "E": "Sayıları depolarken kapasite sınırı yoktur."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2fcd72983701",
+    "text": "“Mevcut düğümün değerinden düşük değerli verilerin sol çocuk düğümlerde, büyük değerli verilerin ise sağ çocuk düğümlerde depolandığı bir ikili ağaçtır.” Aşağıdaki ağaç yapılarından hangisi yukarıdaki tanıma karşılık gelir?",
+    "options": {
+      "A": "Mükemmel İkili Ağaç",
+      "B": "Eksiksiz İkili Ağaç",
+      "C": "İkili Ağaç",
+      "D": "Üçlü Ağaç",
+      "E": "İkili Arama Ağacı"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a7ac48a59635",
+    "text": "İkili ağaç yapısının “Mükemmel İkili Ağaç” olarak adlandırılması için gereken koşul aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ağacın tüm düğümleri sola doğru yaslı olmalıdır.",
+      "B": "Tüm düğümlerin tek çocuklu veya hiç çocuğunun olmadığı yapıdır.",
+      "C": "Tüm düğümlerin iki çocuklu veya hiç çocuğunun olmadığı yapıdır.",
+      "D": "Tüm düğümlerin iki çocuklu olduğu ve yaprak düğümlerin aynı seviyede olduğu yapıdır.",
+      "E": "Tüm yaprak düğümlerin sağa doğru yaslı olduğu yapıdır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-253a5352c1a1",
+    "text": "İkili ağaç yapısının “Dejenere İkili Ağaç” olarak adlandırılması için gereken koşul aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ağacın tüm düğümleri sola doğru yaslı olmalıdır.",
+      "B": "Tüm düğümlerin tek çocuklu veya hiç çocuğunun olmadığı yapıdır.",
+      "C": "Tüm düğümlerin iki çocuklu veya hiç çocuğunun olmadığı yapıdır.",
+      "D": "Tüm yaprak düğümlerin aynı seviyede olduğu yapıdır.",
+      "E": "Tüm yaprak düğümlerin sağa doğru yaslı olduğu yapıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-af4c726e9ce3",
+    "text": "Aşağıdakilerden hangisi ağaç yapısındaki bir düğümün kök düğümüne olan uzaklığını belirten terimdir?",
+    "options": {
+      "A": "Kenar",
+      "B": "Ebeveyn",
+      "C": "Derinlik",
+      "D": "Yaprak",
+      "E": "Yükseklik"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e900c4696f27",
+    "text": "Ağaç yapısında ilk düğüm ______ olarak adlandırılır. Yukarıdaki boşluğu aşağıdakilerden hangisi doğru şekilde tamamlar?",
+    "options": {
+      "A": "Kenar",
+      "B": "Ebeveyn",
+      "C": "Kök",
+      "D": "Yaprak",
+      "E": "Çocuk"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2cafcf9e6d94",
+    "text": "Lolonolo Ek Soru : Bir grafın bağlı olması için hangi koşul sağlanmalıdır?",
+    "options": {
+      "A": "Tüm kenarlar ağırlıklı olmalıdır.",
+      "B": "Graf döngü içermemelidir.",
+      "C": "Kenar sayısı düğüm sayısından fazla olmalıdır.",
+      "D": "Tüm kenarlar yönlü olmalıdır.",
+      "E": "Her düğüm çifti arasında en az bir yol bulunmalıdır."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5c5ec8475fd2",
+    "text": "Lolonolo Ek Soru : Kenarları üzerinde mesafe, maliyet gibi değerler bulunan grafa ne ad verilir?",
+    "options": {
+      "A": "Ağırlıklı graf",
+      "B": "Yönlü graf",
+      "C": "Döngüsüz graf",
+      "D": "Bağlı graf",
+      "E": "Boş graf"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c9daf1661658",
+    "text": "Lolonolo Ek Soru : Aşağıdakilerden hangisi ağaç ile graf arasındaki ilişkiyi doğru ifade eder?",
+    "options": {
+      "A": "Her graf bir ağaçtır.",
+      "B": "Ağaç her zaman döngü içerir.",
+      "C": "Ağaç, bağlı ve döngüsüz bir graftır.",
+      "D": "Ağaç, yönlü olmayan bir dizidir.",
+      "E": "Ağaçlar graf değildir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d3a114677077",
+    "text": "Lolonolo Ek Soru : Grafta bir düğümün kendisine bağlanan kenara ne ad verilir?",
+    "options": {
+      "A": "Ağırlık",
+      "B": "Yaprak",
+      "C": "Derece",
+      "D": "Döngü",
+      "E": "Yol"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e427e3aaade7",
+    "text": "Lolonolo Ek Soru : n düğümlü bir grafı bitişiklik matrisiyle gösterirken matrisin boyutu kaç × kaç olur?",
+    "options": {
+      "A": "1 × n",
+      "B": "n × n",
+      "C": "n × 2",
+      "D": "2 × 2",
+      "E": "Kenar sayısı × kenar sayısı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-07d1b3cc2b1b",
+    "text": "Lolonolo Ek Soru : Aşağıdakilerden hangisi yönsüz graf için doğrudur?",
+    "options": {
+      "A": "Her kenarın bir oku vardır.",
+      "B": "Her kenarın bir ağırlık değeri vardır.",
+      "C": "Düğüm sayısı en fazla 2'dir.",
+      "D": "Döngü içeremez.",
+      "E": "Kenarların yönü yoktur, (u, v) ile (v, u) aynı bağlantıyı gösterir."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4929ffc47632",
+    "text": "Lolonolo Ek Soru : Derinlik Öncelikli Arama (DFS) algoritması hangi veri yapısını kullanır?",
+    "options": {
+      "A": "Yığın",
+      "B": "Kuyruk",
+      "C": "Öncelikli kuyruk",
+      "D": "İkili arama ağacı",
+      "E": "Sıralı liste"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-bdd12865b97c",
+    "text": "Lolonolo Ek Soru : Genişlik Öncelikli Arama (BFS) algoritması hangi veri yapısını kullanır?",
+    "options": {
+      "A": "Yığın",
+      "B": "İkili arama ağacı",
+      "C": "Kuyruk",
+      "D": "Sadece dizi",
+      "E": "Bitişiklik matrisi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-76d94d91b2a4",
+    "text": "Lolonolo Ek Soru : Yönsüz bir grafta bir düğümün derecesi neyi ifade eder?",
+    "options": {
+      "A": "Graftaki toplam düğüm sayısını",
+      "B": "Kenar üzerindeki ağırlık değerini",
+      "C": "Graftaki döngü sayısını",
+      "D": "Düğüme bağlı kenar sayısını",
+      "E": "Köke olan uzaklığı"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0f449473ff89",
+    "text": "Lolonolo Ek Soru : Graf veri modeli aşağıdakilerden hangisiyle tanımlanır?",
+    "options": {
+      "A": "Yalnızca sıralı elemanlar dizisiyle",
+      "B": "Düğümler ve bu düğümleri bağlayan kenarlar kümesiyle",
+      "C": "Yalnızca kök ve yaprak düğümlerle",
+      "D": "Satır ve sütunlardan oluşan tablolarla",
+      "E": "Yalnızca yığın ve kuyruk yapılarıyla"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c714422600e5",
+    "text": "<img alt=\"Düğümleri a-e olan yönlü graf\" height=\"210\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-yonlu-a-e.webp\" width=\"327\"></p>\n<p>Aşağıdakilerden hangisi, tanımı verilen yönlü grafta a ve e düğümleri arasındaki yollardan biri değildir?",
+    "options": {
+      "A": "a, b, c, d",
+      "B": "a, b, c, d, e",
+      "C": "a, b, c, e",
+      "D": "a, c, d, e",
+      "E": "a, d, c, e"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-20c405b0e9f1",
+    "text": "&#8211; u ve v düğümleri arasında bir yol var mı?<br />&#8211; u düğümünden hangi düğümlere ulaşılabilir?<br />&#8211; u ve v düğümleri arasındaki en kısa yol üzerinde kaç tane düğüm bulunmaktadır?<br />Yukarıdaki sorulara cevap aramak için kullanılan kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ağırlıksız graf",
+      "B": "Ağırlıklı graf",
+      "C": "Yönlü graf",
+      "D": "Yönsüz graf",
+      "E": "Döngüsel graf"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fd2ca6776728",
+    "text": "<img alt=\"K1-K4 kenarlı yönlü graf\" height=\"194\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-yonlu-k.webp\" width=\"245\"></p>\n<p>Aşağıda tanımı verilen yönlü grafın kenar kümesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "K = { (1, 2), (2, 3), (3, 4), (4, 2) }",
+      "B": "K = { (2, 1), (3, 2), (3, 4), (2, 4) }",
+      "C": "K = { (1, 2), (2, 3), (3, 4), (3, 2) }",
+      "D": "K = { (2, 1), (2, 3), (4, 3), (4, 2) }",
+      "E": "K = { (1, 2), (3, 2), (3, 4), (2, 3) }"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fb72e8f7275f",
+    "text": "&#8211; Yol bulma algoritmaları<br />&#8211; GPS navigasyonu<br />&#8211; Yönsüz bir grafikte döngü algılama<br />Yukarıda özellikleri verilen kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Önce Genişlik Araması (BFS)",
+      "B": "Önce Derinlik Araması (DFS)",
+      "C": "Yönlü graf",
+      "D": "Ağırlıklı graf",
+      "E": "Bitişiklik matrisi"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a6e7ecdec0ef",
+    "text": "<img alt=\"1 düğümüne 3, 4 ve 2 bağlı, 3 düğümüne 5 bağlı graf\" height=\"179\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-agac-dfs-bfs.webp\" width=\"168\"></p>\n<p>Yukarıda tanımı verilen graf için 1. düğümden başlayarak soldan sağa doğru BFS arama algoritması uygulandığında çıkan sonuç aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1, 3, 5, 4, 2",
+      "B": "1, 2, 4, 3, 5",
+      "C": "1, 3, 4, 2, 5",
+      "D": "1, 4, 2, 3, 5",
+      "E": "1, 4, 3, 5, 2"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2f703b3f7010",
+    "text": "<img alt=\"1 düğümüne 3, 4 ve 2 bağlı, 3 düğümüne 5 bağlı graf\" height=\"179\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-agac-dfs-bfs.webp\" width=\"168\"></p>\n<p>Şekilde tanımı verilen graf için 1. düğümden başlayarak soldan sağa doğru DFS arama algoritması uygulandığında çıkan sonuç aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1, 3, 5, 4, 2",
+      "B": "1, 2, 4, 3, 5",
+      "C": "1, 2, 3, 5, 4",
+      "D": "1, 4, 2, 3, 5",
+      "E": "1, 4, 3, 5, 2"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a56433becc59",
+    "text": "I. DFS kenar tabanlı, BFS ise düğüm tabanlı bir algoritmadır.<br />II. DFS&#8217;de yığın, BFS&#8217;de ise kuyruk veri yapısı kullanılmaktadır.<br />III. Arama algoritmalarından en uygun olanı DFS&#8217;dir.<br />Yukarıdakilerden hangisi/hangileri doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-cfbad9d3f4c9",
+    "text": "<img alt=\"Düğümleri a-g olan yönsüz graf\" height=\"140\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-zincir.webp\" width=\"258\"></p>\n<p>Aşağıda tanımı verilen graf için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bağlı bir graftır.",
+      "B": "Ağırlıklı bir graftır.",
+      "C": "Yönlü bir graftır.",
+      "D": "Döngüsüz bir graftır.",
+      "E": "g düğümünün düğüm derecesi 1'dir."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-643339072485",
+    "text": "<img alt=\"Düğümleri 1-6 olan yönsüz graf\" height=\"173\" src=\"https://lolonolo.com/wp-content/uploads/2026/11/bil207u-unite-8-graf-dongulu.webp\" width=\"258\"></p>\n<p>Aşağıda tanımı verilen graf için kenar kümesi aşağıdakilerin hangisinde doğru olarak verilmiştir?",
+    "options": {
+      "A": "E={(1, 2), (1, 4), (1, 3), (3, 4), (4, 5), (5, 4)}",
+      "B": "E={(1, 2), (2, 4), (1, 3), (3, 5), (4, 5), (4, 4), (6, 6)}",
+      "C": "E={(1, 2), (1, 3), (2, 3), (3, 4), (4, 5)}",
+      "D": "E={(1, 2), (2, 4), (1, 3), (3, 4), (4, 5), (4, 4)}",
+      "E": "E={(1, 2), (1, 3), (2, 3), (3, 4), (4, 5), (5, 4)}"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4240fcf629f9",
+    "text": "I. Düğümler arasındaki kenarlarda yönlendirme olan graflara Yönlü Graf denir.<br />II. Komşu düğümler arasında bir ağırlık olan graflara Ağırlıklı Graf denir.<br />III. Tüm düğümleri arasında bir yol olan bir grafa Bağlı graf denir.<br />Graflar ile ilgili yukarıdakilerden hangisi/hangileri doğrudur?",
+    "options": {
+      "A": "Yalnız I",
+      "B": "Yalnız II",
+      "C": "I ve II",
+      "D": "II ve III",
+      "E": "I, II ve III"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8534e48a1b92",
+    "text": "Kabarcık sıralamasının (Bubble Sort) en kötü durum zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n log n)",
+      "D": "O(n²)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-47942b53a8b5",
+    "text": "Bir yazıcıya gönderilen belgelerin geliş sırasına göre yazdırılması hangi veri yapısıyla modellenir?",
+    "options": {
+      "A": "Yığın",
+      "B": "Sözlük",
+      "C": "Karma küme",
+      "D": "Kuyruk",
+      "E": "İkili ağaç"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-376b6477bf86",
+    "text": "Bir metin düzenleyicide yapılan işlemlerin &#8220;geri al (undo)&#8221; özelliğiyle sondan başa doğru geri alınması hangi veri yapısıyla en uygun biçimde gerçekleştirilir?",
+    "options": {
+      "A": "Kuyruk",
+      "B": "Sözlük",
+      "C": "Yığın",
+      "D": "Hash tablosu",
+      "E": "Karma küme"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-65c108af06cc",
+    "text": "Hızlı sıralama (Quick Sort) algoritmasının ortalama durum zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(n log n)",
+      "B": "O(1)",
+      "C": "O(n³)",
+      "D": "O(log n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-462cde87ebe5",
+    "text": "Her turda sıralanmamış kısımdaki en küçük elemanı bulup bu kısmın başındaki elemanla yer değiştiren sıralama algoritması hangisidir?",
+    "options": {
+      "A": "Kabarcık sıralaması (Bubble Sort)",
+      "B": "Seçmeli sıralama (Selection Sort)",
+      "C": "İkili arama",
+      "D": "Doğrusal arama",
+      "E": "Hash arama"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-81015fe42af9",
+    "text": "Komşu elemanları karşılaştırıp gerekirse yer değiştirerek büyük elemanları sona taşıyan sıralama algoritması hangisidir?",
+    "options": {
+      "A": "Seçmeli sıralama (Selection Sort)",
+      "B": "Hızlı sıralama (Quick Sort)",
+      "C": "İkili arama",
+      "D": "Doğrusal arama",
+      "E": "Kabarcık sıralaması (Bubble Sort)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-de36f0d129b5",
+    "text": "Kuyruğun başındaki elemanı kuyruktan çıkaran işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Push",
+      "B": "Enqueue",
+      "C": "Dequeue",
+      "D": "Pop",
+      "E": "Insert"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-cb9f9be8bc07",
+    "text": "Kuyruk (Queue) veri yapısı hangi çalışma ilkesine dayanır?",
+    "options": {
+      "A": "İlk giren ilk çıkar (FIFO)",
+      "B": "Son giren ilk çıkar (LIFO)",
+      "C": "Anahtara göre erişim",
+      "D": "İndekse göre erişim",
+      "E": "Rastgele sıralama"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d6db97f3feb3",
+    "text": "Yığının tepesindeki elemanı yığından çıkarmadan görmek için kullanılan işlem hangisidir?",
+    "options": {
+      "A": "Push",
+      "B": "Pop",
+      "C": "Enqueue",
+      "D": "Peek",
+      "E": "Clear"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-b303a7e9e70b",
+    "text": "Yığına yeni bir eleman eklemek için kullanılan işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Pop",
+      "B": "Push",
+      "C": "Enqueue",
+      "D": "Peek",
+      "E": "Dequeue"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-885a194f5722",
+    "text": "Yığın (Stack) veri yapısı hangi çalışma ilkesine dayanır?",
+    "options": {
+      "A": "İlk giren ilk çıkar (FIFO)",
+      "B": "Rastgele giren rastgele çıkar",
+      "C": "Anahtara göre erişim",
+      "D": "Önceliğe göre çıkar",
+      "E": "Son giren ilk çıkar (LIFO)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9ab3759ea070",
+    "text": "List&lt;T&gt; yapısının dizilere göre en önemli avantajı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanların anahtar-değer çifti olarak tutulması",
+      "B": "Tekrar eden elemanların eklenememesi",
+      "C": "Eleman sayısının dinamik olarak büyüyüp küçülebilmesi",
+      "D": "Elemanlara indeksle erişilememesi",
+      "E": "Yalnızca sayı tutabilmesi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-6f6cbe79a5df",
+    "text": "HashSet (karma küme) yapısı ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Aynı elemanı birden fazla kez tutmaz.",
+      "B": "Elemanlara indeks numarasıyla erişilir.",
+      "C": "Elemanlar her zaman ekleme sırasını korur.",
+      "D": "Her eleman bir anahtar ve değer çiftidir.",
+      "E": "Eleman sayısı baştan sabitlenmelidir."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-bbc853177a0c",
+    "text": "Hash tablolarında anahtarı bir indekse dönüştüren fonksiyona ne ad verilir?",
+    "options": {
+      "A": "Sıralama fonksiyonu",
+      "B": "Arama fonksiyonu",
+      "C": "Ekleme fonksiyonu",
+      "D": "Hash fonksiyonu",
+      "E": "Silme fonksiyonu"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-516797849a17",
+    "text": "Verileri anahtar-değer çiftleri olarak tutan ve anahtar üzerinden hızlı erişim sağlayan veri yapısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Dizi",
+      "B": "Sözlük (Dictionary)",
+      "C": "Yığın",
+      "D": "Kuyruk",
+      "E": "Bağlantılı liste"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-6c8ab6ddb5ec",
+    "text": "Bir dizi oluşturulduktan sonra aşağıdakilerden hangisi geçerlidir?",
+    "options": {
+      "A": "Eleman sayısı istenildiği kadar artırılabilir.",
+      "B": "Elemanlara yalnızca sırayla ulaşılabilir.",
+      "C": "Farklı türden elemanlar karışık tutulur.",
+      "D": "Her eleman anahtar-değer çifti olarak saklanır.",
+      "E": "Eleman sayısı sabittir ve sonradan doğrudan değiştirilemez."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-f1f21279a4fb",
+    "text": "C# dilinde tek boyutlu bir dizinin ilk elemanının indeksi kaçtır?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "-1",
+      "D": "Dizinin uzunluğu",
+      "E": "Rastgele belirlenir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-11ebfd9b5296",
+    "text": "Sıralı bir dizide ikili arama (binary search) algoritmasının zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n)",
+      "D": "O(n²)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e46b3b27f3f8",
+    "text": "Aşağıdakilerden hangisi genellikle O(n²) zaman karmaşıklığına sahip bir yapıya örnektir?",
+    "options": {
+      "A": "Dizinin belirli bir indeksindeki elemana erişmek",
+      "B": "Tek bir döngüyle diziyi baştan sona gezmek",
+      "C": "Her adımda arama alanını yarıya indirmek",
+      "D": "Birbirinin içinde çalışan ve her biri n kez dönen iki döngü",
+      "E": "Bir değişkene değer atamak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2965dae1a2ea",
+    "text": "Sıralanmamış n elemanlı bir dizide doğrusal arama yapıldığında en kötü durum zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n)",
+      "D": "O(n²)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3d88b4f8b5f0",
+    "text": "Girdi büyüklüğünden bağımsız olarak her zaman aynı sürede çalışan bir algoritmanın zaman karmaşıklığı Big O gösterimiyle nasıl ifade edilir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n²)",
+      "D": "O(log n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3f22709dd200",
+    "text": "Akış şemalarında karar (koşul) adımını göstermek için hangi geometrik şekil kullanılır?",
+    "options": {
+      "A": "Oval",
+      "B": "Eşkenar dörtgen",
+      "C": "Dikdörtgen",
+      "D": "Daire",
+      "E": "Üçgen"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-23cb3e22ed52",
+    "text": "Bir problemin çözümü için izlenen, sonlu sayıdaki adımdan oluşan işlemler dizisine ne ad verilir?",
+    "options": {
+      "A": "Veri yapısı",
+      "B": "Derleyici",
+      "C": "Değişken",
+      "D": "Döngü",
+      "E": "Algoritma"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-450898b8e5a3",
+    "text": "Aşağıdakilerden hangisi doğrusal olmayan bir veri yapısıdır?",
+    "options": {
+      "A": "Dizi",
+      "B": "Yığın",
+      "C": "Kuyruk",
+      "D": "Ağaç",
+      "E": "Bağlantılı liste"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-46ed03de3574",
+    "text": "Verilerin verimli kullanılabilmesi için bellekte düzenlenme ve saklanma biçimine ne ad verilir?",
+    "options": {
+      "A": "Algoritma",
+      "B": "Veri yapısı",
+      "C": "Akış şeması",
+      "D": "Derleyici",
+      "E": "Değişken"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d288384fad4c",
+    "text": "Sıralı bir dizide ikili arama yapılırken ilk adımda aranan değer dizinin hangi elemanıyla karşılaştırılır?",
+    "options": {
+      "A": "İlk elemanıyla",
+      "B": "Son elemanıyla",
+      "C": "Ortadaki elemanıyla",
+      "D": "Rastgele seçilen elemanla",
+      "E": "En büyük elemanla"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2a19ecce6cb8",
+    "text": "Diziyi sürekli ikiye bölüp parçaları sıralayarak birleştiren birleştirmeli sıralamanın (Merge Sort) zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n log n)",
+      "C": "O(n²)",
+      "D": "O(log n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-1c6382a3b5c3",
+    "text": "Her elemanı, kendinden önceki sıralı kısımda uygun yere yerleştirerek ilerleyen sıralama algoritması hangisidir?",
+    "options": {
+      "A": "Eklemeli sıralama (Insertion Sort)",
+      "B": "Kabarcık sıralaması (Bubble Sort)",
+      "C": "Seçmeli sıralama (Selection Sort)",
+      "D": "İkili arama",
+      "E": "Doğrusal arama"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-845a85d8ca2c",
+    "text": "Boş bir yığına sırasıyla 5, 8 ve 3 değerleri Push ile eklendikten sonra bir kez Pop yapılırsa yığından çıkan eleman hangisi olur?",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "0",
+      "D": "Yığın boş olur",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9a7d0564c548",
+    "text": "Boş bir kuyruğa sırasıyla 5, 8 ve 3 değerleri Enqueue ile eklendikten sonra bir kez Dequeue yapılırsa kuyruğun başındaki eleman hangisi olur?",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "3",
+      "D": "Kuyruk boş olur",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-17125bfb1e4e",
+    "text": "C# dilinde kuyruğun (Queue) başındaki elemanı kuyruktan çıkarmadan görmek için kullanılan metot hangisidir?",
+    "options": {
+      "A": "Enqueue",
+      "B": "Dequeue",
+      "C": "Push",
+      "D": "Peek",
+      "E": "Pop"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2aeceaab927e",
+    "text": "Dairesel kuyruk (circular queue) yapısının temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanları otomatik sıralamak",
+      "B": "Kuyruğu LIFO mantığıyla çalıştırmak",
+      "C": "Eleman çıkarıldıkça boşalan yerleri yeniden kullanarak belleği verimli kullanmak",
+      "D": "Anahtar-değer eşleştirmesi yapmak",
+      "E": "Tekrar eden elemanları engellemek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-cd5be7bf1c0f",
+    "text": "Bir matematiksel ifadedeki açılan ve kapanan parantezlerin eşleşip eşleşmediğini kontrol etmek için hangi veri yapısı en uygundur?",
+    "options": {
+      "A": "Kuyruk",
+      "B": "Yığın",
+      "C": "Sözlük",
+      "D": "Karma küme",
+      "E": "Çok boyutlu dizi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a60556819b34",
+    "text": "C# dilinde içinde hiç eleman bulunmayan bir yığın (Stack) üzerinde Pop işlemi yapılırsa ne olur?",
+    "options": {
+      "A": "0 değeri döndürülür.",
+      "B": "Yığına otomatik eleman eklenir.",
+      "C": "Yığın sıralanır.",
+      "D": "Hiçbir şey olmaz ve sessizce devam eder.",
+      "E": "Hata (istisna) oluşur."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-7ad893803f00",
+    "text": "C# dilinde bir yığındaki (Stack) eleman sayısını veren özellik aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Push",
+      "B": "Pop",
+      "C": "Peek",
+      "D": "Count",
+      "E": "Enqueue"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-8ee6877e4c30",
+    "text": "C# dilinde bir listenin sonuna yeni eleman eklemek için hangi metot kullanılır?",
+    "options": {
+      "A": "Add",
+      "B": "Remove",
+      "C": "Clear",
+      "D": "Contains",
+      "E": "Push"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-05761c7165e4",
+    "text": "Genelleyici (generic) listelerin ArrayList yapısına göre en önemli avantajı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Eleman sayısının sabit olması",
+      "B": "Elemanları anahtar-değer çifti olarak tutması",
+      "C": "Yalnızca belirlenen türde eleman tutarak tür güvenliği sağlaması",
+      "D": "Hiç eleman eklenememesi",
+      "E": "Elemanlara indeksle erişilememesi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d8abf973ae6f",
+    "text": "Hash tablosunda iki farklı anahtarın aynı indekse düşmesi durumuna ne ad verilir?",
+    "options": {
+      "A": "Sıralama",
+      "B": "Çakışma (collision)",
+      "C": "Arama",
+      "D": "Taşma",
+      "E": "Döngü"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2c19a11b58eb",
+    "text": "Anahtarlarını sıralı biçimde tutan sözlük türü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yığın",
+      "B": "Kuyruk",
+      "C": "HashSet",
+      "D": "Dizi",
+      "E": "Sıralanmış sözlük (SortedDictionary)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3409fd3d3345",
+    "text": "Bir sözlüğe (Dictionary) daha önce eklenmiş bir anahtar tekrar eklenmek istenirse ne olur?",
+    "options": {
+      "A": "Hata (istisna) oluşur, çünkü anahtarlar benzersiz olmalıdır.",
+      "B": "Eski değer sessizce silinir.",
+      "C": "İki kayıt birlikte tutulur.",
+      "D": "Sözlük otomatik olarak sıralanır.",
+      "E": "Anahtar rastgele değiştirilir."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-dd81bba4178b",
+    "text": "10 elemanlı bir dizinin son elemanının indeksi kaçtır?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "10",
+      "D": "9",
+      "E": "11"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-58513b2d1e20",
+    "text": "Satırlarının uzunlukları birbirinden farklı olabilen ve her satırı ayrı bir dizi olan yapıya ne ad verilir?",
+    "options": {
+      "A": "Sözlük",
+      "B": "HashSet",
+      "C": "Dizi dizisi (Jagged Array)",
+      "D": "Yığın",
+      "E": "Kuyruk"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4337d66347c1",
+    "text": "C# dilinde iki boyutlu (satır ve sütunlardan oluşan) bir tamsayı dizisi aşağıdakilerden hangisi gibi tanımlanır?",
+    "options": {
+      "A": "int[] dizi = new int[3, 4];",
+      "B": "int[,] dizi = new int[3, 4];",
+      "C": "int[][] dizi = new int[3, 4];",
+      "D": "int dizi = new int[3][4];",
+      "E": "int(,) dizi = new int(3, 4);"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-f33b86b6378e",
+    "text": "n elemanlı bir dizinin tüm elemanlarını tek bir döngüyle toplayan algoritmanın zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log n)",
+      "C": "O(n²)",
+      "D": "O(n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-8a86ccc8ee0d",
+    "text": "Aşağıdaki zaman karmaşıklıklarından hangisi, veri sayısı n büyüdükçe en yavaş artan (en verimli) olandır?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n²)",
+      "D": "O(n log n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3b51a9052be8",
+    "text": "Akış şemalarında veri girişi ve çıktı alma işlemlerini göstermek için hangi şekil kullanılır?",
+    "options": {
+      "A": "Oval",
+      "B": "Eşkenar dörtgen",
+      "C": "Dikdörtgen",
+      "D": "Daire",
+      "E": "Paralelkenar"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ae4488ebc404",
+    "text": "Akış şemalarında başlangıç ve bitiş adımlarını göstermek için hangi geometrik şekil kullanılır?",
+    "options": {
+      "A": "Oval",
+      "B": "Eşkenar dörtgen",
+      "C": "Dikdörtgen",
+      "D": "Paralelkenar",
+      "E": "Üçgen"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d516fa71b125",
+    "text": "C# dilinde &#8220;doğru&#8221; veya &#8220;yanlış&#8221; değerlerinden birini tutan veri türü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "int",
+      "B": "bool",
+      "C": "double",
+      "D": "string",
+      "E": "char"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-828e46389889",
+    "text": "Aşağıdakilerden hangisi C# dilinde tam sayı değerleri tutan veri türüdür?",
+    "options": {
+      "A": "string",
+      "B": "bool",
+      "C": "int",
+      "D": "char",
+      "E": "double"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4657643d8c03",
+    "text": "Bir değişkenin alabileceği değerleri ve bu değerler üzerinde yapılabilecek işlemleri belirleyen kavram aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Algoritma",
+      "B": "Veri yapısı",
+      "C": "Veri türü",
+      "D": "Döngü",
+      "E": "Akış şeması"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-028da99afeec",
+    "text": "Kenarları 1–2, 1–3 ve 2–4 olan yönsüz bir grafta 1. düğümden başlayarak (komşular küçük numaradan büyüğe doğru) DFS uygulandığında ziyaret sırası nedir?",
+    "options": {
+      "A": "1, 2, 3, 4",
+      "B": "1, 3, 2, 4",
+      "C": "1, 2, 4, 3",
+      "D": "1, 4, 2, 3",
+      "E": "4, 2, 1, 3"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-b9bd0d214824",
+    "text": "1, 2, 3, 4 ve 5 düğümlerinden oluşan yönsüz bir grafın kenar kümesi E = {(1, 2), (2, 3), (4, 5)} ise bu graf için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bağlı bir graftır.",
+      "B": "Bağlı değildir, çünkü 1-2-3 ile 4-5 birbirinden kopuk iki parçadır.",
+      "C": "Yönlü bir graftır.",
+      "D": "Ağırlıklı bir graftır.",
+      "E": "1 düğümünden 5 düğümüne yol vardır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-0bfb5d29a119",
+    "text": "Şehirleri düğüm, şehirler arasındaki yolları ise kilometre değerli kenarlar olarak gösteren graf aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ağırlıklı graf",
+      "B": "Yönlü graf",
+      "C": "Döngüsüz graf",
+      "D": "Bağlı graf",
+      "E": "Boş graf"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-092f4cd3275a",
+    "text": "Yönlü bir grafta (u, v) kenarı neyi ifade eder?",
+    "options": {
+      "A": "v düğümünden u düğümüne giden kenarı",
+      "B": "u ve v arasındaki ağırlığı",
+      "C": "u ve v'nin aynı düğüm olduğunu",
+      "D": "u düğümünden v düğümüne giden yönlü bir kenarı",
+      "E": "u ve v arasında kenar olmadığını"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-106417514231",
+    "text": "Genişlik Öncelikli Arama (BFS) algoritması hangi veri yapısını kullanır?",
+    "options": {
+      "A": "Yığın",
+      "B": "İkili arama ağacı",
+      "C": "Kuyruk",
+      "D": "Sıralı dizi",
+      "E": "Hash tablosu"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-99309bf91072",
+    "text": "İkili arama ağacındaki verileri büyükten küçüğe sıralı elde etmek için hangi gezinti kullanılır?",
+    "options": {
+      "A": "Sağ-Kök-Sol",
+      "B": "Sol-Kök-Sağ",
+      "C": "Kök-Sol-Sağ",
+      "D": "Sol-Sağ-Kök",
+      "E": "Kök-Sağ-Sol"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-4664bd815cdb",
+    "text": "İkili arama ağacında en küçük değere ulaşmak için kökten başlayarak hangi yönde ilerlenir?",
+    "options": {
+      "A": "Sürekli sağa",
+      "B": "Sol çocuk kalmayana kadar sürekli sola",
+      "C": "Bir sağa bir sola",
+      "D": "Kök düğümde kalınır",
+      "E": "Ortadaki düğüme gidilir"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-12839a8a960b",
+    "text": "Ağaç yapısında hiç çocuğu olmayan düğüme ne ad verilir?",
+    "options": {
+      "A": "Kök",
+      "B": "Ebeveyn",
+      "C": "Kenar",
+      "D": "Derinlik",
+      "E": "Yaprak"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-255e584d3582",
+    "text": "Ağaç yapısında kök düğüm ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Ebeveyni (üstündeki düğümü) yoktur.",
+      "B": "Derinliği 1'dir.",
+      "C": "Her zaman iki çocuğu vardır.",
+      "D": "Her zaman yaprak düğümdür.",
+      "E": "Ağaçta birden fazla kök bulunur."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-3b42fcbe8247",
+    "text": "Kökü 50 olan boş bir ikili arama ağacına önce 30 sonra 40 değerleri ekleniyor. 40 değeri ağaçta nereye yerleşir?",
+    "options": {
+      "A": "50 düğümünün sağ çocuğu",
+      "B": "50 düğümünün sol çocuğu",
+      "C": "30 düğümünün sol çocuğu",
+      "D": "30 düğümünün sağ çocuğu",
+      "E": "Yeni kök olur"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-15011e6126f3",
+    "text": "Çift yönlü bağlantılı listenin düğümleri tek yönlü listeden farklı olarak neyi de tutar?",
+    "options": {
+      "A": "Dizi indeksini",
+      "B": "Bir önceki düğüme referansı",
+      "C": "Anahtar değerini",
+      "D": "Hash değerini",
+      "E": "Ağacın yükseklik değerini"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c1efd20c5794",
+    "text": "Bağlantılı listede baştan k. sıradaki elemana ulaşmak için ne yapılması gerekir?",
+    "options": {
+      "A": "Hash fonksiyonu kullanmak",
+      "B": "Dizi indeksiyle doğrudan erişmek",
+      "C": "Listenin başından başlayarak düğümleri sırayla gezmek",
+      "D": "Listeyi önce sıralamak",
+      "E": "Yığının tepesine bakmak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-fb1ca7fc2056",
+    "text": "Bağlantılı listenin başına yeni bir düğüm eklemenin zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n²)",
+      "D": "O(log n)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e5c552c612f4",
+    "text": "Tek yönlü bağlantılı listede son düğümün bir sonraki düğüm referansı ne değerini taşır?",
+    "options": {
+      "A": "İlk düğüm",
+      "B": "null (boş)",
+      "C": "0 sayısı",
+      "D": "Rastgele bir adres",
+      "E": "Bir önceki düğüm"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-8dad7ea1e31a",
+    "text": "Bağlantılı listede bir düğüm (node) hangi bileşenleri içerir?",
+    "options": {
+      "A": "Yalnızca veri",
+      "B": "Anahtar ve değer çifti",
+      "C": "İndeks numarası ve veri",
+      "D": "Yalnızca bir sonraki düğümün adresi",
+      "E": "Veri ve bir sonraki düğüme referans (bağlantı)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-ad948062b541",
+    "text": "Sıralı {3, 7, 11, 15, 19} dizisinde ikili arama ile 15 değeri aranırken ilk adımda hangi elemanla karşılaştırma yapılır?",
+    "options": {
+      "A": "3",
+      "B": "7",
+      "C": "11",
+      "D": "15",
+      "E": "19"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c361fc5cd399",
+    "text": "Anahtardan hash fonksiyonu ile hesaplanan indekse doğrudan gidilerek yapılan aramanın ortalama zaman karmaşıklığı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "O(n)",
+      "B": "O(1)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-04b3fe4224ff",
+    "text": "Aranan elemanın dizide bulunmadığı n elemanlı bir dizide doğrusal arama yapılırsa kaç eleman kontrol edilir?",
+    "options": {
+      "A": "1 eleman",
+      "B": "n/2 eleman",
+      "C": "log n eleman",
+      "D": "n eleman",
+      "E": "Hiç eleman"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-6c071b4494ab",
+    "text": "İkili arama (binary search) algoritmasının uygulanabilmesi için dizi hakkında hangi koşul sağlanmalıdır?",
+    "options": {
+      "A": "Dizi sıralı olmalıdır.",
+      "B": "Dizi yalnızca çift sayılardan oluşmalıdır.",
+      "C": "Dizi rastgele karıştırılmış olmalıdır.",
+      "D": "Dizinin eleman sayısı 10'dan az olmalıdır.",
+      "E": "Dizi bağlantılı liste olmalıdır."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-42da8c777f9d",
+    "text": "Doğrusal arama (linear search) algoritması ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca sıralı dizilerde çalışır.",
+      "B": "Her zaman O(log n) sürede çalışır.",
+      "C": "Dizinin sıralı olmasını gerektirmez.",
+      "D": "Her adımda arama alanını yarıya indirir.",
+      "E": "Yalnızca sözlüklerde kullanılabilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-4335180f8f4a",
+    "text": "Boş bir kuyruğa sırasıyla A, B ve C elemanları Enqueue ile eklendikten sonra tüm elemanlar Dequeue ile çıkarılıyor. Elemanlar hangi sırayla çıkar?",
+    "options": {
+      "A": "C, B, A",
+      "B": "B, A, C",
+      "C": "A, C, B",
+      "D": "Rastgele",
+      "E": "A, B, C"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f6874ca39f98",
+    "text": "C# dilinde bir dizideki eleman sayısını veren özellik aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Count",
+      "B": "Length",
+      "C": "Add",
+      "D": "Push",
+      "E": "Peek"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-0e9fe4debc6f",
+    "text": "İyi tasarlanmış bir hash tablosunda anahtara göre arama yapmanın ortalama zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(n)",
+      "B": "O(n²)",
+      "C": "O(log n)",
+      "D": "O(1)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a2031813e276",
+    "text": "Boş bir yığına sırasıyla 2, 4 ve 6 değerleri Push ile eklendikten sonra iki kez Pop yapılırsa yığının tepesinde hangi eleman bulunur?",
+    "options": {
+      "A": "6",
+      "B": "4",
+      "C": "2",
+      "D": "Yığın boş olur",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-43521e709ebf",
+    "text": "Ağırlıklı bir grafta 1–2 kenarının ağırlığı 4, 2–3 kenarının ağırlığı 6 ise 1 düğümünden 2 üzerinden 3 düğümüne giden yolun toplam ağırlığı kaçtır?",
+    "options": {
+      "A": "2",
+      "B": "10",
+      "C": "24",
+      "D": "6",
+      "E": "12"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-558619d6bcc4",
+    "text": "Derinlik Öncelikli Arama (DFS) algoritması yinelemeli (özyinelemesiz) olarak yazıldığında hangi veri yapısını kullanır?",
+    "options": {
+      "A": "Kuyruk",
+      "B": "Hash tablosu",
+      "C": "Sözlük",
+      "D": "Yığın",
+      "E": "Sıralı dizi"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-ec2d5be57521",
+    "text": "Kenarları 1–2, 1–3, 2–4 ve 3–4 olan yönsüz bir grafta 1. düğümden başlayarak (komşular küçük numaradan büyüğe doğru) BFS uygulandığında ziyaret sırası nedir?",
+    "options": {
+      "A": "1, 2, 3, 4",
+      "B": "1, 2, 4, 3",
+      "C": "1, 3, 2, 4",
+      "D": "1, 4, 2, 3",
+      "E": "4, 3, 2, 1"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e3991f307cef",
+    "text": "Kenar sayısı düğüm sayısına göre çok az olan (seyrek) bir graf için hangi gösterim bellek açısından daha verimlidir?",
+    "options": {
+      "A": "Komşuluk matrisi",
+      "B": "Komşuluk listesi",
+      "C": "Sıralı dizi",
+      "D": "Yığın",
+      "E": "Hash tablosu"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-894a25d90cbc",
+    "text": "n düğümlü bir grafı temsil eden komşuluk matrisinin boyutu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "n × 1",
+      "B": "1 × n",
+      "C": "n × (n − 1)",
+      "D": "Kenar sayısı × kenar sayısı",
+      "E": "n × n"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-8a8173b39b01",
+    "text": "Kenarları 1–2, 1–3 ve 1–4 olan yönsüz bir grafta 1 numaralı düğümün derecesi (komşu sayısı) kaçtır?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "0"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-5e45199606fe",
+    "text": "İkili arama ağacından hiç çocuğu olmayan (yaprak) bir düğüm silinirken aşağıdakilerden hangisi yapılır?",
+    "options": {
+      "A": "Kök düğüm silinir.",
+      "B": "Ebeveynin ilgili çocuk referansı null yapılır.",
+      "C": "Tüm ağaç yeniden kurulur.",
+      "D": "Ağaçtaki tüm değerler bir arttırılır.",
+      "E": "Sağ alt ağaç tamamen silinir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-b9fedbd6dbcd",
+    "text": "Kökü 20, sol çocuğu 10 ve sağ çocuğu 30 olan ağaçta Sol-Sağ-Kök gezintisinin ziyaret sırası nedir?",
+    "options": {
+      "A": "20, 10, 30",
+      "B": "10, 20, 30",
+      "C": "30, 10, 20",
+      "D": "10, 30, 20",
+      "E": "30, 20, 10"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-6cdb979347b4",
+    "text": "Kökü 20, sol çocuğu 10 ve sağ çocuğu 30 olan ağaçta Kök-Sol-Sağ gezintisinin ziyaret sırası nedir?",
+    "options": {
+      "A": "20, 10, 30",
+      "B": "10, 20, 30",
+      "C": "10, 30, 20",
+      "D": "30, 20, 10",
+      "E": "20, 30, 10"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f367b825d17a",
+    "text": "Boş bir ikili arama ağacına sırasıyla 15, 10, 20 ve 8 değerleri ekleniyor. 8 değeri ağaçta nereye yerleşir?",
+    "options": {
+      "A": "15 düğümünün sağ çocuğu",
+      "B": "10 düğümünün sol çocuğu",
+      "C": "10 düğümünün sağ çocuğu",
+      "D": "20 düğümünün sol çocuğu",
+      "E": "Yeni kök olur"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-81b764a9d482",
+    "text": "Kökü 40 olan bir ikili arama ağacında 25 değeri aranırken ilk karşılaştırmadan sonra hangi yöne gidilir?",
+    "options": {
+      "A": "Sol alt ağaca",
+      "B": "Sağ alt ağaca",
+      "C": "Her iki alt ağaca birden",
+      "D": "Aramaya son verilir, değer yoktur",
+      "E": "Yeni bir kök seçilir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-659d152999eb",
+    "text": "İkili ağaç (binary tree) ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Her düğümün tam üç çocuğu vardır.",
+      "B": "Ağaçta döngü bulunabilir.",
+      "C": "Her düğümün mutlaka iki çocuğu olmalıdır.",
+      "D": "Veriler her zaman sıralı tutulur.",
+      "E": "Her düğümün en fazla iki çocuğu vardır."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-2fc42762bfb7",
+    "text": "Ağaç yapısında bir düğümün derinliği nasıl tanımlanır?",
+    "options": {
+      "A": "Düğümün çocuk sayısı",
+      "B": "Ağaçtaki toplam düğüm sayısı",
+      "C": "Kökten o düğüme giden yoldaki kenar sayısı",
+      "D": "Düğümün yaprak olup olmadığı",
+      "E": "Düğümün sahip olduğu değerin büyüklüğü"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-8271a6dfe7db",
+    "text": "Tek yönlü listede A düğümünden sonra yeni bir X düğümü eklenirken doğru işlem sırası aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Önce A'nın sonraki referansı X yapılır, sonra X'in sonraki referansı belirlenir.",
+      "B": "Yalnızca X'in değeri güncellenir.",
+      "C": "Liste baştan silinip yeniden oluşturulur.",
+      "D": "Önce X'in sonraki referansı A'nın sonrakine eşitlenir, sonra A'nın sonraki referansı X yapılır.",
+      "E": "Tüm düğümler bir kez sola kaydırılır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-db1c5d852436",
+    "text": "Çift yönlü bağlantılı listenin tek yönlü listeye göre sağladığı en önemli kolaylık aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Daha az bellek kullanması",
+      "B": "Liste hem ileri hem geri yönde gezilebilir.",
+      "C": "Elemanların otomatik sıralanması",
+      "D": "İndeksle doğrudan erişim",
+      "E": "Anahtar-değer eşleştirmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9c4c548c8d68",
+    "text": "Dairesel bağlantılı listenin son düğümünün sonraki referansı neyi gösterir?",
+    "options": {
+      "A": "Listenin ilk düğümünü",
+      "B": "null değerini",
+      "C": "Rastgele bir adresi",
+      "D": "Bir önceki düğümü",
+      "E": "Hiçbir şeyi, referans tutmaz"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-d0b04007ab0f",
+    "text": "Tek yönlü bağlantılı listede baştaki düğümü silmek için aşağıdakilerden hangisi yapılır?",
+    "options": {
+      "A": "Son düğümün sonraki referansı null yapılır.",
+      "B": "Tüm düğümler tek tek silinir.",
+      "C": "Liste başı, ilk düğümün sonraki düğümüne alınır.",
+      "D": "Listenin elemanları sıralanır.",
+      "E": "İlk düğümün değeri 0 yapılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-3d0ae3019edc",
+    "text": "Son düğüme doğrudan referansı bulunmayan tek yönlü bağlantılı listenin sonuna eleman eklemenin zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(log n)",
+      "D": "O(n²)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-69af754da668",
+    "text": "Bağlantılı listenin dizilere göre en önemli avantajı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanlara indeksle doğrudan erişilebilmesi",
+      "B": "Elemanların her zaman sıralı olması",
+      "C": "Daha az bellek kullanması",
+      "D": "Araya eleman eklerken diğer elemanları kaydırmak gerekmez.",
+      "E": "Anahtar-değer eşleştirmesi yapması"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-b4ceb08c23c2",
+    "text": "Boş bir kuyruğa 4 ve 9 değerleri Enqueue ile eklendikten sonra iki kez Dequeue yapılırsa kuyruğun durumu ne olur?",
+    "options": {
+      "A": "Kuyruk boş kalır.",
+      "B": "Kuyrukta yalnızca 4 kalır.",
+      "C": "Kuyrukta yalnızca 9 kalır.",
+      "D": "Kuyrukta 4 ve 9 yer değiştirir.",
+      "E": "Hata oluşur."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-7c0521f3f76c",
+    "text": "Hash tablosunda çakışma meydana geldiğinde aynı indekse düşen elemanları bir liste halinde tutarak çözen yönteme ne ad verilir?",
+    "options": {
+      "A": "Açık adresleme",
+      "B": "İkili arama",
+      "C": "Sıralama",
+      "D": "Dairesel kuyruk",
+      "E": "Zincirleme (chaining)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-0a115cd830b1",
+    "text": "Kabarcık (Bubble) sıralaması algoritmasının ortalama zaman karmaşıklığı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "O(n log n)",
+      "B": "O(n²)",
+      "C": "O(log n)",
+      "D": "O(1)",
+      "E": "O(2ⁿ)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-ae072b038459",
+    "text": "İç içe iki for döngüsünün her biri n kez çalışıyorsa algoritmanın zaman karmaşıklığı nedir?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n²)",
+      "D": "O(log n)",
+      "E": "O(n log n)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
   }
 ]

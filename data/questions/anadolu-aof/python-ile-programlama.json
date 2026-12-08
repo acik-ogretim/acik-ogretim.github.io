@@ -5548,5 +5548,4933 @@
     },
     "explanation": "Sistemin sadece alan değerleri üzerinden karşılaştırma yapabilmesi için alt sınıflarda @dataclass(eq=False) parametresinin kullanılması zorunludur; aksi takdirde @dataclass dekoratörü tüm alanları karşılaştıran yeni bir __eq__ metodu üreterek üst sınıftaki mantığı devre dışı bırakır. Sözleşme katmanında ise abc modülü yerine raise NotImplementedError kullanılması, daha az içe aktarma gerektirdiği için minimum dış bağımlılık ölçütünü karşılar. Bu iki karar birlikte uygulandığında hem karşılaştırma mantığı korunmuş hem de bağımlılıklar minimize edilmiş olur. (bkz. ÜST SINIF: @DATACLASS SEKİL VE NOTIMPLEMENTEDERROR, @dataclass(eq=False))&lt;br&gt;&lt;br&gt;Üst sınıf, hiyerarşinin “sözleşme katmanıdır”: Hangi metotların var olacağını duyurur, somut hesaplamayı yazmaz. abc modülü yerine sade biçimde raise NotImplementedError kullanılır; daha az içe aktarma gerektirir ve hata mesajı doğrudan okunur.&lt;br&gt;@dataclass ile dekore edilmiş bir üst sınıftan türeyen alt sınıfın da @dataclass ile dekore edilmesi gerekir; aksi takdirde alt sınıfın yeni alanları otomatik __init__’e dâhil olmaz ve kalıtım zinciri kırılır ((Python Software Foundation, 2024c). Alt sınıf düz @dataclass ile dekore edilirse dekoratör ona bütün alanları karşılaştıran yeni bir __eq__ üretir ve üst sınıfın alana dayalı __eq__ metodu devre dışı kalır; bu nedenle alt sınıflarda @dataclass(eq=False) kullanılır.).",
     "source": "deneme"
+  },
+  {
+    "id": "s-bb3f7d0e64f3",
+    "text": "İki farklı projenin aynı kütüphanenin farklı sürümlerine ihtiyaç duyması durumunda sanal ortam kullanmanın sağladığı temel çözüm aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kütüphanenin her iki sürümünü de sistem genelindeki tek Python kurulumuna aynı anda yükler.",
+      "B": "Her projeye kendi bağımsız paket dizinini vererek sürümlerin birbirini etkilemesini önler.",
+      "C": "Kütüphanenin en yeni sürümünü otomatik seçerek çakışmayı ortadan kaldırır.",
+      "D": "Projelerin aynı anda çalıştırılmasını engelleyerek çakışmayı önler.",
+      "E": "Kütüphane kodunu projeye kopyalayarak pip’e olan ihtiyacı kaldırır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-37fd65613b28",
+    "text": "Bir öğrenci “Kişisel Bilgi Kartı” projesini şu sırayla yürütmüştür: klasör oluşturma → sanal ortam oluşturma → sanal ortamı etkinleştirme → kart.py dosyasını yazma → python kart.py ile çalıştırma. Buna göre sanal ortamın etkinleştirilmesi (activate) adımı hangi teknik işlevi doğrudan gerçekleştirir?",
+    "options": {
+      "A": "Python yorumlayıcısının kaynak kodu bytecode’a derleme sürecini başlatır.",
+      "B": "PATH ortam değişkeninin başına sanal ortamın ikili dizinini ekleyerek python ve pip komutlarını sanal ortama yönlendirir.",
+      "C": "requirements.txt dosyasını otomatik olarak günceller ve projenin bağımlılıklarını kaydeder.",
+      "D": "REPL’i etkileşimli modda açarak anlık kod denemesi yapılmasını sağlar.",
+      "E": "Sanal ortam içindeki tüm paketleri global site-packages/ diziniyle senkronize eder."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-375b324c971c",
+    "text": "kisisel-kart proje klasöründeki kart.py dosyası sanal ortam etkinleştirilmiş olarak çalıştırılmak istenmektedir. Ancak terminal, kisisel-kart proje klasörü yerine ana kullanıcı dizininde açık kalmıştır. python kart.py komutunun verebileceği hata aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "SyntaxError: invalid syntax — f-string söz dizimi yanlış yorumlanır.",
+      "B": "ModuleNotFoundError — sanal ortamın paketleri bulunamaz.",
+      "C": "python: can't open file 'kart.py': [Errno 2] No such file or directory — dosya mevcut dizinde bulunamaz.",
+      "D": "UnicodeDecodeError — Türkçe karakterler UTF-8 dışı bir kodlamayla okunur.",
+      "E": "PermissionError — sanal ortam aktivasyonu dosyaya erişimi kısıtlar."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9153bdc0af0b",
+    "text": "Aşağıdaki Python ifadelerinden hangisi f-string söz dizimini doğru biçimde kullanmaktadır?",
+    "options": {
+      "A": "print(\"Merhaba, \" + {ad} + \"!\")",
+      "B": "print(\"Merhaba, %s!\" % ad)",
+      "C": "print(f\"Merhaba, {ad}!\")",
+      "D": "print(\"Merhaba, {0}!\".format)",
+      "E": "print(“Merhaba, {ad}!\")"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a93132b43b83",
+    "text": "Bir ekip, beş farklı bilgisayarda aynı Python projesini çalıştırmak istemektedir. Proje klasöründe requirements.txt dosyası mevcuttur. Buna göre aşağıdaki komut dizilerinden hangisi her bilgisayarda özdeş bir çalışma ortamı oluşturmak için doğrudur?",
+    "options": {
+      "A": "pip freeze → pip install → python -m venv env",
+      "B": "python -m venv env → aktivasyon → pip install -r requirements.txt",
+      "C": "pip install requirements.txt → python -m venv env → aktivasyon",
+      "D": "aktivasyon → python -m venv env → pip freeze &gt; requirements.txt",
+      "E": "pip install --upgrade pip → python -m venv env → pip list"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d888efccf66b",
+    "text": "Bir geliştirici sanal ortamı etkinleştirmeden pip install requests komutunu çalıştırmaktadır. Bu durumun sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Komut hata verir çünkü pip, sanal ortam dışında paket kuramaz.",
+      "B": "requests paketi sanal ortamın site-packages/ dizinine kurulur; global ortam etkilenmez.",
+      "C": "requests paketi global Python kurulumunun site-packages/ dizinine kurulur; sanal ortam boş kalır.",
+      "D": "requests paketi geçici bir önbelleğe alınır; sanal ortam etkinleştirildiğinde otomatik olarak taşınır.",
+      "E": "pip, sanal ortamın etkin olup olmadığını kontrol eder ve kullanıcıyı uyararak işlemi iptal eder."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c88237d04b3e",
+    "text": "pip list ve pip freeze komutları arasındaki temel fark aşağıdakilerden hangisinde doğru biçimde açıklanmıştır?",
+    "options": {
+      "A": "pip list yalnızca sistem Python’unu etkilerken pip freeze sanal ortamdaki paketleri listeler.",
+      "B": "pip freeze, kurulu paketleri paketAdi==sürüm biçiminde ve requirements.txt uyumlu formatta çıktılar; pip list ise okunabilir tablo biçiminde gösterir ve araç paketlerini de dâhil eder.",
+      "C": "pip list kaldırılmış paketlerin geçmişini gösterirken pip freeze yalnızca aktif paketleri listeler.",
+      "D": "pip freeze ağdaki mevcut güncellemeleri sorgularken pip list yalnızca kurulu sürümleri gösterir.",
+      "E": "İkisi aynı çıktıyı üretir; aralarındaki tek fark çıktının renklendirmesidir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-401a82007e93",
+    "text": "<pre><code>import random\nprint(random.randint(1, 6))</code></pre>\n<p>Bir öğrenci aşağıdaki kodu random.py adıyla kaydetmiştir. Bu isimlendirme kararı hangi soruna yol açabilir?",
+    "options": {
+      "A": "random modülü Python 3’te desteklenmediğinden ImportError alınır.",
+      "B": "Dosya adı standart kütüphanedeki random modülüyle aynı olduğundan import random öğrencinin kendi dosyasını yükler ve AttributeError hatası oluşur.",
+      "C": "random.randint() fonksiyonu yalnızca Unix tabanlı sistemlerde çalıştığından Windows’ta hata verir.",
+      "D": ".py uzantısı yerine .python uzantısı kullanılması gerektiğinden yorumlayıcı dosyayı tanımaz.",
+      "E": "Python, random modülünü yalnızca yönetici haklarıyla çalıştırıldığında içe aktarabilir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-21a188bbffb0",
+    "text": "REPL (Read-Eval-Print Loop) ortamında 2 ** 10 ifadesi yazılıp Enter’a basıldığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "print() kullanılmadığı için herhangi bir çıktı üretilmez.",
+      "B": "REPL, ifadeyi değerlendirir ve 1024 sonucunu otomatik olarak ekrana yazdırır.",
+      "C": "REPL, ifadeyi değerlendirir ancak sonucu bir değişkene atamanız gerekir.",
+      "D": "** operatörü REPL’de desteklenmediğinden SyntaxError hatası üretilir.",
+      "E": "Sonuç yalnızca print(2 ** 10) söz dizimi kullanıldığında gösterilir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7104fd8a56df",
+    "text": "CPython’ın bir “.py” dosyasını çalıştırırken gerçekleştirdiği adımların doğru sırası aşağıdakilerden hangisinde verilmiştir?",
+    "options": {
+      "A": "Kaynak kodu okuma → Bytecode derleme → Söz dizimi analizi → Sözcüksel analiz → PVM yürütmesi",
+      "B": "Sözcüksel analiz → Kaynak kodu okuma → Söz dizimi analizi → PVM yürütmesi → Bytecode derleme",
+      "C": "Kaynak kodu okuma → Sözcüksel analiz → Söz dizimi analizi → Bytecode derleme → PVM yürütmesi",
+      "D": "Bytecode derleme → Kaynak kodu okuma → Sözcüksel analiz → AST oluşturma → PVM yürütmesi",
+      "E": "Kaynak kodu okuma → AST oluşturma → Sözcüksel analiz → Bytecode derleme → PVM yürütmesi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5fac1f53860c",
+    "text": "Kodun hücreler hâlinde parça parça çalıştırılabildiği, çıktıların ve açıklama metinlerinin aynı belgede tutulduğu, veri bilimi çalışmalarında yaygın olan geliştirme ortamı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "IDLE",
+      "B": "Thonny",
+      "C": "PyCharm",
+      "D": "Jupyter Notebook",
+      "E": "Windows PowerShell"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f3d2f0910630",
+    "text": "Bir IDE’yi (tümleşik geliştirme ortamı) sade bir metin düzenleyiciden ayıran temel özellik aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca .txt uzantılı dosyaları açabilmesi",
+      "B": "Kod düzenleme, çalıştırma ve hata ayıklama araçlarını tek bir arayüzde birleştirmesi",
+      "C": "Python yorumlayıcısının yerine geçerek kodu kendisinin çalıştırması",
+      "D": "Kodun yalnızca internet bağlantısıyla yazılabilmesi",
+      "E": "Sanal ortam oluşturmayı zorunlu kılması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-cbecbdb24390",
+    "text": "Bir öğrenci Python’u kurup IDLE’ı açmıştır. IDLE’ın etkileşimli konsoluna “python &#8211;version” komutunu yazmaktadır. Bu durumda ortaya çıkan sonuç aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "IDLE, Python sürüm bilgisini bir iletişim kutusuyla gösterir.",
+      "B": "IDLE bu komutu bir işletim sistemi kabuk komutu olarak değil bir Python ifadesi olarak yorumlar; “NameError” veya çıktısız bir değerlendirme sonucu üretir.",
+      "C": "IDLE, sürüm bilgisini etkileşimli konsolda “Python 3.x.x” biçiminde doğrudan yazdırır.",
+      "D": "IDLE, söz dizim hatasını vurgular ve kullanıcıyı terminal penceresine yönlendirir.",
+      "E": "IDLE, komutun söz dizimini doğrulayıp PATH değişkenini görüntüler."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-db2809827b09",
+    "text": "Aşağıdaki IDE’lerden hangisi, kurulumunun içinde kendi Python yorumlayıcısını da barındırması ve eğitim odaklı adım adım hata ayıklama özelliği sunmasıyla diğerlerinden farklıdır?",
+    "options": {
+      "A": "VS Code",
+      "B": "PyCharm Community",
+      "C": "IDLE",
+      "D": "Thonny",
+      "E": "Jupyter Notebook"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2ddf45ebcbc2",
+    "text": "Windows’ta Python kurulumundan sonra komut satırına “python &#8211;version” yazıldığında “python is not recognized as an internal or external command” hatası alınmaktadır. Bu hatanın en yaygın nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python yorumlayıcısı yanlış bir klasöre kurulmuştur ve kaldırılıp yeniden kurulması gerekir.",
+      "B": "Kullanılan Python sürümü Windows ile uyumlu değildir.",
+      "C": "Kurulum sırasında “Add python.exe to PATH” seçeneği işaretlenmemiş olduğundan PATH ortam değişkenine Python dizini eklenmemiştir.",
+      "D": "Komut satırı yönetici olarak çalıştırılmamıştır ve izin hatası söz konusudur.",
+      "E": "Python yükleyicisi tamamlanmadan kapatılmıştır; kurulum dosyaları eksiktir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0ab90d9e01ff",
+    "text": "Python’un yüksek seviyeli bir dil olarak nitelendirilmesinin temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca yüksek performanslı sunucularda çalışabilmesi",
+      "B": "Donanım ayrıntılarını soyutlayarak insan diline yakın, okunabilir bir söz dizimi sunması",
+      "C": "Kaynak kodun doğrudan makine koduna derlenmesi",
+      "D": "Bellek adreslerinin programcı tarafından elle yönetilmesini gerektirmesi",
+      "E": "Yalnızca işletim sistemi çekirdeği yazmak için tasarlanmış olması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a74a75ea0994",
+    "text": "Aşağıdaki alan–kütüphane eşleştirmelerinden hangisi Python’un kullanım alanları bakımından doğrudur?",
+    "options": {
+      "A": "Web geliştirme — NumPy",
+      "B": "Veri bilimi — Django",
+      "C": "Web geliştirme — Django",
+      "D": "Otomasyon — TensorFlow",
+      "E": "Yapay zekâ — Flask"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-febd699b4f36",
+    "text": "Bir geliştirici Python terminaline import this komutunu girer. Bu komutun amacı ve çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python yorumlayıcısının iç yapısını gösteren teknik bir rapor üretir.",
+      "B": "this adlı standart kütüphane modülünü içe aktararak modülün tüm fonksiyonlarını listeler.",
+      "C": "Tim Peters tarafından kaleme alınan The Zen of Python başlıklı 19 tasarım aforizmasını ekrana yazdırır.",
+      "D": "Python projelerinde şiir, deneme ve metin işleme için kullanılan bir yardımcı modülü etkinleştirir.",
+      "E": "PEP 8 stil kılavuzunun özetini kod formatında görüntüler."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-eaa590a19dc6",
+    "text": "Aşağıdakilerden hangisi derlenen dil ile yorumlanan dil arasındaki temel farkı doğru şekilde açıklar?",
+    "options": {
+      "A": "Derlenen dillerde kaynak kod çalıştırma sırasında satır satır makine diline çevrilir; yorumlanan dillerde tüm kod önceden derlenir.",
+      "B": "Yorumlanan dillerde kaynak kod çalışma zamanında işlenir; derlenen dillerde kaynak kod tümüyle makine koduna çevrildikten sonra çalıştırılır.",
+      "C": "Derlenen diller her platformda aynı kaynak dosyayı çalıştırabilirken yorumlanan dillerde platforma göre yeniden derleme gerekir.",
+      "D": "Yorumlanan diller daima derlenen dillerden daha hızlı çalışır çünkü ara derleme adımı yoktur.",
+      "E": "Derlenen diller bytecode üretmez; yorumlanan diller ise makine kodunu doğrudan üretir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e3a51121d227",
+    "text": "Python’un adının kaynağı ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Python yılanının agresif olmayan yapısından esinlenilmiştir.",
+      "B": "Guido van Rossum’un çocukluğunda sevdiği bir karakter adından alınmıştır.",
+      "C": "İngiliz komedi grubu Monty Python’ın BBC dizisi Monty Python’s Flying Circus’tan alınmıştır.",
+      "D": "CWI araştırma merkezinin proje kod adı olarak önce “Python” kullanılmıştır.",
+      "E": "Guido van Rossum, dilin esnekliğini temsil etmek için yılan imgesiyle ilişkilendirmiştir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 1,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-79cd8cc39cd3",
+    "text": "<pre><code>fiyat = 3.14159</code></pre>\n<p>print(f&#8221;{fiyat:.2f}&#8221;) ifadesinin çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3.14159",
+      "B": "3.14",
+      "C": "3.1",
+      "D": "3.142",
+      "E": "3,14"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e3ccbfa14c01",
+    "text": "<pre><code>print(\"Yükleniyor\", end=\" \")\nprint(\"tamamlandı.\")</code></pre>\n<p>Yukarıdaki kod parçası çalıştırıldığında terminaldeki çıktı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İki ayrı satırda Yükleniyor ve tamamlandı.",
+      "B": "Yükleniyor\\ntamamlandı.",
+      "C": "Tek satırda Yükleniyor tamamlandı.",
+      "D": "Yükleniyor end= tamamlandı.",
+      "E": "Hata verir; end parametresi geçersizdir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-136580a98f57",
+    "text": "print(&#8220;Elma&#8221;, &#8220;Armut&#8221;, &#8220;Muz&#8221;, sep=&#8221;, &#8220;) ifadesinin çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elma Armut Muz",
+      "B": "Elma,Armut,Muz",
+      "C": "Elma, Armut, Muz",
+      "D": "[\"Elma\", \"Armut\", \"Muz\"]",
+      "E": "Elma\\nArmut\\nMuz"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8f857d5c5333",
+    "text": "<pre><code>yas = input(\"Yaşınız: \")</code></pre>\n<p>Yukarıdaki kod parçasında yas değişkeninin türü ve değeri aşağıdakilerden hangisidir? (Kullanıcı terminale 25 yazmıştır.)",
+    "options": {
+      "A": "int, 25",
+      "B": "float, 25.0",
+      "C": "str, \"25\"",
+      "D": "bool, True",
+      "E": "int, \"25\""
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f2531abb1a42",
+    "text": "is operatörü ile == operatörü arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "is sayılar için, == metin için kullanılır.",
+      "B": "== nesne kimliğini, is ise değer eşitliğini sınar.",
+      "C": "is nesne kimliğini (bellek adresi), == ise değer eşitliğini sınar.",
+      "D": "İkisi tamamen eş değerdir; birbirinin yerine kullanılabilir.",
+      "E": "is yalnızca None karşılaştırmalarında hata fırlatır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5f849c127f8a",
+    "text": "<pre><code>sonuc = 0 or [] or None or \"merhaba\"\nprint(sonuc)</code></pre>\n<p>Yukarıdaki kod parçasının çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0",
+      "B": "None",
+      "C": "False",
+      "D": "\"merhaba\"",
+      "E": "[]"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-abb1c6e9436c",
+    "text": "Python’da aşağıdaki değerlerden hangisi false değildir?",
+    "options": {
+      "A": "0",
+      "B": "\"\"",
+      "C": "None",
+      "D": "[]",
+      "E": "\" \" (tek boşluk karakteri içeren dize)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-19a40054032f",
+    "text": "Python’da bool(&#8216;False&#8217;) ifadesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "False — çünkü 'False' metni False değerini temsil eder.",
+      "B": "True — çünkü 'False' boş olmayan bir string olduğundan truthy sayılır.",
+      "C": "None — tanımsız değer döner.",
+      "D": "0 — metin içeriği sayıya dönüştürülür.",
+      "E": "ValueError hatası verir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a2842761f165",
+    "text": "<pre><code>ad = \"Ali\"\nprint(f\"|{ad:&gt;8}|\")</code></pre>\n<p>Yukarıdaki f-string ifadesinin çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "|Ali     |",
+      "B": "|  Ali   |",
+      "C": "|     Ali|",
+      "D": "|Ali8    |",
+      "E": "|Ali:&gt;8  |"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d80d9e2c6e0e",
+    "text": "Bir döngü içinde çok sayıda dize parçasını birleştirirken + operatörü yerine performans açısından tercih edilmesi gereken metot aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "append()",
+      "B": "extend()",
+      "C": "format()",
+      "D": "join()",
+      "E": "concat()"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b4f1cbf06ad8",
+    "text": "Karakter dizisi metotlarının özgün dize üzerindeki etkisiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "upper() özgün dizeyi büyük harfe çevirerek yerinde değiştirir.",
+      "B": "strip() baştaki ve sondaki boşlukları özgün dize üzerinde kalıcı olarak siler; sonucu bir değişkene atamak gerekmez.",
+      "C": "replace() özgün dizeyi değiştirmez; değişikliği içeren yeni bir dize döndürür.",
+      "D": "lower() yalnızca dize bir değişkene atanmışsa yerinde değişiklik yapar.",
+      "E": "Bu metotlar özgün dizeyi kalıcı olarak değiştirdiğinden sonucun bir değişkene atanması gereksizdir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-86bd7b4c8676",
+    "text": "&#8220;Python&#8221; dizesi için s[1:4] dilimleme ifadesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "\"Pyt\"",
+      "B": "\"ytho\"",
+      "C": "\"yth\"",
+      "D": "\"ython\"",
+      "E": "\"Pyth\""
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-56169bbe081d",
+    "text": "int(3.9) ifadesinin döndürdüğü değer aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4 — matematiksel yuvarlama uygulanır.",
+      "B": "3 — kırpma (truncation) ile kesir kısmı atılır.",
+      "C": "3.0 — float olarak kırpılır.",
+      "D": "ValueError — float’tan int’e dönüşüm yapılamaz.",
+      "E": "3.9 — değer değişmez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7fb251461358",
+    "text": "Aşağıdaki Python ifadelerinden hangisinin sonucu -4’tür?",
+    "options": {
+      "A": "7 // 2",
+      "B": "-7 // 2",
+      "C": "7 % 2",
+      "D": "int(-3.9)",
+      "E": "-7 % 2"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-aa253bc3449d",
+    "text": "0.1 + 0.2 == 0.3 ifadesinin Python’da False döndürmesinin temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python’da + operatörü kayan noktalı sayılarda tanımlı değildir.",
+      "B": "0.1 ve 0.2 değerleri IEEE 754 ikili biçiminde tam olarak temsil edilemediğinden iki sayının toplamı tam 0.3 değildir.",
+      "C": "== operatörü float değerleri karşılaştıramaz.",
+      "D": "Python’da 0.3 bir tam sayı (int) olarak saklanır.",
+      "E": "0.1 + 0.2 işlemi complex türünde sonuç üretir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b8ff5356ebcd",
+    "text": "Python 3’te / operatörü iki tam sayıya uygulandığında her zaman hangi türde bir sonuç döndürür?",
+    "options": {
+      "A": "int",
+      "B": "complex",
+      "C": "bool",
+      "D": "float",
+      "E": "Operandların türüne göre değişir."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d4256e020dc9",
+    "text": "<pre><code>liste_a = liste_b = []\nliste_a.append(99)\nprint(liste_b)</code></pre>\n<p>Yukarıdaki kod parçası çalıştırıldığında liste_b değişkeninin içeriği aşağıdakilerden hangisi gibi olur?",
+    "options": {
+      "A": "[]",
+      "B": "[99, 99]",
+      "C": "[99]",
+      "D": "None",
+      "E": "TypeError hatası verir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8644985e5908",
+    "text": "a, b = 3, 5 atamasından sonra a, b = b, a satırı çalıştırıldığında a ve b değişkenlerinin değerleri sırasıyla ne olur?",
+    "options": {
+      "A": "3 ve 5",
+      "B": "5 ve 3",
+      "C": "5 ve 5",
+      "D": "3 ve 3",
+      "E": "SyntaxError hatası oluşur."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8ecb5763e535",
+    "text": "Aşağıdaki değişken isimlerinden hangisi hem söz dizimsel olarak geçerli hem de PEP 8 uyumludur?",
+    "options": {
+      "A": "2sayi",
+      "B": "kullanici-adi",
+      "C": "for",
+      "D": "toplam_fiyat",
+      "E": "TotalPrice"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-baa94e9dac8e",
+    "text": "Python’da değişkenin “etiket” olması aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Her değişkenin bellekte ayrı bir kap (kutu) ayrıldığı anlamına gelir.",
+      "B": "Değişken adlarının yalnızca harflerden oluşması zorunludur.",
+      "C": "Bir değişken, bellekteki bir nesneye yapıştırılmış sembolik bir addır; birden fazla isim aynı nesneye işaret edebilir.",
+      "D": "Değişkenler bildirilmeden önce türleri belirlenmek zorundadır.",
+      "E": "Değişken adı, nesnenin bellekteki boyutunu doğrudan belirler."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 2,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4676bf741a71",
+    "text": "Python 3.7 ve sonrasında kodun belirli bir satırında yürütmeyi durdurup etkileşimli hata ayıklayıcıyı (pdb) başlatmak için kullanılan yerleşik fonksiyon aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "debug()",
+      "B": "breakpoint()",
+      "C": "trace()",
+      "D": "stop()",
+      "E": "pause()"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-46a040dbbc85",
+    "text": "int(&#8220;abc&#8221;) ifadesi çalıştırıldığında hangi hata oluşur?",
+    "options": {
+      "A": "TypeError",
+      "B": "ValueError",
+      "C": "NameError",
+      "D": "SyntaxError",
+      "E": "IndexError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e79866142efa",
+    "text": "print(f&#8221;{degisken = }&#8221;) biçimindeki f-string söz diziminin diğer print yaklaşımlarına göre print debugging sırasında sağladığı temel avantaj aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "print() fonksiyonunu tamamen devre dışı bırakır; böylece üretim ortamında hata mesajı görünmez.",
+      "B": "Değişkenin adını ve değerini otomatik olarak birlikte yazdırır; ayrıca etiketi elle yazmaya gerek kalmaz.",
+      "C": "Yalnızca tam sayı değerler için çalışır; string değerlerde AttributeError üretir.",
+      "D": "breakpoint() çağrısını tetikleyerek pdb istemine geçer ve etkileşimli hata ayıklama başlatır.",
+      "E": "Değişken adını gizleyerek yalnızca sayısal değeri ekrana yazdırır; güvenlik açısından yararlıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-41d434e74023",
+    "text": "<pre><code>Traceback (most recent call last):\n  File \"hesap.py\", line 5, in &lt;module&gt;\n    sonuc = toplam / sayi\nZeroDivisionError: division by zero</code></pre>\n<p>Yukarıdaki Python traceback’i incelendiğinde, hata türü ve oluştuğu satır numarası aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "NameError, 5. satır.",
+      "B": "TypeError, 5. satır.",
+      "C": "ZeroDivisionError, 5. satır.",
+      "D": "ZeroDivisionError, 1. satır.",
+      "E": "ValueError, 5. satır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4b949c98997a",
+    "text": "Python’da mantık hatası (logic error) diğer hata türlerinden hangi özelliğiyle ayrılır?",
+    "options": {
+      "A": "Program başlamadan, ayrıştırma aşamasında yorumlayıcı tarafından fark edilir.",
+      "B": "Söz dizimi doğru olduğu için program çalışmaya başlar; hata oluştuğu satırda traceback ile durur.",
+      "C": "Söz dizimi doğrudur, program tamamen çalışır, ancak beklenen sonucu üretmez; yorumlayıcı herhangi bir uyarı vermez.",
+      "D": "Yalnızca döngü içinde oluşur; fonksiyonlarda görülmez.",
+      "E": "NameError veya TypeError gibi belirli bir hata türüyle her zaman birlikte görülür."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-18b75639c3db",
+    "text": "<pre><code>i = 0\nwhile i &lt; 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i)</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ekrana sırasıyla hangi değerler yazdırılır?",
+    "options": {
+      "A": "1 2 3 4 5",
+      "B": "1 2 4 5",
+      "C": "1 2",
+      "D": "Döngü sonsuza kadar sürer.",
+      "E": "2 4"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4dc2a7f1546c",
+    "text": "pass deyiminin temel işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Döngünün geçerli yinelemesini atlar ve bir sonraki yinelemeye geçer.",
+      "B": "Döngüyü anında sonlandırır ve döngünün ardından gelen ilk satıra atlar.",
+      "C": "Söz dizimsel olarak boş bırakılamayan bir blokta (fonksiyon, döngü, if gövdesi) yer tutucu işlevi görür; programın akışını değiştirmez.",
+      "D": "Fonksiyondan çıkarak çağrıyı yapan noktaya döner; döngü içinde kullanıldığında döngüyü de bitirir.",
+      "E": "Bir ifade veya deyimle aynı etkiyi üretir, yalnızca okunabilirliği artırmak için tercih edilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-c0bc450271c2",
+    "text": "<pre><code>for i in range(1, 6):\n    if i == 3:\n        continue\n    if i == 5:\n        break\n    print(i)\nelse:\n    print(\"Döngü normal tamamlandı.\")</code></pre>\n<p>Yukarıdaki kod parçasının ekran çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1 2 4 Döngü normal tamamlandı.",
+      "B": "1 2 3 4",
+      "C": "1 2 4",
+      "D": "1 2 Döngü normal tamamlandı.",
+      "E": "1 2 3 4 5"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-137ead821250",
+    "text": "Döngüye bağlı else (loop-else) yapısının çalışma zamanı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Döngünün her yinelemesinden sonra, döngü tamamlanmadan önce",
+      "B": "Yalnızca döngü gövdesi hiç çalışmadığında",
+      "C": "Döngü break deyimiyle kesilmediğinde, yani döngü doğal yoldan tamamlandığında",
+      "D": "if-else yapısına benzer biçimde, döngü gövdesi içindeki koşulun False olduğu yinelemede",
+      "E": "break deyimiyle döngüden çıkıldığında ve continue hiç çalıştırılmadığında"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4a904b801517",
+    "text": "break deyiminin iç içe döngülerdeki davranışını en doğru biçimde açıklayan ifade hangisidir?",
+    "options": {
+      "A": "break, iç içe tüm döngülerden aynı anda çıkar.",
+      "B": "break, yalnızca en içteki döngüyü sonlandırır; dış döngü bir sonraki yinelemesine devam eder.",
+      "C": "break, bulunduğu döngünün bir sonraki yinelemesine atlar ancak döngüyü bitirmez.",
+      "D": "break, iç döngüdeyken dış döngüyü bitirir; iç döngüden çıkış continue ile yapılır.",
+      "E": "break, fonksiyon içinde kullanıldığında sadece döngüyü değil fonksiyonun kendisini de sonlandırır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9ff26930a69d",
+    "text": "Aşağıdaki durumlardan hangisinde while döngüsü for döngüsüne göre daha uygun bir tercihtir?",
+    "options": {
+      "A": "Bir listenin tüm elemanlarını sırayla yazdırmak",
+      "B": "1’den 10’a kadar olan sayıları toplamak",
+      "C": "Kullanıcı geçerli bir değer girene kadar girdi istemeye devam etmek",
+      "D": "Bir sözlüğün anahtarlarını dolaşmak",
+      "E": "Bir dizedeki karakterleri tek tek işlemek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a5bd44c38367",
+    "text": "İç içe for döngüsüyle üretilen O(n²) zaman karmaşıklığı, hangi senaryoda ciddi bir performans sorunu oluşturur?",
+    "options": {
+      "A": "5×5 boyutunda bir çarpım tablosu yazdırılırken",
+      "B": "Listenin uzunluğu küçük ve sabit olduğunda",
+      "C": "Milyonlarca kayıt içeren büyük bir veri kümesi üzerinde iç içe döngüyle işlem yapılırken",
+      "D": "range(1, 11) ile 1’den 10’a kadar sayılar üretilirken",
+      "E": "İç döngüdeki range değeri dış döngüdekiyle aynı olduğunda"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d8d3af541d8d",
+    "text": "<pre><code>sayac = 0\nwhile sayac &lt; 5:\n    print(sayac)</code></pre>\n<p>Yukarıdaki while döngüsü aşağıdakilerden hangisini gerçekleştirir?",
+    "options": {
+      "A": "0, 1, 2, 3, 4 yazdırıp durur.",
+      "B": "0 değerini beş kez yazdırıp durur.",
+      "C": "Hiçbir şey yazdırmadan tamamlanır.",
+      "D": "0 değerini sonsuza dek yazdırır; sayac hiç güncellenmediğinden döngü bitmez.",
+      "E": "SyntaxError üretir; döngü gövdesinde güncelleme zorunludur."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-24fb70188db6",
+    "text": "enumerate() fonksiyonunun range(len(liste)) örüntüsüne göre tercih edilmesinin başlıca nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "enumerate() yalnızca for döngüsüyle değil while döngüsüyle de kullanılabilir; range(len()) yalnızca for içindir.",
+      "B": "enumerate() listelerin yanı sıra sözlüklerde de çalışırken range(len()) yalnızca listelerle uyumludur.",
+      "C": "enumerate() hem indeksi hem değeri doğrudan çiftler hâlinde ürettiğinden kodu daha okunabilir ve deyimsel (Pythonic) kılar; manuel indeks yönetimine gerek kalmaz.",
+      "D": "range(len()) döngünün ortasında listenin uzunluğunu yanlış hesaplar; enumerate() ise her zaman doğru uzunluğu kullanır.",
+      "E": "enumerate() döngüyü daha hızlı çalıştıran bir C uzantısıdır; range(len()) ise saf Python ile uygulanmıştır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f78900ab73bb",
+    "text": "Aşağıdakilerden hangisi range() fonksiyonunun bellek kullanımı açısından temel özelliğini doğru biçimde açıklamaktadır?",
+    "options": {
+      "A": "range(), çağrıldığı anda tüm sayıları bir listeye dönüştürerek belleğe yükler.",
+      "B": "range(), tembel (lazy) değerlendirmeli bir nesne döndürür; sayıları yalnızca istendiğinde üretir ve böylece bellek verimliliği sağlar.",
+      "C": "range(), yalnızca on veya daha az elemanlı sayı dizileri için kullanılabilir.",
+      "D": "range(), yalnızca for döngüsünde bellek avantajı sağlar; başka yerde kullanılınca listeye dönüşür.",
+      "E": "range(), döndürdüğü nesneyi bir tuple olarak saklar; bu nedenle liste kadar bellek kullanır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e291900af455",
+    "text": "<pre><code>sayi = 15\nif sayi &gt; 10:\n    if sayi % 2 == 0:\n        print(\"Büyük ve çift\")\n    else:\n        print(\"Büyük ve tek\")\nelse:\n    print(\"Küçük\")</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ekrana ne yazdırılır?",
+    "options": {
+      "A": "Büyük ve çift",
+      "B": "Büyük ve tek",
+      "C": "Küçük",
+      "D": "Büyük ve tek ve Küçük (iki satır)",
+      "E": "IndentationError hatası oluşur."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-41a9c86aeb57",
+    "text": "Python’da IndentationError hatasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İki nokta üst üste (:) karakterinin koşul satırının sonuna eklenmesi",
+      "B": "Bir kod bloğundaki satırların tutarsız ya da yanlış sayıda boşlukla girintilenmesi",
+      "C": "elif anahtar sözcüğünün if olmadan kullanılması",
+      "D": "else bloğuna bir koşul ifadesi eklenmesi",
+      "E": "match/case yapısının Python 3.9 sürümünde kullanılmaya çalışılması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1922906ef7fa",
+    "text": "<pre><code>x = 15\nsonuc = \"çift\" if x % 2 == 0 else \"tek\"\nprint(sonuc)</code></pre>\n<p>Yukarıdaki üçlü ifade (ternary expression) değerlendirmesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "çift",
+      "B": "True",
+      "C": "0",
+      "D": "tek",
+      "E": "None"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-6b44843883fc",
+    "text": "Python’da if-elif-else zinciriyle match/case yapısı arasındaki en temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "match/case tüm Python sürümlerinde kullanılabilirken if-elif yalnızca Python 3.10’da geçerlidir.",
+      "B": "match/case yalnızca string değerleri karşılaştırırken if-elif her tür koşulu destekler.",
+      "C": "if-elif tüm Python sürümlerinde kullanılabilirken match/case Python 3.10 ve üzeri gerektirir; match/case ayrıca değer ve yapı eşleştirmeyi destekler.",
+      "D": "match/case ve if-elif söz dizimi bakımından özdeştir; yalnızca anahtar sözcük adları farklıdır.",
+      "E": "match/case yalnızca tam sayı (int) değerleriyle, if-elif ise her veri tipiyle çalışır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0033f6ca6d7f",
+    "text": "<pre><code>puan = 82\nif puan &gt;= 90:\n    harf = \"AA\"\nelif puan &gt;= 80:\n    harf = \"BB\"\nelif puan &gt;= 70:\n    harf = \"CC\"\nelse:\n    harf = \"FF\"\nprint(harf)</code></pre>\n<p>Yukarıdaki Python kod parçasının ekran çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "AA",
+      "B": "CC",
+      "C": "FF",
+      "D": "BB",
+      "E": "Hata verir; puan birden fazla koşulu sağlamaktadır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 3,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f5f63cc11ecb",
+    "text": "filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6]) ifadesinin sonucu list() ile sarıldığında hangi liste elde edilir?",
+    "options": {
+      "A": "[1, 3, 5]",
+      "B": "[2, 4, 6]",
+      "C": "[1, 2, 3, 4, 5, 6]",
+      "D": "[]",
+      "E": "[True, False, True, False, True, False]"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-dd5a8ca78178",
+    "text": "<pre><code>proje/\n├── ana.py\n└── hesaplamalar/\n    ├── __init__.py\n    └── temel.py</code></pre>\n<p>Yukarıda gösterilen proje yapısında ana.py dosyasından hesaplamalar paketinin temel modülüne erişim şekli aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "import temel",
+      "B": "from proje import temel",
+      "C": "import hesaplamalar/temel",
+      "D": "from hesaplamalar import temel",
+      "E": "include hesaplamalar.temel"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0090d24aacc6",
+    "text": "Bir Python dosyasında if __name__ == &#8220;__main__&#8221;: bloğunun çalışma zamanı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Dosya hem doğrudan çalıştırıldığında hem de başka bir dosyadan import edildiğinde",
+      "B": "Yalnızca dosya başka bir dosya tarafından import edildiğinde",
+      "C": "Yalnızca dosya doğrudan (python dosya.py) çalıştırıldığında",
+      "D": "__name__ değişkeni yalnızca \"__main__\" değerini aldığında, ki bu her zaman böyledir.",
+      "E": "Bu blok Python 3.10 ve üzeri sürümlerde kaldırılmıştır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f02f74797cb3",
+    "text": "from modul import * kullanımının kötü pratik (anti-pattern) sayılmasının nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tüm modülü belleğe yükler ve programı yavaşlatır.",
+      "B": "Yalnızca Python 2’de çalışır, Python 3’te desteklenmez.",
+      "C": "İsim alanını kirletir; aynı isimdeki tanımları sessizce ezer ve hata ayıklamayı zorlaştırır.",
+      "D": "Yalnızca üçüncü taraf paketlerde kullanılabilir, standart kütüphanede geçersizdir.",
+      "E": "from modul import * söz dizimi Python’da tanımsızdır; SyntaxError üretir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d43edd6fcc2d",
+    "text": "Aşağıdaki import ifadelerinden hangisi Python standart kütüphanesinden yalnızca pi ve sqrt adlarını yerel isim alanına çeker?",
+    "options": {
+      "A": "import math",
+      "B": "import math as m",
+      "C": "from math import *",
+      "D": "from math import pi, sqrt",
+      "E": "import math.pi, math.sqrt"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a2a53504f092",
+    "text": "PEP 8 E731 kuralına göre aşağıdakilerden hangisi önerilmeyen kullanımdır?",
+    "options": {
+      "A": "sorted(ogrenciler, key=lambda o: o[\"not\"])",
+      "B": "list(map(lambda x: x * 2, sayilar))",
+      "C": "karesi_al = lambda x: x ** 2",
+      "D": "list(filter(lambda x: x &gt; 0, degerler))",
+      "E": "min(kelimeler, key=lambda k: len(k))"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fb87f112e433",
+    "text": "<pre><code>sayilar = [4, 1, 7, 2, 9, 3]\nsirali = sorted(sayilar, key=lambda x: -x)\nprint(sirali)</code></pre>\n<p>Yukarıdaki kod parçasının ekran çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3, 4, 7, 9]",
+      "B": "[9, 7, 4, 3, 2, 1]",
+      "C": "[-9, -7, -4, -3, -2, -1]",
+      "D": "[4, 1, 7, 2, 9, 3]",
+      "E": "Hata verir; sorted negatif lambda kabul etmez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-94584cbf0fe9",
+    "text": "Lambda ifadesiyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Lambda, return anahtar sözcüğüyle birden fazla değer döndürebilir.",
+      "B": "Lambda gövdesinde for döngüsü kullanılabilir.",
+      "C": "Lambda, tek bir ifadeyle sınırlıdır ve bu ifadenin değeri doğrudan döndürülür.",
+      "D": "Lambda, def ile tanımlanan fonksiyonların tüm özelliklerine sahiptir.",
+      "E": "PEP 8, lambda’nın sorted() içinde key= argümanı olarak kullanılmasını yasaklar."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f5db6283c566",
+    "text": "<pre><code>n = 5\ndef dis():\n    n = 10\n    def ic():\n        print(n)\n    ic()\n    print(n)\ndis()\nprint(n)</code></pre>\n<p>Yukarıdaki kod parçası çalıştırıldığında sırasıyla hangi değerler ekrana yazdırılır?",
+    "options": {
+      "A": "5, 10, 5",
+      "B": "10, 10, 5",
+      "C": "10, 5, 5",
+      "D": "5, 5, 10",
+      "E": "10, 10, 10"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e8030df8619d",
+    "text": "nonlocal anahtar sözcüğü hangi durumda kullanılır?",
+    "options": {
+      "A": "Küresel bir değişkeni fonksiyon içinden değiştirmek için",
+      "B": "İç içe bir fonksiyonun çevreleyen fonksiyon kapsamındaki değişkene yazabilmesi için",
+      "C": "Yerleşik (built-in) bir fonksiyonu geçersiz kılmak için",
+      "D": "Bir değişkeni hem yerel hem küresel kapsamda aynı anda tanımlamak için",
+      "E": "Modül düzeyindeki değişkeni salt okunur (read-only) hâle getirmek için"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1be81e4f9a95",
+    "text": "<pre><code>x = 10\ndef goster():\n    print(x)\n    x = 20\ngoster()</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında hangi hata oluşur ve nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "NameError; x küresel kapsamda tanımlı değildir.",
+      "B": "UnboundLocalError; x yerel kabul edilir ancak atamadan önce okunmaya çalışılır.",
+      "C": "SyntaxError; fonksiyon içinde atama yapılamaz.",
+      "D": "TypeError; x tam sayı olduğu için ekrana yazdırılamaz.",
+      "E": "Hata oluşmaz; print(x) küresel x = 10 değerini yazdırır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f23fac5d8e6b",
+    "text": "Python’da LEGB kuralı hangi sırayla ad çözümleme yapar?",
+    "options": {
+      "A": "Global → Local → Enclosing → Built-in",
+      "B": "Local → Global → Enclosing → Built-in",
+      "C": "Built-in → Global → Enclosing → Local",
+      "D": "Local → Enclosing → Global → Built-in",
+      "E": "Enclosing → Local → Built-in → Global"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0d0f32edcc73",
+    "text": "<pre><code>def toplam(*sayilar):\n    return sum(sayilar)\ntoplam(10, 20, 30, 40)</code></pre>\n<p>Yukarıdaki fonksiyon çağrısında *args parametresi kaç elemanlı bir demet (tuple) oluşturur?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "Hata verir; *args yalnızca iki argümanla çalışır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d5b5676f0e3d",
+    "text": "<pre><code>def istatistik(sayilar):\n    return sum(sayilar), max(sayilar), min(sayilar)\nt, en_buyuk, en_kucuk = istatistik([3, 7, 1, 5])\nprint(en_buyuk)</code></pre>\n<p>Yukarıdaki kod bloğunun ekran çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "1",
+      "C": "16",
+      "D": "7",
+      "E": "(16, 7, 1)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-81b88d679568",
+    "text": "<pre><code># Hatalı tanım\ndef sepete_ekle(urun, sepet=[]):\n    sepet.append(urun)\n    return sepet</code></pre>\n<p>Yukarıdaki fonksiyon tanımında mutable default argument tuzağının doğru çözümü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "def sepete_ekle(urun, sepet=()):",
+      "B": "def sepete_ekle(urun, sepet=None): ve gövdede if sepet is None: sepet = []",
+      "C": "def sepete_ekle(urun, sepet=set()):",
+      "D": "def sepete_ekle(urun, *sepet):",
+      "E": "def sepete_ekle(urun, sepet=0):"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-be1a6e378a82",
+    "text": "return ifadesi olmayan bir fonksiyon çağrıldığında Python hangi değeri döndürür?",
+    "options": {
+      "A": "0",
+      "B": "False",
+      "C": "\"\" (boş karakter dizisi)",
+      "D": "None",
+      "E": "Undefined"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-8782dc9f870d",
+    "text": "<pre><code>selamla\nselamla()</code></pre>\n<p>Yukarıdaki iki ifade arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İkisi de aynı şeyi yapar; parantezin önemi yoktur.",
+      "B": "selamla fonksiyonu çağırır; selamla() ise referansını verir.",
+      "C": "selamla fonksiyonun bellekteki referansını verir; selamla() fonksiyonu çağırır.",
+      "D": "selamla bir söz dizimi hatasıdır; Python parantez olmadan ismi kabul etmez.",
+      "E": "selamla() yalnızca parametre almayan fonksiyonlarda geçerlidir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-881a6d71338f",
+    "text": "Aşağıdakilerden hangisi PEP 257’nin önerdiği docstring yazımıdır?",
+    "options": {
+      "A": "# Bu fonksiyon toplar.",
+      "B": "/* Toplama fonksiyonu */",
+      "C": "\"\"\"İki sayıyı toplayarak sonucu döndürür.\"\"\"",
+      "D": "'İki sayıyı toplar' — tek tırnak, tek satır",
+      "E": "//Toplama fonksiyonu"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ebdfe2d62e0a",
+    "text": "DRY ilkesi programlamada aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Her fonksiyonun bir dönüş değeri olması gerektiğini",
+      "B": "Kodun yalnızca yorumlayıcı tarafından okunması gerektiğini",
+      "C": "Aynı mantığın birden fazla yerde tekrarlanmaması gerektiğini",
+      "D": "Değişkenlerin tanımlandıkları yerde kullanılması gerektiğini",
+      "E": "Her modülün ayrı bir dosyada bulunması gerektiğini"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-10584592b353",
+    "text": "<pre><code>def selamla(ad):\n    \"\"\"Kullanıcıyı adıyla karşılar.\"\"\"\n    print(f\"Merhaba, {ad}!\")\nselamla(\"Zeynep\")</code></pre>\n<p>Yukarıdaki Python kodunun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "None",
+      "B": "Merhaba, ad!",
+      "C": "Merhaba, Zeynep!",
+      "D": "selamla(\"Zeynep\")",
+      "E": "Hata verir; fonksiyonun return ifadesi yoktur."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 4,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a9aedb12e087",
+    "text": "Liste kavrama ile for döngüsü + append() arasındaki performans ilişkisini doğru aktaran ifade aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İkisi de aynı bayt kodunu üretir; performans farkı yoktur.",
+      "B": "for + append() genellikle daha hızlıdır çünkü daha açık biçimde yazılır.",
+      "C": "Liste kavrama, CPython’da özel LIST_APPEND bayt koduyla işlendiğinden basit dönüşüm ve süzme işlemlerinde genellikle daha hızlıdır.",
+      "D": "Liste kavrama yalnızca 10 elemandan küçük listelerde performans avantajı sağlar.",
+      "E": "Performans farkı yalnızca sözlük kavramada (dict comprehension) gözlemlenir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d5581e5b4b4c",
+    "text": "“Sıralı, değiştirilebilir, tekrarlı eleman içerebilen ve anahtar-değer ilişkisi gerektirmeyen” özelliklerin tümünü karşılayan veri yapısı hangisidir?",
+    "options": {
+      "A": "tuple",
+      "B": "set",
+      "C": "dict",
+      "D": "list",
+      "E": "frozenset"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-cadc2ac24418",
+    "text": "Bir uygulama her saniye milyonlarca işlem kaydı üretiyor ve “Bu işlem daha önce gerçekleşti mi?” sorusunu sabit sürede yanıtlamak istiyor. Karar rehberine göre en uygun veri yapısı hangisidir?",
+    "options": {
+      "A": "list — Sıralı tutulduğundan arama hızlıdır.",
+      "B": "tuple — Değişmez olduğundan bellekte daha güvenlidir.",
+      "C": "set — Üyelik testi O(1) ortalama karmaşıklığında gerçekleşir ve tekrarsız kayıt tutar.",
+      "D": "dict — Her işleme bir anahtar ataması gerektirdiğinden daha verimlidir.",
+      "E": "str — Metin tabanlı arama indeksleme yapar ve hızlıdır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1c5f64501681",
+    "text": "Üyelik testi (x in container) bakımından hangi veri yapısı çiftinin arama karmaşıklığı aynıdır?",
+    "options": {
+      "A": "list ve set",
+      "B": "list ve tuple",
+      "C": "list ve dict",
+      "D": "tuple ve dict",
+      "E": "tuple ve set"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a122592f9a19",
+    "text": "list(set(liste)) yerine list(dict.fromkeys(liste)) kalıbının tercih edildiği durum aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sonuç listesindeki eleman sayısını artırmak için",
+      "B": "Tekrarlı elemanları, orijinal sıra korunarak kaldırmak için",
+      "C": "Listeyi küçükten büyüğe sıralamak için",
+      "D": "Listedeki her elemanı sözlüğe anahtar olarak eklemek ve değerlerini saymak için",
+      "E": "Performans testlerinde timeit modülüyle ölçüm yapmak için"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f1ebee3bcf2a",
+    "text": "<pre><code>anahtarlar = [\"ad\", \"yas\", \"sehir\"]\ndegerler = [\"Ayşe\", 30]\nsonuc = dict(zip(anahtarlar, degerler))</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında sonuc değişkeninin değeri aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{\"ad\": \"Ayşe\", \"yas\": 30, \"sehir\": None}",
+      "B": "{\"ad\": \"Ayşe\", \"yas\": 30}",
+      "C": "Kod ValueError fırlatır; uzunluklar eşit değildir.",
+      "D": "{\"ad\": \"Ayşe\", \"yas\": 30, \"sehir\": \"\"}",
+      "E": "{\"ad\": \"Ayşe\", \"yas\": 30, \"sehir\": 0}"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3e1066002420",
+    "text": "Aşağıdakilerden hangisi kavrama ifadesi kullanılmaması gereken bir durumdur?",
+    "options": {
+      "A": "1-100 arası çift sayıları bulmak",
+      "B": "Bir listedeki metinleri büyük harfe çevirmek",
+      "C": "Bir sözlüğün anahtarlarını ve değerlerini yer değiştirmek",
+      "D": "Veri tabanına kayıt ekleyen, yan etki içeren bir işlemi her eleman için tekrarlamak",
+      "E": "Bir sayı listesinden kareleri hesaplamak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-252f32fbbe65",
+    "text": "Üreteç ifadesi (generator expression) ile liste kavramanın bellek kullanımı bakımından farkını aşağıdakilerden hangisi en doğru şekilde açıklar?",
+    "options": {
+      "A": "Üreç ifadesi tüm elemanları önceden belleğe yükler; liste kavrama ise tembel değerlendirme kullanır.",
+      "B": "Üreç ifadesi elemanları talep anında üretir ve sabit boyutlu bir yineleyici nesne tutar; liste kavrama ise tüm elemanları belleğe yükler.",
+      "C": "Üreç ifadesi yalnızca tam sayılarla çalışır; bu nedenle bellek tasarrufu sağlar.",
+      "D": "İkisi de aynı belleği kullanır; yalnızca söz dizimi farklıdır.",
+      "E": "Liste kavrama bellek tasarrufu sağlar çünkü köşeli parantez süslü parantezden daha az yer tutar."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1257443e890f",
+    "text": "<pre><code>notlar = {\"Ali\": 72, \"Ayşe\": 45, \"Can\": 90}</code></pre>\n<p>Yukarıdaki sözlükten yalnızca 60 ve üzeri not alanları içeren yeni bir sözlük üretmek için doğru sözlük kavrama ifadesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{isim for isim, not_ in notlar.items() if not_ &gt;= 60}",
+      "B": "[isim: not_ for isim, not_ in notlar.items() if not_ &gt;= 60]",
+      "C": "{isim: not_ for isim, not_ in notlar.items() if not_ &gt;= 60}",
+      "D": "(isim: not_ for isim, not_ in notlar.items() if not_ &gt;= 60)",
+      "E": "{isim: not_ for isim in notlar if isim &gt;= 60}"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-96d1539b2d82",
+    "text": "<pre><code>sonuc = [x ** 2 for x in range(1, 6) if x % 2 != 0]</code></pre>\n<p>Yukarıdaki liste kavrama (list comprehension) ifadesinin ürettiği sonuç aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 4, 9, 16, 25]",
+      "B": "[4, 16]",
+      "C": "[1, 9, 25]",
+      "D": "[2, 4]",
+      "E": "[1, 3, 5]"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d024036572db",
+    "text": "Bir listede tekrar eden ögeleri elemek için list(set(liste)) kalıbı kullanıldığında aşağıdaki sonuçlardan hangisi beklenemez?",
+    "options": {
+      "A": "Tekrar eden elemanlar listeden kaldırılır.",
+      "B": "Sonuç listesinin uzunluğu, orijinalden küçük ya da eşit olur.",
+      "C": "Orijinal listedeki elemanların sırası sonuç listesinde korunur.",
+      "D": "Aynı değerde birden fazla eleman varsa yalnızca biri kalır.",
+      "E": "Sonuç tekrar bir liste tipinde olur."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0e776278705d",
+    "text": "<pre><code>stok = {\"kalem\": 50, \"defter\": 30}\nadet = stok.get(\"silgi\", 0)</code></pre>\n<p>Bu kodun çalışmasının ardından adet değişkeninin değeri ve stok sözlüğünde “silgi” anahtarının durumu aşağıdakilerden hangisiyle doğru açıklanmıştır?",
+    "options": {
+      "A": "adet = 0; “silgi” anahtarı sözlüğe eklenmez.",
+      "B": "adet = 0; “silgi” anahtarı varsayılan değer olan 0 ile sözlüğe eklenir.",
+      "C": "adet = None; sözlük değişmez.",
+      "D": "Kod KeyError fırlatır; “silgi” anahtarı bulunamaz.",
+      "E": "adet = 0; sözlük tamamen silinir."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-29c90ea232d0",
+    "text": "<pre><code>a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a ^ b)</code></pre>\n<p>Yukarıdaki a ve b kümeleri tanımlandıktan sonra a ^ b ifadesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{3, 4}",
+      "B": "{1, 2, 3, 4, 5, 6}",
+      "C": "{1, 2}",
+      "D": "{1, 2, 5, 6}",
+      "E": "{5, 6}"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-42eadd83010a",
+    "text": "Python’da bir küme (set) elemanlarının hashlenebilir olmak zorunda olmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Küme elemanları sıralı tutulduğundan hash değeri sıralama için kullanılır.",
+      "B": "Hash değeri sabit kaldığı sürece küme elemanı doğru konumda bulunabilir; değişebilir nesneler hash’lerini değiştireceğinden eleman kaybolur.",
+      "C": "Hashlenebilir nesneler daha az bellek kaplar.",
+      "D": "Python yorumlayıcısı yalnızca sayısal değerleri hash’leyebildiğinden listeler elenir.",
+      "E": "Küme elemanlarının negatif indeksle erişilebilmesi için hash zorunludur."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9244a96f0868",
+    "text": "<pre><code>sözlük = {\"ad\": \"Ali\", \"yas\": 25}</code></pre>\n<p>Yukarıdaki sözlük tanımlandıktan sonra sözlük.get(&#8220;bolum&#8221;, &#8220;Belirsiz&#8221;) ifadesinin döndürdüğü değer nedir?",
+    "options": {
+      "A": "KeyError türünde istisna fırlatır.",
+      "B": "None",
+      "C": "\"bolum\"",
+      "D": "\"Belirsiz\"",
+      "E": "{\"bolum\": \"Belirsiz\"}"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-40ff03b98db6",
+    "text": "Bir coğrafi bilgi sisteminde şehirlerin koordinatlarını (enlem, boylam) saklamak için liste yerine demet tercih edilmesinin temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Demetler listeden daha fazla eleman saklayabilir.",
+      "B": "Demetler sözlük anahtarı olarak kullanılabilir; koordinatın yanlışlıkla değiştirilmesini TypeError ile engeller.",
+      "C": "Demetlerde dilimleme işlemi daha hızlı çalışır.",
+      "D": "Demetlerde append metoduyla eleman eklemek mümkündür.",
+      "E": "Demetler, liste gibi negatif indekslemeyi desteklemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-0e25e8b372a7",
+    "text": "sort() ve sorted() farkına ilişkin aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "sort() yeni bir liste döndürür; sorted() listeyi yerinde sıralar.",
+      "B": "sort() yalnızca sayı listelerinde çalışır; sorted() her türlü listede çalışır.",
+      "C": "sort() listeyi yerinde sıralar ve None döndürür; sorted() yeni sıralanmış liste döndürür.",
+      "D": "sort() ve sorted() hem listeyi değiştirir hem de yeni liste döndürür.",
+      "E": "sorted() yalnızca tuple veri yapılarında kullanılabilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ce28f8bd7f7b",
+    "text": "<pre><code>a = [1, 2, 3]\nb = a\nb[0] = 99</code></pre>\n<p>Yukarıdaki kod parçası çalıştırıldığında a listesinin içeriği aşağıdakilerden hangisi gibi olur?",
+    "options": {
+      "A": "[1, 2, 3] — a değişmez çünkü b ayrı bir kopyasıdır.",
+      "B": "[99, 2, 3] — b = a aynı nesneye referans bağladığından a da değişir.",
+      "C": "[1, 99, 3] — Atama indeks 1’e yapılmıştır.",
+      "D": "[] — Liste temizlenir.",
+      "E": "Kod TypeError fırlatır; listeler değiştirilemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d94d21b7ba7c",
+    "text": "<pre><code>liste = [10, 20, 30, 40, 50]\nprint(liste[1:4])</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında liste[1:4] ifadesinin döndürdüğü değer aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[10, 20, 30]",
+      "B": "[20, 30, 40, 50]",
+      "C": "[20, 30, 40]",
+      "D": "[10, 20, 30, 40]",
+      "E": "[30, 40, 50]"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b0fd2aacfdd1",
+    "text": "Python’da aşağıdaki ifadelerden hangisi tek elemanlı bir demet tanımlar?",
+    "options": {
+      "A": "tek = (42)",
+      "B": "tek = [42]",
+      "C": "tek = {42}",
+      "D": "tek = (42,)",
+      "E": "tek = tuple[42]"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-9de8ca91c9da",
+    "text": "Bir fabrikada üretilen 500 vidanın tamamı ölçülmüştür (tüm üretim hattı). Bu verinin standart sapmasını hesaplarken hangi fonksiyon kullanılmalıdır?",
+    "options": {
+      "A": "statistics.stdev() — Bessel düzeltmesi uygulamak gerekir.",
+      "B": "statistics.variance() — Varyans doğrudan standart sapmaya eşittir.",
+      "C": "statistics.pstdev() — Tüm evren elde olduğundan popülasyon formülü uygulanır.",
+      "D": "statistics.mean() — Ortalama, standart sapmadan önce hesaplanmalıdır.",
+      "E": "statistics.quantiles() — Standart sapma yerine çeyreklikler kullanılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-25bad1e4207d",
+    "text": "<pre><code>import statistics\nprint(statistics.mean([]))</code></pre>\n<p>Yukarıdaki kod neden StatisticsError fırlatır?",
+    "options": {
+      "A": "statistics.mean() yalnızca tam sayı listeleri kabul eder.",
+      "B": "Boş liste üzerinde ortalama tanımlanamaz.",
+      "C": "mean() fonksiyonu Python 3.8’den önce mevcut değildir.",
+      "D": "statistics modülü içe aktarılmadan önce import math gereklidir.",
+      "E": "print() fonksiyonu statistics tipini görüntüleyemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4ce5e4610609",
+    "text": "statistics.stdev() ile statistics.pstdev() arasındaki matematiksel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "stdev tam sayılarla, pstdev kayan noktalı sayılarla çalışır.",
+      "B": "stdev paydada n − 1 (Bessel düzeltmesi), pstdev paydada n kullanır.",
+      "C": "stdev aritmetik ortalamayla, pstdev medyanla normalize eder.",
+      "D": "stdev Python 3.4+, pstdev yalnızca Python 3.8+ sürümlerinde mevcuttur.",
+      "E": "İkisi aynı hesabı yapar; fark yalnızca dönüş tipidir (int vs float)."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ef1cecd5e5f4",
+    "text": "<pre><code>normal = [85, 87, 90, 92, 95, 93]\naykiri = [85, 87, 90, 92, 95, 200]</code></pre>\n<p>Yukarıdaki veri kümesinde tek bir aykırı değer (200) eklendiğinde hangi ölçü değişmez?",
+    "options": {
+      "A": "Aritmetik ortalama (mean)",
+      "B": "Örneklem standart sapması (stdev)",
+      "C": "Medyan (median)",
+      "D": "Varyans (variance)",
+      "E": "Çeyreklikler arası genişlik hesaplanırken kullanılan tüm değerler"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-909a4a61c51e",
+    "text": "Şifre veya güvenlik belirteci (token) üretmek için random modülünün uygun olmamasının nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "random modülü yalnızca tam sayı üretir; string üretemez.",
+      "B": "Mersenne Twister algoritması tahmin edilebilir bir dizi ürettiğinden kriptografik açıdan güvensizdir.",
+      "C": "random modülü Python 3.10’dan itibaren kaldırılmıştır.",
+      "D": "random.choice() her seferinde aynı elemanı seçer.",
+      "E": "random.seed() çağrılmadan modül başlatılamaz."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3e77b069270a",
+    "text": "Dosya yolu birleştirmek için &#8220;klasor&#8221; + &#8220;/&#8221; + &#8220;dosya.txt&#8221; yerine hangi yaklaşım önerilir?",
+    "options": {
+      "A": "str.format() ile yol oluşturma",
+      "B": "os.path.join(\"klasor\", \"dosya.txt\") veya Path(\"klasor\") / \"dosya.txt\"",
+      "C": "repr(\"klasor/dosya.txt\") ile ham string üretme",
+      "D": "bytes tipinde yolu birleştirip decode() etmek",
+      "E": "os.getcwd() + birleştirme operatörü kullanmak"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-508c0996f2b4",
+    "text": "random.seed(42) çağrısının temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Üretilen sayıların kriptografik olarak güçlü olmasını sağlamak",
+      "B": "Rastgele sayı üreticisini devre dışı bırakmak",
+      "C": "Aynı tohum değeriyle her seferinde aynı sözde rastgele diziyi yeniden üretmek",
+      "D": "Rastgele sayıların [0, 42) aralığında kalmasını sınırlamak",
+      "E": "Üreteci sistem saatinden bağımsız kılmak için çekirdeği temizlemek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-be31e89e1304",
+    "text": "datetime.strptime(&#8220;2026-04-28&#8221;, &#8220;%Y-%m-%d&#8221;) ifadesi aşağıdakilerden hangisini döndürür?",
+    "options": {
+      "A": "\"2026-04-28\" dizesini başka bir biçimde yazdırır.",
+      "B": "Belirtilen tarihe karşılık gelen bir datetime nesnesi döndürür.",
+      "C": "\"2026\", \"04\", \"28\" dizelerinden oluşan bir liste döndürür.",
+      "D": "timedelta nesnesi döndürür.",
+      "E": "Mevcut sistem tarihiyle karşılaştırma yapıp boolean döndürür."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-e1fa376e8cd1",
+    "text": "<pre><code>def para_cek(miktar, bakiye):\n    if miktar &gt; bakiye:\n        raise ValueError(\"Bakiye yetersiz.\")\n    return bakiye - miktar</code></pre>\n<p>Yukarıdaki kodda raise ifadesi hangi amaçla kullanılmaktadır?",
+    "options": {
+      "A": "Programı tamamen sonlandırmak için",
+      "B": "İş kuralı ihlalini istisna mekanizmasıyla bildirmek için",
+      "C": "ValueError’ı OSError’a dönüştürmek için",
+      "D": "try bloğu olmadan istisnayı susturmak için",
+      "E": "bakiye değişkeninin değerini sıfırlamak için"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5a552f38a668",
+    "text": "Python’un yerleşik istisna hiyerarşisinde FileNotFoundError hangi sınıfın doğrudan alt sınıfıdır?",
+    "options": {
+      "A": "ValueError",
+      "B": "Exception",
+      "C": "OSError",
+      "D": "LookupError",
+      "E": "BaseException"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-90590dad627f",
+    "text": "Aşağıdakilerden hangisi except: (çıplak yakalama) kullanmanın en ciddi sakıncasıdır?",
+    "options": {
+      "A": "Yalnızca ValueError istisnasını yakalaması",
+      "B": "KeyboardInterrupt ve SystemExit gibi sistem istisnalarını da yakalaması",
+      "C": "finally bloğunun çalışmasını engellemesi",
+      "D": "raise ifadesinin kullanılamaması",
+      "E": "Yalnızca OSError alt sınıflarını yakalaması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-aad0d83dad20",
+    "text": "<pre><code>try:\n    sonuc = int(input(\"Sayı: \"))\nexcept ValueError:\n    print(\"Geçersiz giriş.\")\nelse:\n    print(f\"Kare: {sonuc ** 2}\")</code></pre>\n<p>Yukarıdaki try/except bloğunda else kısmı hangi koşulda çalışır?",
+    "options": {
+      "A": "Her durumda, finally gibi çalışır.",
+      "B": "Yalnızca ValueError yakalandığında çalışır.",
+      "C": "try bloğu herhangi bir istisna olmadan tamamlandığında çalışır.",
+      "D": "except bloğu tamamlandıktan hemen sonra çalışır.",
+      "E": "else bloğu Python’da geçerli bir söz dizimi değildir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d6fbaf53bd45",
+    "text": "Muharrem Bey, bir öğrenci listesinin CSV olarak mı yoksa JSON olarak mı saklanması gerektiğini merak etmektedir. Aşağıdaki durumlardan hangisinde verilerin JSON yerine CSV olarak saklanması daha uygun olur?",
+    "options": {
+      "A": "Öğrencinin ders programının iç içe geçmiş (nested) saat dilimleri içerdiği durum",
+      "B": "Her öğrenci için birden fazla adres ve telefon numarasının tutulduğu durum",
+      "C": "Düz ad-soyad-not sütunlarından oluşan, Excel’de açılacak tablo verisi",
+      "D": "API yanıtı olarak gönderilecek hiyerarşik veri yapısı",
+      "E": "Her öğrencinin birden çok ders aldığı iç içe liste gerektiren yapı"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-1e2beeaa82c6",
+    "text": "Python’da json.load(f) ile okunan bir JSON dizisi (array) hangi Python tipine dönüşür?",
+    "options": {
+      "A": "tuple",
+      "B": "set",
+      "C": "dict",
+      "D": "list",
+      "E": "bytes"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-73615fa3b33d",
+    "text": "json.dump() fonksiyonu varsayılan ayarlarla kullanıldığında Türkçe harfler JSON dosyasında aşağıdakilerden hangisi gibi saklanır?",
+    "options": {
+      "A": "UTF-8 bayt dizileri olarak (\\xc5\\x9f biçiminde)",
+      "B": "Türkçe karakterler olduğu gibi korunur.",
+      "C": "ş gibi Unicode kaçış dizilerine dönüştürülür.",
+      "D": "Türkçe karakterler atlanarak boşlukla değiştirilir.",
+      "E": "JSON standardı Türkçeyi desteklemediği için hata fırlatılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-19819c8f73c3",
+    "text": "Bir CSV dosyasını csv.DictWriter ile yazarken open() çağrısında newline=&#8221;&#8221; parametresinin kullanılma amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Türkçe karakterlerin doğru saklanması için",
+      "B": "Dosyanın yalnızca okunabilir açılması için",
+      "C": "Windows’ta her satır arasına eklenen fazladan boş satırı önlemek için",
+      "D": "DictWriter’ın başlık satırını otomatik yazması için",
+      "E": "CSV ayracını virgülden noktalı virgüle değiştirmek için"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b6043b405f3a",
+    "text": "Büyük bir log dosyasını satır satır işlemek için aşağıdakilerden hangisi en az bellek kullanan yöntemdir?",
+    "options": {
+      "A": "dosya.read() ile tüm içeriği tek seferde okumak",
+      "B": "dosya.readlines() ile tüm satırları liste hâlinde yüklemek",
+      "C": "for satir in dosya döngüsüyle satır satır yinelemek",
+      "D": "dosya.read().splitlines() ile satır listesi oluşturmak",
+      "E": "with bloğunu iç içe koyarak paralel okuma yapmak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-188df35f3b58",
+    "text": "<pre><code>with open(\"veri.txt\", \"r\", encoding=\"utf-8\") as dosya:\n    icerik = dosya.read()</code></pre>\n<p>Yukarıdaki kod parçasında with bloğunun sağladığı en önemli güvence hangisidir?",
+    "options": {
+      "A": "Dosyanın içeriğini belleğe daha hızlı yüklemek",
+      "B": "encoding parametresini otomatik algılamak",
+      "C": "Blok sonunda dosyanın —istisna oluşsa bile— otomatik kapatılması",
+      "D": "icerik değişkenini global kapsama taşımak",
+      "E": "Dosyanın yalnızca bir kez açılmasını zorlamak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a165e3392fef",
+    "text": "&#8216;w&#8217; moduyla açılan bir dosyada mevcut içeriğe aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "İçerik korunur ve yeni veri sona eklenir.",
+      "B": "İçerik korunur ve yeni veri başa eklenir.",
+      "C": "Dosya bulunamazsa FileNotFoundError fırlatılır.",
+      "D": "Mevcut içerik uyarısız silinir (truncate).",
+      "E": "Dosya salt okunur konuma alınır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-dcfd8bf0d637",
+    "text": "<pre><code>open(\"rapor.txt\", \"r\", encoding=\"utf-8\")</code></pre>\n<p>Yukarıdaki open() çağrısında hangi parametre, Türkçe karakterlerin Windows’ta da doğru okunmasını garantiler?",
+    "options": {
+      "A": "\"r\" modu",
+      "B": "encoding=\"utf-8\"",
+      "C": "open() fonksiyonunun kendisi",
+      "D": "Dosya adındaki .txt uzantısı",
+      "E": "Python’un platform varsayılanı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-181837379c33",
+    "text": "<pre><code>class Dikdortgen:\n    def __init__(self, en, boy):\n        self.en = en\n        self.boy = boy\n        self.alan = en * boy\n\nd = Dikdortgen(3, 4)\nprint(d.alan)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "7",
+      "B": "12",
+      "C": "(3, 4)",
+      "D": "AttributeError hatası oluşur.",
+      "E": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-5a2a0f88f443",
+    "text": "Kitap sınıfının yapıcısı def __init__(self, ad, sayfa=100): biçiminde tanımlanmıştır. Kitap(&#8220;Python&#8221;) çağrısıyla oluşturulan nesnenin sayfa özelliğinin değeri aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "None",
+      "B": "0",
+      "C": "100",
+      "D": "\"Python\"",
+      "E": "TypeError hatası oluşur."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-fa096eab14b8",
+    "text": "<pre><code>class Ogrenci:\n    def __init__(self, ad, no, bolum):\n        self.ad = ad\n        self.no = no\n        self.bolum = bolum\n\n    @classmethod\n    def csv_den_olustur(cls, metin):\n        parcalar = metin.split(\",\")\n        # buraya kod eklenecek</code></pre>\n<p>Yukarıdaki Ogrenci sınıfında Ogrenci.csv_den_olustur(&#8220;Mert,2024005,Endüstri&#8221;) çağrısının fabrika metodu desenine uygun biçimde çalışması için boş bırakılan bölüm aşağıdakilerden hangisi ile tamamlanmalıdır?",
+    "options": {
+      "A": "return Ogrenci(parcalar[0], parcalar[1], parcalar[2]) — cls yerine sınıf adı sabit yazılmalıdır.",
+      "B": "return cls(parcalar[0], parcalar[1], parcalar[2]) — fabrika metodu cls(...) çağrısıyla yeni örnek döndürür.",
+      "C": "self.ad, self.no, self.bolum = parcalar — örnek özellikleri doğrudan atanmalıdır.",
+      "D": "super().__init__(parcalar[0], parcalar[1], parcalar[2]) — kalıtım zinciriyle yapıcı çağrılmalıdır.",
+      "E": "yield cls(*parcalar) — fabrika metotları her zaman jeneratör döndürmelidir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ed6b7845286c",
+    "text": "<pre><code>class Hesap:\n    def __init__(self, sahip, bakiye=0.0):\n        self.sahip = sahip\n        self.bakiye = bakiye\n        return True   # eklendi</code></pre>\n<p>Yukarıdaki __init__ tanımında return True satırı eklenmesi durumunda aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "Hesap(\"Ali\", 100) çağrısı True döndürür; yapıcıların değer döndürmesi tamamen geçerlidir.",
+      "B": "return True yok sayılır; Python yapıcılarda dönüş değerlerini sessizce görmezden gelir.",
+      "C": "TypeError: __init__() should return None hatası fırlatılır; Python çalışma zamanı __init__’in None dışında dönüş üretmesine izin vermez.",
+      "D": "Hesap nesnesi yerine True değişkenine bağlı bir bool nesnesi döner.",
+      "E": "Yalnızca return self yazılırsa bu hata oluşur; return True herhangi bir etkiye yol açmaz."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b45eda64d29d",
+    "text": "<pre><code>class Ogrenci:\n    def __init__(self, ad, dersler=[]):\n        self.ad = ad\n        self.dersler = dersler\n\na = Ogrenci(\"Ali\")\na.dersler.append(\"PYT101\")\n\nb = Ogrenci(\"Veli\")\nprint(b.dersler)</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ekrana ne yazdırılır?",
+    "options": {
+      "A": "[]",
+      "B": "['PYT101']",
+      "C": "None",
+      "D": "AttributeError hatası oluşur.",
+      "E": "TypeError hatası oluşur."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-a2249b1f8d22",
+    "text": "<pre><code>class Ogrenci:\n    def __init__(self, ad, no, bolum=\"Bilgisayar Programcılığı\"):\n        self.ad = ad\n        self.no = no\n        self.bolum = bolum</code></pre>\n<p>Yukarıdaki sınıf tanımında Ogrenci(&#8220;Ali&#8221;, &#8220;2024001&#8221;) çağrısı yapıldığında __init__ metodunun otomatik devreye girmesini sağlayan Python mekanizması hangisidir?",
+    "options": {
+      "A": "__init__ adı bir Python yerleşik fonksiyonudur; kullanıcı çağırmasa da modül içe aktarılınca otomatik çalışır.",
+      "B": "Sınıf çağrısı (Ogrenci(...)) önce __new__ ile belleği tahsis eder, ardından Python çalışma zamanı bu örneği __init__’e ilk argüman olarak iletir; yapıcı otomatik çalışır.",
+      "C": "__init__ yalnızca super().__init__() çağrısıyla devreye girer; doğrudan nesne çağrısı yapıcıyı tetiklemez.",
+      "D": "__init__ otomatik değil; çağrıcı kodun ornek.__init__(ad, no) biçiminde açıkça çağırması gerekir.",
+      "E": "Python her sınıf tanımlandığında __init__’i derler ve sınıf nesnesi oluşturulduğunda bir kez çalıştırır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7d20aec1f685",
+    "text": "<pre><code>class Hesap:\n    def __init__(self):\n        self._bakiye = 0\n\n    @property\n    def bakiye(self):\n        return self._bakiye\n\n    @bakiye.setter\n    def bakiye(self, deger):\n        if deger &lt; 0:\n            raise ValueError(\"Bakiye negatif olamaz\")\n        self._bakiye = deger\n\nh = Hesap()\nh.bakiye = -50</code></pre>\n<p>Yukarıdaki kodun son satırı çalıştırıldığında ne olur?",
+    "options": {
+      "A": "_bakiye özelliği -50 olarak güncellenir.",
+      "B": "ValueError fırlatılır; _bakiye 0 olarak kalır.",
+      "C": "AttributeError fırlatılır; özellik salt okunurdur.",
+      "D": "Hata oluşmaz; atama sessizce yok sayılır.",
+      "E": "TypeError fırlatılır; setter yalnızca pozitif tam sayı kabul eder."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7cf92eee275c",
+    "text": "@classmethod dekoratörüyle tanımlanan bir metodun ilk parametresi (geleneksel adıyla cls) neyi temsil eder?",
+    "options": {
+      "A": "Metodu çağıran nesneyi",
+      "B": "Sınıfın kendisini",
+      "C": "Metodun dönüş değerini",
+      "D": "Üst sınıfın bir örneğini",
+      "E": "Modül nesnesini"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-aad897b64b3c",
+    "text": "Bir Arac sınıfında def calistir(self): biçiminde tanımlanan örnek metodunun arac1.calistir() çağrısında self parametresine bağlanan değer aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Arac sınıfının kendisi",
+      "B": "arac1 nesnesi",
+      "C": "None",
+      "D": "Metodun adı (\"calistir\")",
+      "E": "Sınıfın ilk örnek değişkeni"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-63c7f01e518c",
+    "text": "Python’da __isim biçimindeki çift alt çizgiyle başlayan bir özellik için name mangling (ad karartma) devreye girer. Buna göre bu mekanizmanın birincil amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Özelliği gerçek anlamda private hâle getirerek hiçbir dış kodun erişememesini sağlamak",
+      "B": "Özelliğin yalnızca aynı modül içinden erişilebilir olmasını sağlamak",
+      "C": "Bir üst sınıftan türeyen alt sınıflarda yanlışlıkla aynı isimle tanımlanan özellikle çakışmayı önlemek için adı _SınıfAdı__isim biçimine dönüştürmek",
+      "D": "Özelliğin bellekteki konumunu gizleyerek id() fonksiyonunun tutarsız sonuç vermesini sağlamak",
+      "E": "Özelliğin değerini otomatik şifreleyerek güvenli veri saklama sunmak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-dd8c874c8172",
+    "text": "<pre><code>class Arac:\n    @staticmethod\n    def plaka_gecerli_mi(plaka):\n        return len(plaka) &gt;= 7 and plaka[:2].isdigit()</code></pre>\n<p>Yukarıdaki Arac sınıfında plaka_gecerli_mi metodu @staticmethod yerine örnek metodu olarak tanımlansaydı aşağıdaki sonuçlardan hangisi oluşurdu?",
+    "options": {
+      "A": "Hiçbir fark olmazdı; @staticmethod ve örnek metodu aynı şekilde çalışır.",
+      "B": "Arac.plaka_gecerli_mi(\"34ABC12\") çağrısı hâlâ çalışırdı; yalnızca söz dizimi farklı olurdu.",
+      "C": "Örnek metodu olarak tanımlansaydı def plaka_gecerli_mi(self, plaka): biçimini alırdı; doğrulama mantığı değişmezdi ancak nesne olmadan Arac.plaka_gecerli_mi(\"34ABC12\") çağrısı TypeError fırlatırdı.",
+      "D": "Örnek metodu plaka parametresini kabul edemezdi; bu nedenle plaka_gecerli_mi yalnızca statik metot olarak çalışabilir.",
+      "E": "@staticmethod kaldırılırsa Python bu metodu otomatik olarak @classmethod’a yükseltir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-abb818293cda",
+    "text": "<pre><code>class BankaHesabi:\n    def __init__(self, sahip, bakiye=0):\n        self.sahip = sahip\n        self._bakiye = bakiye\n\n    @property\n    def bakiye(self):\n        return self._bakiye</code></pre>\n<p>Yukarıdaki kodda hesap.bakiye = 999 satırı çalıştırıldığında aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "_bakiye özelliği 999 olarak güncellenir; @property yalnızca okuma söz dizimini değiştirir.",
+      "B": "AttributeError fırlatılır çünkü bakiye için setter tanımlanmamıştır ve salt okunur özelliğe atama yapılamaz.",
+      "C": "TypeError fırlatılır çünkü bakiye bir özellik değil, metottur.",
+      "D": "Kod sessizce başarısız olur; _bakiye değişmez, herhangi bir hata üretilmez.",
+      "E": "_bakiye 999 olur ancak bir sonraki hesap.bakiye çağrısında sıfırlanır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4e7697789224",
+    "text": "Bir sınıfta self parametresini kullanan örnek metotları ile @staticmethod dekoratörüyle tanımlanan metotlar arasındaki en belirgin fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "@staticmethod metotları yalnızca sınıf adıyla çağrılabilirken örnek metotları yalnızca nesne adıyla çağrılabilir.",
+      "B": "Örnek metotları nesnenin durumuna erişebilir ve onu değiştirebilirken statik metotlar ne nesneye ne de sınıfa referans almaz, yardımcı işlev gibi davranır.",
+      "C": "@staticmethod metotları dekoratör gerektirmezken örnek metotlarına @instancemethod dekoratörü eklenmelidir.",
+      "D": "Örnek metotları yalnızca sınıf özelliklerini okuyabilir, yazamaz; statik metotlar ise her ikisini de değiştirebilir.",
+      "E": "Statik metotlar self yerine cls kullanır; diğer tüm davranışları örnek metotlarıyla aynıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4fdc910310af",
+    "text": "Bir sınıfın gövdesinde, herhangi bir metodun dışında tanımlanan ve o sınıftan üretilen tüm nesneler tarafından paylaşılan değişken aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Örnek değişkeni",
+      "B": "Yerel değişken",
+      "C": "Sınıf değişkeni",
+      "D": "Küresel değişken",
+      "E": "Parametre"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-02f3b4c74858",
+    "text": "Python’da Ogrenci adlı boş bir sınıf tanımlamak için aşağıdakilerden hangisi söz dizimsel olarak doğrudur?",
+    "options": {
+      "A": "class Ogrenci: pass",
+      "B": "def Ogrenci(): pass",
+      "C": "class Ogrenci() = {}",
+      "D": "Ogrenci = class:",
+      "E": "new class Ogrenci"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3749e27be567",
+    "text": "Bir nesnenin verilerini ve bu veriler üzerinde işlem yapan metotları tek bir birimde toplayıp iç ayrıntıları dış dünyadan gizleme ilkesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kalıtım (inheritance)",
+      "B": "Çok biçimlilik (polymorphism)",
+      "C": "Kapsülleme (encapsulation)",
+      "D": "Soyutlama (abstraction)",
+      "E": "Örnekleme (instantiation)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3baf24035840",
+    "text": "<pre><code>class Ogrenci:\n    okul = \"Anadolu Üniversitesi\"\n\nogrenci1 = Ogrenci()\nogrenci2 = Ogrenci()\nogrenci1.okul = \"Başka Üniversite\"</code></pre>\n<p>Bir geliştirici yukarıdaki kodu yazıyor ve ardından ogrenci1.okul’un &#8220;Başka Üniversite&#8221;, ogrenci2.okul’un ise hâlâ &#8220;Anadolu Üniversitesi&#8221; döndürdüğünü görüyor. Bu davranışın açıklaması aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "ogrenci1.okul = ... satırı sınıf değişkenini günceller; ancak Python önbelleği nedeniyle ogrenci2 eski değeri okur.",
+      "B": "ogrenci1.okul = ... ataması sınıf değişkenini değiştirmez; yalnızca ogrenci1 için yeni bir örnek değişkeni oluşturur ve sınıf değişkenini gizler.",
+      "C": "Bu bir Python hatasıdır; sınıf değişkenleri nesne üzerinden değiştirilemez.",
+      "D": "Her iki nesne de \"Anadolu Üniversitesi\" değerini görür; ogrenci1.okul çıktısı \"Başka Üniversite\" olamaz.",
+      "E": "Atama hem sınıf değişkenini hem de tüm örneklerin değerini günceller; ogrenci2.okul da \"Başka Üniversite\" döner."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3b0aaaf4f4df",
+    "text": "PEP 8’e göre ogrenci_bilgisi adıyla tanımlanan bir sınıf hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bu ad PascalCase kuralına uyduğu için tercih edilir.",
+      "B": "Bu ad söz dizimsel olarak geçersizdir; Python bu isimle sınıf tanımlamayı reddeder.",
+      "C": "Bu ad söz dizimsel olarak geçerlidir ancak PEP 8 stil kuralını ihlal eder; doğru biçim OgrenciBilgisi’dir.",
+      "D": "Birden fazla sözcük içerdiği için sınıf adı olarak kullanılamaz.",
+      "E": "Bu ad yalnızca Python 3.10 ve önceki sürümlerde geçerlidir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3aee8e76b4d7",
+    "text": "<pre><code>class Ogrenci:\n    okul = \"Anadolu Üniversitesi\"\n\nogrenci1 = Ogrenci()\nogrenci2 = Ogrenci()</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ogrenci1 is ogrenci2 ifadesi False döndürür. Bu sonucun nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Her iki nesne de aynı sınıf değişkenini (okul) paylaşmaktadır.",
+      "B": "İki nesne de aynı sınıftan üretilmiştir ve Python özdeş sınıftan gelen nesneleri tek nesnede birleştirir.",
+      "C": "Ogrenci sınıfı __eq__ metodunu tanımlamadığından karşılaştırma yapılamaz.",
+      "D": "Her Ogrenci() çağrısı bellekte bağımsız, farklı kimliğe sahip yeni bir nesne üretir.",
+      "E": "Sınıf içinde __init__ tanımlanmadığından is operatörü sonuç üretemez."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-823053624940",
+    "text": "Aşağıdakilerden hangisi prosedürel programlama ile nesne yönelimli programlama (OOP) arasındaki temel farkı doğru biçimde açıklar?",
+    "options": {
+      "A": "Prosedürel programlamada yalnızca tek bir veri türü kullanılabilirken OOP’de birden fazla veri türü kullanılabilir.",
+      "B": "OOP’de veri ve davranış ayrı yapılar olarak tutulurken prosedürel programlamada tek çatı altında birleştirilir.",
+      "C": "Prosedürel programlamada veri ve davranış birbirinden bağımsız tutulurken OOP’de aynı sınıf çatısı altında bir araya getirilir.",
+      "D": "Prosedürel programlama yalnızca küçük ölçekli projelerde kullanılabilirken OOP her ölçekte zorunludur.",
+      "E": "OOP’de fonksiyon tanımlanamaz; tüm davranışlar sınıf dışında özel söz dizimi gerektirir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-b3f7dbce9f1e",
+    "text": "toplam_alan_raporu fonksiyonunda sum(s.alan() for s in sekiller) ifadesi farklı alt sınıf nesnelerini (Daire, Kare, Dikdortgen, Ucgen) tek bir listede işleyebilmektedir. Bu davranışı doğrudan mümkün kılan OOP özelliği aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kapsülleme (Encapsulation); her alt sınıfın alan() metodunu dışarıdan erişilemeyen bir özellik olarak saklaması",
+      "B": "Çok biçimlilik (Polymorphism); aynı alan() çağrısının her alt sınıfta kendi somut uygulamasını çalıştırması ve çağıran kodun nesnenin tam türünü bilmek zorunda kalmaması",
+      "C": "Kalıtım (Inheritance); Daire, Kare, Dikdortgen ve Ucgen sınıflarının aynı modülde tanımlanmış olması",
+      "D": "Soyutlama (Abstraction); Sekil üst sınıfının ABC’den türemesi ve @abstractmethod kullanması",
+      "E": "Veri sınıfı (Dataclass); @dataclass dekoratörünün sum() fonksiyonu için özel bir adaptör üretmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d852c1c47d86",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Sekil:\n    ad: str\n    renk: str = \"siyah\"\n\n    def alan(self):\n        raise NotImplementedError\n\n    def __eq__(self, other):\n        if not isinstance(other, self.__class__):\n            return NotImplemented\n        return self.alan() == other.alan()\n\n@dataclass(eq=False)\nclass Daire(Sekil):\n    yaricap: float = 0.0\n\n    def alan(self):\n        return 3.14159 * self.yaricap ** 2\n\nd1 = Daire(ad=\"Test1\", renk=\"kırmızı\", yaricap=5)\nd2 = Daire(ad=\"Test2\", renk=\"mavi\", yaricap=5)</code></pre>\n<p>Yukarıdaki projede d1 == d2 ifadesi True döndürmektedir. Bu eşitlik hangi ölçüte göre belirlenmektedir?",
+    "options": {
+      "A": "d1 ve d2’nin bellek adresleri aynı olduğu için True döner.",
+      "B": "Python, aynı sınıftan üretilmiş iki dataclass nesnesini alanlarına bakmadan her zaman eşit kabul eder.",
+      "C": "Sekil üst sınıfındaki __eq__ metodu iki nesnenin alan() değerini karşılaştırır; her iki daire de yaricap=5 ile aynı alana sahip olduğundan True döner; ad ve renk farklılığı bu karşılaştırmayı etkilemez.",
+      "D": "@dataclass(frozen=True) parametresi kullanılmadığında == her zaman True döner.",
+      "E": "isinstance(other, self.__class__) denetimi başarısız olduğu için NotImplemented döner ve Python bunu True olarak yorumlar."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-427b0d36cc9b",
+    "text": "Projeye yeni bir Elips(Sekil) alt sınıfı eklendiğinde main.py dosyasındaki toplam_alan_raporu fonksiyonu değiştirilmeden doğru çalışmaktadır. Bu durumu açıklayan yazılım mühendisliği ilkesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "DRY (Don’t Repeat Yourself) ilkesi; kod tekrarını önlemek için ortak davranış üst sınıfta toplanmıştır.",
+      "B": "Tek Sorumluluk İlkesi (Single Responsibility Principle); her sınıf yalnızca kendi hesaplamalarından sorumludur.",
+      "C": "Açık/Kapalı Prensibi (Open/Closed Principle); kod genişlemeye açık (yeni alt sınıf eklenebilir) fakat değişikliğe kapalıdır (mevcut istemci kodu değiştirilmez).",
+      "D": "Liskov İkame İlkesi (Liskov Substitution Principle); üst sınıf türünde beklenen her yerde alt sınıf kullanılabilmesi gerekir.",
+      "E": "Bağımlılık Tersine Çevirme İlkesi (Dependency Inversion Principle); yüksek seviyeli modüller düşük seviyeli modüllere bağımlı olmamalıdır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-585eaed6c291",
+    "text": "Mini projede sekiller listesinde sorted(sekiller) çağrısı şekilleri alanlarına göre küçükten büyüğe sıralayabilmektedir. Bu davranışı mümkün kılan mekanizma aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "@dataclass dekoratörü varsayılan olarak order=True parametresiyle gelir; sıralama otomatik eklenir.",
+      "B": "sorted() fonksiyonu sınıf adına bakarak alfabetik sıralama yapar.",
+      "C": "Sekil üst sınıfında tanımlanan __lt__ dunder metodu alan() değerini karşılaştırır; sorted() bu metoda dayanır ve alt sınıflar polimorfik olarak kendi alan() değerlerini döndürür.",
+      "D": "Daire, Kare ve diğer alt sınıflar __lt__ metodunu ayrı ayrı tanımladığı için sıralama çalışır; üst sınıf bu konuda hiçbir katkı yapmaz.",
+      "E": "sum() ve sorted() yerleşik fonksiyonları Python’da __eq__ metodunu kullanarak sıralama gerçekleştirir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-14a55f2bff22",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Sekil:\n    ad: str\n    renk: str = \"siyah\"\n\nclass Daire(Sekil):   # @dataclass eksik\n    yaricap: float = 0.0</code></pre>\n<p>Yukarıdaki projede @dataclass ile tanımlanmış Sekil üst sınıfından türeyen Daire sınıfı da @dataclass ile dekore edilmezse aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "Daire sınıfı Sekil’den tüm alanları ve @dataclass davranışını kalıtımla alır; ek bir dekoratöre gerek yoktur.",
+      "B": "Daire için __init__ otomatik üretilmez; yaricap alanı yapıcıya eklenmez ve Daire(ad=\"D1\", yaricap=5) çağrısı TypeError fırlatır.",
+      "C": "Python Daire sınıfını tanımlarken SyntaxError fırlatır; kalıtımda @dataclass zorunlu değildir ama söz dizimsel olarak gereklidir.",
+      "D": "yaricap alanı yine __init__ imzasına eklenir; yalnızca __repr__ çıktısında görünmez.",
+      "E": "Daire sınıfı tamamen işlevsiz hâle gelir ve Python yorumlayıcısı modülü yüklemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d83620976093",
+    "text": "@dataclass(frozen=True) ile tanımlanmış bir sınıf hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "frozen=True nesnelerin __init__ parametrelerini kullanarak oluşturulmasını engeller; yalnızca varsayılan değerlerle örnekleme mümkündür.",
+      "B": "frozen=True sınıfa __hash__ metodunu otomatik olarak ekler ve nesneyi değiştirilemez (immutable) kılar; böylece set ve dict anahtarı olarak kullanılabilir hâle gelir.",
+      "C": "frozen=True yalnızca repr ve eq bayraklarını etkiler; nesne üzerindeki atamalar yine de gerçekleşebilir.",
+      "D": "frozen=True ile oluşturulan nesneler kalıtımla türetilemez; yalnızca bağımsız sınıf olarak kullanılabilir.",
+      "E": "frozen=True kullanıldığında __post_init__ devre dışı kalır; doğrulama için ayrı bir metot tanımlanmalıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-449097182460",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Urun:\n    ad: str\n    fiyat: float\n    stok: int = 0\n\n    def __post_init__(self):\n        if self.fiyat &lt; 0:\n            raise ValueError(f\"Fiyat negatif olamaz: {self.fiyat}\")</code></pre>\n<p>Yukarıdaki @dataclass sınıfında __post_init__ metodunun işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sınıf tanımlandığında bir kez çağrılır; alanların tip uyumunu denetler.",
+      "B": "Urun sınıfı içe aktarıldığında (import) otomatik olarak çalışır.",
+      "C": "@dataclass tarafından üretilen __init__ tamamlandıktan hemen sonra çağrılır; doğrulama ve türetilmiş alan hesaplama gibi ek başlatma mantığı için kullanılır.",
+      "D": "Yalnızca frozen=True parametresiyle birlikte etkinleşir; aksi durumda çağrılmaz.",
+      "E": "Urun nesnesi silinirken (del) çağrılır; kaynakları serbest bırakmak için kullanılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-ba5463c72145",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass WOyunKarakteri:\n    ad: str\n    envanter: list = []</code></pre>\n<p>Yukarıdaki @dataclass tanımı çalıştırıldığında ne olur?",
+    "options": {
+      "A": "TypeError çünkü list bir tür değil, bir örnektir ve tip annotasyonu olarak kullanılamaz.",
+      "B": "AttributeError çünkü envanter alanı @dataclass tarafından tanınmaz.",
+      "C": "ValueError çünkü @dataclass mutable bir varsayılan değere ([]) izin vermez ve field(default_factory=list) kullanılması gerekir.",
+      "D": "Herhangi bir hata oluşmaz; envanter: list = [] geçerli bir tanımdır ve her nesne kendi listesini alır.",
+      "E": "SyntaxError çünkü @dataclass içinde alan tanımlarında = operatörü kullanılamaz."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-7f46b7fa4305",
+    "text": "<pre><code>from functools import total_ordering\n\n@total_ordering\nclass Nokta:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return (self.x, self.y) == (other.x, other.y)\n\n    def __lt__(self, other):\n        return (self.x, self.y) &lt; (other.x, other.y)\n\nnoktalar = [Nokta(3, 4), Nokta(1, 2), Nokta(5, 0)]</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında sorted(noktalar) çağrısı hangi dunder metodu kullanır?",
+    "options": {
+      "A": "__eq__",
+      "B": "__gt__",
+      "C": "__lt__",
+      "D": "__repr__",
+      "E": "__hash__"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3365a1bc79ac",
+    "text": "<pre><code>class Nokta:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        if not isinstance(other, Nokta):\n            return NotImplemented   # False değil\n        return self.x == other.x and self.y == other.y</code></pre>\n<p>Yukarıdaki Nokta sınıfında __eq__ metodunun False yerine NotImplemented döndürmesinin önemi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "NotImplemented döndürmek, Python’un karşılaştırmayı sessizce True olarak kabul etmesini sağlar.",
+      "B": "NotImplemented bir hata nesnesidir; döndürüldüğünde TypeError fırlatılır ve geliştirici uyarılır.",
+      "C": "NotImplemented döndürüldüğünde Python, karşılaştırmayı diğer operandın __eq__ metoduna devreder; bu sayede simetrik karşılaştırmalar (örneğin alt sınıf nesneleriyle) doğru çalışır. False döndürürsek bu zincir kırılır.",
+      "D": "False döndürmek Python söz dizimi hatasına yol açar; NotImplemented tek geçerli dönüş değeridir.",
+      "E": "İki yaklaşım arasında pratik bir fark yoktur; yalnızca okunabilirlik kaygısıyla NotImplemented tercih edilir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3e84f69ba98e",
+    "text": "Bir sınıfa __eq__ tanımlandığında Python’un __hash__’i otomatik olarak None yapmasının nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python, __eq__ ile __hash__’in aynı metot olduğunu varsaydığı için biri tanımlandığında diğerini iptal eder.",
+      "B": "Eşit kabul edilen iki nesnenin (a == b) aynı hash değerine sahip olması zorunludur; __eq__’i özelleştiren ama __hash__’i özelleştirmeyen sınıflar bu kuralı ihlal edebileceğinden Python __hash__’i güvenli biçimde iptal eder.",
+      "C": "__hash__ yalnızca sözlük anahtarı olarak kullanılan nesneler için gereklidir; __eq__ tanımlandığında nesne artık sözlükte kullanılamaz.",
+      "D": "Bu bir Python 2’den kalan bir hata olup Python 3’te düzeltilmiştir; artık __hash__ otomatik iptal edilmez.",
+      "E": "__eq__ tanımlandığında nesne değiştirilebilir (mutable) sayılır ve değiştirilebilir nesneler hashlenemez."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-4ae60eeb5774",
+    "text": "<pre><code>class Nokta:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n    def __repr__(self):\n        return f\"Nokta({self.x!r}, {self.y!r})\"\n\nn1 = Nokta(1, 2)\nn2 = Nokta(3, 4)</code></pre>\n<p>Yukarıdaki Nokta sınıfında print([n1, n2]) çağrısı, liste elemanlarını yazdırmak için hangi metodu tetikler?",
+    "options": {
+      "A": "__str__",
+      "B": "__repr__",
+      "C": "__init__",
+      "D": "__len__",
+      "E": "__eq__"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-3b0b9c4113f4",
+    "text": "raise NotImplementedError kalıbı ile @abstractmethod dekoratörü arasındaki en önemli pratik fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "@abstractmethod yalnızca Python 3.10 ve sonrasında kullanılabilirken NotImplementedError tüm sürümlerde çalışır.",
+      "B": "raise NotImplementedError soyut metodu alt sınıfların uygulamasını derleyici düzeyinde zorunlu kılarken @abstractmethod yalnızca çalışma zamanında uyarı verir.",
+      "C": "raise NotImplementedError ile işaretlenen üst sınıf doğrudan örneklenebilir ve hata yalnızca metot çağrıldığında fırlarken @abstractmethod nesne oluşturma anında hata fırlatarak eksik uygulamayı daha erken yakalar.",
+      "D": "İki yaklaşım arasında teknik bir fark yoktur; tercih yalnızca kod stiline bağlıdır.",
+      "E": "@abstractmethod, alt sınıfların metot gövdesini doldurmadan önce super() çağırmasını zorunlu kılarken NotImplementedError bunu gerektirmez."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2298db44bcfd",
+    "text": "<pre><code>from abc import ABC, abstractmethod\n\nclass Sekil(ABC):\n    @abstractmethod\n    def alan(self):\n        ...\n\ns = Sekil()</code></pre>\n<p>Yukarıdaki kodda Sekil doğrudan örneklenmeye çalışıldığında TypeError oluşur. Bu hatanın nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "ABC sınıfı alan metodunu gizlemektedir.",
+      "B": "abstractmethod ile işaretlenen metot ... değerini döndürmektedir.",
+      "C": "@abstractmethod ile işaretlenmiş en az bir metodu uygulamayan sınıflar doğrudan örneklenemez.",
+      "D": "abc modülü Python standart kütüphanesinde bulunmamaktadır.",
+      "E": "... ifadesi geçerli bir Python ifadesi değildir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-997a85c8fe31",
+    "text": "Duck typing ile kalıtım tabanlı polimorfizm arasındaki en temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Duck typing yalnızca Python 3.8 ve sonrasında kullanılabilirken kalıtım tabanlı polimorfizm tüm Python sürümlerinde çalışır.",
+      "B": "Duck typing, nesnelerin ortak bir üst sınıftan türemesini zorunlu kılmaz; aynı metot adına sahip olmak birbirinin yerine kullanım için yeterlidir. Kalıtım tabanlı polimorfizm ise ortak bir üst sınıf hiyerarşisi üzerine kuruludur.",
+      "C": "Kalıtım tabanlı polimorfizm çalışma zamanında metot seçimi yaparken duck typing derleme zamanında tip kontrolü gerçekleştirir.",
+      "D": "Duck typing yalnızca yerleşik Python türleri için geçerliyken kalıtım tabanlı polimorfizm kullanıcı tanımlı sınıflara özgüdür.",
+      "E": "İki yaklaşım arasında pratik bir fark yoktur; yalnızca söz dizimi farklıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-da580acd5813",
+    "text": "<pre><code>class Sekil:\n    def alan(self):\n        raise NotImplementedError(\"Alt sınıf alan() uygulamalıdır.\")\n\nclass Daire(Sekil):\n    def __init__(self, r):\n        self.r = r\n    def alan(self):\n        return 3.14 * self.r ** 2\n\nclass Kare(Sekil):\n    def __init__(self, k):\n        self.k = k\n    def alan(self):\n        return self.k ** 2\n\nsekiller = [Daire(5), Kare(4)]</code></pre>\n<p>Yukarıdaki kodda for sekil in sekiller: sekil.alan() döngüsüne Besgen adında yeni bir sınıf eklendiğinde döngü kodunda aşağıdakilerden hangisinin değişmesi gerekir?",
+    "options": {
+      "A": "sekiller listesine Besgen nesnesi eklenmeden önce Sekil üst sınıfına Besgen için özel bir if bloğu yazılmalıdır.",
+      "B": "Döngü kodu hiç değişmez; yalnızca Besgen(Sekil) sınıfı yazılıp alan() override edilir ve listeye eklenir.",
+      "C": "for döngüsünde type(sekil).__name__ ile tür denetimi yapılarak Besgen için ayrı bir dallanma kodu eklenmelidir.",
+      "D": "Sekil üst sınıfında alan() metodunun varsayılan uygulaması yazılarak NotImplementedError kaldırılmalıdır.",
+      "E": "isinstance(sekil, Besgen) denetimi döngüye eklenerek yeni türün listeye eklenmesi engellenmelidir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-f92a31b56ca8",
+    "text": "<pre><code>class Hayvan:\n    def __init__(self, ad, yas):\n        self.ad = ad\n        self.yas = yas\n\n    def bilgi_ver(self):\n        return f\"{self.ad}, {self.yas} yaşında\"\n\nclass Kedi(Hayvan):\n    def __init__(self, ad, yas, irk):\n        super().__init__(ad, yas)\n        self.irk = irk\n\n    def bilgi_ver(self):\n        return f\"{super().bilgi_ver()}, Irk: {self.irk}\"\n\nk = Kedi(\"Tekir\", 2, \"British Shorthair\")</code></pre>\n<p>Yukarıdaki kodda Kedi(&#8220;Tekir&#8221;, 2, &#8220;British Shorthair&#8221;) çağrısı yapıldıktan sonra k.bilgi_ver() çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tekir, 2 yaşında",
+      "B": "Irk: British Shorthair",
+      "C": "Tekir, 2 yaşında, Irk: British Shorthair",
+      "D": "AttributeError çünkü super().bilgi_ver() üst sınıf metodunu gizler.",
+      "E": "Tekir, British Shorthair"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-dff903972aeb",
+    "text": "Aşağıdakilerden hangisi “is-a” ilişkisine değil, “has-a” ilişkisine örnek oluşturur?",
+    "options": {
+      "A": "Kedi sınıfının Hayvan sınıfından türetilmesi",
+      "B": "Yonetici sınıfının Calisan sınıfından türetilmesi",
+      "C": "Araba sınıfının Motor nesnesini bir öznitelik olarak barındırması",
+      "D": "Dikdortgen sınıfının Sekil sınıfından türetilmesi",
+      "E": "Kargo sınıfının Gemi sınıfından türetilmesi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-2e7d95d285ad",
+    "text": "<pre><code>class Hayvan:\n    pass\n\nclass Kopek(Hayvan):\n    pass\n\nk = Kopek()</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında isinstance(k, Hayvan) ifadesinin True döndürmesinin nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "isinstance her iki sınıfı da doğrudan karşılaştırdığı için yalnızca sınıf adı eşleştiğinde True döner.",
+      "B": "Kopek ve Hayvan aynı modülde tanımlandığı için Python bunları otomatik olarak ilişkilendirir.",
+      "C": "Python’un isinstance işlevi, nesnenin bellek adresine bakarak aynı bölgede üretilmiş sınıfları eşit sayar.",
+      "D": "Kopek, Hayvan’ın alt sınıfıdır; isinstance kalıtım hiyerarşisinin tamamını dikkate alarak alt sınıf örneklerini üst sınıf türünde kabul eder.",
+      "E": "pass ifadesi Kopek ile Hayvan’ı birleştirdiği için iki sınıf Python tarafından aynı tip olarak işlenir."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-cbe487a7c2b3",
+    "text": "<pre><code>class Hayvan:\n    def __init__(self, ad, yas):\n        self.ad = ad\n        self.yas = yas\n\nclass Kopek(Hayvan):\n    def __init__(self, ad, yas, cins):\n        self.cins = cins   # super().__init__() çağrısı eksik</code></pre>\n<p>Yukarıdaki kodda Kopek(&#8220;Karabaş&#8221;, 3, &#8220;Kangal&#8221;) ile oluşturulan nesnenin ad özelliğine erişildiğinde AttributeError oluşur. Bu hatanın nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kopek üç argüman alırken Hayvan yalnızca iki argüman kabul etmektedir.",
+      "B": "Hayvan sınıfının __init__ metodu, alt sınıftan çağrılmasa da otomatik olarak çalışmaktadır.",
+      "C": "super().__init__() çağrısı yapılmadığından self.ad ve self.yas öznitelikleri hiç oluşturulmamaktadır.",
+      "D": "Hayvan sınıfı, Kopek tanımlanmadan önce kullanılmaya çalışılmaktadır.",
+      "E": "__init__ metodu kendini özyinelemeli biçimde çağırmaktadır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 8,
+    "source": "deneme",
+    "examType": "genel"
+  },
+  {
+    "id": "s-d6d7daee7148",
+    "text": "<pre><code>def f(**kw):\n    print(kw)\n\nf(a=1, b=2)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "(1, 2)",
+      "B": "{'a': 1, 'b': 2}",
+      "C": "[1, 2]",
+      "D": "a=1 b=2",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d7e667d7d3f3",
+    "text": "<pre><code>import math\nprint(math.sqrt(16))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "256",
+      "B": "4",
+      "C": "8",
+      "D": "4.0",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-c008d60caf95",
+    "text": "<pre><code>print(list(map(lambda x: x * 2, [1, 2, 3])))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "[2, 4]",
+      "C": "12",
+      "D": "(2, 4, 6)",
+      "E": "[2, 4, 6]"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-34dbe8c07249",
+    "text": "<pre><code>print((lambda x: x + 1)(4))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "&lt;function &lt;lambda&gt;&gt;",
+      "D": "Hata verir",
+      "E": "41"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-04428d0462a9",
+    "text": "Fonksiyon içinde global anahtar sözcüğü hangi amaçla kullanılır?",
+    "options": {
+      "A": "Bir değişkeni bellekten silmek için",
+      "B": "Sabit değer tanımlamak için",
+      "C": "Fonksiyon içinden modül düzeyindeki (küresel) bir değişkene atama yapabilmek için",
+      "D": "İç içe fonksiyonda çevreleyen fonksiyonun değişkenini değiştirmek için",
+      "E": "Değişkeni salt okunur yapmak için"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4005858a6faa",
+    "text": "<pre><code>def cikar(a, b):\n    return a - b\n\nprint(cikar(b=2, a=10))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "-8",
+      "B": "8",
+      "C": "12",
+      "D": "TypeError",
+      "E": "2"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2ab32a492b8e",
+    "text": "<pre><code>def topla(a, b=10):\n    return a + b\n\nprint(topla(5))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "TypeError",
+      "D": "15",
+      "E": "None"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e15f405d2a2f",
+    "text": "<pre><code>try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Sıfıra bölme\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "10",
+      "B": "0",
+      "C": "inf",
+      "D": "Hata mesajıyla program durur.",
+      "E": "Sıfıra bölme"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9901c5874e76",
+    "text": "match/case yapısında case _: ifadesi neyi temsil eder?",
+    "options": {
+      "A": "Hiçbir desenle eşleşmeyen durumlarda çalışan varsayılan durumu",
+      "B": "Alt çizgi adlı bir değişkeni",
+      "C": "Hata fırlatan özel durumu",
+      "D": "Yalnızca boş değerle eşleşen durumu",
+      "E": "Bloktaki ilk durumu"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2dea95b6d18b",
+    "text": "continue deyimi bir döngüde çalıştığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "Döngü tamamen sonlandırılır.",
+      "B": "Program sonlandırılır.",
+      "C": "Döngü gövdesinin kalanı atlanır ve sonraki yinelemeye geçilir.",
+      "D": "Döngü sayacı sıfırlanarak baştan başlar.",
+      "E": "Hiçbir etkisi olmaz."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d499f8404df9",
+    "text": "while True: ile başlayan sonsuz bir döngüden çıkmak için döngü gövdesinde hangi deyim kullanılır?",
+    "options": {
+      "A": "pass",
+      "B": "break",
+      "C": "continue",
+      "D": "else",
+      "E": "del"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-b8df8aa4ba23",
+    "text": "<pre><code>print(list(range(2, 10, 3)))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[2, 5, 8, 11]",
+      "B": "[3, 6, 9]",
+      "C": "[2, 4, 6, 8]",
+      "D": "[2, 5, 8]",
+      "E": "[5, 8]"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a72931d15ea7",
+    "text": "<pre><code>for i in range(3):\n    print(i, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1 2 3",
+      "B": "0 1 2 3",
+      "C": "1 2",
+      "D": "0 1",
+      "E": "0 1 2"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-67dba6ed1267",
+    "text": "<pre><code>print(\"a-b-c\".split(\"-\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "['a', 'b', 'c']",
+      "B": "abc",
+      "C": "['a-b-c']",
+      "D": "('a', 'b', 'c')",
+      "E": "['-', '-']"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-315ccb55af7c",
+    "text": "<pre><code>print(len(\"Merhaba\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "6",
+      "B": "8",
+      "C": "7",
+      "D": "9",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-48932f78f9fd",
+    "text": "<pre><code>print(\"abc\" * 3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "abc3",
+      "B": "abc abc abc",
+      "C": "Hata verir",
+      "D": "abcabcabc",
+      "E": "abcabc"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-0964670b5bc5",
+    "text": "<pre><code>print(2 ** 3 ** 2)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "64",
+      "B": "512",
+      "C": "36",
+      "D": "12",
+      "E": "729"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-5739323b0bac",
+    "text": "<pre><code>print(7 // 2)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3.5",
+      "B": "4",
+      "C": "2",
+      "D": "1",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-1fd351562957",
+    "text": "<pre><code>print(type(3.0))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "&lt;class 'int'&gt;",
+      "B": "&lt;class 'str'&gt;",
+      "C": "&lt;class 'float'&gt;",
+      "D": "&lt;class 'decimal'&gt;",
+      "E": "&lt;class 'number'&gt;"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-b5df27793745",
+    "text": "Jupyter Notebook belgelerinin dosya uzantısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": ".ipynb",
+      "B": ".py",
+      "C": ".pyc",
+      "D": ".txt",
+      "E": ".jpn"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-5164c8b1bcbe",
+    "text": "python -m venv .venv komutu çalıştırıldığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "pip aracı en son sürüme güncellenir.",
+      "B": "Kurulu Python sürümü bilgisayardan kaldırılır.",
+      "C": "requirements.txt dosyası oluşturulur.",
+      "D": "Tüm paketler sisteme küresel olarak kurulur.",
+      "E": ".venv adında yeni bir sanal ortam klasörü oluşturulur."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-94e848a4ebe7",
+    "text": "pip aracı için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Python kodunu satır satır çalıştıran bir kod editörüdür.",
+      "B": "PyPI üzerindeki Python paketlerini kurmaya ve yönetmeye yarayan paket yöneticisidir.",
+      "C": "Sanal ortam oluşturmak için kullanılan standart modüldür.",
+      "D": "Kodlardaki mantık hatalarını bulan hata ayıklayıcıdır.",
+      "E": "Python yorumlayıcısının kendisidir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ba5bf39d7ef4",
+    "text": "Python’da # işaretiyle başlayan bir satır aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Çalıştırılan özel bir komut",
+      "B": "Hata mesajı",
+      "C": "Karakter dizisi sabiti",
+      "D": "Yorum satırı; yorumlayıcı tarafından yok sayılır",
+      "E": "Kütüphane içe aktarma bildirimi"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-67d5e2d2ea20",
+    "text": "Python’da kod bloklarını belirlemek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "Süslü parantezler { }",
+      "B": "begin ve end sözcükleri",
+      "C": "Girinti (indentation)",
+      "D": "Noktalı virgül",
+      "E": "Köşeli parantezler [ ]"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9eeb4ad3dbb1",
+    "text": "Python programlama dilinin tasarımcısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Guido van Rossum",
+      "B": "Dennis Ritchie",
+      "C": "James Gosling",
+      "D": "Bjarne Stroustrup",
+      "E": "Linus Torvalds"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-b451fcac3303",
+    "text": "Bir Python dosyası başka bir dosyadan import edildiğinde, içe aktarılan dosyada __name__ değişkeninin değeri nedir?",
+    "options": {
+      "A": "\"__main__\"",
+      "B": "None",
+      "C": "İçe aktarılan modülün adı",
+      "D": "Ana dosyanın adı",
+      "E": "Boş karakter dizisi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2da834e0eec2",
+    "text": "<pre><code>from math import pi\nprint(round(pi, 2))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "3.1",
+      "C": "3.2",
+      "D": "3.142",
+      "E": "3.14"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e8217245f02e",
+    "text": "<pre><code>print(list(filter(lambda x: x &gt; 2, [1, 2, 3, 4])))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[3, 4]",
+      "B": "[1, 2]",
+      "C": "[2, 3, 4]",
+      "D": "[True, True]",
+      "E": "[1, 2, 3, 4]"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ed717b74d8e0",
+    "text": "<pre><code>print(sorted([\"elma\", \"kiraz\", \"muz\"], key=len))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "['elma', 'kiraz', 'muz']",
+      "B": "['muz', 'elma', 'kiraz']",
+      "C": "['muz', 'kiraz', 'elma']",
+      "D": "['kiraz', 'elma', 'muz']",
+      "E": "[3, 4, 5]"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d29a9727bc48",
+    "text": "<pre><code>def f(n):\n    return 1 if n == 0 else n * f(n - 1)\n\nprint(f(4))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "10",
+      "B": "16",
+      "C": "1",
+      "D": "24",
+      "E": "4"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3b155491ae72",
+    "text": "Bir fonksiyonun docstring (belge dizesi) metnine program içinden erişmek için hangisi kullanılır?",
+    "options": {
+      "A": "fonk.__name__",
+      "B": "fonk.help",
+      "C": "fonk.__doc__",
+      "D": "fonk.docstring()",
+      "E": "fonk.__file__"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d8f3bc528cc8",
+    "text": "<pre><code>def f(*a):\n    print(type(a))\n\nf(1, 2, 3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "&lt;class 'list'&gt;",
+      "B": "&lt;class 'dict'&gt;",
+      "C": "&lt;class 'set'&gt;",
+      "D": "&lt;class 'int'&gt;",
+      "E": "&lt;class 'tuple'&gt;"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-6955fe4aa659",
+    "text": "<pre><code>liste = [1, 2, 3]\nprint(liste[5])</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında hangi hata oluşur?",
+    "options": {
+      "A": "IndexError",
+      "B": "KeyError",
+      "C": "ValueError",
+      "D": "NameError",
+      "E": "TypeError"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2fc1f928623d",
+    "text": "<pre><code>not_ = 60\ndurum = \"geçti\" if not_ &gt;= 50 else \"kaldı\"\nprint(durum)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "kaldı",
+      "B": "geçti",
+      "C": "60",
+      "D": "True",
+      "E": "SyntaxError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d8b1f955b5a9",
+    "text": "<pre><code>for i in range(3):\n    pass\nelse:\n    print(\"bitti\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0 1 2",
+      "B": "Hiçbir şey yazdırılmaz.",
+      "C": "SyntaxError",
+      "D": "bitti",
+      "E": "bitti bitti bitti"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-366f8d6a9e45",
+    "text": "<pre><code>sayac = 3\nwhile sayac &gt; 0:\n    print(sayac, end=\" \")\n    sayac -= 1</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0 1 2 3",
+      "B": "3 2 1 0",
+      "C": "3 2 1",
+      "D": "1 2 3",
+      "E": "3"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d8ff52d8ee7d",
+    "text": "<pre><code>for i, m in enumerate([\"a\", \"b\"], start=1):\n    print(i, m, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0 a 1 b",
+      "B": "a 1 b 2",
+      "C": "(1, 'a') (2, 'b')",
+      "D": "1 2",
+      "E": "1 a 2 b"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-69780e9a18ba",
+    "text": "<pre><code>x = 7\nprint(5 &lt; x &lt; 10)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "True",
+      "B": "False",
+      "C": "7",
+      "D": "SyntaxError",
+      "E": "None"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ac1ca818f38b",
+    "text": "<pre><code>x = 5\nx += 2\nx *= 3\nprint(x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "11",
+      "B": "21",
+      "C": "17",
+      "D": "13",
+      "E": "35"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ccfd05e387e6",
+    "text": "<pre><code>print(\"banana\".replace(\"a\", \"o\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "banana",
+      "B": "bonana",
+      "C": "bononao",
+      "D": "bonono",
+      "E": "ononon"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e6ecde66080c",
+    "text": "<pre><code>print(bool([]))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "True",
+      "B": "[]",
+      "C": "None",
+      "D": "0",
+      "E": "False"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-709c8bda73ac",
+    "text": "<pre><code>print(int(\"12\") + 3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "123",
+      "B": "\"15\"",
+      "C": "15",
+      "D": "TypeError",
+      "E": "12 + 3"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a359155b7eed",
+    "text": "<pre><code>print(\"5\" + \"3\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "53",
+      "B": "8",
+      "C": "15",
+      "D": "TypeError",
+      "E": "5 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4b2b33ed1ffb",
+    "text": "<pre><code>print(10 % 3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "3.33",
+      "C": "0",
+      "D": "1",
+      "E": "30"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ecc3d27e6e06",
+    "text": "Python’un “çok paradigmalı” bir dil olarak nitelendirilmesi neyi ifade eder?",
+    "options": {
+      "A": "Yalnızca nesne yönelimli programlamayı desteklediğini",
+      "B": "Prosedürel, nesne yönelimli ve fonksiyonel programlama stillerini desteklediğini",
+      "C": "Aynı anda birden fazla dilde yazılan kodu çalıştırabildiğini",
+      "D": "Yalnızca birden fazla işletim sisteminde çalıştığını",
+      "E": "Birden fazla sürümünün aynı anda kurulabildiğini"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-dd6d0ec82b97",
+    "text": "pip freeze &gt; requirements.txt komutunun amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ortamdaki kurulu paketleri sürümleriyle birlikte requirements.txt dosyasına yazmak",
+      "B": "Tüm paketleri ortamdan silmek",
+      "C": "pip’i dondurup güncellemeyi engellemek",
+      "D": "Python yorumlayıcısını güncellemek",
+      "E": "Yalnızca standart kütüphane modüllerini listelemek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-e1b08e1644c4",
+    "text": "dosya.py adlı bir Python betiği terminalde aşağıdaki komutlardan hangisiyle çalıştırılır?",
+    "options": {
+      "A": "run dosya.py",
+      "B": "compile dosya.py",
+      "C": "python dosya.py",
+      "D": "execute dosya",
+      "E": "start dosya.py"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-1e4efb0d7a76",
+    "text": "pip install requests==2.31.0 komutundaki == işareti ne anlama gelir?",
+    "options": {
+      "A": "Paketin tüm sürümlerinin kurulacağı",
+      "B": "Paketin en son sürümünün kurulacağı",
+      "C": "Paketin kaldırılacağı",
+      "D": "Paketin yalnızca indirilip kurulmayacağı",
+      "E": "Paketin belirtilen sürümünün kurulacağı"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ea92a76395cb",
+    "text": "Python’da Ad ve ad değişken adlarıyla ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "İkisi de aynı değişkene işaret eder.",
+      "B": "İkincisi geçersizdir; değişken adı büyük harfle başlamalıdır.",
+      "C": "Python aynı adlı iki değişkene izin vermediği için hata verir.",
+      "D": "Python büyük/küçük harfe duyarlıdır; Ad ve ad farklı değişkenlerdir.",
+      "E": "Yalnızca Windows’ta farklı sayılır."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-15e6bfff8b71",
+    "text": "PyPI (Python Package Index) aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python yorumlayıcısının derleme aşamasıdır.",
+      "B": "Python paketlerinin yayımlandığı ve pip ile indirildiği resmî paket deposudur.",
+      "C": "Sanal ortamları yöneten bir komut satırı aracıdır.",
+      "D": "Python kodunu C diline çeviren bir derleyicidir.",
+      "E": "Yalnızca Windows’ta çalışan bir kod editörüdür."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d0e656846aad",
+    "text": "<pre><code>print(max([3, 8, 1], key=lambda x: -x))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "8",
+      "B": "3",
+      "C": "-1",
+      "D": "-8",
+      "E": "1"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-cdfb51c3fa01",
+    "text": "<pre><code>print(list(map(str, [1, 2, 3])))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "['1', '2', '3']",
+      "C": "'123'",
+      "D": "['123']",
+      "E": "(1, 2, 3)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-95b7f243b20f",
+    "text": "<pre><code>print(sorted([3, 1, 2], reverse=True))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "[3, 1, 2]",
+      "C": "(3, 2, 1)",
+      "D": "[3, 2, 1]",
+      "E": "None"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-25a9fd8cae7f",
+    "text": "<pre><code>from math import sqrt as kok\nprint(kok(9))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "81",
+      "C": "3.0",
+      "D": "Hata verir",
+      "E": "kok(9)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-2a25a0fa14c2",
+    "text": "<pre><code>x = 10\ndef f():\n    x = 5\n\nf()\nprint(x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "10",
+      "B": "5",
+      "C": "15",
+      "D": "None",
+      "E": "UnboundLocalError"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-f33febddc0b9",
+    "text": "<pre><code>def bol(a, b):\n    return a // b, a % b\n\nprint(bol(7, 2))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "[3, 1]",
+      "C": "3.5",
+      "D": "1",
+      "E": "(3, 1)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9470ce1dfa67",
+    "text": "<pre><code>def f(x):\n    x.append(1)\n\nliste = []\nf(liste)\nprint(liste)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[]",
+      "B": "[1]",
+      "C": "[1, 1]",
+      "D": "None",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-5b2ae1c0a933",
+    "text": "<pre><code>try:\n    int(\"x\")\nexcept ValueError:\n    print(\"Geçersiz\")\nfinally:\n    print(\"son\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca Geçersiz",
+      "B": "Yalnızca son",
+      "C": "Hata ile program durur.",
+      "D": "Önce Geçersiz, sonra son",
+      "E": "Önce son, sonra Geçersiz"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-c620a92b28f5",
+    "text": "Tanımlanmamış bir değişkenin kullanılması durumunda Python hangi hatayı verir?",
+    "options": {
+      "A": "TypeError",
+      "B": "ValueError",
+      "C": "NameError",
+      "D": "IndexError",
+      "E": "KeyError"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-d7d7c050ce0c",
+    "text": "<pre><code>komut = \"dur\"\nmatch komut:\n    case \"git\":\n        print(\"ileri\")\n    case \"dur\":\n        print(\"bekle\")\n    case _:\n        print(\"bilinmiyor\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "bekle",
+      "B": "ileri",
+      "C": "bilinmiyor",
+      "D": "dur",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-71c86af4e8f0",
+    "text": "<pre><code>sayac = 0\nfor i in range(2):\n    for j in range(3):\n        sayac += 1\nprint(sayac)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "8",
+      "E": "6"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-67ed359e8da2",
+    "text": "<pre><code>for i in range(5):\n    if i % 2 == 0:\n        continue\n    print(i, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0 2 4",
+      "B": "1 3",
+      "C": "0 1 2 3 4",
+      "D": "2 4",
+      "E": "1 2 3 4"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-da0928b57fc4",
+    "text": "<pre><code>for i in range(5):\n    if i == 3:\n        break\n    print(i, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0 1 2 3",
+      "B": "0 1 2 3 4",
+      "C": "3",
+      "D": "0 1 2",
+      "E": "1 2 3"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-4d8e6a44cbb0",
+    "text": "<pre><code>x = 3\ny = x\nx = 4\nprint(y)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4",
+      "B": "7",
+      "C": "3",
+      "D": "None",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-be90282682bc",
+    "text": "<pre><code>print(\" python \".strip().title())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python",
+      "B": "python",
+      "C": "PYTHON",
+      "D": "Python (baştaki ve sondaki boşluklarla birlikte)",
+      "E": "Python."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-39836ff75704",
+    "text": "<pre><code>print(abs(-7) + max(3, 9))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "12",
+      "B": "16",
+      "C": "10",
+      "D": "2",
+      "E": "-16"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-a64ad07de65a",
+    "text": "<pre><code>print(\"Python\"[-1])</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "P",
+      "B": "Python",
+      "C": "1",
+      "D": "Hata verir",
+      "E": "n"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-7ce858cfbc30",
+    "text": "<pre><code>ad = \"Ece\"\nprint(f\"Merhaba {ad.upper()}\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Merhaba ad",
+      "B": "Merhaba Ece",
+      "C": "Merhaba {ad.upper()}",
+      "D": "Merhaba ECE",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-ac548b7296e6",
+    "text": "<pre><code>print(type(\"5\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "&lt;class 'str'&gt;",
+      "B": "&lt;class 'int'&gt;",
+      "C": "&lt;class 'float'&gt;",
+      "D": "&lt;class 'char'&gt;",
+      "E": "&lt;class 'text'&gt;"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-c928d5cb7e44",
+    "text": "Python’da = ve == işleçleri arasındaki fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İkisi de değer karşılaştırır.",
+      "B": "= karşılaştırma, == atama yapar.",
+      "C": "= atama yapar, == eşitlik karşılaştırması yapar.",
+      "D": "= yalnızca sayılarda, == yalnızca dizelerde çalışır.",
+      "E": "İkisi arasında fark yoktur."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-54a160eff239",
+    "text": "Python’un en yaygın kullanılan, resmî referans uygulaması hangisidir?",
+    "options": {
+      "A": "Jython",
+      "B": "PyPy",
+      "C": "IronPython",
+      "D": "CPython",
+      "E": "Cython"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-93ac94695731",
+    "text": "Etkin bir sanal ortamdan çıkmak için hangi komut kullanılır?",
+    "options": {
+      "A": "exit()",
+      "B": "quit venv",
+      "C": "pip uninstall venv",
+      "D": "venv --off",
+      "E": "deactivate"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-f51cb1c4ae4d",
+    "text": "IDLE için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca veri bilimi için tasarlanmış ücretli bir IDE’dir.",
+      "B": "Python ile birlikte gelen, etkileşimli konsol ve editör sunan basit bir geliştirme ortamıdır.",
+      "C": "Python paketlerini kuran bir komut satırı aracıdır.",
+      "D": "Python kodunu C koduna çeviren derleyicidir.",
+      "E": "Tarayıcı üzerinden çalışan bir not defteridir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-75c202b523d3",
+    "text": "Terminalde python &#8211;version komutu çalıştırıldığında aşağıdakilerden hangisi elde edilir?",
+    "options": {
+      "A": "Kurulu Python yorumlayıcısının sürüm numarası",
+      "B": "Kurulu paketlerin listesi",
+      "C": "Etkin sanal ortamın adı",
+      "D": "Bilgisayarın işletim sistemi sürümü",
+      "E": "Python’un kurulu olduğu klasör"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-9a6b75d38819",
+    "text": "Windows’ta Python kurulumu sırasında “Add Python to PATH” seçeneğinin işaretlenmesinin amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python’un otomatik güncellenmesini sağlamak",
+      "B": "Kurulum klasörünü masaüstüne taşımak",
+      "C": "Python’a komut satırının herhangi bir klasöründen python komutuyla erişilmesini sağlamak",
+      "D": "Tüm paketleri otomatik kurmak",
+      "E": "Sanal ortamı otomatik etkinleştirmek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "vize"
+  },
+  {
+    "id": "s-3c45d03ab0e7",
+    "text": "Soyut sınıf ve soyut metot tanımlamak için Python’da hangi standart modül kullanılır?",
+    "options": {
+      "A": "dataclasses",
+      "B": "typing",
+      "C": "functools",
+      "D": "collections",
+      "E": "abc"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-86b31a11af84",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass N:\n    x: int\n\nprint(N(1) == N(1))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "False",
+      "B": "None",
+      "C": "True",
+      "D": "Hata verir",
+      "E": "N(1)"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-07b230e05373",
+    "text": "<pre><code>class A: pass\nclass B(A): pass\n\nprint(issubclass(B, A))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "True",
+      "B": "False",
+      "C": "None",
+      "D": "B",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-fb2787ee8ecb",
+    "text": "<pre><code>class A:\n    def f(self):\n        return \"A\"\n\nclass B(A):\n    pass\n\nprint(B().f())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "B",
+      "B": "f",
+      "C": "None",
+      "D": "A",
+      "E": "AttributeError"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-853ec413e0e0",
+    "text": "<pre><code>class S:\n    @classmethod\n    def kim(cls):\n        return cls.__name__\n\nprint(S.kim())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "cls",
+      "B": "S",
+      "C": "kim",
+      "D": "None",
+      "E": "TypeError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-0fdba07c72a5",
+    "text": "<pre><code>class P:\n    def __str__(self):\n        return \"Nokta\"\n\nprint(P())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "&lt;P object&gt;",
+      "B": "P",
+      "C": "P()",
+      "D": "__str__",
+      "E": "Nokta"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-910ff341bb88",
+    "text": "<pre><code>class K:\n    @property\n    def alan(self):\n        return 4\n\nprint(K().alan)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "&lt;bound method K.alan&gt;",
+      "B": "alan",
+      "C": "4",
+      "D": "TypeError",
+      "E": "None"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-234a8d82b589",
+    "text": "<pre><code>class A:\n    x = 1\n\na = A()\nA.x = 5\nprint(a.x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "5",
+      "B": "1",
+      "C": "None",
+      "D": "AttributeError",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e98625e6553f",
+    "text": "<pre><code>import statistics\nprint(statistics.median([1, 3, 2, 10]))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "2.5",
+      "E": "4.0"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-b99e95e2402e",
+    "text": "csv.DictReader nesnesi CSV dosyasının satırlarını nasıl verir?",
+    "options": {
+      "A": "Her satırı karakter dizisi olarak",
+      "B": "Her satırı başlık satırındaki sütun adlarını anahtar alan bir sözlük olarak",
+      "C": "Tüm dosyayı tek bir liste olarak",
+      "D": "Yalnızca ilk sütunu bir demet olarak",
+      "E": "Her hücreyi ayrı bir nesne olarak"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-430b236f625b",
+    "text": "Birden fazla istisna türünü tek bir except bloğunda yakalamak için hangi söz dizimi kullanılır?",
+    "options": {
+      "A": "except ValueError or TypeError:",
+      "B": "except ValueError and TypeError:",
+      "C": "except [ValueError, TypeError]:",
+      "D": "except ValueError, TypeError:",
+      "E": "except (ValueError, TypeError):"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-2d2c83fdc38e",
+    "text": "json.dumps() fonksiyonu ne yapar?",
+    "options": {
+      "A": "JSON dosyasını okuyup sözlük döndürür.",
+      "B": "Bir JSON dosyasını siler.",
+      "C": "Bir Python nesnesini JSON biçimli karakter dizisine çevirir.",
+      "D": "Python nesnesini doğrudan dosyaya yazar.",
+      "E": "JSON metnini satır satır doğrular."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-662a06db3b31",
+    "text": "Bir dosya &#8220;a&#8221; (append) moduyla açılıp yazıldığında mevcut içeriğe ne olur?",
+    "options": {
+      "A": "Mevcut içerik korunur ve yeni veri dosyanın sonuna eklenir.",
+      "B": "Mevcut içerik silinir.",
+      "C": "Yeni veri dosyanın başına eklenir.",
+      "D": "Dosya salt okunur hâle gelir.",
+      "E": "Dosya yoksa FileNotFoundError oluşur."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-248a897461a0",
+    "text": "<pre><code>a = [1, 2, 3]\nb = a.copy()\nb.append(4)\nprint(a)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3, 4]",
+      "B": "[4]",
+      "C": "[1, 2, 3, 4, 4]",
+      "D": "[1, 2, 3]",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-be650667999b",
+    "text": "<pre><code>print([x for x in range(10) if x % 3 == 0])</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[3, 6, 9]",
+      "B": "[0, 3, 6, 9]",
+      "C": "[0, 3, 6]",
+      "D": "[1, 4, 7]",
+      "E": "[0, 1, 2]"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-12f1f9d5fa7b",
+    "text": "<pre><code>d = {}\nd.setdefault(\"x\", 5)\nprint(d)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{}",
+      "B": "{\"x\": None}",
+      "C": "{'x': 5}",
+      "D": "5",
+      "E": "KeyError verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-00cd41db9d5f",
+    "text": "<pre><code>s = {1, 2, 2, 3}\nprint(len(s))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4",
+      "B": "2",
+      "C": "1",
+      "D": "6",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-355d4256f8e4",
+    "text": "<pre><code>t = (1, 2, 3)\nt[0] = 9</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ne olur?",
+    "options": {
+      "A": "TypeError oluşur; demet değiştirilemez.",
+      "B": "t, (9, 2, 3) olur.",
+      "C": "IndexError oluşur.",
+      "D": "t, [9, 2, 3] olur.",
+      "E": "Hiçbir değişiklik olmaz ve hata verilmez."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-5302007da4f4",
+    "text": "<pre><code>len = 5\nprint(len(\"abc\"))</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ne olur?",
+    "options": {
+      "A": "3 yazdırılır.",
+      "B": "TypeError oluşur; çünkü len adı artık bir tam sayıyı gösterir ve çağrılamaz.",
+      "C": "5 yazdırılır.",
+      "D": "NameError oluşur.",
+      "E": "abc yazdırılır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 5,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-4aed1704d694",
+    "text": "<pre><code>def kare(x):\n    return x * x\n\nprint(kare(kare(2)))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4",
+      "B": "8",
+      "C": "2",
+      "D": "16",
+      "E": "6"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-fac3ea3642d9",
+    "text": "Bir Python traceback çıktısında hatanın türü ve mesajı nerede bulunur?",
+    "options": {
+      "A": "İlk satırda",
+      "B": "Ortadaki satırlarda",
+      "C": "Son satırda",
+      "D": "Yalnızca dosya adı satırında",
+      "E": "Hiçbir yerde bulunmaz; traceback yalnızca satır numarasını gösterir."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-ad09422bc117",
+    "text": "<pre><code>for i in range(1, 4):\n    print(i * i, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1 2 3",
+      "B": "0 1 4 9",
+      "C": "1 4 9 16",
+      "D": "2 4 6",
+      "E": "1 4 9"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-2a758663eaa9",
+    "text": "<pre><code>print(round(3.7), int(3.7))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3 4",
+      "B": "4 3",
+      "C": "4 4",
+      "D": "3 3",
+      "E": "3.7 3.7"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-041f59d8c544",
+    "text": "Python’un “dinamik tipli” bir dil olması ne anlama gelir?",
+    "options": {
+      "A": "Değişkenlerin türünün kodda önceden bildirilmesi zorunludur.",
+      "B": "Değişkenlere bir kez değer atandıktan sonra türü asla değişemez.",
+      "C": "Python kodu yalnızca çalışma zamanında derlenir ve hiç yorumlanmaz.",
+      "D": "Değişkenin türü, ona atanan değere göre çalışma zamanında belirlenir.",
+      "E": "Programın çalışması sırasında bellekte hiçbir değişken tutulmaz."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-cc8716f5dba9",
+    "text": "functools.total_ordering dekoratörünün sağladığı yarar aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sınıfın özelliklerini otomatik olarak değiştirilemez yapar.",
+      "B": "Sınıfı soyut hâle getirir.",
+      "C": "Nesneleri rastgele sıralar.",
+      "D": "__eq__ ve bir sıralama metodundan (örneğin __lt__) diğer karşılaştırma metotlarını türetir.",
+      "E": "Nesnelerin hash değerini siler."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c997d84e93da",
+    "text": "Dataclass alanına liste gibi değiştirilebilir bir varsayılan değer vermenin doğru yolu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "envanter: list = []",
+      "B": "envanter: list = field(default_factory=list)",
+      "C": "envanter: list = list",
+      "D": "envanter = []",
+      "E": "envanter: list = None ve değişiklik yapmamak"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-44378fa67c0f",
+    "text": "len() fonksiyonunun hem liste hem karakter dizisi hem de sözlükle çalışması aşağıdaki kavramlardan hangisine bir örnektir?",
+    "options": {
+      "A": "Kapsülleme",
+      "B": "Ad karartma",
+      "C": "Çok biçimlilik",
+      "D": "Üretici (generator) kullanımı",
+      "E": "Sınıf değişkeni paylaşımı"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a948018f2bf4",
+    "text": "Bir alt sınıfın içinden üst sınıfın metoduna erişmek için hangi yerleşik işlev kullanılır?",
+    "options": {
+      "A": "super()",
+      "B": "parent()",
+      "C": "base()",
+      "D": "self.up()",
+      "E": "inherit()"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-1ed8b9512563",
+    "text": "<pre><code>class M:\n    @staticmethod\n    def topla(a, b):\n        return a + b\n\nprint(M.topla(2, 3))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "23",
+      "B": "None",
+      "C": "TypeError",
+      "D": "M",
+      "E": "5"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-86f71f6bf86c",
+    "text": "Nesnelerin == işleciyle karşılaştırılma davranışını özelleştirmek için hangi dunder metot tanımlanır?",
+    "options": {
+      "A": "__str__",
+      "B": "__lt__",
+      "C": "__init__",
+      "D": "__eq__",
+      "E": "__hash__"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-29c8aa421261",
+    "text": "<pre><code>class C:\n    def __init__(self):\n        self.__x = 1\n\nc = C()\nprint(hasattr(c, \"__x\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "True",
+      "B": "False",
+      "C": "1",
+      "D": "None",
+      "E": "AttributeError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9ba30ba42b80",
+    "text": "Bir sınıftan nesne oluşturulduğunda Python tarafından otomatik çağrılan ve nesnenin ilk durumunu ayarlayan özel metot aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "__str__",
+      "B": "__del__",
+      "C": "__init__",
+      "D": "__call__",
+      "E": "__repr__"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c629c7175bf0",
+    "text": "<pre><code>import statistics\nprint(statistics.mean([2, 4, 6]))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4",
+      "B": "12",
+      "C": "6",
+      "D": "2",
+      "E": "3"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-570938c24d1a",
+    "text": "İki datetime nesnesi birbirinden çıkarıldığında elde edilen sonuç hangi türdendir?",
+    "options": {
+      "A": "int",
+      "B": "float",
+      "C": "str",
+      "D": "date",
+      "E": "timedelta"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-93728520fda2",
+    "text": "random.randint(1, 6) çağrısı hangi değerleri üretebilir?",
+    "options": {
+      "A": "Yalnızca 1 ile 5 arasındaki tam sayıları",
+      "B": "1 ile 6 arasındaki ondalık sayıları",
+      "C": "Yalnızca 2 ile 6 arasındaki tam sayıları",
+      "D": "1 ile 6 arasındaki tam sayıları (1 ve 6 dâhil)",
+      "E": "Yalnızca 0 ile 6 arasındaki tam sayıları"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c45ec12e422e",
+    "text": "Sözlükte bulunmayan bir anahtara d[&#8220;x&#8221;] biçiminde erişildiğinde hangi hata oluşur?",
+    "options": {
+      "A": "IndexError",
+      "B": "KeyError",
+      "C": "ValueError",
+      "D": "AttributeError",
+      "E": "NameError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-d658225bc2d1",
+    "text": "Bir dosya nesnesinde readline() metodu çağrıldığında ne olur?",
+    "options": {
+      "A": "Dosyanın tamamı tek bir karakter dizisi olarak okunur.",
+      "B": "Dosyanın tüm satırları bir liste olarak okunur.",
+      "C": "Dosyadaki sıradaki bir satır okunur.",
+      "D": "Dosyanın yalnızca son satırı okunur.",
+      "E": "Dosya kapatılır."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c3582ed55735",
+    "text": "<pre><code>print((1, 2) + (3,))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "(1, 2, 3, 3)",
+      "C": "6",
+      "D": "TypeError",
+      "E": "(1, 2, 3)"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-6dd16d1d2545",
+    "text": "<pre><code>l = [1, 2, 3, 4, 5]\nprint(l[::2])</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 3, 5]",
+      "B": "[2, 4]",
+      "C": "[1, 2]",
+      "D": "[5, 3, 1]",
+      "E": "[1, 5]"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a7f0c16533d2",
+    "text": "<pre><code>s1 = {1, 2, 3}\ns2 = {2, 3, 4}\nprint(s1 &amp; s2)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{1, 2, 3, 4}",
+      "B": "{1}",
+      "C": "{1, 4}",
+      "D": "{2, 3}",
+      "E": "{4}"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c65805344a27",
+    "text": "<pre><code>s = {k: v * 2 for k, v in {\"a\": 1, \"b\": 2}.items()}\nprint(s)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{'a': 1, 'b': 2}",
+      "B": "{'a': 2, 'b': 4}",
+      "C": "['a', 'b']",
+      "D": "[2, 4]",
+      "E": "{2, 4}"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e72000f5702e",
+    "text": "<pre><code>print(sorted({\"b\": 2, \"a\": 1}))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[('a', 1), ('b', 2)]",
+      "B": "{'a': 1, 'b': 2}",
+      "C": "['a', 'b']",
+      "D": "[1, 2]",
+      "E": "['b', 'a']"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-bb1c7d535bd2",
+    "text": "<pre><code>def dis():\n    n = 1\n    def ic():\n        nonlocal n\n        n += 1\n    ic()\n    return n\n\nprint(dis())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "None",
+      "D": "UnboundLocalError",
+      "E": "2"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9e3bf80e8712",
+    "text": "<pre><code>def f(a, b):\n    return a * b\n\nprint(f(*[3, 4]))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "12",
+      "B": "7",
+      "C": "[3, 4]",
+      "D": "TypeError",
+      "E": "34"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-cc0fcf215c61",
+    "text": "<pre><code>x = 0\nwhile x &lt; 3:\n    x += 1\nelse:\n    print(x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "0",
+      "B": "2",
+      "C": "Hiçbir şey yazdırılmaz.",
+      "D": "3",
+      "E": "4"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c491fac8a2ec",
+    "text": "<pre><code>print(\"Python\".find(\"t\"))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "2",
+      "D": "-1",
+      "E": "True"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-300b5e913ec6",
+    "text": "<pre><code>print(9 / 3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3.0",
+      "B": "3",
+      "C": "3.3",
+      "D": "0",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-57b1420a8763",
+    "text": "pip show requests komutu çalıştırıldığında aşağıdakilerden hangisi elde edilir?",
+    "options": {
+      "A": "Paket ortamdan kaldırılır.",
+      "B": "requests paketinin en son sürümü indirilir.",
+      "C": "PyPI üzerindeki tüm paketler listelenir.",
+      "D": "Ortamdaki tüm paketlerin sürümleri requirements.txt dosyasına yazılır.",
+      "E": "Kurulu requests paketinin sürüm, konum gibi ayrıntıları gösterilir."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f66357ae398a",
+    "text": "<pre><code>from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass P:\n    x: int\n\np = P(1)\np.x = 2</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ne olur?",
+    "options": {
+      "A": "p.x değeri 2 olur.",
+      "B": "FrozenInstanceError oluşur; donmuş nesnenin alanı değiştirilemez.",
+      "C": "SyntaxError oluşur.",
+      "D": "Atama sessizce yok sayılır.",
+      "E": "P sınıfı tanımlanamaz."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-09eacbadc246",
+    "text": "<pre><code>class N:\n    def __init__(self, x):\n        self.x = x\n    def __eq__(self, other):\n        return self.x == other.x\n\ns = {N(1)}</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ne olur?",
+    "options": {
+      "A": "Hata oluşmaz; küme oluşturulur.",
+      "B": "SyntaxError oluşur.",
+      "C": "NameError oluşur.",
+      "D": "TypeError oluşur; __eq__ tanımlanıp __hash__ tanımlanmadığı için nesne hashlenemez.",
+      "E": "ValueError oluşur."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c69ad4f18657",
+    "text": "<pre><code>from abc import ABC, abstractmethod\n\nclass S(ABC):\n    @abstractmethod\n    def f(self): ...\n\nclass T(S):\n    pass\n\nt = T()</code></pre>\n<p>Yukarıdaki kod çalıştırıldığında ne olur?",
+    "options": {
+      "A": "Hata oluşmaz; t nesnesi oluşturulur.",
+      "B": "SyntaxError oluşur.",
+      "C": "NameError oluşur.",
+      "D": "AttributeError oluşur.",
+      "E": "TypeError oluşur; T soyut metodu uygulamadığı için örneklenemez."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-076b6fca9f50",
+    "text": "<pre><code>class A:\n    def __init__(self):\n        print(\"A\")\n\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        print(\"B\")\n\nB()</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca B",
+      "B": "B, ardından A",
+      "C": "A, ardından B",
+      "D": "Yalnızca A",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f9c1474add6e",
+    "text": "Bir property için @ozellik.setter dekoratörüyle tanımlanan metot ne zaman çalışır?",
+    "options": {
+      "A": "Özelliğe değer atandığında",
+      "B": "Özellik okunduğunda",
+      "C": "Nesne silindiğinde",
+      "D": "Sınıf tanımlandığında",
+      "E": "Hiçbir zaman otomatik çalışmaz."
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-13e5ee4ed883",
+    "text": "__repr__ metodunun temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Nesneyi silmek",
+      "B": "Kullanıcıya yönelik güzel bir çıktı üretmek",
+      "C": "Nesnenin geliştiriciye yönelik, mümkünse nesneyi yeniden oluşturabilecek bir gösterimini üretmek",
+      "D": "Nesnenin hash değerini hesaplamak",
+      "E": "Nesneyi kopyalamak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a4c09972d45c",
+    "text": "Örnek değişkeni ile sınıf değişkeni arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İkisi de her zaman aynı nesneye aittir.",
+      "B": "Sınıf değişkeni yalnızca fonksiyonların içinde tanımlanabilir.",
+      "C": "Örnek değişkeni tüm nesneler arasında paylaşılır.",
+      "D": "Örnek değişkeni her nesneye özgüdür; sınıf değişkeni ise sınıftan üretilen nesneler arasında paylaşılır.",
+      "E": "Sınıf değişkenleri değiştirilemez."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-f4cb994ca479",
+    "text": "<pre><code>class A:\n    def __init__(self, x):\n        self.x = x\n\na = A(3)\na.x += 1\nprint(a.x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "1",
+      "D": "None",
+      "E": "AttributeError"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 7,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9de2b8273fd8",
+    "text": "<pre><code>import random\nl = [1, 2, 3]\nsonuc = random.shuffle(l)\nprint(sonuc)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "Karıştırılmış yeni liste",
+      "C": "3",
+      "D": "Hata verir",
+      "E": "None"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-49fb4daf0f09",
+    "text": "<pre><code>import statistics\nprint(statistics.mode([1, 2, 2, 3]))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "3",
+      "D": "2.0",
+      "E": "[2, 2]"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 6,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9e8cd15c7f63",
+    "text": "<pre><code>try:\n    int(\"x\")\nexcept ValueError as e:\n    print(type(e).__name__)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "e",
+      "B": "x",
+      "C": "ValueError",
+      "D": "int",
+      "E": "Hiçbir şey yazdırılmaz."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a376e98d200f",
+    "text": "try / except yapısında hata oluşsa da oluşmasa da her durumda çalışan blok hangisidir?",
+    "options": {
+      "A": "else",
+      "B": "except",
+      "C": "try",
+      "D": "finally",
+      "E": "raise"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-441cfc2bb143",
+    "text": "json.load(f) çağrısı aşağıdakilerden hangisini yapar?",
+    "options": {
+      "A": "Python nesnesini dosyaya JSON olarak yazar.",
+      "B": "Açık bir dosyadaki JSON verisini okuyup Python nesnesine dönüştürür.",
+      "C": "JSON dosyasını siler.",
+      "D": "JSON dosyasını CSV biçimine çevirir.",
+      "E": "Python nesnesini JSON metnine çevirip döndürür."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-e3b821144331",
+    "text": "<pre><code>print(list(zip([1, 2], [\"a\", \"b\"])))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[(1, 'a'), (2, 'b')]",
+      "B": "[1, 2, 'a', 'b']",
+      "C": "{1: 'a', 2: 'b'}",
+      "D": "[[1, 2], ['a', 'b']]",
+      "E": "[('a', 1), ('b', 2)]"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-ca3eea23420b",
+    "text": "<pre><code>x = [i * i for i in range(4)]\nprint(x)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 4, 9, 16]",
+      "B": "[0, 1, 2, 3]",
+      "C": "[1, 4, 9]",
+      "D": "[0, 2, 4, 6]",
+      "E": "[0, 1, 4, 9]"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-5a2320aea458",
+    "text": "<pre><code>print({1, 2} | {2, 3})</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "{2}",
+      "B": "{1, 2, 3}",
+      "C": "{1, 3}",
+      "D": "{1, 2, 2, 3}",
+      "E": "[1, 2, 3]"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-26097321a58b",
+    "text": "<pre><code>print(list({\"x\": 1, \"y\": 2}.values()))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "['x', 'y']",
+      "B": "[('x', 1), ('y', 2)]",
+      "C": "[1, 2]",
+      "D": "{1, 2}",
+      "E": "[3]"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-d42925becc0e",
+    "text": "<pre><code>l = [3, 1, 2]\nprint(l.sort())</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "[1, 2, 3]",
+      "B": "[3, 2, 1]",
+      "C": "[3, 1, 2]",
+      "D": "None",
+      "E": "Hata verir"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c4f97bbac99e",
+    "text": "<pre><code>def f(*args, **kwargs):\n    print(len(args), len(kwargs))\n\nf(1, 2, a=3)</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "2 1",
+      "B": "3 0",
+      "C": "1 2",
+      "D": "2 2",
+      "E": "0 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-a0388c02c687",
+    "text": "<pre><code>print((lambda a, b: a * b)(3, 4))</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "7",
+      "B": "34",
+      "C": "&lt;function &lt;lambda&gt;&gt;",
+      "D": "TypeError",
+      "E": "12"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-eded0937fa3f",
+    "text": "<pre><code>for i in range(5):\n    if i == 2:\n        break\nelse:\n    print(\"x\")\nprint(\"son\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "x son",
+      "B": "x",
+      "C": "son",
+      "D": "Hiçbir şey yazdırılmaz.",
+      "E": "0 1 son"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-905b6361332c",
+    "text": "<pre><code>for i in range(3, 0, -1):\n    print(i, end=\" \")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3 2 1",
+      "B": "3 2 1 0",
+      "C": "0 1 2",
+      "D": "1 2 3",
+      "E": "2 1 0"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-c30db626eb5b",
+    "text": "<pre><code>print(\"3\" * 2 + \"1\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "7",
+      "B": "61",
+      "C": "32",
+      "D": "331",
+      "E": "TypeError"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-9bd5d62e4be9",
+    "text": "<pre><code>print(\"Ali\" in \"Ali Veli\")</code></pre>\n<p>Yukarıdaki kodun çıktısı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ali",
+      "B": "1",
+      "C": "None",
+      "D": "False",
+      "E": "True"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
+  },
+  {
+    "id": "s-d8e33fd8a2b4",
+    "text": "PEP 8 aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Python’un 8. sürümüdür.",
+      "B": "Python kodu için yazım ve stil rehberidir.",
+      "C": "Python’un paket yöneticisidir.",
+      "D": "Python’un hata ayıklayıcı modülüdür.",
+      "E": "Python’un derleyici seçeneklerinin listesidir."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "unitNumber": 0,
+    "source": "deneme",
+    "examType": "final"
   }
 ]

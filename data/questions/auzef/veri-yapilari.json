@@ -94,9 +94,13 @@
     "correctAnswer": "A",
     "explanation": "Baştan eleman silerken (delete from head), direkt olarak ‘head = head->next’ yaparsak, ilk (eski head) düğümün bellek adresi havada kaybolur ve onu bellekten silemeyiz (memory leak oluşur). Bu nedenle güvenli silme işleminin ilk ve en önemli adımı: Silinecek olan baş düğümü, onu belleğe iade edebilmek (delete) için ‘geçici bir işaretçiye (temp pointer)’ kaydetmektir. (Örn: Node* temp = head;)",
     "source": "cikmis-soru",
-    "year": "2025-2026",
+    "year": "2026-2027",
     "examType": "vize",
     "sinavlar": [
+      {
+        "year": "2026-2027",
+        "examType": "vize"
+      },
       {
         "year": "2025-2026",
         "examType": "vize"
@@ -1983,11 +1987,15 @@
     "source": "cikmis-soru",
     "sinavlar": [
       {
+        "year": "2024-2025",
+        "examType": "final"
+      },
+      {
         "year": "2023-2024",
         "examType": "final"
       }
     ],
-    "year": "2023-2024",
+    "year": "2024-2025",
     "examType": "final"
   },
   {
@@ -2621,6 +2629,10 @@
     "sinavlar": [
       {
         "year": "2024-2025",
+        "examType": "vize"
+      },
+      {
+        "year": "2022-2023",
         "examType": "vize"
       }
     ]
