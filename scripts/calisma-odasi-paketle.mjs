@@ -10,6 +10,20 @@ import { basename, join, resolve } from "node:path";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
 
 const kok = resolve(import.meta.dirname, "..");
+
+// Book PDFs print unit headings in capitals ("DİL TÜRLERİ"); show them in title case. Turkish casing
+// only when a Turkish capital is present, so foreign courses keep English rules (8 Dec 2026).
+const KUCUK_TR = new Set(["ve", "ile", "ya", "da", "de", "veya", "ki", "mi"]);
+const KUCUK_EN = new Set(["a", "an", "and", "the", "of", "in", "on", "for", "to", "with", "or", "at", "by"]);
+export function buyukHarfiDuzelt(metin) {
+  if (!metin || /\p{Ll}/u.test(metin)) return metin;
+  const tr = /[ÇĞİÖŞÜ]/u.test(metin);
+  const yer = tr ? "tr-TR" : "en-US";
+  const kucuk = tr ? KUCUK_TR : KUCUK_EN;
+  return metin.toLocaleLowerCase(yer).replace(/\p{L}+/gu, (w, i, s) =>
+    s[i - 1] === "’" || s[i - 1] === "'" || (i > 0 && kucuk.has(w)) ? w : w[0].toLocaleUpperCase(yer) + w.slice(1),
+  );
+}
 const kitapKok = resolve(kok, process.env.KITAP_DIZINI ?? "../ders-kitaplari");
 const dokumKok = resolve(kok, process.env.DOKUM_DIZINI ?? "../auzeff-tui/data/ata-aof/yayin/dokum");
 const cikti = process.env.CALISMA_CIKTI ? resolve(kok, process.env.CALISMA_CIKTI) : join(kok, "src", "data", "calisma-odasi");
@@ -427,7 +441,7 @@ async function paketle(ders) {
   for (const v of videolar) for (const s of v.satirlar) if (s.konu && takma.has(s.konu)) s.konu = takma.get(s.konu);
   const sayac = new Map();
   for (const k of konuListesi) {
-    k.baslik = k.baslik.replace(/^\d+\.\d+(?:\.\d+)*\.?\s+(?=\S)/, "");
+    k.baslik = buyukHarfiDuzelt(k.baslik.replace(/^\d+\.\d+(?:\.\d+)*\.?\s+(?=\S)/, ""));
     const derinlik = k.no.split(".").length;
     const say = sayac.get(k.unite) ?? [];
     say.length = Math.max(say.length, derinlik);
@@ -495,7 +509,7 @@ async function paketle(ders) {
     uretim: new Date().toISOString().slice(0, 10),
     ...(dersBilgisi ? { dersBilgisi } : {}),
     medyalar,
-    uniteler: uniteler.map((u) => ({ no: u.unite, baslik: u.baslik, konular: konuListesi.filter((k) => k.unite === u.unite).map((k) => k.no) })),
+    uniteler: uniteler.map((u) => ({ no: u.unite, baslik: buyukHarfiDuzelt(u.baslik), konular: konuListesi.filter((k) => k.unite === u.unite).map((k) => k.no) })),
     konular: konuListesi.map(({ kitapKavramlari, ...k }) => {
       void kitapKavramlari;
       return k;
