@@ -10176,5 +10176,1535 @@
       "E": "I, II ve III"
     },
     "explanation": "<strong>Üçüncü Normal Form (3NF): </strong>Normalleştirmenin bu aşamasında 2NF’de karşılaşılan aykırılıkları çözmek için geçişli bağımlılıklar da kaldırılır. 3NF kuralları:<ul><li>Tablolar 2NF olmalıdır.</li><li>Geçişli bağımlılıklar kaldırılmalıdır. Geçişli bağımlılıkta bir alan birincil anahtar ile ikinci bir alan üzerinden dolaylı olarak belirlenir.</li><li>Ayrılan alanlar için yeni bir tablo oluşturulur.</li></ul>"
+  },
+  {
+    "id": "s-82e1d0b43a4d",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi \"veri\" ile \"bilgi\" arasındaki ilişkiyi doğru biçimde ifade eder?",
+    "options": {
+      "A": "Veri yalnızca veritabanında, bilgi ise yalnızca dosyalarda tutulur.",
+      "B": "Bilgi yalnızca sayısal değerlerden oluşur, veri ise yalnızca metinlerden oluşur.",
+      "C": "Bilgi, işlenmemiş ham gerçeklerdir; veri ise bu gerçeklerin yorumlanmış hâlidir.",
+      "D": "Veri, işlenerek anlam kazandırıldığında bilgi hâline gelir.",
+      "E": "Veri ve bilgi aynı kavramdır, aralarında fark yoktur."
+    },
+    "correctAnswer": "D",
+    "explanation": "Veri ham gerçeklerdir. Bu gerçekler işlenip yorumlanarak karar vermeye yardımcı olacak şekilde anlamlandırıldığında bilgi olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-23b0feab17d5",
+    "unitNumber": 0,
+    "text": "Dosya tabanlı sistemlerde aynı verinin birden fazla dosyada tekrar tekrar saklanması sonucunda aşağıdakilerden hangisinin ortaya çıkma olasılığı en yüksektir?",
+    "options": {
+      "A": "Sorgulama hızının her zaman artması",
+      "B": "Veri tutarsızlığı",
+      "C": "Veri güvenliğinin otomatik olarak artması",
+      "D": "Veri bağımsızlığının sağlanması",
+      "E": "Depolama alanından tasarruf edilmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Aynı verinin farklı dosyalarda tekrarlanması, bir kopya güncellenip diğerleri güncellenmediğinde veri tutarsızlığına yol açar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c56642baaad1",
+    "unitNumber": 0,
+    "text": "Veritabanı yönetim sistemi (VTYS) için aşağıdaki tanımlardan hangisi en doğrudur?",
+    "options": {
+      "A": "Yalnızca kullanıcı arayüzü tasarlamaya yarayan programlama dilidir.",
+      "B": "Yalnızca verilerin saklandığı fiziksel disk birimidir.",
+      "C": "Bilgisayar ağlarında veri iletimini sağlayan donanım grubudur.",
+      "D": "Verilerin yalnızca yedeğini alan yardımcı bir programdır.",
+      "E": "Veritabanını tanımlamak, oluşturmak, sorgulamak, güncellemek ve denetlemek için kullanılan yazılım sistemidir."
+    },
+    "correctAnswer": "E",
+    "explanation": "VTYS, veritabanının tanımlanması, oluşturulması, işlenmesi ve paylaşımının denetlenmesini sağlayan yazılımdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6fd4e1bbd42d",
+    "unitNumber": 0,
+    "text": "Kavramsal şemada yapılan bir değişikliğin dış şemaları ve uygulama programlarını etkilememesi durumuna ne ad verilir?",
+    "options": {
+      "A": "Referans bütünlüğü",
+      "B": "Mantıksal veri bağımsızlığı",
+      "C": "Fiziksel veri bağımsızlığı",
+      "D": "Veri tekrarı",
+      "E": "Veri bağımlılığı"
+    },
+    "correctAnswer": "B",
+    "explanation": "Mantıksal veri bağımsızlığı, kavramsal şema değiştiğinde dış şemaların ve uygulamaların değiştirilmesine gerek kalmamasıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b2f3966747c1",
+    "unitNumber": 1,
+    "text": "Üç şema (katmanlı) veritabanı mimarisinde, tüm veritabanının kullanıcılardan bağımsız olarak mantıksal yapısını tanımlayan düzey hangisidir?",
+    "options": {
+      "A": "Uygulama düzeyi",
+      "B": "Dış düzey",
+      "C": "Kavramsal düzey",
+      "D": "Kullanıcı görünümü düzeyi",
+      "E": "Fiziksel düzey"
+    },
+    "correctAnswer": "C",
+    "explanation": "Kavramsal düzey, tüm veritabanının varlıklarını, ilişkilerini ve kısıtlarını fiziksel ayrıntılardan bağımsız olarak tanımlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-832aa4c2d14a",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi veritabanı yaklaşımının dezavantajlarından biridir?",
+    "options": {
+      "A": "Veri tekrarının azalması",
+      "B": "Güvenlik denetiminin merkezi yapılabilmesi",
+      "C": "Başlangıç yatırım maliyetinin ve sistem karmaşıklığının yüksek olması",
+      "D": "Veri paylaşımının kolaylaşması",
+      "E": "Veri bütünlüğünün daha kolay sağlanması"
+    },
+    "correctAnswer": "C",
+    "explanation": "VTYS yazılımı, donanım ve uzman personel gerektirdiğinden maliyeti ve karmaşıklığı yüksektir. Diğer şıklar avantajdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-98654622221c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki görevlerden hangisi veritabanı yöneticisinin (DBA) sorumluluğundadır?",
+    "options": {
+      "A": "Ağ kablolarının fiziksel bağlantılarını yapması",
+      "B": "Kullanıcı yetkilerini belirlemesi ve yedekleme-kurtarma planlarını yürütmesi",
+      "C": "Son kullanıcıların günlük iş verilerini ekranlara girmesi",
+      "D": "Web sayfalarının görsel tasarımını yapması",
+      "E": "Yalnızca uygulama programlarının arayüz kodlarını yazması"
+    },
+    "correctAnswer": "B",
+    "explanation": "DBA; yetkilendirme, güvenlik, yedekleme ve kurtarma, performans izleme gibi veritabanının genel yönetiminden sorumludur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5d302ce02723",
+    "unitNumber": 0,
+    "text": "Veritabanında depolama yapısının ya da indeks düzeninin değiştirilmesinin kavramsal şemayı etkilememesi aşağıdakilerden hangisiyle ifade edilir?",
+    "options": {
+      "A": "Varlık bütünlüğü",
+      "B": "Mantıksal veri bağımsızlığı",
+      "C": "Dış şema bağımlılığı",
+      "D": "Veri çoğaltma",
+      "E": "Fiziksel veri bağımsızlığı"
+    },
+    "correctAnswer": "E",
+    "explanation": "Fiziksel veri bağımsızlığı, iç şemada (depolama düzeyinde) yapılan değişikliklerin kavramsal şemayı etkilememesidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a53ae0525b06",
+    "unitNumber": 5,
+    "text": "Aşağıdaki SQL deyimlerinden hangisi veri tanımlama dili (DDL) kapsamında yer alır?",
+    "options": {
+      "A": "INSERT INTO ogrenci VALUES (1, 'Ali')",
+      "B": "CREATE TABLE ogrenci (no INT, ad VARCHAR(30))",
+      "C": "DELETE FROM ogrenci",
+      "D": "UPDATE ogrenci SET ad = 'Veli'",
+      "E": "SELECT ad FROM ogrenci"
+    },
+    "correctAnswer": "B",
+    "explanation": "CREATE TABLE, tablo yapısını tanımlayan bir DDL deyimidir. Diğerleri veri sorgulama ve işleme (DML) deyimleridir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f7cb2249dd37",
+    "unitNumber": 0,
+    "text": "Veritabanı mimarisinde, farklı kullanıcı gruplarının veritabanının yalnızca ilgilendikleri bölümünü görmesini sağlayan düzey hangisidir?",
+    "options": {
+      "A": "Donanım düzeyi",
+      "B": "Fiziksel düzey",
+      "C": "Kavramsal düzey",
+      "D": "Dış düzey",
+      "E": "İç düzey"
+    },
+    "correctAnswer": "D",
+    "explanation": "Dış düzey (görünüm düzeyi), her kullanıcı grubuna veritabanının yalnızca ilgili kısmını sunar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bece2b9a7c9e",
+    "unitNumber": 0,
+    "text": "VTYS'de tablolara, sütunlara, veri türlerine ve kısıtlara ilişkin tanımların (verilerin verisi) tutulduğu yapıya ne ad verilir?",
+    "options": {
+      "A": "İşlem günlüğü",
+      "B": "Kullanıcı görünümü",
+      "C": "Dizin dosyası",
+      "D": "Veri sözlüğü (sistem kataloğu)",
+      "E": "Yedek dosyası"
+    },
+    "correctAnswer": "D",
+    "explanation": "Veri sözlüğü (sistem kataloğu), veritabanının yapısına ilişkin üst veriyi (metadata) saklar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3d86f23be3a4",
+    "unitNumber": 0,
+    "text": "Dosya tabanlı sistemlerde dosya yapısının uygulama programlarının içine gömülü olması nedeniyle dosya yapısı değiştiğinde programların da değiştirilmesi gerekir. Bu soruna ne ad verilir?",
+    "options": {
+      "A": "Veri normalleştirme",
+      "B": "Program-veri bağımlılığı",
+      "C": "Veri bağımsızlığı",
+      "D": "Referans bütünlüğü",
+      "E": "Eşzamanlı erişim denetimi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Dosya tabanlı sistemlerde dosya yapısı programlara bağlı olduğundan yapı değişince programlar da değişmek zorundadır. Bu duruma program-veri bağımlılığı denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9c436d324eca",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi VTYS'nin sağladığı olanaklardan biri değildir?",
+    "options": {
+      "A": "Verinin otomatik olarak her zaman doğru girilmesinin garanti edilmesi",
+      "B": "Bütünlük kısıtlarının uygulanması",
+      "C": "Yetkisiz erişimin kısıtlanması",
+      "D": "Eşzamanlı erişimin denetlenmesi",
+      "E": "Arıza sonrası verilerin kurtarılması"
+    },
+    "correctAnswer": "A",
+    "explanation": "VTYS bütünlük kısıtlarını uygulayabilir ancak kullanıcının mantıksal olarak yanlış veri girmeyeceğini garanti edemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6cc516633d8f",
+    "unitNumber": 0,
+    "text": "Verilerin ağaç yapısında, her kaydın (alt düğümün) yalnızca bir üst kayda bağlı olduğu bir organizasyonla saklandığı veri modeli aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Hiyerarşik model",
+      "B": "Nesne yönelimli model",
+      "C": "Ağ modeli",
+      "D": "İlişkisel model",
+      "E": "Varlık-ilişki modeli"
+    },
+    "correctAnswer": "A",
+    "explanation": "Hiyerarşik modelde veriler ağaç yapısındadır ve her alt kayıt yalnızca bir ebeveyn kayda sahiptir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b541d5243dc9",
+    "unitNumber": 0,
+    "text": "Bir kaydın birden fazla üst kayda bağlanabildiği, kayıtlar arası bağlantıların grafik yapısıyla gösterildiği veri modeli hangisidir?",
+    "options": {
+      "A": "İlişkisel model",
+      "B": "Hiyerarşik model",
+      "C": "Dosya modeli",
+      "D": "Tablo modeli",
+      "E": "Ağ modeli"
+    },
+    "correctAnswer": "E",
+    "explanation": "Ağ modelinde bir kayıt birden çok üst kayda bağlanabilir, bu da çoktan çoğa ilişkilerin gösterilmesini kolaylaştırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-91990eaa856c",
+    "unitNumber": 0,
+    "text": "İlişkisel veri modelini 1970 yılında ortaya atan bilim insanı kimdir?",
+    "options": {
+      "A": "Bill Gates",
+      "B": "Peter Chen",
+      "C": "Donald Chamberlin",
+      "D": "Edgar F. Codd",
+      "E": "Charles Bachman"
+    },
+    "correctAnswer": "D",
+    "explanation": "İlişkisel veri modeli, E. F. Codd tarafından 1970'te önerilmiştir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-978e827bffe1",
+    "unitNumber": 0,
+    "text": "İlişkisel modelde bir tablodaki her satırı tek ve benzersiz olarak belirleyen, boş (NULL) değer alamayan seçilmiş anahtara ne ad verilir?",
+    "options": {
+      "A": "Türetilmiş nitelik",
+      "B": "Bileşik nitelik",
+      "C": "Yabancı anahtar",
+      "D": "Birincil anahtar",
+      "E": "Dizin anahtarı"
+    },
+    "correctAnswer": "D",
+    "explanation": "Birincil anahtar, satırları tekil olarak tanımlayan ve NULL değer alamayan, aday anahtarlar arasından seçilmiş anahtardır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6319e2f073ab",
+    "unitNumber": 0,
+    "text": "Bir tabloda satırları tekil olarak belirleme özelliğine sahip tüm minimal nitelik kümelerine ne ad verilir?",
+    "options": {
+      "A": "Aday anahtar",
+      "B": "Alan adı",
+      "C": "Dizin",
+      "D": "Yabancı anahtar",
+      "E": "Görünüm"
+    },
+    "correctAnswer": "A",
+    "explanation": "Satırları tekil olarak belirleyebilen minimal nitelik kümeleri aday anahtardır. Bunlardan biri birincil anahtar olarak seçilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5dbfc1c1f3ba",
+    "unitNumber": 0,
+    "text": "Bir tablodaki niteliğin, başka bir tablonun birincil anahtarına başvurarak iki tablo arasında bağlantı kurması durumunda bu niteliğe ne ad verilir?",
+    "options": {
+      "A": "Aday anahtar",
+      "B": "Birincil anahtar",
+      "C": "Bileşik anahtar",
+      "D": "Yabancı anahtar",
+      "E": "Süper sınıf"
+    },
+    "correctAnswer": "D",
+    "explanation": "Yabancı anahtar, başka bir (veya aynı) tablonun birincil anahtarına başvuran niteliktir ve tablolar arası ilişkiyi kurar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a03546290e40",
+    "unitNumber": 0,
+    "text": "\"Birincil anahtar niteliği NULL değer alamaz.\" kuralı aşağıdaki bütünlük kısıtlarından hangisine aittir?",
+    "options": {
+      "A": "Varlık bütünlüğü",
+      "B": "Kullanıcı tanımlı bütünlük",
+      "C": "Mantıksal bütünlük",
+      "D": "Alan bütünlüğü",
+      "E": "Referans bütünlüğü"
+    },
+    "correctAnswer": "A",
+    "explanation": "Varlık bütünlüğü kuralı, hiçbir birincil anahtar değerinin NULL olamayacağını belirtir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-459a08c6da45",
+    "unitNumber": 0,
+    "text": "Siparis tablosundaki musteri_no yabancı anahtarı Musteri tablosunun birincil anahtarına başvurmaktadır. Referans bütünlüğüne göre Siparis tablosuna girilecek musteri_no değeri nasıl olmalıdır?",
+    "options": {
+      "A": "Musteri tablosunda yer alan bir değer ya da NULL olmalıdır.",
+      "B": "Her zaman NULL olmalıdır.",
+      "C": "Siparis tablosunda daha önce kullanılmamış olmalıdır.",
+      "D": "Yalnızca metin türünde olmalıdır.",
+      "E": "Mutlaka Musteri tablosunda olmayan yeni bir değer olmalıdır."
+    },
+    "correctAnswer": "A",
+    "explanation": "Referans bütünlüğüne göre yabancı anahtar değeri, başvurduğu tabloda var olan bir birincil anahtar değeri ya da NULL olmalıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9adfa953716e",
+    "unitNumber": 0,
+    "text": "İlişkisel cebirde bir ilişkiden (tablodan) belirli koşulu sağlayan satırları seçen işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Fark (−)",
+      "B": "Projeksiyon (π)",
+      "C": "Kartezyen çarpım (×)",
+      "D": "Birleşim (∪)",
+      "E": "Seçme (σ)"
+    },
+    "correctAnswer": "E",
+    "explanation": "Seçme (σ) işlemi, koşulu sağlayan satırları (demetleri) getirir. Projeksiyon ise belirtilen sütunları getirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-15f70827cb78",
+    "unitNumber": 0,
+    "text": "İlişkisel cebirde π_ad(σ_yas&gt;20(Ogrenci)) ifadesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yaşı 20'den küçük öğrencilerin tüm bilgileri",
+      "B": "Ogrenci tablosundaki tüm öğrencilerin adları",
+      "C": "Ogrenci tablosundaki tüm sütunların yaşı 20'den büyük satırları",
+      "D": "Yalnızca yaş sütunu 20 olan öğrencilerin yaşları",
+      "E": "Yaşı 20'den büyük öğrencilerin yalnızca ad sütunu"
+    },
+    "correctAnswer": "E",
+    "explanation": "Önce σ ile yaşı 20'den büyük satırlar seçilir, sonra π ile bu satırlardan yalnızca ad sütunu alınır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5da4e742055f",
+    "unitNumber": 0,
+    "text": "İki ilişkiye birleşim (∪) işlemi uygulanabilmesi için aşağıdaki koşullardan hangisinin sağlanması gerekir?",
+    "options": {
+      "A": "İlişkilerin aynı birincil anahtara sahip olması",
+      "B": "İlişkilerin satır sayılarının eşit olması",
+      "C": "İlişkilerin nitelik sayılarının ve karşılıklı niteliklerin etki alanlarının uyumlu olması",
+      "D": "İlişkilerin farklı veritabanlarında bulunması",
+      "E": "İlişkilerden birinin diğerinin alt kümesi olması"
+    },
+    "correctAnswer": "C",
+    "explanation": "Birleşim işlemi için ilişkilerin birleşim uyumlu olması, yani aynı sayıda niteliğe ve uyumlu etki alanlarına sahip olması gerekir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8818e553b170",
+    "unitNumber": 0,
+    "text": "R ilişkisi 2 nitelik ve 3 satırdan, S ilişkisi 3 nitelik ve 4 satırdan oluşmaktadır. R × S kartezyen çarpımının sonucunda kaç nitelik ve kaç satır elde edilir?",
+    "options": {
+      "A": "6 nitelik, 7 satır",
+      "B": "6 nitelik, 12 satır",
+      "C": "5 nitelik, 12 satır",
+      "D": "5 nitelik, 4 satır",
+      "E": "5 nitelik, 7 satır"
+    },
+    "correctAnswer": "C",
+    "explanation": "Kartezyen çarpımda nitelik sayıları toplanır (2+3=5), satır sayıları çarpılır (3×4=12).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0984496a9055",
+    "unitNumber": 4,
+    "text": "Aşağıdakilerden hangisi bir ilişkisel veritabanı yönetim sistemidir?",
+    "options": {
+      "A": "Apache Cassandra",
+      "B": "PostgreSQL",
+      "C": "Redis",
+      "D": "Neo4j",
+      "E": "MongoDB"
+    },
+    "correctAnswer": "B",
+    "explanation": "PostgreSQL ilişkisel bir VTYS'dir. Diğer seçenekler ilişkisel olmayan (NoSQL) sistemlerdir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-398f01cb2119",
+    "unitNumber": 2,
+    "text": "Veritabanı tasarım sürecinin aşamaları, başlangıçtan sona doğru aşağıdakilerden hangisinde doğru sırayla verilmiştir?",
+    "options": {
+      "A": "Mantıksal tasarım, gereksinim analizi, fiziksel tasarım, kavramsal tasarım",
+      "B": "Fiziksel tasarım, mantıksal tasarım, kavramsal tasarım, gereksinim analizi",
+      "C": "Gereksinim analizi, kavramsal tasarım, mantıksal tasarım, fiziksel tasarım",
+      "D": "Kavramsal tasarım, gereksinim analizi, fiziksel tasarım, mantıksal tasarım",
+      "E": "Gereksinim analizi, mantıksal tasarım, kavramsal tasarım, fiziksel tasarım"
+    },
+    "correctAnswer": "C",
+    "explanation": "Tasarım önce gereksinimlerin belirlenmesiyle başlar, ardından kavramsal (Vİ), mantıksal (ilişkisel model) ve fiziksel (DBMS'e özgü) tasarım gelir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-768b1f883d65",
+    "unitNumber": 0,
+    "text": "Varlık-İlişki modelinde \"varlık\" kavramı aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Veritabanına erişen kullanıcıyı",
+      "B": "Bir sorgunun sonucunda oluşan kayıt kümesini",
+      "C": "Gerçek dünyada diğer nesnelerden ayırt edilebilen, hakkında veri tutulan nesne veya kavramı",
+      "D": "İki tablo arasındaki yabancı anahtar kısıtını",
+      "E": "Bir tablodaki tek bir sütunun veri tipini"
+    },
+    "correctAnswer": "C",
+    "explanation": "Varlık, gerçek dünyada ayırt edilebilen ve hakkında bilgi saklanan nesne ya da kavramdır (öğrenci, ders, ürün gibi).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-31e04f0c5d6e",
+    "unitNumber": 0,
+    "text": "Vİ diyagramında bir öğrencinin birden fazla telefon numarası olabiliyorsa, \"Telefon\" niteliği aşağıdakilerden hangisi olarak adlandırılır?",
+    "options": {
+      "A": "Anahtar nitelik",
+      "B": "Çok değerli nitelik",
+      "C": "Zayıf nitelik",
+      "D": "Türetilmiş nitelik",
+      "E": "Bileşik nitelik"
+    },
+    "correctAnswer": "B",
+    "explanation": "Bir varlık örneği için birden fazla değer alabilen niteliğe çok değerli nitelik denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8e5e00f7e161",
+    "unitNumber": 0,
+    "text": "Bir kişi tablosunda \"DogumTarihi\" bilgisinden hesaplanarak elde edilen \"Yas\" niteliği, Vİ modelinde hangi tür nitelik olarak sınıflandırılır?",
+    "options": {
+      "A": "Zorunlu ilişki niteliği",
+      "B": "Türetilmiş nitelik",
+      "C": "Çok değerli nitelik",
+      "D": "Bileşik nitelik",
+      "E": "Anahtar nitelik"
+    },
+    "correctAnswer": "B",
+    "explanation": "Başka bir niteliğin değerinden hesaplanabilen nitelikler türetilmiş niteliktir; yaş, doğum tarihinden türetilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b820aa262c5f",
+    "unitNumber": 0,
+    "text": "Vİ modelinde \"Adres\" niteliği il, ilçe, mahalle ve sokak alt niteliklerinden oluşuyorsa bu nitelik aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Çok değerli nitelik",
+      "B": "Türetilmiş nitelik",
+      "C": "Zayıf varlık",
+      "D": "Genelleme",
+      "E": "Bileşik nitelik"
+    },
+    "correctAnswer": "E",
+    "explanation": "Daha küçük alt niteliklere bölünebilen nitelik bileşik (composite) niteliktir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8a8da0701a52",
+    "unitNumber": 0,
+    "text": "Bir bölümde birçok öğretim elemanı çalışmakta, her öğretim elemanı ise yalnızca bir bölümde çalışmaktadır. Bu ilişki bire-çok ise ilişkisel modele dönüştürürken aşağıdakilerden hangisi yapılır?",
+    "options": {
+      "A": "Öğretim elemanının birincil anahtarı, bölüm tablosuna yabancı anahtar olarak eklenir.",
+      "B": "İki tablo tek bir tabloda birleştirilir ve birincil anahtar silinir.",
+      "C": "İlişki için üç ayrı tablo oluşturulur.",
+      "D": "Her iki tabloya da birbirinin birincil anahtarı yabancı anahtar olarak eklenir.",
+      "E": "Bölümün birincil anahtarı, öğretim elemanı tablosuna yabancı anahtar olarak eklenir."
+    },
+    "correctAnswer": "E",
+    "explanation": "Bire-çok ilişkide \"bir\" tarafındaki varlığın birincil anahtarı, \"çok\" tarafındaki tabloya yabancı anahtar olarak konur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2d3962a292e2",
+    "unitNumber": 0,
+    "text": "Öğrenci ve Ders varlıkları arasındaki çoka-çok ilişki ilişkisel modele dönüştürülürken aşağıdakilerden hangisi uygulanır?",
+    "options": {
+      "A": "Öğrenci tablosuna Ders tablosunun birincil anahtarı eklenir.",
+      "B": "İlişki tamamen silinir.",
+      "C": "Her iki varlık tek bir tabloda toplanır.",
+      "D": "İki varlığın birincil anahtarlarını yabancı anahtar olarak içeren ayrı bir ilişki tablosu oluşturulur.",
+      "E": "Ders tablosuna Öğrenci tablosunun birincil anahtarı eklenir."
+    },
+    "correctAnswer": "D",
+    "explanation": "Çoka-çok ilişkiler, iki varlığın anahtarlarını içeren ayrı bir tabloya dönüştürülür; bileşik birincil anahtar bu iki alandan oluşur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7cf18d1609ed",
+    "unitNumber": 0,
+    "text": "Vİ diyagramında aşağıdaki simge-anlam eşleştirmelerinden hangisi doğrudur?",
+    "options": {
+      "A": "Dikdörtgen: ilişki",
+      "B": "Dikdörtgen: varlık",
+      "C": "Eşkenar dörtgen: nitelik",
+      "D": "Elips: ilişki",
+      "E": "Elips: varlık"
+    },
+    "correctAnswer": "B",
+    "explanation": "Klasik gösterimde dikdörtgen varlığı, elips niteliği, eşkenar dörtgen ilişkiyi temsil eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2b8d0a44716b",
+    "unitNumber": 0,
+    "text": "Kendi başına birincil anahtara sahip olmayan ve varlığını başka bir (sahip) varlığa bağlı olarak sürdüren varlığa ne ad verilir?",
+    "options": {
+      "A": "Zayıf varlık",
+      "B": "Soyut varlık",
+      "C": "Güçlü varlık",
+      "D": "Üst varlık",
+      "E": "Birleşik varlık"
+    },
+    "correctAnswer": "A",
+    "explanation": "Zayıf varlık, tek başına tanımlanamaz; sahip varlığın anahtarıyla birlikte ayırt edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0bca44298a0a",
+    "unitNumber": 0,
+    "text": "Genişletilmiş Vİ modelinde \"Personel\" üst varlığından \"Öğretmen\" ve \"Yönetici\" alt varlıklarının türetilmesi için aşağıdakilerden hangisi kullanılır, alt varlıklar üstten ne alır?",
+    "options": {
+      "A": "Özelleme; alt varlıklar üst varlığın niteliklerini ve ilişkilerini miras alır.",
+      "B": "Genelleme; alt varlıklar üst varlığa nitelik aktarır.",
+      "C": "Normalizasyon; alt varlıklar üst varlığın verilerini siler.",
+      "D": "Çoka-çok ilişki; alt varlıklar üst varlıkla ortak tablo kullanır.",
+      "E": "Denormalizasyon; alt varlıklar üst varlıktan yalnızca anahtarı alır."
+    },
+    "correctAnswer": "A",
+    "explanation": "Üst varlıktan daha özel alt varlıklar türetmeye özelleme denir; alt varlıklar üst varlığın nitelik ve ilişkilerini miras alır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-50b6b4ed4bee",
+    "unitNumber": 0,
+    "text": "\"Bir müşteri birçok sipariş verebilir; ancak her sipariş yalnızca bir müşteriye aittir.\" ifadesi, Müşteri-Sipariş ilişkisinin hangi türünü gösterir?",
+    "options": {
+      "A": "Çoka-çok",
+      "B": "Bire-çok",
+      "C": "Çoka-bir-çok",
+      "D": "Bire-bir",
+      "E": "Özyinelemeli bire-bir"
+    },
+    "correctAnswer": "B",
+    "explanation": "Bir müşteriye karşılık çok sipariş, bir siparişe karşılık tek müşteri olduğundan ilişki bire-çoktur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a49e971a01c7",
+    "unitNumber": 0,
+    "text": "Vİ modelindeki çok değerli bir nitelik (örneğin bir kişinin birden fazla e-posta adresi) ilişkisel modele dönüştürülürken aşağıdakilerden hangisi uygulanır?",
+    "options": {
+      "A": "Nitelik birincil anahtar yapılır.",
+      "B": "Tüm değerler virgülle ayrılarak aynı sütuna yazılır.",
+      "C": "Nitelik için aynı tabloya e-posta1, e-posta2 gibi sınırsız sütun eklenir.",
+      "D": "Nitelik tamamen silinir.",
+      "E": "Nitelik ayrı bir tabloya taşınır; bu tablo varlığın anahtarını yabancı anahtar olarak içerir."
+    },
+    "correctAnswer": "E",
+    "explanation": "Çok değerli nitelikler, sahip varlığın anahtarıyla birlikte ayrı bir tabloda saklanır; böylece her değer ayrı satırda tutulur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b65af59beb5a",
+    "unitNumber": 0,
+    "text": "Bire-bir bir ilişkinin ilişkisel modele dönüştürülmesiyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Bire-bir ilişkide yabancı anahtar kullanılamaz.",
+      "B": "Bire-bir ilişki her zaman üç tablo gerektirir.",
+      "C": "Bire-bir ilişkide iki tabloya da birbirinin anahtarı eklenmek zorundadır.",
+      "D": "Taraflardan birinin birincil anahtarı diğer tabloya yabancı anahtar olarak eklenebilir.",
+      "E": "Bire-bir ilişki yalnızca zayıf varlıklarda görülür."
+    },
+    "correctAnswer": "D",
+    "explanation": "Bire-bir ilişkide taraflardan birinin anahtarı diğer tabloya yabancı anahtar olarak eklenerek ilişki kurulabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6d3d6bb9bfac",
+    "unitNumber": 0,
+    "text": "Bir tabloda aynı bilgilerin birden çok satırda tekrarlanması nedeniyle bir satırdaki değerin değiştirilip diğer satırlardakilerin değiştirilmemesi sonucu tutarsızlık oluşmasına ne ad verilir?",
+    "options": {
+      "A": "Güncelleme anomalisi",
+      "B": "Silme anomalisi",
+      "C": "Ekleme anomalisi",
+      "D": "Bütünlük kısıtı",
+      "E": "Denormalizasyon"
+    },
+    "correctAnswer": "A",
+    "explanation": "Tekrarlanan verinin bir kısmının güncellenmesi tutarsızlığa yol açar; buna güncelleme anomalisi denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8c7802629b5a",
+    "unitNumber": 0,
+    "text": "\"X → Y\" fonksiyonel bağımlılığı aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Y'nin birincil anahtar olduğunu",
+      "B": "Aynı X değerine sahip satırların Y değerinin de aynı olduğunu",
+      "C": "Y'nin her değeri için birden çok farklı X değeri bulunması gerektiğini",
+      "D": "X ve Y'nin birbirinden tamamen bağımsız olduğunu",
+      "E": "X ile Y'nin aynı tabloda bulunamayacağını"
+    },
+    "correctAnswer": "B",
+    "explanation": "X → Y, X değeri belirlendiğinde Y değerinin de tek olarak belirlendiği anlamına gelir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-02db30f90dbd",
+    "unitNumber": 0,
+    "text": "Birinci normal formun (1NF) koşulu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kısmi bağımlılığın bulunması",
+      "B": "Tüm niteliklerin atomik (bölünemez) değerler içermesi ve tekrarlayan grupların bulunmaması",
+      "C": "Tablonun en az üç sütundan oluşması",
+      "D": "Her belirleyicinin aday anahtar olması",
+      "E": "Tabloda geçişli bağımlılık bulunmaması"
+    },
+    "correctAnswer": "B",
+    "explanation": "1NF, her hücrede tek ve bölünemez değer bulunmasını ve tekrarlayan grupların olmamasını şart koşar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a0516930426d",
+    "unitNumber": 0,
+    "text": "İkinci normal formda (2NF) bir ilişkinin sağlaması gereken koşul aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tablonun en az iki aday anahtarının bulunması",
+      "B": "Tablonun yalnızca bir sütundan oluşması",
+      "C": "Tablonun 1NF'de olması ve anahtar olmayan hiçbir niteliğin birleşik anahtarın yalnızca bir kısmına bağımlı olmaması",
+      "D": "Tüm niteliklerin birbirine geçişli bağımlı olması",
+      "E": "Tabloda hiç yabancı anahtar bulunmaması"
+    },
+    "correctAnswer": "C",
+    "explanation": "2NF, 1NF'ye ek olarak anahtar olmayan niteliklerin birleşik anahtarın tamamına bağımlı olmasını, yani kısmi bağımlılık bulunmamasını ister.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7d662e5a8924",
+    "unitNumber": 0,
+    "text": "Üçüncü normal formda (3NF) ortadan kaldırılması gereken bağımlılık türü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Geçişli bağımlılık",
+      "B": "Kısmi bağımlılık",
+      "C": "Tam fonksiyonel bağımlılık",
+      "D": "Çok değerli nitelik",
+      "E": "Birincil anahtar bağımlılığı"
+    },
+    "correctAnswer": "A",
+    "explanation": "3NF, anahtar olmayan bir niteliğin başka bir anahtar olmayan niteliğe bağlı olduğu geçişli bağımlılıkları kaldırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4f464ac384c6",
+    "unitNumber": 0,
+    "text": "R(OgrNo, DersKod, OgrAd, Not) ilişkisinde birincil anahtar (OgrNo, DersKod) ve OgrNo → OgrAd bağımlılığı vardır. Bu ilişki hangi normal form kuralını ihlal eder?",
+    "options": {
+      "A": "Hiçbir normal formu ihlal etmez",
+      "B": "3NF",
+      "C": "2NF",
+      "D": "BCNF'nin yalnızca anahtar kuralını",
+      "E": "1NF"
+    },
+    "correctAnswer": "C",
+    "explanation": "OgrAd, birleşik anahtarın yalnızca OgrNo kısmına bağlıdır; bu kısmi bağımlılık 2NF'yi ihlal eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-63b6efeb25f9",
+    "unitNumber": 0,
+    "text": "R(PersonelNo, BolumNo, BolumAdi) ilişkisinde PersonelNo birincil anahtardır ve PersonelNo → BolumNo, BolumNo → BolumAdi bağımlılıkları geçerlidir. Bu ilişkiyi 3NF'ye getirmek için aşağıdakilerden hangisi yapılmalıdır?",
+    "options": {
+      "A": "BolumNo'ya bağlı BolumAdi ayrı bir Bolum(BolumNo, BolumAdi) tablosuna taşınmalıdır.",
+      "B": "Tabloya yeni bir tekrarlayan grup eklenmelidir.",
+      "C": "Tüm sütunlar tek bir metin sütununda birleştirilmelidir.",
+      "D": "BolumAdi sütunu silinmelidir ve bilgi saklanmamalıdır.",
+      "E": "PersonelNo sütunu birincil anahtar olmaktan çıkarılmalıdır."
+    },
+    "correctAnswer": "A",
+    "explanation": "Geçişli bağımlılık, BolumNo → BolumAdi bilgisinin ayrı bir tabloya alınmasıyla giderilir; Personel tablosunda BolumNo yabancı anahtar olarak kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b019493bb185",
+    "unitNumber": 0,
+    "text": "Boyce-Codd normal formunun (BCNF) tanımı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tabloda hiç aday anahtar bulunmamalıdır.",
+      "B": "Tabloda yalnızca bire-çok ilişki bulunmalıdır.",
+      "C": "Tablodaki tüm sütunlar sayısal olmalıdır.",
+      "D": "Her fonksiyonel bağımlılıkta belirleyici (sol taraf) bir aday anahtar olmalıdır.",
+      "E": "Her tablonun tam olarak iki sütunu olmalıdır."
+    },
+    "correctAnswer": "D",
+    "explanation": "BCNF'de tüm önemsiz olmayan fonksiyonel bağımlılıkların belirleyicisi bir aday anahtar (süper anahtar) olmak zorundadır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1e44ca5c9b61",
+    "unitNumber": 0,
+    "text": "Bir bölümde henüz hiç öğrenci kaydı yokken, öğrenci ve bölüm bilgisini tek tabloda tutan yapıda yeni bölüm bilgisinin eklenememesi hangi anomaliye örnektir?",
+    "options": {
+      "A": "Ekleme anomalisi",
+      "B": "Atomiklik anomalisi",
+      "C": "Silme anomalisi",
+      "D": "Güncelleme anomalisi",
+      "E": "Geçişli anomali"
+    },
+    "correctAnswer": "A",
+    "explanation": "Bir bilginin, ilgisiz başka bir bilgi olmadan tabloya eklenememesi ekleme anomalisidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-87b6427f1831",
+    "unitNumber": 0,
+    "text": "Bir dersi alan tek öğrencinin kaydı silindiğinde, aynı tabloda tutulan ders bilgisinin de kaybolması hangi anomaliye örnektir?",
+    "options": {
+      "A": "Silme anomalisi",
+      "B": "Ekleme anomalisi",
+      "C": "Normalleştirme",
+      "D": "Güncelleme anomalisi",
+      "E": "Yedekleme hatası"
+    },
+    "correctAnswer": "A",
+    "explanation": "Bir kaydın silinmesiyle istenmeden başka bilgilerin de kaybolması silme anomalisidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2f8f53f19e8d",
+    "unitNumber": 0,
+    "text": "Birincil anahtarı tek bir sütundan oluşan ve 1NF'de olan bir ilişki için aşağıdakilerden hangisi kesinlikle doğrudur?",
+    "options": {
+      "A": "İlişki 1NF'de olamaz.",
+      "B": "İlişkide en az iki yabancı anahtar bulunmak zorundadır.",
+      "C": "İlişkide geçişli bağımlılık bulunamaz.",
+      "D": "İlişki otomatik olarak BCNF'dedir.",
+      "E": "İlişkide kısmi bağımlılık olamayacağından ilişki 2NF'dedir."
+    },
+    "correctAnswer": "E",
+    "explanation": "Kısmi bağımlılık birleşik anahtarın bir parçasına bağımlılıktır; anahtar tek sütunsa kısmi bağımlılık olamaz, dolayısıyla 1NF'deki ilişki 2NF'dedir. Geçişli bağımlılık ise bulunabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7366180714ee",
+    "unitNumber": 0,
+    "text": "A → B ve B → C fonksiyonel bağımlılıkları geçerliyse A → C bağımlılığının da geçerli olması hangi kuralın sonucudur?",
+    "options": {
+      "A": "Yansıma kuralı",
+      "B": "Genişletme kuralı",
+      "C": "Birleştirme kuralı",
+      "D": "Geçişlilik kuralı",
+      "E": "Ayrıştırma kuralı"
+    },
+    "correctAnswer": "D",
+    "explanation": "A → B ve B → C ise A → C çıkarımı geçişlilik (transitivity) kuralıdır; 3NF'de ortadan kaldırılan geçişli bağımlılığın temelidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-529fe002db88",
+    "unitNumber": 0,
+    "text": "Denormalizasyon ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Anomalileri kesinlikle sıfırlar.",
+      "B": "Normalizasyonun tüm adımlarının mutlaka uygulanmasını zorunlu kılar.",
+      "C": "Amacı veri tekrarını tamamen ortadan kaldırmaktır.",
+      "D": "Yalnızca ilişkisiz tablolarda uygulanır.",
+      "E": "Okuma performansını artırmak için kontrollü biçimde veri tekrarına izin veren bir tekniktir."
+    },
+    "correctAnswer": "E",
+    "explanation": "Denormalizasyon, birleştirme işlemlerini azaltıp sorgu performansını artırmak amacıyla bilinçli ve kontrollü veri tekrarı yapmaktır; anomali riskini artırabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-65d2b92541b7",
+    "unitNumber": 0,
+    "text": "Aşağıdaki tablolardan hangisi 1NF kuralını ihlal eder?",
+    "options": {
+      "A": "Her satırda tek ad ve tek soyad değerinin bulunduğu tablo",
+      "B": "Birincil anahtarı olan ve her hücresi tek değer içeren tablo",
+      "C": "Sipariş numarası ve tutar sütunlarından oluşan tablo",
+      "D": "Öğrencinin aldığı tüm derslerin kodlarının tek hücrede virgülle ayrılarak yazıldığı tablo",
+      "E": "Her öğrencinin tek bir telefon numarasının ayrı sütunda tutulduğu tablo"
+    },
+    "correctAnswer": "D",
+    "explanation": "Bir hücrede birden çok değerin virgülle tutulması atomiklik kuralını bozar; bu nedenle 1NF ihlal edilmiş olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-58bc1d073cf3",
+    "unitNumber": 0,
+    "text": "Normalizasyon sürecinin genel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Veritabanındaki tablo sayısını olabildiğince azaltmak",
+      "B": "Birincil anahtarları ortadan kaldırmak",
+      "C": "Tüm sorguların mutlaka daha hızlı çalışmasını sağlamak",
+      "D": "Veri tekrarını ve buna bağlı anomalileri azaltarak veri tutarlılığını artırmak",
+      "E": "Yabancı anahtar kullanımını yasaklamak"
+    },
+    "correctAnswer": "D",
+    "explanation": "Normalizasyon, veri tekrarını ve ekleme, silme, güncelleme anomalilerini azaltarak tutarlı bir yapı oluşturmayı amaçlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bb14a99379f4",
+    "unitNumber": 5,
+    "text": "Aşağıdakilerden hangisi SQL'in Veri Tanımlama Dili (DDL) komutlarından biridir?",
+    "options": {
+      "A": "INSERT",
+      "B": "ALTER",
+      "C": "UPDATE",
+      "D": "SELECT",
+      "E": "GRANT"
+    },
+    "correctAnswer": "B",
+    "explanation": "CREATE, ALTER ve DROP DDL komutlarıdır. SELECT, INSERT ve UPDATE DML'ye, GRANT ise DCL'ye aittir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e28348f777d6",
+    "unitNumber": 5,
+    "text": "SQL'in Veri Kontrol Dili (DCL) kapsamındaki komutlar aşağıdakilerden hangisinde doğru verilmiştir?",
+    "options": {
+      "A": "CREATE ve DROP",
+      "B": "INSERT ve DELETE",
+      "C": "SELECT ve UPDATE",
+      "D": "ALTER ve TRUNCATE",
+      "E": "GRANT ve REVOKE"
+    },
+    "correctAnswer": "E",
+    "explanation": "DCL, kullanıcı yetkilerini düzenler; bu amaçla GRANT yetki verir, REVOKE yetkiyi geri alır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-065690a927ca",
+    "unitNumber": 0,
+    "text": "SQL dilinin ilk sürümü (SEQUEL), 1970'lerde hangi kuruluşta, Codd'un ilişkisel model çalışmalarına dayanılarak geliştirilmiştir?",
+    "options": {
+      "A": "Oracle",
+      "B": "Sun Microsystems",
+      "C": "IBM",
+      "D": "Microsoft",
+      "E": "Intel"
+    },
+    "correctAnswer": "C",
+    "explanation": "SQL'in kökeni, IBM araştırma laboratuvarında Codd'un ilişkisel modeline dayanılarak geliştirilen SEQUEL diline dayanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bfb57f703394",
+    "unitNumber": 3,
+    "text": "Aşağıdaki veri tiplerinden hangisi, tanımlanan karakter sayısı kadar sabit uzunlukta alan ayıran karakter veri tipidir?",
+    "options": {
+      "A": "INT",
+      "B": "VARCHAR(n)",
+      "C": "CHAR(n)",
+      "D": "DATE",
+      "E": "DECIMAL(p,s)"
+    },
+    "correctAnswer": "C",
+    "explanation": "CHAR(n) sabit uzunlukludur; girilen değer kısa olsa bile n karakterlik alan ayrılır. VARCHAR ise değişken uzunlukludur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-74093fad7f08",
+    "unitNumber": 0,
+    "text": "CREATE DATABASE okul; komutunun işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "okul adlı veritabanını silmek",
+      "B": "okul adlı bir tablo oluşturmak",
+      "C": "okul tablosuna satır eklemek",
+      "D": "okul adlı yeni bir veritabanı oluşturmak",
+      "E": "okul tablosuna indeks eklemek"
+    },
+    "correctAnswer": "D",
+    "explanation": "CREATE DATABASE komutu, belirtilen adda yeni bir veritabanı oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8f360dfea1e0",
+    "unitNumber": 0,
+    "text": "PRIMARY KEY kısıtı ile tanımlanan bir sütun için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "NULL değer alabilir.",
+      "B": "Tekrarlayan değerler alabilir.",
+      "C": "Yalnızca sayısal veri tipinde olabilir.",
+      "D": "Değerleri benzersiz olmalı ve NULL içermemelidir.",
+      "E": "Başka bir tablodaki sütunu mutlaka referans alır."
+    },
+    "correctAnswer": "D",
+    "explanation": "Birincil anahtar her satırı tek biçimde tanımlar; bu nedenle değerler benzersizdir ve NULL olamaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-98cb3c4f6d61",
+    "unitNumber": 0,
+    "text": "UNIQUE kısıtı ile PRIMARY KEY kısıtı arasındaki farklarla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "UNIQUE kısıtı sütunda hiçbir koşulda değer girilmesine izin vermez.",
+      "B": "PRIMARY KEY yalnızca metin sütunlarına uygulanabilir.",
+      "C": "Bir tabloda yalnızca bir UNIQUE kısıtı tanımlanabilir.",
+      "D": "Bir tabloda en fazla bir PRIMARY KEY bulunabilirken birden fazla UNIQUE kısıtı tanımlanabilir.",
+      "E": "UNIQUE kısıtı sütundaki tekrarlı değerlere izin verir."
+    },
+    "correctAnswer": "D",
+    "explanation": "Bir tabloda tek birincil anahtar olabilir, ancak birden fazla UNIQUE kısıtı tanımlanabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-71b57b0c5953",
+    "unitNumber": 0,
+    "text": "FOREIGN KEY kısıtının temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sütuna girilen değerleri belirli bir aralıkla sınırlamak",
+      "B": "Sütuna değer girilmezse varsayılan değeri atamak",
+      "C": "Veritabanındaki sorguları hızlandırmak",
+      "D": "Bir sütundaki değerlerin otomatik olarak sıralanmasını sağlamak",
+      "E": "Tablolar arasında ilişki kurarak referans bütünlüğünü sağlamak"
+    },
+    "correctAnswer": "E",
+    "explanation": "Yabancı anahtar, bir tablodaki sütunu başka bir tablonun birincil anahtarına bağlayarak referans bütünlüğünü korur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-dfe4a6393537",
+    "unitNumber": 0,
+    "text": "DEFAULT kısıtı için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Sütunu başka bir tabloya bağlar.",
+      "B": "Sütuna değer girilmediğinde belirtilen varsayılan değerin atanmasını sağlar.",
+      "C": "Sütuna yalnızca varsayılan değerin girilmesine izin verir.",
+      "D": "Sütunun boş bırakılmasını engeller.",
+      "E": "Sütundaki tüm değerlerin birbirinden farklı olmasını sağlar."
+    },
+    "correctAnswer": "B",
+    "explanation": "DEFAULT, INSERT sırasında sütun için değer verilmezse tanımlı varsayılan değerin kullanılmasını sağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-826323d2ddde",
+    "unitNumber": 0,
+    "text": "ALTER TABLE ogrenci ADD adres VARCHAR(50); komutu ne yapar?",
+    "options": {
+      "A": "ogrenci tablosunu siler.",
+      "B": "ogrenci tablosuna adres adlı yeni bir satır ekler.",
+      "C": "ogrenci tablosundaki adres sütununu siler.",
+      "D": "ogrenci tablosunun adını adres olarak değiştirir.",
+      "E": "ogrenci tablosuna adres adlı yeni bir sütun ekler."
+    },
+    "correctAnswer": "E",
+    "explanation": "ALTER TABLE ... ADD, var olan bir tabloya yeni sütun ekler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c82546529a3d",
+    "unitNumber": 0,
+    "text": "DROP TABLE ogrenci; komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Tabloya yeni bir indeks ekler.",
+      "B": "Tabloyu hem yapısı hem de verileriyle birlikte veritabanından kaldırır.",
+      "C": "Yalnızca tablodaki verileri siler, tablo yapısı kalır.",
+      "D": "Tablodaki yalnızca ilk satırı siler.",
+      "E": "Tablodaki tüm sütunların adını değiştirir."
+    },
+    "correctAnswer": "B",
+    "explanation": "DROP TABLE tablonun yapısını ve içindeki tüm verileri kalıcı olarak kaldırır; yalnızca veri silmek için DELETE kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5295b837c643",
+    "unitNumber": 0,
+    "text": "Bir tabloda sık sorgulanan sütun için CREATE INDEX komutuyla indeks oluşturmanın temel amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sütundaki verilerin tekrarlanmasını engellemek",
+      "B": "Bu sütuna yönelik sorgulama ve arama işlemlerini hızlandırmak",
+      "C": "Tablodaki verileri şifrelemek",
+      "D": "Tablonun yedeğini almak",
+      "E": "Sütuna girilebilecek değerleri sınırlamak"
+    },
+    "correctAnswer": "B",
+    "explanation": "İndeks, arama yapılan sütundaki verilere hızlı erişim sağlayarak sorgu performansını artırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f84a88c8c333",
+    "unitNumber": 0,
+    "text": "INSERT INTO ogrenci (no, ad) VALUES (1, 'Ali'); komutu çalıştırıldığında ne olur?",
+    "options": {
+      "A": "ogrenci tablosundaki no değeri 1 olan satır silinir.",
+      "B": "ogrenci tablosunun tüm satırlarının ad değeri Ali olur.",
+      "C": "ogrenci tablosuna no değeri 1, ad değeri Ali olan yeni bir satır eklenir.",
+      "D": "ogrenci tablosuna yeni bir sütun eklenir.",
+      "E": "ogrenci tablosundan no ve ad sütunları listelenir."
+    },
+    "correctAnswer": "C",
+    "explanation": "INSERT INTO ... VALUES, tabloya belirtilen değerlerle yeni bir satır ekler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b2f40e854caa",
+    "unitNumber": 0,
+    "text": "UPDATE personel SET maas = 20000; komutu WHERE koşulu olmadan çalıştırılırsa ne olur?",
+    "options": {
+      "A": "Yalnızca ilk satırın maas değeri güncellenir.",
+      "B": "Yalnızca maas değeri NULL olan satırlar güncellenir.",
+      "C": "Tablo silinir.",
+      "D": "Tablodaki tüm satırların maas değeri 20000 olur.",
+      "E": "Hata verir, komut çalışmaz."
+    },
+    "correctAnswer": "D",
+    "explanation": "WHERE koşulu yoksa UPDATE tablodaki tüm satırlara uygulanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5a3c70ac6d11",
+    "unitNumber": 0,
+    "text": "DELETE FROM ogrenci WHERE no = 5; komutunun sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "no değeri 5 olan satır(lar) tablodan silinir.",
+      "B": "Tablodaki tüm satırların no değeri 5 yapılır.",
+      "C": "no değeri 5 olmayan satırlar silinir.",
+      "D": "ogrenci tablosundaki no sütunu silinir.",
+      "E": "ogrenci tablosu tamamen silinir."
+    },
+    "correctAnswer": "A",
+    "explanation": "DELETE, WHERE koşulunu sağlayan satırları siler; tablo yapısı korunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-72baeb088d9f",
+    "unitNumber": 0,
+    "text": "SELECT * FROM urun WHERE fiyat &gt; 100; sorgusunda WHERE deyiminin görevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sütunlara takma ad vermek",
+      "B": "Yalnızca verilen koşulu sağlayan satırların seçilmesini sağlamak",
+      "C": "Tabloyu veritabanından silmek",
+      "D": "Tekrarlayan satırları kaldırmak",
+      "E": "Sonuçları fiyata göre sıralamak"
+    },
+    "correctAnswer": "B",
+    "explanation": "WHERE, koşulu sağlayan satırları filtreler; burada fiyatı 100'den büyük ürünler listelenir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1fae37db6f4d",
+    "unitNumber": 0,
+    "text": "SELECT ad FROM musteri WHERE ad LIKE 'A%'; sorgusu hangi müşterileri listeler?",
+    "options": {
+      "A": "Adında A harfi geçmeyen müşterileri",
+      "B": "Adı A harfi ile başlayan müşterileri",
+      "C": "Adının ikinci harfi A olan müşterileri",
+      "D": "Adı yalnızca A harfinden oluşan müşterileri",
+      "E": "Adı A harfi ile biten müşterileri"
+    },
+    "correctAnswer": "B",
+    "explanation": "LIKE 'A%' ifadesinde % herhangi sayıda karakteri temsil eder; dolayısıyla A ile başlayan adlar seçilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-29fe18521480",
+    "unitNumber": 0,
+    "text": "SELECT ad FROM musteri WHERE ad LIKE '_a%'; sorgusu aşağıdaki adlardan hangisini listeler?",
+    "options": {
+      "A": "Zeynep",
+      "B": "Cem",
+      "C": "Hasan",
+      "D": "Ece",
+      "E": "Ali"
+    },
+    "correctAnswer": "C",
+    "explanation": "_ tam olarak bir karakteri temsil eder; ikinci harfi a olan ad Hasan'dır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-932f6c493adc",
+    "unitNumber": 0,
+    "text": "SELECT ad FROM ogrenci ORDER BY ad DESC; sorgusunun sonucu nasıl sıralanır?",
+    "options": {
+      "A": "Adlar alfabetik olarak A'dan Z'ye sıralanır.",
+      "B": "Adlar alfabetik olarak Z'den A'ya doğru (azalan) sıralanır.",
+      "C": "Adlar tabloya eklenme sırasına göre listelenir.",
+      "D": "Adlar rastgele sıralanır.",
+      "E": "Tekrarlayan adlar kaldırılır."
+    },
+    "correctAnswer": "B",
+    "explanation": "ORDER BY varsayılan olarak artan (ASC) sıralar; DESC ise azalan sıralama yapar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c7a6491adbe4",
+    "unitNumber": 0,
+    "text": "musteri tablosunda sehir sütunundaki değerler sırasıyla Ankara, Izmir, Ankara, Bursa, Izmir olan 5 satır vardır. SELECT DISTINCT sehir FROM musteri; sorgusu kaç satır döndürür?",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "4",
+      "D": "5",
+      "E": "2"
+    },
+    "correctAnswer": "B",
+    "explanation": "DISTINCT tekrarlayan değerleri eler; geriye Ankara, Izmir ve Bursa olmak üzere 3 farklı değer kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-84d99edc6924",
+    "unitNumber": 0,
+    "text": "SELECT fiyat * 1.2 AS yeni_fiyat FROM urun; sorgusunda AS anahtar sözcüğü ile tanımlanan yeni_fiyat ifadesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İndeks adı",
+      "B": "Yeni bir tablo",
+      "C": "Sütun takma adı (alias)",
+      "D": "Yeni bir veri tipi",
+      "E": "Birincil anahtar"
+    },
+    "correctAnswer": "C",
+    "explanation": "AS ile hesaplanan ifadeye sonuç kümesinde görünecek bir takma ad verilir; tabloda kalıcı değişiklik yapılmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d2024b3c0c5b",
+    "unitNumber": 0,
+    "text": "Telefon sütunu boş (NULL) olan müşterileri listelemek için WHERE koşulu aşağıdakilerden hangisi gibi yazılmalıdır?",
+    "options": {
+      "A": "WHERE telefon LIKE NULL",
+      "B": "WHERE telefon = 0",
+      "C": "WHERE telefon = NULL",
+      "D": "WHERE telefon = ''",
+      "E": "WHERE telefon IS NULL"
+    },
+    "correctAnswer": "E",
+    "explanation": "NULL bilinmeyen değeri gösterir ve = ile karşılaştırılamaz; bunun için IS NULL kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a4e1b1a80767",
+    "unitNumber": 0,
+    "text": "Bir Personel tablosunda 10 kayıt vardır ve Telefon sütununda 3 kayıt NULL değerdedir. SELECT COUNT(Telefon) FROM Personel; sorgusu hangi sonucu döndürür?",
+    "options": {
+      "A": "3",
+      "B": "13",
+      "C": "10",
+      "D": "0",
+      "E": "7"
+    },
+    "correctAnswer": "E",
+    "explanation": "COUNT(sütun) yalnızca NULL olmayan değerleri sayar. Bu nedenle 10 - 3 = 7 döner. COUNT(*) olsaydı 10 dönerdi.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9c76f5dbd447",
+    "unitNumber": 3,
+    "text": "Bir tabloda Puan sütunu 10, 20, NULL, 30 değerlerini içermektedir. AVG(Puan) sonucu kaçtır?",
+    "options": {
+      "A": "12",
+      "B": "30",
+      "C": "60",
+      "D": "20",
+      "E": "15"
+    },
+    "correctAnswer": "D",
+    "explanation": "AVG, NULL değerleri hesaba katmaz. Toplam 60 değeri NULL olmayan 3 satıra bölünür ve sonuç 20 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b6cec623edd0",
+    "unitNumber": 0,
+    "text": "Gruplanmış sonuçlar üzerinde, COUNT veya SUM gibi toplama fonksiyonu içeren bir koşul uygulamak için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "LIKE",
+      "B": "HAVING",
+      "C": "DISTINCT",
+      "D": "ORDER BY",
+      "E": "WHERE"
+    },
+    "correctAnswer": "B",
+    "explanation": "WHERE gruplamadan önce satırları süzer ve toplama fonksiyonu içeremez. Grup sonuçlarını süzmek için HAVING kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b3fe128f1db9",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sorgu ne döndürür?<br>SELECT Bolum, COUNT(*)<br>FROM Personel<br>GROUP BY Bolum<br>HAVING COUNT(*) &gt; 5;",
+    "options": {
+      "A": "Tablodaki toplam personel sayısını",
+      "B": "Yalnızca tam olarak 5 personeli olan bölümleri",
+      "C": "Tüm bölümlerin adını ve personel sayısını",
+      "D": "5'ten fazla bölümde çalışan personeli",
+      "E": "Personel sayısı 5'ten fazla olan bölümlerin adını ve personel sayısını"
+    },
+    "correctAnswer": "E",
+    "explanation": "GROUP BY kayıtları bölüme göre gruplar, HAVING ise yalnızca personel sayısı 5'ten büyük olan grupları bırakır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e9a9fd633ef9",
+    "unitNumber": 0,
+    "text": "INNER JOIN işlemi iki tablo üzerinde uygulandığında aşağıdakilerden hangisini döndürür?",
+    "options": {
+      "A": "Yalnızca birleştirme koşulunu sağlayan satırları",
+      "B": "Yalnızca iki tabloda da eşleşmeyen satırları",
+      "C": "Soldaki tablonun tüm satırlarını",
+      "D": "Sağdaki tablonun tüm satırlarını",
+      "E": "İki tablodaki tüm satırları"
+    },
+    "correctAnswer": "A",
+    "explanation": "INNER JOIN, birleştirme koşulunun her iki tabloda da sağlandığı satırları döndürür. Eşleşmeyen satırlar sonuca dahil edilmez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-56e6d61c8400",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sorgu hangi kayıtları listeler?<br>SELECT m.Ad<br>FROM Musteri m<br>LEFT JOIN Siparis s ON m.MusteriNo = s.MusteriNo<br>WHERE s.MusteriNo IS NULL;",
+    "options": {
+      "A": "Birden fazla siparişi olan müşterileri",
+      "B": "Müşterisi olmayan siparişleri",
+      "C": "Tüm siparişleri ve müşteri adlarını",
+      "D": "En az bir siparişi olan müşterileri",
+      "E": "Hiç siparişi olmayan müşterileri"
+    },
+    "correctAnswer": "E",
+    "explanation": "LEFT JOIN, soldaki tablonun tüm satırlarını korur. Siparişi olmayan müşterilerde s.MusteriNo NULL olur, WHERE koşulu da yalnızca bu müşterileri bırakır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-488d279b84bf",
+    "unitNumber": 0,
+    "text": "FULL OUTER JOIN ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca iki tabloda eşleşmeyen satırları döndürür.",
+      "B": "İki tablodaki eşleşen ve eşleşmeyen tüm satırları döndürür; eşleşmeyen tarafın sütunları NULL olur.",
+      "C": "Soldaki tablonun tüm satırlarını, sağdakinin ise yalnızca eşleşenlerini döndürür.",
+      "D": "İki tablonun satırlarını koşulsuz çarpraz eşleştirir.",
+      "E": "Yalnızca iki tabloda eşleşen satırları döndürür."
+    },
+    "correctAnswer": "B",
+    "explanation": "FULL OUTER JOIN, hem LEFT hem RIGHT OUTER JOIN sonuçlarını birleştirir. Eşleşmeyen taraf NULL değerlerle doldurulur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f0bae3927d07",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sorgu ne döndürür?<br>SELECT Ad FROM Urun<br>WHERE Fiyat &gt; (SELECT AVG(Fiyat) FROM Urun);",
+    "options": {
+      "A": "En pahalı ürünün adını",
+      "B": "Fiyatı en düşük olan ürünlerin adını",
+      "C": "Fiyatı ortalamaya eşit olan ürünlerin adlarını",
+      "D": "Fiyatı ortalama fiyattan yüksek olan ürünlerin adlarını",
+      "E": "Ortalama fiyatı"
+    },
+    "correctAnswer": "D",
+    "explanation": "İç sorgu ortalama fiyatı hesaplar. Dış sorgu da fiyatı bu ortalamadan büyük olan ürünlerin adlarını listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-61a54c816465",
+    "unitNumber": 0,
+    "text": "A tablosunun sorgu sonucunda 5, B tablosunun sorgu sonucunda 3 satır vardır. İki sonuç kümesinde birebir aynı olan 2 satır bulunmaktadır ve kümelerin kendi içinde tekrar eden satır yoktur. Bu iki sorgu UNION ile birleştirilirse kaç satır döner?",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "6",
+      "D": "2",
+      "E": "3"
+    },
+    "correctAnswer": "C",
+    "explanation": "UNION tekrar eden satırları eler. Bu nedenle 5 + 3 - 2 = 6 satır döner. UNION ALL kullanılsaydı 8 satır dönerdi.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1543aab385b3",
+    "unitNumber": 0,
+    "text": "INTERSECT operatörünün işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "İki sorgunun satırlarının kartezyen çarpımını döndürür.",
+      "B": "İki sorgunun tüm satırlarını tekrarlarıyla birlikte birleştirir.",
+      "C": "Birinci sorguda olup ikinci sorguda olmayan satırları döndürür.",
+      "D": "İki sorgu sonucunda ortak bulunan satırları döndürür.",
+      "E": "İki sorgunun sonuçlarını sütun olarak yan yana birleştirir."
+    },
+    "correctAnswer": "D",
+    "explanation": "INTERSECT, iki sorgu sonucunun kesişimini, yani her ikisinde de bulunan satırları verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-deb912a2a232",
+    "unitNumber": 0,
+    "text": "Standart SQL'de EXCEPT operatörü ile aşağıdakilerden hangisi elde edilir?",
+    "options": {
+      "A": "Birinci sorgu sonucunda bulunup ikinci sorgu sonucunda bulunmayan satırlar",
+      "B": "İki sorgunun tüm satırları, tekrarlar dahil",
+      "C": "İkinci sorguda olup birinci sorguda olmayan satırlar",
+      "D": "İki sorgu sonucunda ortak olan satırlar",
+      "E": "İki sorgunun tüm satırları, tekrarlar elenmiş olarak"
+    },
+    "correctAnswer": "A",
+    "explanation": "EXCEPT, kümeler arası fark işlemidir. Birinci sorgunun sonucundan ikinci sorguda da bulunan satırlar çıkarılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7054df21020a",
+    "unitNumber": 0,
+    "text": "SELECT ROUND(15.678, 1); ifadesinin sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "15.0",
+      "B": "15.68",
+      "C": "16",
+      "D": "15.7",
+      "E": "15.6"
+    },
+    "correctAnswer": "D",
+    "explanation": "ROUND, sayıyı belirtilen ondalık basamak sayısına yuvarlar. 15.678 sayısı bir basamağa yuvarlandığında 15.7 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-087035db9204",
+    "unitNumber": 0,
+    "text": "Bir metin ifadesindeki tüm harfleri büyük harfe dönüştüren yerleşik SQL fonksiyonu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "ROUND",
+      "B": "LOWER",
+      "C": "TRIM",
+      "D": "CONCAT",
+      "E": "UPPER"
+    },
+    "correctAnswer": "E",
+    "explanation": "UPPER, metindeki harfleri büyük harfe çevirir. LOWER küçük harfe çevirir, TRIM baştaki ve sondaki boşlukları siler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ce277b871c3a",
+    "unitNumber": 0,
+    "text": "Görünüm (VIEW) ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Bir SELECT sorgusuna dayanan sanal bir tablodur.",
+      "B": "Verileri fiziksel olarak kopyalayıp ayrı bir tabloda saklar.",
+      "C": "Üzerinde hiçbir sorgu çalıştırılamaz.",
+      "D": "Yalnızca tek bir tablodan oluşturulabilir.",
+      "E": "Silindiğinde dayandığı tablolardaki veriler de silinir."
+    },
+    "correctAnswer": "A",
+    "explanation": "Görünüm, kayıtlı bir SELECT sorgusuna dayanan sanal tablodur. Birden çok tablodan oluşturulabilir ve silinmesi temel tablo verilerini etkilemez.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8a869e53f5e5",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi görünüm oluşturmak için kullanılan doğru söz dizimidir?",
+    "options": {
+      "A": "CREATE TABLE V1 VIEW SELECT Ad FROM Musteri;",
+      "B": "MAKE VIEW V1 AS SELECT Ad FROM Musteri;",
+      "C": "CREATE VIEW V1 AS SELECT Ad FROM Musteri;",
+      "D": "VIEW V1 = SELECT Ad FROM Musteri;",
+      "E": "CREATE V1 VIEW AS SELECT Ad FROM Musteri;"
+    },
+    "correctAnswer": "C",
+    "explanation": "Görünüm CREATE VIEW görünüm_adı AS SELECT ... biçiminde oluşturulur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e0ca1bae912f",
+    "unitNumber": 0,
+    "text": "Görünümlerin güvenlik açısından sağladığı temel yarar aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Tablodaki verileri otomatik olarak şifrelemek",
+      "B": "Yedekleme ihtiyacını ortadan kaldırmak",
+      "C": "Birincil anahtar tanımlama zorunluluğunu kaldırmak",
+      "D": "Kullanıcılara tablodaki yalnızca belirli sütun ve satırları göstererek erişimi sınırlamak",
+      "E": "Kullanıcı parolalarını saklamak"
+    },
+    "correctAnswer": "D",
+    "explanation": "Kullanıcıya temel tablo yerine yalnızca görünüm üzerinde yetki verilirse kullanıcı sadece görünümün sunduğu sütun ve satırları görebilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-15cff595bc81",
+    "unitNumber": 0,
+    "text": "Saklı yordam (stored procedure) aşağıdakilerden hangisini en iyi tanımlar?",
+    "options": {
+      "A": "Yalnızca yedekleme dosyalarını tutan sistem nesnesi",
+      "B": "Bir tablo üzerinde olay gerçekleştiğinde kendiliğinden çalışan sanal tablo",
+      "C": "Veritabanı sunucusunda saklanan, adıyla çağrılan ve parametre alabilen SQL deyimleri bütünü",
+      "D": "Kullanıcılara yetki veren komut",
+      "E": "Bir SELECT sonucunu fiziksel olarak saklayan tablo"
+    },
+    "correctAnswer": "C",
+    "explanation": "Saklı yordam, sunucuda saklanan ve adıyla çağrılarak çalıştırılan, parametre alabilen hazır SQL deyimleri kümesidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-77789bf25785",
+    "unitNumber": 0,
+    "text": "Tetikleyici (trigger) ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca EXEC komutuyla elle çağrılarak çalıştırılır.",
+      "B": "Kullanıcılara tablo yetkisi vermek için kullanılır.",
+      "C": "Çalıştığı anda mevcut transaction'ı her zaman sonlandırır.",
+      "D": "Tablo üzerinde INSERT, UPDATE veya DELETE gibi bir olay gerçekleştiğinde otomatik olarak çalışır.",
+      "E": "Yalnızca SELECT işlemlerinde çalışır."
+    },
+    "correctAnswer": "D",
+    "explanation": "Tetikleyici, ilişkili olduğu tabloda ekleme, güncelleme veya silme olayı gerçekleştiğinde kendiliğinden çalışan özel bir yordamdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-63c069e5926e",
+    "unitNumber": 0,
+    "text": "Bir havale işleminde gönderen hesaptan para düşüldükten sonra alıcı hesaba ekleme aşamasında hata oluşmuş ve düşülen para da geri alınmıştır; işlem hiç yapılmamış sayılmıştır. Bu durum hangi ACID özelliğiyle ilgilidir?",
+    "options": {
+      "A": "Tutarlılık (Consistency)",
+      "B": "Yalıtım (Isolation)",
+      "C": "Bölünmezlik (Atomicity)",
+      "D": "Dayanıklılık (Durability)",
+      "E": "Erişilebilirlik (Availability)"
+    },
+    "correctAnswer": "C",
+    "explanation": "Bölünmezlik ilkesine göre bir işlemin tüm adımları ya eksiksiz tamamlanır ya da hiçbiri uygulanmaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-686b0d8f2d54",
+    "unitNumber": 0,
+    "text": "COMMIT ile onaylanmış bir işlemin sonuçlarının sistem çökse bile kaybolmaması ACID özelliklerinden hangisine karşılık gelir?",
+    "options": {
+      "A": "Dayanıklılık (Durability)",
+      "B": "Yalıtım (Isolation)",
+      "C": "Erişilebilirlik (Availability)",
+      "D": "Bölünmezlik (Atomicity)",
+      "E": "Tutarlılık (Consistency)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dayanıklılık, onaylanan işlemin sonuçlarının sistem hatalarında bile kalıcı olarak korunmasını ifade eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-df66e8ad3738",
+    "unitNumber": 0,
+    "text": "Aşağıdaki işlem tamamlandıktan sonra No = 1 olan hesabın bakiyesi için ne söylenebilir?<br>BEGIN TRANSACTION;<br>UPDATE Hesap SET Bakiye = Bakiye - 100 WHERE No = 1;<br>ROLLBACK;",
+    "options": {
+      "A": "NULL olur.",
+      "B": "Hesap kaydı silinir.",
+      "C": "100 birim azalmış olur.",
+      "D": "Bakiye 100 birim artar.",
+      "E": "İşlem başlamadan önceki değerinde kalır."
+    },
+    "correctAnswer": "E",
+    "explanation": "ROLLBACK, işlem içindeki tüm değişiklikleri geri alır. Bu nedenle bakiye işlemden önceki değerine döner.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0ec5dd6c4d99",
+    "unitNumber": 0,
+    "text": "Eş zamanlı çalışan işlemlerin birbirlerinin tamamlanmamış ara sonuçlarından etkilenmemesini sağlayan ACID özelliği aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Normalleştirme",
+      "B": "Dayanıklılık (Durability)",
+      "C": "Tutarlılık (Consistency)",
+      "D": "Bölünmezlik (Atomicity)",
+      "E": "Yalıtım (Isolation)"
+    },
+    "correctAnswer": "E",
+    "explanation": "Yalıtım, eş zamanlı işlemlerin birbirinden bağımsız çalışıyormuş gibi sonuç üretmesini sağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5dd71db1c24e",
+    "unitNumber": 0,
+    "text": "Birden fazla işlemin aynı veriyi aynı anda okumasına izin veren, ancak o veriye yazmayı engelleyen kilit türü aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Birincil anahtar kilidi",
+      "B": "Paylaşımlı (shared) kilit",
+      "C": "Özel (exclusive) kilit",
+      "D": "Ölü kilit (deadlock)",
+      "E": "Yedek (backup) kilidi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Paylaşımlı kilit birden çok işleme eş zamanlı okuma izni verir. Özel kilit ise veriye yalnızca tek işlemin erişmesine izin verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-89f785bc0d4c",
+    "unitNumber": 0,
+    "text": "İki veya daha fazla işlemin birbirinin elinde tuttuğu kilitleri beklemesi nedeniyle hiçbirinin ilerleyememesi durumuna ne ad verilir?",
+    "options": {
+      "A": "Normalleştirme",
+      "B": "Onaylama (commit)",
+      "C": "Geri alma (rollback)",
+      "D": "Kilitlenme (deadlock)",
+      "E": "Denetim noktası (checkpoint)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Kilitlenmede işlemler döngüsel olarak birbirinin kilidini bekler ve hiçbiri devam edemez. Veritabanı sistemi genellikle işlemlerden birini geri alarak çözer.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-aea6df196fc5",
+    "unitNumber": 0,
+    "text": "GRANT SELECT ON Musteri TO ayse; komutu ne işe yarar?",
+    "options": {
+      "A": "ayse kullanıcısına Musteri tablosunu sorgulama yetkisi verir.",
+      "B": "ayse kullanıcısına Musteri tablosundaki kayıtları silme yetkisi verir.",
+      "C": "ayse kullanıcısını veritabanından siler.",
+      "D": "Musteri tablosunun sahipliğini ayse kullanıcısına devreder.",
+      "E": "ayse kullanıcısının Musteri tablosu üzerindeki yetkisini geri alır."
+    },
+    "correctAnswer": "A",
+    "explanation": "GRANT yetki verir. SELECT yetkisi de kullanıcının tablodan veri okumasına (sorgulamasına) izin verir. Yetkiyi geri almak için REVOKE kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-363b64b3f779",
+    "unitNumber": 0,
+    "text": "Son tam yedeklemeden bu yana değişen verilerin yedeklendiği yedekleme yöntemi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kullanıcı yetkilendirme",
+      "B": "Fark (diferansiyel) yedekleme",
+      "C": "Tam yedekleme",
+      "D": "Görünüm yedeği",
+      "E": "Veri şifreleme"
+    },
+    "correctAnswer": "B",
+    "explanation": "Fark (diferansiyel) yedekleme, son tam yedeklemeden sonra değişen verileri kaydeder. Bu yüzden tam yedeğe göre daha küçük ve hızlıdır.",
+    "source": "deneme"
   }
 ]

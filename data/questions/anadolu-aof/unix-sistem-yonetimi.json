@@ -2456,5 +2456,1520 @@
     },
     "explanation": "Kullanıcı hesabı oluşturma, donanım ekleme, yedekleme ve yapılandırma dosyalarını güncelleme, sistem yöneticisinin görevleridir (bkz. Giriş ve Linux Sistem Yönetiminde Temel Yönetsel Bileşenler, s.163).",
     "source": "deneme"
+  },
+  {
+    "id": "s-a3fd37836f74",
+    "unitNumber": 0,
+    "text": "UNIX işletim sistemi ilk olarak aşağıdaki kuruluşlardan hangisinde geliştirilmiştir?",
+    "options": {
+      "A": "Microsoft",
+      "B": "IBM araştırma merkezi",
+      "C": "Sun Microsystems",
+      "D": "AT&amp;T Bell Laboratuvarları",
+      "E": "Apple"
+    },
+    "correctAnswer": "D",
+    "explanation": "UNIX, 1969'da AT&amp;T Bell Laboratuvarları'nda Ken Thompson ve Dennis Ritchie tarafından geliştirilmeye başlanmıştır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-14ae18b72550",
+    "unitNumber": 0,
+    "text": "UNIX'in çekirdeğinin büyük bölümünün hangi programlama dilinde yeniden yazılması sistemin farklı donanımlara taşınabilirliğini büyük ölçüde artırmıştır?",
+    "options": {
+      "A": "C",
+      "B": "Java",
+      "C": "Pascal",
+      "D": "COBOL",
+      "E": "Fortran"
+    },
+    "correctAnswer": "A",
+    "explanation": "UNIX'in C dili ile yeniden yazılması, derleyicisi bulunan her donanıma kolayca taşınmasını sağlamıştır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3a4dd5a4000f",
+    "unitNumber": 0,
+    "text": "Linux çekirdeğini 1991 yılında geliştirmeye başlayan kişi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Bill Joy",
+      "B": "Dennis Ritchie",
+      "C": "Linus Torvalds",
+      "D": "Ken Thompson",
+      "E": "Richard Stallman"
+    },
+    "correctAnswer": "C",
+    "explanation": "Linux çekirdeği Finlandiyalı öğrenci Linus Torvalds tarafından 1991'de başlatılmıştır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8cedd673c664",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi bir Linux dağıtımıdır?",
+    "options": {
+      "A": "Debian",
+      "B": "AIX",
+      "C": "Solaris",
+      "D": "HP-UX",
+      "E": "FreeBSD"
+    },
+    "correctAnswer": "A",
+    "explanation": "Debian bir Linux dağıtımıdır; Solaris, AIX, HP-UX ve FreeBSD ise Linux çekirdeği kullanmayan UNIX türevleridir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6bb4de5c2637",
+    "unitNumber": 0,
+    "text": "UNIX sistem mimarisinde çekirdeğin (kernel) temel görevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Donanım, bellek ve süreç yönetimini yürütmek",
+      "B": "Ağ üzerinden e-posta göndermek",
+      "C": "Kullanıcının yazdığı komutları metin editöründe düzenlemek",
+      "D": "Dosyaları sıkıştırmak",
+      "E": "Kullanıcıya grafik arayüz sunmak"
+    },
+    "correctAnswer": "A",
+    "explanation": "Çekirdek, donanım kaynaklarını, belleği ve süreçleri yöneten, sistemin merkezindeki bileşendir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c2cb285782e4",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi bir UNIX kabuğu (shell) DEĞİLDİR?",
+    "options": {
+      "A": "ksh",
+      "B": "grep",
+      "C": "bash",
+      "D": "zsh",
+      "E": "csh"
+    },
+    "correctAnswer": "B",
+    "explanation": "grep, metin içinde desen arayan bir komuttur; bash, ksh, csh ve zsh ise kabuk programlarıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3278fe34944f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komutlardan hangisi ls komutunun kılavuz sayfasını görüntüler?",
+    "options": {
+      "A": "help ls",
+      "B": "show ls",
+      "C": "man ls",
+      "D": "whatis -m ls",
+      "E": "doc ls"
+    },
+    "correctAnswer": "C",
+    "explanation": "man komutu, belirtilen komutun kılavuz (manual) sayfasını gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f45031df3651",
+    "unitNumber": 0,
+    "text": "Terminalde oturumu kapatmak için aşağıdaki komutlardan hangisi kullanılabilir?",
+    "options": {
+      "A": "quit",
+      "B": "exit",
+      "C": "bye",
+      "D": "stop",
+      "E": "close"
+    },
+    "correctAnswer": "B",
+    "explanation": "exit (giriş kabuğunda ayrıca logout) komutu oturumu sonlandırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a6da60faf306",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi UNIX'in 'çok görevli' (multitasking) olmasını en iyi tanımlar?",
+    "options": {
+      "A": "Birden fazla dosya sisteminin kullanılabilmesi",
+      "B": "Birden fazla programın (sürecin) aynı anda çalışıyormuş gibi yürütülebilmesi",
+      "C": "Birden fazla kabuğun kurulabilmesi",
+      "D": "Aynı anda birden fazla kullanıcının sisteme bağlanabilmesi",
+      "E": "Birden fazla çekirdeğin yüklenebilmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Çok görevlilik, birden fazla sürecin CPU zamanı paylaşılarak eşzamanlı yürütülmesidir; birden fazla kullanıcı ise çok kullanıcılılık kavramıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b813bf8dfe78",
+    "unitNumber": 0,
+    "text": "Çalışılan dizinin tam yolunu ekrana yazdıran komut aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "id",
+      "B": "ls",
+      "C": "who",
+      "D": "pwd",
+      "E": "cd"
+    },
+    "correctAnswer": "D",
+    "explanation": "pwd (print working directory) komutu geçerli çalışma dizinini yazdırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-dd418f5fd658",
+    "unitNumber": 0,
+    "text": "man sayfalarında 1 numaralı bölüm genellikle aşağıdakilerden hangisini içerir?",
+    "options": {
+      "A": "Çekirdek iç yapıları",
+      "B": "Dosya biçimleri",
+      "C": "Kullanıcı komutları",
+      "D": "Sistem yönetim çekirdek modülleri",
+      "E": "Oyunlar"
+    },
+    "correctAnswer": "C",
+    "explanation": "man sayfalarının 1. bölümü, çalıştırılabilir programlar ve kabuk komutları içindir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4c7a623b00fa",
+    "unitNumber": 0,
+    "text": "info komutunun man komutundan temel farkı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca ağ komutlarını anlatması",
+      "B": "Belgeleri sadece grafik arayüzde göstermesi",
+      "C": "Yalnızca root kullanıcısı tarafından çalıştırılabilmesi",
+      "D": "Belgeleri, düğümler arasında bağlantılarla gezilebilen hiper metin yapısında sunması",
+      "E": "Komutları çalıştırarak sonucu göstermesi"
+    },
+    "correctAnswer": "D",
+    "explanation": "info, belgeleri düğümler (nodes) ve bağlantılarla gezilebilir biçimde sunar; man ise tek sayfalık kılavuz gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a5b1983626e3",
+    "unitNumber": 0,
+    "text": "UNIX dizin hiyerarşisinde sistem ve uygulama yapılandırma dosyalarının bulunduğu dizin aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "/home",
+      "B": "/bin",
+      "C": "/usr",
+      "D": "/var",
+      "E": "/etc"
+    },
+    "correctAnswer": "E",
+    "explanation": "/etc dizini sistem ve servis yapılandırma dosyalarını barındırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-044a4c5be683",
+    "unitNumber": 0,
+    "text": "Kullanıcıların kişisel dosyalarının tutulduğu ev dizinleri genellikle hangi dizinin altındadır?",
+    "options": {
+      "A": "/etc",
+      "B": "/bin",
+      "C": "/var",
+      "D": "/home",
+      "E": "/dev"
+    },
+    "correctAnswer": "D",
+    "explanation": "Normal kullanıcıların ev dizinleri genellikle /home altında yer alır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2da349b43960",
+    "unitNumber": 0,
+    "text": "Günlük (log) dosyaları gibi içeriği sürekli değişen veriler genellikle hangi dizinde tutulur?",
+    "options": {
+      "A": "/etc",
+      "B": "/var",
+      "C": "/bin",
+      "D": "/usr/share",
+      "E": "/boot"
+    },
+    "correctAnswer": "B",
+    "explanation": "/var değişken verileri (örneğin /var/log altındaki günlükler) barındırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-497a8b52143a",
+    "unitNumber": 0,
+    "text": "Bir dosyanın inode kaydı aşağıdaki bilgilerden hangisini İÇERMEZ?",
+    "options": {
+      "A": "Dosya adı",
+      "B": "Dosya sahibi",
+      "C": "Erişim izinleri",
+      "D": "Dosya boyutu",
+      "E": "Veri bloklarının adresleri"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dosya adı inode içinde değil, dizin girdisinde tutulur; inode sahip, izin, boyut ve blok adreslerini içerir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c6f0b7c5f5d7",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi sabit bağ (hard link) oluşturan komuttur?",
+    "options": {
+      "A": "ln dosya bag",
+      "B": "link -s dosya bag",
+      "C": "ln -s dosya bag",
+      "D": "cp -l dosya bag --symbolic",
+      "E": "mv dosya bag"
+    },
+    "correctAnswer": "A",
+    "explanation": "ln dosya bag komutu sabit bağ oluşturur; -s seçeneği ise sembolik bağ oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-380197e0c429",
+    "unitNumber": 0,
+    "text": "Farklı dosya sistemleri arasında da kurulabilen ve hedef silindiğinde geçersiz kalabilen bağ türü hangisidir?",
+    "options": {
+      "A": "Boru (pipe)",
+      "B": "Aygıt dosyası",
+      "C": "Sembolik bağ",
+      "D": "Soket",
+      "E": "Sabit bağ"
+    },
+    "correctAnswer": "C",
+    "explanation": "Sembolik bağ, hedefin yolunu tutan ayrı bir dosyadır; farklı dosya sistemlerini gösterebilir ve hedef silinirse geçersiz kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6732b810e690",
+    "unitNumber": 0,
+    "text": "ls -l çıktısında bir satır 'lrwxrwxrwx' ile başlıyorsa bu dosyanın türü nedir?",
+    "options": {
+      "A": "Blok aygıt dosyası",
+      "B": "Dizin",
+      "C": "Boru",
+      "D": "Normal dosya",
+      "E": "Sembolik bağ"
+    },
+    "correctAnswer": "E",
+    "explanation": "İzin dizgesindeki ilk karakter dosya türünü gösterir; l sembolik bağ anlamına gelir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0b51b8dce19c",
+    "unitNumber": 0,
+    "text": "find /home -name '*.txt' komutu ne yapar?",
+    "options": {
+      "A": "/home altında adı .txt ile biten dosyaları arar",
+      "B": "İçinde txt kelimesi geçen dosyaları arar",
+      "C": "/home altındaki tüm .txt dosyalarını siler",
+      "D": "/home dizinine .txt dosyası oluşturur",
+      "E": "Yalnız /home içindeki dizinleri listeler"
+    },
+    "correctAnswer": "A",
+    "explanation": "find, belirtilen dizinden başlayarak alt dizinlerde -name ile verilen kalıba uyan dosyaları arar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2ed87d0fd2e3",
+    "unitNumber": 0,
+    "text": "which ls komutu aşağıdakilerden hangisini verir?",
+    "options": {
+      "A": "Sistemdeki tüm ls dosyalarını",
+      "B": "ls komutunun kılavuz sayfasını",
+      "C": "ls komutunun çalıştırılabilir dosyasının PATH içindeki yolunu",
+      "D": "ls komutunun sürüm geçmişini",
+      "E": "ls komutunun kaynak kodunu"
+    },
+    "correctAnswer": "C",
+    "explanation": "which, komutun PATH değişkeni içinde bulunduğu çalıştırılabilir dosyanın yolunu gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bc61665f2414",
+    "unitNumber": 0,
+    "text": "/dev/sdb1 aygıtını /mnt dizinine bağlamak için hangi komut kullanılır?",
+    "options": {
+      "A": "mount /dev/sdb1 /mnt",
+      "B": "cp /dev/sdb1 /mnt",
+      "C": "attach /mnt /dev/sdb1",
+      "D": "umount /dev/sdb1 /mnt",
+      "E": "link /dev/sdb1 /mnt"
+    },
+    "correctAnswer": "A",
+    "explanation": "mount aygıt bağlama_noktası biçiminde kullanılır; umount ise bağlantıyı keser.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ea8345ed1a49",
+    "unitNumber": 0,
+    "text": "/etc/fstab dosyasının temel işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sistem günlüklerini toplamak",
+      "B": "Kullanıcı parolalarını saklamak",
+      "C": "Önyükleme sırasında bağlanacak dosya sistemlerini tanımlamak",
+      "D": "Ağ ayarlarını tutmak",
+      "E": "Zamanlanmış görevleri listelemek"
+    },
+    "correctAnswer": "C",
+    "explanation": "fstab, hangi dosya sistemlerinin nereye ve hangi seçeneklerle bağlanacağını tanımlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-08003cfb880b",
+    "unitNumber": 0,
+    "text": "mkdir -p proje/kod/src komutu çalıştırıldığında, proje dizini yokken ne olur?",
+    "options": {
+      "A": "Yalnız src dizinini oluşturur",
+      "B": "Hata verir ve hiçbir dizin oluşturmaz",
+      "C": "Dizinleri oluşturur ve hemen siler",
+      "D": "proje/kod/src yolundaki tüm dizinleri gerekirse üst dizinleriyle birlikte oluşturur",
+      "E": "Yalnız proje dizinini oluşturur"
+    },
+    "correctAnswer": "D",
+    "explanation": "-p seçeneği, yolun eksik olan üst dizinlerini de oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5f2b119ae79f",
+    "unitNumber": 0,
+    "text": "a.txt dosyası için 'ln a.txt b.txt' komutu çalıştırıldıktan sonra ls -l çıktısında a.txt dosyasının bağ sayısı (link count) kaç görünür?",
+    "options": {
+      "A": "1",
+      "B": "0",
+      "C": "4",
+      "D": "2",
+      "E": "3"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sabit bağ aynı inode'a ikinci bir ad ekler; böylece bağ sayısı 1'den 2'ye çıkar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-edbbbca5f148",
+    "unitNumber": 0,
+    "text": "Bir Unix/Linux sisteminde /etc/passwd dosyasındaki her satır, kullanıcı hesabına ait bilgileri iki nokta (:) ile ayrılmış kaç alanda tutar?",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "5",
+      "D": "9",
+      "E": "6"
+    },
+    "correctAnswer": "A",
+    "explanation": "Her satır kullanıcı adı, parola yer tutucusu, UID, GID, açıklama, ev dizini ve kabuk olmak üzere 7 alandan oluşur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-82cafb67ed1f",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi /etc/shadow dosyasının temel işlevidir?",
+    "options": {
+      "A": "Kullanıcıların açık oturum kayıtlarını saklamak",
+      "B": "sudo yetkilerini tanımlamak",
+      "C": "Grup üyeliklerini tutmak",
+      "D": "Şifrelenmiş parolaları ve parola yaşlandırma bilgilerini tutmak",
+      "E": "Kullanıcıların ev dizinlerini listelemek"
+    },
+    "correctAnswer": "D",
+    "explanation": "/etc/shadow, parola özetlerini ve geçerlilik süresi gibi bilgileri tutar; bu dosyayı normalde yalnızca root okuyabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3a72c5490d63",
+    "unitNumber": 0,
+    "text": "Unix/Linux sistemlerinde root (süper kullanıcı) hesabının UID değeri aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "1",
+      "B": "500",
+      "C": "100",
+      "D": "1000",
+      "E": "0"
+    },
+    "correctAnswer": "E",
+    "explanation": "Sistem yöneticisi hesabı olan root'un UID değeri 0'dır ve sistemde sınırsız yetkiye sahiptir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-55af1f54fc63",
+    "unitNumber": 0,
+    "text": "\"useradd -m ayse\" komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "ayse kullanıcısının hesabını kilitler",
+      "B": "ayse kullanıcısını oluşturur ve ev dizinini de oluşturur",
+      "C": "ayse kullanıcısını siler ve ev dizinini korur",
+      "D": "ayse kullanıcısının parolasını sıfırlar",
+      "E": "ayse kullanıcısını yalnızca bir gruba ekler"
+    },
+    "correctAnswer": "B",
+    "explanation": "useradd komutundaki -m seçeneği, kullanıcı oluşturulurken ev dizininin de yaratılmasını sağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-263925ab50c7",
+    "unitNumber": 0,
+    "text": "\"userdel -r veli\" komutu çalıştırıldığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "veli kullanıcısı silinir, ev dizini ve posta kutusu da kaldırılır",
+      "B": "veli kullanıcısı silinir ancak ev dizini korunur",
+      "C": "veli kullanıcısı root grubuna taşınır",
+      "D": "veli kullanıcısı yalnızca kilitlenir",
+      "E": "Yalnızca veli'nin parolası silinir"
+    },
+    "correctAnswer": "A",
+    "explanation": "userdel komutundaki -r seçeneği, kullanıcı hesabıyla birlikte ev dizinini ve posta kutusunu da siler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f8adba04dbf1",
+    "unitNumber": 0,
+    "text": "/etc/group dosyasında \"yazilim:x:1005:ali,veli\" satırı bulunmaktadır. Bu satırla ilgili hangisi doğrudur?",
+    "options": {
+      "A": "Grubun parolası x'tir",
+      "B": "Grubun GID değeri 1005'tir ve ali ile veli bu grubun ek üyeleridir",
+      "C": "Grubun adı 1005, GID değeri yazilim'dir",
+      "D": "Bu satır bir kullanıcı hesabını tanımlar",
+      "E": "ali ve veli grubun yöneticileridir, üyesi yoktur"
+    },
+    "correctAnswer": "B",
+    "explanation": "Alanlar sırasıyla grup adı, parola yer tutucusu, GID ve üye listesidir; buna göre GID 1005'tir ve üyeler ali ile veli'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5472e5200764",
+    "unitNumber": 0,
+    "text": "\"groupadd -g 2000 muhasebe\" komutu ne yapar?",
+    "options": {
+      "A": "muhasebe grubunun adını 2000 yapar",
+      "B": "GID değeri 2000 olan muhasebe adlı grubu oluşturur",
+      "C": "muhasebe grubunun parolasını 2000 olarak belirler",
+      "D": "muhasebe grubunu siler",
+      "E": "2000 numaralı kullanıcıyı muhasebe grubuna ekler"
+    },
+    "correctAnswer": "B",
+    "explanation": "groupadd yeni grup oluşturur; -g seçeneği grubun GID değerini belirler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-25558a8d434f",
+    "unitNumber": 0,
+    "text": "Bir kullanıcının parolasını kilitleyerek hesabıyla parola kullanılarak giriş yapılmasını engellemek için aşağıdaki komutlardan hangisi kullanılır?",
+    "options": {
+      "A": "userdel kullanici",
+      "B": "passwd -l kullanici",
+      "C": "chage -l kullanici",
+      "D": "passwd -d kullanici",
+      "E": "groupdel kullanici"
+    },
+    "correctAnswer": "B",
+    "explanation": "passwd -l komutu kullanıcının parolasını kilitler; kullanıcı parolasıyla oturum açamaz.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-19e886eb7ce4",
+    "unitNumber": 0,
+    "text": "\"su\" ve \"su -\" komutları arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "\"su\" hedef kullanıcıyı kalıcı olarak değiştirir",
+      "B": "Aralarında hiçbir fark yoktur",
+      "C": "\"su -\" hedef kullanıcının login kabuğunu ve ortam değişkenlerini yükler",
+      "D": "\"su -\" yalnızca root'a geçiş yapar, \"su\" başka kullanıcılara geçer",
+      "E": "\"su -\" parola istemez"
+    },
+    "correctAnswer": "C",
+    "explanation": "\"su -\" hedef kullanıcının ortamını (ev dizini, PATH vb.) tam bir oturum açılmış gibi yükler; yalnız \"su\" mevcut ortamı büyük ölçüde korur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-68494ffc3f92",
+    "unitNumber": 0,
+    "text": "sudo komutuyla kimin hangi komutları çalıştırabileceğini belirleyen yapılandırma dosyası ve bu dosyayı güvenle düzenlemek için kullanılan komut aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "/etc/login.defs - chage",
+      "B": "/etc/passwd - vipw",
+      "C": "/etc/shadow - passwd",
+      "D": "/etc/sudoers - visudo",
+      "E": "/etc/group - vigr"
+    },
+    "correctAnswer": "D",
+    "explanation": "sudo yetkileri /etc/sudoers dosyasında tanımlanır; visudo bu dosyayı kilitleyerek ve sözdizimini denetleyerek düzenler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5728eebbfd4f",
+    "unitNumber": 0,
+    "text": "Modern sistemlerde /etc/passwd dosyasında kullanıcının parola alanında \"x\" karakteri görülmesi neyi gösterir?",
+    "options": {
+      "A": "Hesabın silindiğini",
+      "B": "Kullanıcının root yetkisine sahip olduğunu",
+      "C": "Hesabın süresiz kilitlendiğini",
+      "D": "Parola bilgisinin /etc/shadow dosyasında tutulduğunu",
+      "E": "Parolanın boş olduğunu"
+    },
+    "correctAnswer": "D",
+    "explanation": "x karakteri bir yer tutucudur; gerçek parola özeti /etc/shadow dosyasında saklanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-628d2a42f228",
+    "unitNumber": 0,
+    "text": "\"chage -M 90 ali\" komutu ile aşağıdakilerden hangisi sağlanır?",
+    "options": {
+      "A": "ali kullanıcısının UID değeri 90 yapılır",
+      "B": "ali kullanıcısının parolası en az 90 karakter olur",
+      "C": "ali kullanıcısı 90 gün sonra silinir",
+      "D": "ali kullanıcısı 90 dakika boyunca kilitlenir",
+      "E": "ali kullanıcısının parolasının en fazla 90 gün geçerli olması sağlanır"
+    },
+    "correctAnswer": "E",
+    "explanation": "chage -M, parolanın değiştirilmeden kullanılabileceği en fazla gün sayısını belirler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4ae486787bfb",
+    "unitNumber": 0,
+    "text": "\"chmod 754 rapor.txt\" komutu çalıştırıldıktan sonra rapor.txt dosyasının izinleri hangisi olur?",
+    "options": {
+      "A": "r-xrwxr--",
+      "B": "rw-r-xr--",
+      "C": "rwxrwxr--",
+      "D": "rwxr-xr--",
+      "E": "rwxr--r-x"
+    },
+    "correctAnswer": "D",
+    "explanation": "7 = rwx (sahip), 5 = r-x (grup), 4 = r-- (diğerleri) olduğundan izinler rwxr-xr-- olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-29d66c323c32",
+    "unitNumber": 0,
+    "text": "İzinleri rw-r--r-- olan bir dosyaya \"chmod u+x,g+w,o-r dosya\" komutu uygulanırsa yeni izinler ne olur?",
+    "options": {
+      "A": "rwxrwxr--",
+      "B": "rwxrw-r--",
+      "C": "rwxr--r--",
+      "D": "rwxrw----",
+      "E": "rw-rw----"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sahibe x eklenince rwx, gruba w eklenince rw-, diğerlerinden r alınınca --- olur: rwxrw----.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3af72a6f2a4c",
+    "unitNumber": 0,
+    "text": "umask değeri 022 iken yeni oluşturulan bir dosyanın varsayılan izni (sayısal) aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "622",
+      "B": "666",
+      "C": "755",
+      "D": "644",
+      "E": "700"
+    },
+    "correctAnswer": "D",
+    "explanation": "Dosyalar için başlangıç izni 666'dır; umask 022 çıkarılınca 644 elde edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c962492624df",
+    "unitNumber": 0,
+    "text": "umask değeri 027 olan bir kullanıcı yeni bir dizin oluşturduğunda dizinin izni (sayısal) ne olur?",
+    "options": {
+      "A": "750",
+      "B": "705",
+      "C": "640",
+      "D": "755",
+      "E": "027"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dizinler için başlangıç izni 777'dir; 027 çıkarılınca 750 (rwxr-x---) elde edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-94d904ac8e95",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi SUID bitinin işlevini doğru açıklar?",
+    "options": {
+      "A": "Dizindeki dosyaların yalnızca sahibi tarafından silinmesini sağlar",
+      "B": "Dosyanın değiştirilmesini engeller",
+      "C": "Dosyanın çalıştırıldığında dosya sahibinin yetkileriyle çalışmasını sağlar",
+      "D": "Dizinde oluşturulan dosyaların dizinin grubunu miras almasını sağlar",
+      "E": "Dosyayı herkesin yazabilmesine izin verir"
+    },
+    "correctAnswer": "C",
+    "explanation": "SUID ayarlı bir çalıştırılabilir dosya, onu çalıştıran kullanıcıdan bağımsız olarak dosya sahibinin yetkileriyle çalışır (ör. passwd).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1a5e99c38750",
+    "unitNumber": 0,
+    "text": "Bir dizine SGID biti atandığında aşağıdakilerden hangisi gerçekleşir?",
+    "options": {
+      "A": "Dizin yalnızca root tarafından görüntülenebilir",
+      "B": "Dizin içindeki dosyalar yalnızca sahibi tarafından silinebilir",
+      "C": "Dizindeki dosyalar otomatik olarak sahibini değiştirir",
+      "D": "Dizin salt okunur hâle gelir",
+      "E": "Dizinde oluşturulan yeni dosya ve dizinler, dizinin grubunu miras alır"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dizinde SGID bulunursa, orada oluşturulan yeni öğeler oluşturanın birincil grubu yerine dizinin grubuna ait olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fab7d8482972",
+    "unitNumber": 0,
+    "text": "/tmp gibi herkesin yazabildiği dizinlerde, kullanıcıların birbirlerinin dosyalarını silmesini önlemek için kullanılan özel izin aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sticky bit",
+      "B": "SGID",
+      "C": "umask",
+      "D": "SUID",
+      "E": "ACL maskesi"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sticky bit ayarlı dizinde bir dosyayı yalnızca dosyanın sahibi, dizinin sahibi veya root silebilir ya da yeniden adlandırabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-27161a467815",
+    "unitNumber": 0,
+    "text": "\"chown ali:muhasebe rapor.txt\" komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Dosyanın sahibini ali, grubunu muhasebe yapar",
+      "B": "Dosyanın izinlerini ali ve muhasebe için ayarlar",
+      "C": "Yalnızca dosyanın grubunu muhasebe yapar",
+      "D": "ali kullanıcısını muhasebe grubuna ekler",
+      "E": "Dosyanın sahibini muhasebe, grubunu ali yapar"
+    },
+    "correctAnswer": "A",
+    "explanation": "chown komutunda kullanıcı:grup biçimi, aynı anda dosyanın sahibini ve grubunu değiştirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1425cf74d4e3",
+    "unitNumber": 0,
+    "text": "\"chgrp -R yazilim /proje\" komutu ne yapar?",
+    "options": {
+      "A": "yazilim grubunu siler",
+      "B": "/proje dizininin ve altındaki tüm öğelerin grubunu yazilim yapar",
+      "C": "/proje dizininin sahibini yazilim yapar",
+      "D": "yazilim grubunun GID değerini değiştirir",
+      "E": "/proje dizinine sticky bit ekler"
+    },
+    "correctAnswer": "B",
+    "explanation": "chgrp grup sahipliğini değiştirir; -R seçeneği işlemi alt dizinler ve dosyalara özyinelemeli uygular.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-10c46057d2bc",
+    "unitNumber": 0,
+    "text": "\"ls -l\" çıktısında bir dosyanın izinleri \"-rwsr-xr-x\" olarak görünmektedir. Bu dosyanın sayısal izni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "2755",
+      "B": "6755",
+      "C": "0755",
+      "D": "4755",
+      "E": "1755"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sahip çalıştırma konumundaki s, SUID bitinin (4000) ayarlı olduğunu gösterir; izinler 755 olduğundan toplam 4755'tir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-73f6e9f49593",
+    "unitNumber": 0,
+    "text": "Bir dosyaya ACL ile ali kullanıcısı için okuma ve yazma izni vermek ve mevcut ACL'yi görüntülemek için sırasıyla hangi komutlar kullanılır?",
+    "options": {
+      "A": "chacl -m ali:rw dosya ; lsacl dosya",
+      "B": "getfacl -m u:ali:rw dosya ; setfacl dosya",
+      "C": "chmod -acl ali:rw dosya ; ls -acl dosya",
+      "D": "setfacl -r ali:rw dosya ; showfacl dosya",
+      "E": "setfacl -m u:ali:rw dosya ; getfacl dosya"
+    },
+    "correctAnswer": "E",
+    "explanation": "setfacl -m ACL girdisi ekler/değiştirir, getfacl ise dosyanın ACL bilgisini gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a183f9cbc308",
+    "unitNumber": 0,
+    "text": "Bir dizin için kullanıcıda yalnızca okuma (r) izni vardır, çalıştırma (x) izni yoktur. Bu kullanıcı için aşağıdakilerden hangisi geçerlidir?",
+    "options": {
+      "A": "Dizine cd komutuyla girebilir ve içindeki dosyaları açabilir",
+      "B": "Dizine yeni dosya oluşturabilir",
+      "C": "Dizindeki dosyaları silebilir",
+      "D": "Dizine cd komutuyla giremez; dizindeki dosyalara yol adıyla erişemez",
+      "E": "Dizinin içindeki dosya adlarını tam olarak listeleyebilir ve dosyalara rahatça erişebilir"
+    },
+    "correctAnswer": "D",
+    "explanation": "Dizinlerde x izni dizine girmeyi ve içindeki öğelere yol adıyla erişmeyi sağlar; bu izin olmadan r izniyle erişim kısıtlıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cc6533f855bd",
+    "unitNumber": 0,
+    "text": "Bir dizine \"chmod 2775 ortak\" komutu uygulandığında dizinin ls -ld çıktısındaki izin gösterimi aşağıdakilerden hangisi olur?",
+    "options": {
+      "A": "drwxr-sr-x",
+      "B": "drwxrwsr-x",
+      "C": "drwxrwxr-t",
+      "D": "drwxrwxrwt",
+      "E": "drwsrwxr-x"
+    },
+    "correctAnswer": "B",
+    "explanation": "Baştaki 2 SGID bitini ifade eder; grup çalıştırma konumunda s görünür ve diğer izinler 775 olduğundan sonuç drwxrwsr-x olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-062855984bcc",
+    "unitNumber": 0,
+    "text": "Bir dizinin ls -ld çıktısı \"drwxrwxrwt\" biçimindedir. Bu dizinin sayısal izni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "3777",
+      "B": "2777",
+      "C": "1777",
+      "D": "0777",
+      "E": "4777"
+    },
+    "correctAnswer": "C",
+    "explanation": "Diğerleri çalıştırma konumundaki t sticky bitini (1000) gösterir; izinler 777 olduğundan toplam 1777'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b3a3a13c2b25",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi Linux dağıtımlarının çoğunda varsayılan kabuk olarak kullanılan kabuk türüdür?",
+    "options": {
+      "A": "zsh",
+      "B": "bash",
+      "C": "csh",
+      "D": "tcsh",
+      "E": "ksh"
+    },
+    "correctAnswer": "B",
+    "explanation": "Linux dağıtımlarının çoğunda varsayılan kullanıcı kabuğu GNU Bourne Again Shell, yani bash'tir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b5d6809bd6ab",
+    "unitNumber": 0,
+    "text": "csh kabuğunun söz diziminin hangi programlama diline benzetilerek tasarlandığı söylenir?",
+    "options": {
+      "A": "Pascal",
+      "B": "Java",
+      "C": "Fortran",
+      "D": "Perl",
+      "E": "C"
+    },
+    "correctAnswer": "E",
+    "explanation": "csh, C Shell adını söz diziminin C diline benzemesinden alır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fb9017938c94",
+    "unitNumber": 0,
+    "text": "Bash'te tanımlanan bir kabuk değişkeninin, o kabuktan başlatılan alt süreçler tarafından da görülebilmesi için hangi komut kullanılır?",
+    "options": {
+      "A": "set",
+      "B": "export",
+      "C": "source",
+      "D": "unset",
+      "E": "alias"
+    },
+    "correctAnswer": "B",
+    "explanation": "export, kabuk değişkenini ortam değişkenine dönüştürür ve alt süreçlere aktarır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c6f052130b51",
+    "unitNumber": 0,
+    "text": "PATH ortam değişkeninin işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kullanıcının ev dizinini belirtmek",
+      "B": "Komutların hangi dizinlerde aranacağını belirtmek",
+      "C": "Geçerli çalışma dizinini saklamak",
+      "D": "Sistemin ana bilgisayar adını tutmak",
+      "E": "Kullanıcının kullandığı kabuk türünü belirtmek"
+    },
+    "correctAnswer": "B",
+    "explanation": "PATH, iki nokta üst üste ile ayrılmış dizinlerden oluşur ve kabuk, girilen komutu bu dizinlerde arar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-173bfcdc5ac8",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komutta 2&gt;/dev/null ifadesi ne işe yarar?<br><br>find / -name a.conf 2&gt;/dev/null",
+    "options": {
+      "A": "Komutu arka planda çalıştırır",
+      "B": "Komutu iki kez çalıştırır",
+      "C": "Standart girdiyi boş cihazdan okur",
+      "D": "Hata mesajlarını ekrana göstermeden atar",
+      "E": "Standart çıktıyı dosyaya yazar"
+    },
+    "correctAnswer": "D",
+    "explanation": "2 numaralı dosya tanımlayıcısı standart hatadır; /dev/null'a yönlendirilen çıktı atılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d8d1bc845503",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komut satırı ne yapar?<br><br>cat liste.txt | grep ali | wc -l",
+    "options": {
+      "A": "liste.txt dosyasında ali içeren satırların sayısını verir",
+      "B": "liste.txt dosyasının adını ali olarak değiştirir",
+      "C": "liste.txt dosyasındaki toplam satır sayısını verir",
+      "D": "liste.txt dosyasındaki kelime sayısını verir",
+      "E": "liste.txt dosyasındaki ali geçmeyen satırları listeler"
+    },
+    "correctAnswer": "A",
+    "explanation": "grep ali içeren satırları süzer, wc -l ise gelen satırları sayar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-76e1bbd09246",
+    "unitNumber": 0,
+    "text": "grep komutunda -v seçeneği ne anlama gelir?",
+    "options": {
+      "A": "Yalnızca eşleşen kısmı yazar",
+      "B": "Dizinlerde özyinelemeli arama yapar",
+      "C": "Büyük küçük harf ayrımını kaldırır",
+      "D": "Eşleşen satırların numarasını yazar",
+      "E": "Desene uymayan satırları gösterir"
+    },
+    "correctAnswer": "E",
+    "explanation": "-v seçeneği eşleşmeyi tersine çevirir ve desene uymayan satırları listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-665eb8042a9d",
+    "unitNumber": 0,
+    "text": "/etc/passwd dosyasında alanlar iki nokta üst üste ile ayrılmıştır. Kullanıcı adlarını (birinci alan) listelemek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "sort -d: -k1 /etc/passwd",
+      "B": "cut -f: -d1 /etc/passwd",
+      "C": "cut -d: -f1 /etc/passwd",
+      "D": "grep -f1 : /etc/passwd",
+      "E": "cut -c1 /etc/passwd"
+    },
+    "correctAnswer": "C",
+    "explanation": "cut komutunda -d ayraç karakterini, -f alan numarasını belirtir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-701e3dbe45b5",
+    "unitNumber": 0,
+    "text": "Bir kabuk betiğinin ilk satırında yer alan #!/bin/bash ifadesi ne işe yarar?",
+    "options": {
+      "A": "Betiğin çıktısını dosyaya yazar",
+      "B": "Betiği hangi yorumlayıcının çalıştıracağını belirtir",
+      "C": "Betiğe çalıştırma izni verir",
+      "D": "Betiğin arka planda çalışmasını sağlar",
+      "E": "Betiği yorum satırı haline getirir"
+    },
+    "correctAnswer": "B",
+    "explanation": "#! (shebang) satırı, betiği çalıştıracak yorumlayıcının yolunu belirtir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-abfbf48fa3a9",
+    "unitNumber": 0,
+    "text": "Kabukta bir komut çalıştırıldıktan hemen sonra echo $? yazıldığında aşağıdakilerden hangisi görüntülenir?",
+    "options": {
+      "A": "Betiğe verilen parametre sayısı",
+      "B": "Arka plana atılan son sürecin numarası",
+      "C": "Son çalıştırılan komutun çıkış durum kodu",
+      "D": "Geçerli kullanıcının kimlik numarası",
+      "E": "Kabuğun süreç numarası"
+    },
+    "correctAnswer": "C",
+    "explanation": "$? son komutun çıkış durumunu verir; 0 başarıyı, sıfırdan farklı değer hatayı gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6435594bd1a4",
+    "unitNumber": 0,
+    "text": "Aşağıdaki betik çalıştırıldığında ekrana yazılan değer nedir?<br><br>x=5<br>while [ $x -gt 2 ]; do<br>  x=$((x-1))<br>done<br>echo $x",
+    "options": {
+      "A": "0",
+      "B": "5",
+      "C": "1",
+      "D": "3",
+      "E": "2"
+    },
+    "correctAnswer": "E",
+    "explanation": "x değeri 5'ten başlayarak 2'ye inene kadar azalır; x 2 olunca koşul sağlanmaz ve döngü biter.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ca34512f3881",
+    "unitNumber": 0,
+    "text": "Kabuk programlamada case yapısını sonlandıran anahtar sözcük aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "esac",
+      "B": "endcase",
+      "C": "done",
+      "D": "fi",
+      "E": "end"
+    },
+    "correctAnswer": "A",
+    "explanation": "case yapısı esac (case sözcüğünün tersi) ile kapatılır; fi if'i, done ise döngüleri kapatır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e927a4dfb64d",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi süreç (process) kavramının doğru tanımıdır?",
+    "options": {
+      "A": "Çekirdeğin kendi kaynak kodu",
+      "B": "Yalnızca arka planda çalışan program",
+      "C": "Çalışmakta olan bir programın bellekteki örneği",
+      "D": "Sistemdeki kullanıcı hesabı",
+      "E": "Diskte saklanan çalıştırılabilir dosya"
+    },
+    "correctAnswer": "C",
+    "explanation": "Süreç, çalışmakta olan bir programın kendi bellek alanı ve süreç kimliğiyle yürütülen örneğidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ea2c4706b0b4",
+    "unitNumber": 0,
+    "text": "top komutunun ps komutundan temel farkı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "top yalnızca kullanıcı adlarını listeler",
+      "B": "top, süreç bilgilerini belirli aralıklarla güncelleyerek canlı gösterir",
+      "C": "top süreçleri sonlandırmak için kullanılır",
+      "D": "top yalnızca sonlanmış süreçleri gösterir",
+      "E": "top yalnızca arka plan işlerini gösterir"
+    },
+    "correctAnswer": "B",
+    "explanation": "ps o anın görüntüsünü verir, top ise süreç ve kaynak kullanımını sürekli güncelleyerek gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-877e6490e756",
+    "unitNumber": 0,
+    "text": "Süreçler arasındaki ana-alt süreç ilişkisini ağaç yapısında gösteren komut aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "crontab",
+      "B": "pstree",
+      "C": "killall",
+      "D": "jobs",
+      "E": "nice"
+    },
+    "correctAnswer": "B",
+    "explanation": "pstree, süreçleri ata-alt ilişkisine göre ağaç biçiminde listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f0cf830604bb",
+    "unitNumber": 0,
+    "text": "Kabukta sleep 300 komutu çalışırken Ctrl+Z tuşlarına basılıp ardından bg komutu girilirse ne olur?",
+    "options": {
+      "A": "Süreç ön plana alınır",
+      "B": "Süreç yeniden başlatılır",
+      "C": "Süreç sonlandırılır",
+      "D": "Durdurulan iş arka planda çalışmaya devam eder",
+      "E": "Süreç öncelik değerini sıfırlar"
+    },
+    "correctAnswer": "D",
+    "explanation": "Ctrl+Z işi durdurur (stopped); bg durdurulmuş işi arka planda çalışır duruma getirir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e81fd0899204",
+    "unitNumber": 0,
+    "text": "jobs komutu aşağıdakilerden hangisini listeler?",
+    "options": {
+      "A": "En çok CPU kullanan süreçleri",
+      "B": "Zamanlanmış cron görevlerini",
+      "C": "Sistemdeki tüm kullanıcıların süreçlerini",
+      "D": "Geçerli kabuk oturumunda başlatılmış arka plan ve durdurulmuş işleri",
+      "E": "Çekirdek modüllerini"
+    },
+    "correctAnswer": "D",
+    "explanation": "jobs, o kabuk oturumuna ait arka plan ve durdurulmuş işleri iş numaralarıyla gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4de62cb998c3",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komut ne yapar?<br><br>kill -9 1234",
+    "options": {
+      "A": "1234 numaralı sürecin önceliğini 9 yapar",
+      "B": "1234 numaralı sürece SIGKILL gönderip zorla sonlandırır",
+      "C": "1234 numaralı süreci arka plana alır",
+      "D": "1234 numaralı sürece nazikçe sonlanma isteği gönderir",
+      "E": "1234 numaralı süreci durdurur ve sonra devam ettirir"
+    },
+    "correctAnswer": "B",
+    "explanation": "9 numaralı sinyal SIGKILL'dir; süreç yakalayamaz ve zorla sonlandırılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-323cf57bec89",
+    "unitNumber": 0,
+    "text": "kill komutu sinyal belirtilmeden kullanıldığında varsayılan olarak hangi sinyali gönderir?",
+    "options": {
+      "A": "SIGHUP",
+      "B": "SIGKILL",
+      "C": "SIGTERM",
+      "D": "SIGSTOP",
+      "E": "SIGINT"
+    },
+    "correctAnswer": "C",
+    "explanation": "Sinyal belirtilmezse kill, sürece sonlanma isteği olan SIGTERM (15) sinyalini gönderir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c286a921e6d1",
+    "unitNumber": 0,
+    "text": "killall komutunun kill komutundan farkı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca SIGKILL gönderebilir",
+      "B": "Yalnızca root tarafından kullanılabilir",
+      "C": "Süreçleri sonlandırmaz, yalnızca listeler",
+      "D": "Süreçleri PID yerine program adına göre hedef alır",
+      "E": "Sinyal numarası kabul etmez"
+    },
+    "correctAnswer": "D",
+    "explanation": "killall, verilen adla çalışan tüm süreçlere sinyal gönderir; kill ise PID ister.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a1f3a4c98a16",
+    "unitNumber": 0,
+    "text": "Linux'ta nice değeri ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Nice değeri yalnızca root süreçlerinde bulunur",
+      "B": "Nice değeri 0 ile 100 arasında değişir",
+      "C": "Nice değeri sürecin bellek miktarını belirler",
+      "D": "Nice değeri büyük olan süreç daha yüksek önceliklidir",
+      "E": "Nice değeri küçük (örneğin -20) olan süreç daha yüksek önceliğe sahiptir"
+    },
+    "correctAnswer": "E",
+    "explanation": "Nice değeri -20 ile 19 arasındadır; değer küçüldükçe sürecin CPU önceliği artar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c7f8bd52818b",
+    "unitNumber": 0,
+    "text": "Halen çalışmakta olan, PID değeri 2500 olan bir sürecin nice değerini değiştirmek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "nice 2500 10",
+      "B": "renice 10 -p 2500",
+      "C": "jobs -n 10 2500",
+      "D": "kill -n 10 2500",
+      "E": "top -n 2500"
+    },
+    "correctAnswer": "B",
+    "explanation": "renice, çalışan bir sürecin nice değerini değiştirir; sözdizimi renice değer -p PID biçimindedir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6831ca7e8a1f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki crontab satırı hangi zamanlarda çalışır?<br><br>30 2 * * 1 /home/ali/yedek.sh",
+    "options": {
+      "A": "Her ayın 2'sinde saat 01:30'da",
+      "B": "Her gün saat 02:30'da",
+      "C": "Her ayın 30'unda saat 02:00'de",
+      "D": "Her saat başından 30 dakika sonra",
+      "E": "Her pazartesi saat 02:30'da"
+    },
+    "correctAnswer": "E",
+    "explanation": "Alanlar sırasıyla dakika, saat, ayın günü, ay ve haftanın günüdür; 30 dakika, 2 saat, haftanın günü 1 (pazartesi) demektir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c555b8abf5c8",
+    "unitNumber": 0,
+    "text": "Belirli bir komutun gelecekte yalnızca bir kez çalıştırılmasını zamanlamak için aşağıdaki komutlardan hangisi kullanılır?",
+    "options": {
+      "A": "nohup",
+      "B": "watch",
+      "C": "at",
+      "D": "nice",
+      "E": "crontab"
+    },
+    "correctAnswer": "C",
+    "explanation": "at tek seferlik zamanlama yapar; crontab ise tekrarlayan görevler için kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bc7ea01dbeb8",
+    "unitNumber": 0,
+    "text": "Aşağıdaki süreç durumlarından hangisi, sonlanmış olduğu halde ana sürecinin çıkış durumunu henüz okumaması nedeniyle süreç tablosunda kalan sürece karşılık gelir?",
+    "options": {
+      "A": "Uyku (sleeping)",
+      "B": "Çalışıyor (running)",
+      "C": "Durdurulmuş (stopped)",
+      "D": "Zombi (zombie)",
+      "E": "Kesilemez bekleme (uninterruptible)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Zombi süreç sonlanmıştır ancak ana süreç çıkış durumunu okumadığı için süreç tablosunda kaydı kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1bc61fd0248d",
+    "unitNumber": 0,
+    "text": "Bilgisayar açıldığında BIOS/UEFI donanım denetimini tamamladıktan sonra çekirdeği diskte bulup belleğe yükleyen program aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Sistem günlüğü servisi",
+      "B": "Paket yöneticisi",
+      "C": "Kabuk (bash)",
+      "D": "Önyükleyici (GRUB)",
+      "E": "Dosya sistemi"
+    },
+    "correctAnswer": "D",
+    "explanation": "BIOS/UEFI'den sonra denetimi önyükleyici (örneğin GRUB) devralır; çekirdeği bulur, belleğe yükler ve çalıştırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b8e34c0c40db",
+    "unitNumber": 0,
+    "text": "Klasik MBR düzeninde 512 baytlık ilk sektörün içinde önyükleme kodu için ayrılan alan kaç bayttır?",
+    "options": {
+      "A": "510",
+      "B": "128",
+      "C": "446",
+      "D": "256",
+      "E": "64"
+    },
+    "correctAnswer": "C",
+    "explanation": "MBR'de 446 bayt önyükleme kodu, 64 bayt bölüm tablosu ve 2 bayt imza bulunur (toplam 512 bayt).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c5fc06b44e19",
+    "unitNumber": 0,
+    "text": "systemd kullanan bir sistemde \"systemctl enable sshd.service\" komutu ne yapar?",
+    "options": {
+      "A": "Servisi sistem açılışında otomatik başlayacak şekilde ayarlar",
+      "B": "Servisin paketini sistemden kaldırır",
+      "C": "Servisin yapılandırma dosyasını siler",
+      "D": "Servisin durumunu ekranda listeler",
+      "E": "Servisi hemen durdurur"
+    },
+    "correctAnswer": "A",
+    "explanation": "enable, servisin önyükleme sırasında otomatik başlatılmasını sağlar; servisi o anda başlatmak için start kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ab100818d154",
+    "unitNumber": 0,
+    "text": "SysV init düzeninde yönetici \"init 6\" komutunu çalıştırırsa sistem ne yapar?",
+    "options": {
+      "A": "Sistemi kapatır",
+      "B": "Tek kullanıcı kipine geçer",
+      "C": "Yalnızca ağ servislerini başlatır",
+      "D": "Sistemi yeniden başlatır",
+      "E": "Önyükleyiciyi yeniden kurar"
+    },
+    "correctAnswer": "D",
+    "explanation": "SysV init'te runlevel 6 yeniden başlatma (reboot), runlevel 0 ise kapatma (halt) düzeyidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2c12e2702003",
+    "unitNumber": 0,
+    "text": "\"rpm -qa | grep httpd\" komutunun işlevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "httpd paketini sistemden kaldırır",
+      "B": "httpd servisini başlatır",
+      "C": "httpd paketini internetten indirir",
+      "D": "Yüklü paketler arasında adında httpd geçenleri listeler",
+      "E": "httpd paketinin yapılandırma dosyasını düzenler"
+    },
+    "correctAnswer": "D",
+    "explanation": "rpm -qa yüklü tüm paketleri listeler; grep ile çıktı httpd içeren satırlarla sınırlanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ef5d6c55f039",
+    "unitNumber": 0,
+    "text": "Debian tabanlı bir sistemde \"apt-get update\" komutu aşağıdakilerden hangisini yapar?",
+    "options": {
+      "A": "Diskteki bozuk bölümleri onarır",
+      "B": "Belirtilen paketi sistemden kaldırır",
+      "C": "Çekirdeği yeni sürüme geçirir",
+      "D": "Yüklü tüm paketleri en son sürüme yükseltir",
+      "E": "Paket depolarındaki paket listesi bilgilerini günceller"
+    },
+    "correctAnswer": "E",
+    "explanation": "update yalnızca yerel paket indeksini depolarla eşitler; paketleri yükseltmek için upgrade kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4cf877ab788c",
+    "unitNumber": 0,
+    "text": "Yerel diskte bulunan bir .deb paketini Debian tabanlı sisteme kurmak için aşağıdaki komutlardan hangisi kullanılır?",
+    "options": {
+      "A": "yum install paket.deb",
+      "B": "mkfs -t deb paket.deb",
+      "C": "tar -xvf paket.deb",
+      "D": "rpm -ivh paket.deb",
+      "E": "dpkg -i paket.deb"
+    },
+    "correctAnswer": "E",
+    "explanation": "dpkg, .deb paketlerini yöneten araçtır ve -i seçeneği paketi kurar; rpm ve yum ise RPM tabanlı sistemlere aittir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c8b832208a51",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komutlardan hangisi sistemdeki disklerin bölüm tablolarını listelemek için kullanılabilir?",
+    "options": {
+      "A": "rsync -l",
+      "B": "mkfs -l",
+      "C": "fdisk -l",
+      "D": "dump -l",
+      "E": "tar -l"
+    },
+    "correctAnswer": "C",
+    "explanation": "fdisk -l, algılanan disklerin ve bölümlerinin tablolarını listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8f8bb273158a",
+    "unitNumber": 0,
+    "text": "Yeni oluşturulan /dev/sdb1 bölümünde ext4 dosya sistemi oluşturmak için hangi komut kullanılır?",
+    "options": {
+      "A": "fdisk -t ext4 /dev/sdb1",
+      "B": "df -t ext4 /dev/sdb1",
+      "C": "mkdir -t ext4 /dev/sdb1",
+      "D": "mount -t ext4 /dev/sdb1 /mnt",
+      "E": "mkfs -t ext4 /dev/sdb1"
+    },
+    "correctAnswer": "E",
+    "explanation": "mkfs -t ext4 bölümü ext4 olarak biçimlendirir; mount ise var olan bir dosya sistemini dizin ağacına bağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1ffc8a8410dd",
+    "unitNumber": 0,
+    "text": "\"tar -czf yedek.tar.gz /home/ali\" komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "/home/ali dizinini bzip2 ile sıkıştırır",
+      "B": "/home/ali dizinini gzip ile sıkıştırarak yedek.tar.gz arşivine yazar",
+      "C": "yedek.tar.gz arşivinin içeriğini listeler",
+      "D": "yedek.tar.gz arşivini /home/ali dizinine açar",
+      "E": "/home/ali dizinini siler ve yerine arşiv koyar"
+    },
+    "correctAnswer": "B",
+    "explanation": "c arşiv oluşturur, z gzip sıkıştırması uygular, f ise arşiv dosyasının adını belirtir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c8f47ad191b9",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi rsync aracının yedekleme açısından temel avantajıdır?",
+    "options": {
+      "A": "Yalnızca kaynak ve hedefin farklı olan kısımlarını aktararak zaman ve bant genişliğinden tasarruf sağlaması",
+      "B": "Dosya izinlerini hiçbir koşulda koruyamaması",
+      "C": "Yalnızca disk bölümlerini biçimlendirebilmesi",
+      "D": "Her çalıştırmada hedefi tamamen silip baştan kopyalaması",
+      "E": "Yalnızca kasetli yedekleme birimleriyle çalışması"
+    },
+    "correctAnswer": "A",
+    "explanation": "rsync, değişen dosyaları ya da dosya parçalarını aktaran artımlı bir eşitleme aracıdır; bu nedenle yinelenen yedeklerde verimlidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-964982b9893f",
+    "unitNumber": 0,
+    "text": "dump komutunda seviye 0 (dump -0) ile alınan yedek için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Dosya sisteminin tam yedeğidir",
+      "B": "Yalnızca son gün değişen dosyaları içerir",
+      "C": "Yalnızca dizin adlarını içerir",
+      "D": "Yalnızca sistem günlüklerini içerir",
+      "E": "Hiçbir veri içermeyen boş yedektir"
+    },
+    "correctAnswer": "A",
+    "explanation": "dump'ta seviye 0 tam yedektir; daha yüksek seviyeler kendilerinden önceki alt seviyeye göre değişenleri yedekler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0020133f679e",
+    "unitNumber": 0,
+    "text": "Aşağıdaki komutlardan hangisi ifconfig komutunun modern karşılığı olarak ağ arayüzlerinin IP adreslerini göstermek için kullanılır?",
+    "options": {
+      "A": "scp -i",
+      "B": "tar -ip",
+      "C": "mkfs -n",
+      "D": "ping -a",
+      "E": "ip addr show"
+    },
+    "correctAnswer": "E",
+    "explanation": "ip komutu (iproute2) ifconfig'in yerini almıştır; ip addr show arayüzlerin adreslerini listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5ea73aab8273",
+    "unitNumber": 0,
+    "text": "ping komutu, hedef bilgisayara ulaşılabilirliği sınamak için hangi protokolün mesajlarını kullanır?",
+    "options": {
+      "A": "SMTP",
+      "B": "ICMP",
+      "C": "NFS",
+      "D": "DHCP",
+      "E": "FTP"
+    },
+    "correctAnswer": "B",
+    "explanation": "ping, ICMP echo request gönderir ve hedeften echo reply bekler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4d8bee91e470",
+    "unitNumber": 0,
+    "text": "\"netstat -tuln\" komutu aşağıdakilerden hangisini yapar?",
+    "options": {
+      "A": "Dinleme durumundaki TCP ve UDP portlarını adları çözmeden sayısal olarak listeler",
+      "B": "Uzak bilgisayara dosya gönderir",
+      "C": "Hedefe giden yolu yönlendirici yönlendirici gösterir",
+      "D": "Güvenlik duvarı kurallarını siler",
+      "E": "Ağ arayüzünün IP adresini değiştirir"
+    },
+    "correctAnswer": "A",
+    "explanation": "t TCP, u UDP, l dinleyen soketler, n ise sayısal gösterim anlamına gelir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8c271e7dd9e4",
+    "unitNumber": 0,
+    "text": "traceroute komutunun amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Paketlerin hedefe ulaşana kadar geçtiği yönlendiricileri (atlamaları) göstermek",
+      "B": "Kullanıcı parolalarını sınamak",
+      "C": "Paket kurulumunu denetlemek",
+      "D": "Disk kotalarını hesaplamak",
+      "E": "Dosya sistemini onarmak"
+    },
+    "correctAnswer": "A",
+    "explanation": "traceroute, TTL değerini artırarak hedefe giden yol üzerindeki her yönlendiriciyi sırayla listeler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-723c2ccacb03",
+    "unitNumber": 0,
+    "text": "SSH ve Telnet hizmetlerinin varsayılan port numaraları sırasıyla aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "80 ve 443",
+      "B": "25 ve 80",
+      "C": "21 ve 22",
+      "D": "22 ve 23",
+      "E": "23 ve 25"
+    },
+    "correctAnswer": "D",
+    "explanation": "SSH varsayılan olarak 22, Telnet ise 23 numaralı TCP portunu kullanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-886a29ec2033",
+    "unitNumber": 0,
+    "text": "Telnet yerine SSH kullanılmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "SSH'ın komut çalıştırmaya izin vermemesi",
+      "B": "Telnet'in uzaktaki sisteme hiç bağlanamaması",
+      "C": "SSH'ın yalnızca yerel ağda çalışması",
+      "D": "Telnet'in yalnızca grafik ortamda çalışması",
+      "E": "SSH'ın bağlantıdaki veriyi (parola dahil) şifrelemesi, Telnet'in ise düz metin göndermesi"
+    },
+    "correctAnswer": "E",
+    "explanation": "Telnet kullanıcı adı ve parolayı şifrelemeden iletir; SSH ise oturum trafiğinin tamamını şifreler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a00e912410f6",
+    "unitNumber": 0,
+    "text": "\"scp rapor.txt ali@10.0.0.5:/tmp/\" komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "10.0.0.5 adresine ping gönderir",
+      "B": "ali kullanıcısını 10.0.0.5 sunucusundan siler",
+      "C": "Uzak sunucudaki /tmp dizinini yerel makineye indirir",
+      "D": "rapor.txt dosyasını 10.0.0.5 sunucusuna ali kullanıcısıyla SSH üzerinden /tmp dizinine kopyalar",
+      "E": "Yerel makineyi 10.0.0.5 adresine yönlendirir"
+    },
+    "correctAnswer": "D",
+    "explanation": "scp, SSH üzerinden güvenli dosya kopyalar; kaynak yerel dosya, hedef kullanıcı@sunucu:dizin biçimindeki uzak konumdur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b1ec6cdb39bc",
+    "unitNumber": 0,
+    "text": "Alan adlarını (örneğin www.ornek.com) IP adreslerine çeviren ağ servisi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Syslog",
+      "B": "Samba",
+      "C": "DNS",
+      "D": "DHCP",
+      "E": "NFS"
+    },
+    "correctAnswer": "C",
+    "explanation": "DNS (Alan Adı Sistemi), alan adlarını IP adreslerine çözümler; varsayılan olarak 53 numaralı portu kullanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-27057d7d29bd",
+    "unitNumber": 0,
+    "text": "DHCP sunucusunun ağdaki görevi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Web sayfalarını istemcilere sunmak",
+      "B": "Günlük kayıtlarını arşivlemek",
+      "C": "Dosyaları SMB protokolüyle paylaşmak",
+      "D": "İstemcilere IP adresi, alt ağ maskesi ve varsayılan ağ geçidi gibi ayarları otomatik dağıtmak",
+      "E": "E-posta iletilerini şifrelemek"
+    },
+    "correctAnswer": "D",
+    "explanation": "DHCP, istemcilerin ağ ayarlarını elle girmeden otomatik almasını sağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e57a7f4d9b7c",
+    "unitNumber": 0,
+    "text": "Linux sunucusunda Windows istemcilerle SMB/CIFS protokolü üzerinden dosya ve yazıcı paylaşımı yapmak için hangi servis kullanılır?",
+    "options": {
+      "A": "NFS",
+      "B": "Syslog",
+      "C": "Telnet",
+      "D": "Samba",
+      "E": "DHCP"
+    },
+    "correctAnswer": "D",
+    "explanation": "Samba, SMB/CIFS protokolünü uygulayarak Unix/Linux ile Windows arasında paylaşım sağlar; NFS ise ağırlıklı olarak Unix sistemleri arasında kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1f4a4a9b3ff2",
+    "unitNumber": 0,
+    "text": "\"iptables -A INPUT -p tcp --dport 22 -j ACCEPT\" komutu aşağıdakilerden hangisini yapar?",
+    "options": {
+      "A": "Giden TCP 22 trafiğini reddeder",
+      "B": "22 numaralı portu kapatır ve SSH'ı durdurur",
+      "C": "OUTPUT zincirindeki tüm kuralları siler",
+      "D": "INPUT zincirine kural ekleyerek gelen TCP 22 numaralı port trafiğini kabul eder",
+      "E": "Gelen tüm UDP trafiğini engeller"
+    },
+    "correctAnswer": "D",
+    "explanation": "-A kuralı zincirin sonuna ekler, INPUT gelen trafiği, --dport hedef portu, -j ACCEPT ise paketin kabul edileceğini belirtir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cbf14329d00b",
+    "unitNumber": 0,
+    "text": "\"firewall-cmd --permanent --add-service=http\" komutundaki --permanent seçeneğinin anlamı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Kural yalnızca bir sonraki yeniden başlatmaya kadar geçerlidir",
+      "B": "Kural kalıcı yapılandırmaya eklenir",
+      "C": "http servisi sistemden kaldırılır",
+      "D": "Tüm portlar kalıcı olarak kapatılır",
+      "E": "Güvenlik duvarı servisi sürekli kapalı tutulur"
+    },
+    "correctAnswer": "B",
+    "explanation": "--permanent, kuralı kalıcı yapılandırmaya yazar; yeniden başlatma ya da yeniden yükleme (reload) sonrasında da geçerli olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e62d59cc7482",
+    "unitNumber": 0,
+    "text": "\"tail -f /var/log/syslog\" komutu için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Dosyanın tamamını sıkıştırır",
+      "B": "Dosyanın yeni eklenen satırlarını canlı olarak ekranda izlemeyi sağlar",
+      "C": "Dosyayı başka bir sunucuya gönderir",
+      "D": "Dosyanın okuma izinlerini kaldırır",
+      "E": "Günlük dosyasını siler"
+    },
+    "correctAnswer": "B",
+    "explanation": "tail dosyanın son satırlarını gösterir; -f seçeneği dosya büyüdükçe yeni satırları da göstermeyi sürdürür.",
+    "source": "deneme"
   }
 ]

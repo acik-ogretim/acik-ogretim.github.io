@@ -2868,5 +2868,1250 @@
       "E": "III ve IV"
     },
     "explanation": "zorluk derecesi: zor<br/>I. Doğru (Yönlendirilmiş graflarda ok yönü vardır).<br/>II. Doğru (Ağırlıksız graflarda değer atanmaz).<br/>III. Doğru (Komple graflarda tüm düğümler birbirine bağlıdır).<br/>IV. <strong>Yanlış</strong> (Alt graflar, üst grafın alt kümesidir; tümünü içermez)."
+  },
+  {
+    "id": "s-e60cafd886c4",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi veri yapısı kavramının en doğru tanımıdır?",
+    "options": {
+      "A": "Verilerin bellekte düzenli biçimde saklanmasını ve bu veriler üzerinde işlem yapılmasını sağlayan organizasyon",
+      "B": "Bir algoritmanın adım adım yazılmış hali",
+      "C": "Verilerin yalnızca ikili düzende gösterilmesi",
+      "D": "Bir bilgisayarın donanım bileşenlerinin bütünü",
+      "E": "Programlama dilinin sözdizimi kurallarının tamamı"
+    },
+    "correctAnswer": "A",
+    "explanation": "Veri yapısı, verilerin bellekte nasıl organize edileceğini ve bu veriler üzerinde hangi işlemlerin verimli yapılabileceğini belirleyen düzendir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f1a5b71b3405",
+    "unitNumber": 0,
+    "text": "Soyut veri tipi (SVT) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Her zaman dizi kullanılarak gerçekleştirilmek zorundadır.",
+      "B": "Yalnızca sayısal verilerle çalışır.",
+      "C": "Yalnızca belirli bir programlama dilinde tanımlanabilir.",
+      "D": "Verinin bellekte hangi adreste tutulacağını kullanıcıya göstermek zorundadır.",
+      "E": "İşlemlerin ne yaptığını tanımlar, nasıl gerçekleştirildiğini kullanıcıdan gizler."
+    },
+    "correctAnswer": "E",
+    "explanation": "SVT, veri ve üzerindeki işlemleri tanımlar. Gerçekleştirim ayrıntıları gizlidir ve kullanıcı yalnızca arayüzü bilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f912e8c02863",
+    "unitNumber": 0,
+    "text": "Bir algoritmanın sonsuz döngüye girmeden sınırlı sayıda adımda sona ermesi, algoritmanın hangi özelliğidir?",
+    "options": {
+      "A": "Genellik",
+      "B": "Çıktı",
+      "C": "Kesinlik",
+      "D": "Girdi",
+      "E": "Sonluluk"
+    },
+    "correctAnswer": "E",
+    "explanation": "Algoritmanın sınırlı sayıda adımda bitmesi sonluluk özelliğidir. Kesinlik ise adımların belirsizlik içermemesini ifade eder.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-675536ec9c28",
+    "unitNumber": 1,
+    "text": "Aşağıdakilerden hangisi doğrusal olmayan (non-linear) bir veri yapısıdır?",
+    "options": {
+      "A": "Yığın",
+      "B": "Dizi",
+      "C": "Bağlı liste",
+      "D": "Kuyruk",
+      "E": "Ağaç"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dizi, yığın, kuyruk ve bağlı liste elemanları doğrusal sırada tutar. Ağaç ise hiyerarşik, yani doğrusal olmayan bir yapıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e2e867ceb496",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi ilkel (temel) veri tipine örnektir?",
+    "options": {
+      "A": "Yığın",
+      "B": "Tam sayı (int)",
+      "C": "Kayıt (struct)",
+      "D": "Kuyruk",
+      "E": "Graf"
+    },
+    "correctAnswer": "B",
+    "explanation": "Tam sayı, programlama dilinin doğrudan sunduğu ilkel bir veri tipidir. Diğer seçenekler bileşik veri yapılarıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2e83edffa04f",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sözde kod n = 10 için çalıştırıldığında sayac değişkeninin son değeri kaç olur?<br><br>sayac = 0<br>for i = 1 to n<br>  for j = 1 to n<br>    sayac = sayac + 1",
+    "options": {
+      "A": "1000",
+      "B": "55",
+      "C": "20",
+      "D": "100",
+      "E": "10"
+    },
+    "correctAnswer": "D",
+    "explanation": "İç içe iki döngü n × n kez çalışır. n = 10 için 10 × 10 = 100 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fa1d6f05e9fc",
+    "unitNumber": 0,
+    "text": "Büyük O gösterimi bir algoritma için aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Algoritmanın kullandığı değişken sayısını",
+      "B": "Girdi boyutu büyüdükçe çalışma süresinin büyüme hızı için bir üst sınırı",
+      "C": "Algoritmanın kaç satırdan oluştuğunu",
+      "D": "Algoritmanın yalnızca en iyi durumdaki çalışma süresini",
+      "E": "Algoritmanın tam çalışma süresini saniye cinsinden"
+    },
+    "correctAnswer": "B",
+    "explanation": "Big O, girdi boyutuna bağlı olarak çalışma süresinin veya bellek kullanımının büyüme oranı için asimptotik üst sınır verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bcd14b04f501",
+    "unitNumber": 1,
+    "text": "Boyutu tanımlama sırasında belirlenip çalışma süresince değişmeyen veri yapıları için aşağıdakilerden hangisi söylenebilir?",
+    "options": {
+      "A": "Doğrusal olmayan veri yapısıdır; yığın buna örnektir.",
+      "B": "Statik veri yapısıdır; dizi buna örnektir.",
+      "C": "Soyut veri yapısıdır; bağlı liste buna örnektir.",
+      "D": "Dinamik veri yapısıdır; dizi buna örnektir.",
+      "E": "Hiyerarşik veri yapısıdır; kuyruk buna örnektir."
+    },
+    "correctAnswer": "B",
+    "explanation": "Boyutu önceden sabitlenen ve çalışma sırasında değişmeyen yapılar statiktir. Klasik dizi bunun tipik örneğidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4fb99aaa590c",
+    "unitNumber": 0,
+    "text": "Aşağıdaki döngü n = 16 için çalıştırıldığında gövde kaç kez yürütülür?<br><br>i = 1<br>while i &lt; n<br>  i = i * 2",
+    "options": {
+      "A": "8",
+      "B": "5",
+      "C": "16",
+      "D": "4",
+      "E": "3"
+    },
+    "correctAnswer": "D",
+    "explanation": "i sırasıyla 1, 2, 4, 8 değerlerini alırken koşul sağlanır, 16 olunca döngü biter. Gövde 4 kez çalışır ve karmaşıklık O(log n) olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6dca3d3ba338",
+    "unitNumber": 0,
+    "text": "Dizi (array) veri yapısı için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Farklı türden elemanları bir arada tutar.",
+      "B": "Elemanlara yalnızca baştan sırayla erişilebilir.",
+      "C": "Boyutu program çalışırken kendiliğinden büyür.",
+      "D": "Aynı türden elemanları bellekte ardışık hücrelerde tutar.",
+      "E": "Elemanları bellekte rastgele adreslerde saklar."
+    },
+    "correctAnswer": "D",
+    "explanation": "Dizi, aynı türden elemanları ardışık bellek hücrelerinde saklar. Bu sayede indeks ile doğrudan erişim mümkün olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9ae6d2a61b17",
+    "unitNumber": 0,
+    "text": "C dilinde int a[10]; olarak tanımlanan dizinin son elemanının indeksi kaçtır?",
+    "options": {
+      "A": "9",
+      "B": "0",
+      "C": "1",
+      "D": "10",
+      "E": "11"
+    },
+    "correctAnswer": "A",
+    "explanation": "C dilinde indeksler 0'dan başlar. 10 elemanlı dizide son eleman a[9] olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3d23b665c94d",
+    "unitNumber": 0,
+    "text": "Başlangıç adresi 1000 olan ve her elemanı 4 bayt yer kaplayan int a[10] dizisinde a[5] elemanının bellek adresi kaçtır?",
+    "options": {
+      "A": "1004",
+      "B": "1040",
+      "C": "1005",
+      "D": "1020",
+      "E": "1024"
+    },
+    "correctAnswer": "D",
+    "explanation": "Adres = 1000 + 5 × 4 = 1020 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d311e9c3b9f7",
+    "unitNumber": 0,
+    "text": "Kayıt (struct) yapısının dizilerden temel farkı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Yalnızca sayısal veri tutabilmesi",
+      "B": "Her zaman tek boyutlu olması",
+      "C": "Farklı veri tiplerindeki alanları tek bir birim altında toplayabilmesi",
+      "D": "Elemanlarına indeks ile erişilebilmesi",
+      "E": "Bellekte hiç yer kaplamaması"
+    },
+    "correctAnswer": "C",
+    "explanation": "Kayıt, farklı türdeki alanları (örneğin ad, no, not) tek bir yapı altında birleştirir. Dizi ise aynı türden elemanlar içerir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1747a710a1f7",
+    "unitNumber": 0,
+    "text": "Satır öncelikli (row-major) tutulan, başlangıç adresi 2000 olan ve her elemanı 4 bayt olan int m[3][4] dizisinde m[2][1] elemanının adresi kaçtır?",
+    "options": {
+      "A": "2012",
+      "B": "2036",
+      "C": "2024",
+      "D": "2044",
+      "E": "2028"
+    },
+    "correctAnswer": "B",
+    "explanation": "Satır öncelikli düzende adres = 2000 + (2 × 4 + 1) × 4 = 2000 + 36 = 2036 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a59eb5241254",
+    "unitNumber": 0,
+    "text": "Seyrek matris (sparse matrix) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Elemanlarının büyük çoğunluğu sıfır olan matristir.",
+      "B": "Hiçbir elemanı sıfır olmayan matristir.",
+      "C": "Yalnızca kare matrisler seyrek olabilir.",
+      "D": "Yalnızca köşegen üzerinde eleman bulunan matristir.",
+      "E": "Tüm elemanları birbirinden farklı olan matristir."
+    },
+    "correctAnswer": "A",
+    "explanation": "Seyrek matriste elemanların çoğu sıfırdır. Bu nedenle yalnızca sıfırdan farklı elemanları saklamak bellek tasarrufu sağlar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0982ffd04b13",
+    "unitNumber": 0,
+    "text": "Seyrek matrisin üçlü (triplet) gösteriminde sıfırdan farklı her eleman için hangi bilgiler tutulur?",
+    "options": {
+      "A": "Elemanın değeri ve bellek adresi",
+      "B": "Satır numarası ve komşu elemanın değeri",
+      "C": "Satır numarası, sütun numarası ve değer",
+      "D": "Yalnızca elemanın değeri",
+      "E": "Elemanın adresi ve bir sonraki elemanın adresi"
+    },
+    "correctAnswer": "C",
+    "explanation": "Üçlü gösterimde her sıfırdan farklı eleman (satır, sütun, değer) üçlüsü olarak saklanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2265a316297d",
+    "unitNumber": 0,
+    "text": "Bir dizinin ortasındaki bir elemanın silinmesinde, dizide boşluk kalmaması için genellikle ne yapılır?",
+    "options": {
+      "A": "Dizi tamamen yeniden tanımlanıp boyutu iki katına çıkarılır.",
+      "B": "Dizinin tüm elemanları sıfırlanır.",
+      "C": "Silinen elemandan önceki elemanlar bir hücre sağa kaydırılır.",
+      "D": "Silinen elemandan sonraki elemanlar bir hücre sola kaydırılır.",
+      "E": "Silinen hücre olduğu gibi bırakılır ve indeksler değiştirilir."
+    },
+    "correctAnswer": "D",
+    "explanation": "Silinen elemandan sonraki elemanlar bir hücre sola kaydırılarak boşluk kapatılır. Bu işlem en kötü durumda O(n) sürer.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-52b4416bcce6",
+    "unitNumber": 0,
+    "text": "Aşağıdaki kodun ekran çıktısı nedir?<br><br>int a[5] = {2, 4, 6, 8, 10};<br>printf(\"%d\", a[1] + a[3]);",
+    "options": {
+      "A": "10",
+      "B": "14",
+      "C": "12",
+      "D": "8",
+      "E": "6"
+    },
+    "correctAnswer": "C",
+    "explanation": "a[1] = 4 ve a[3] = 8 olduğundan toplam 12 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8f7577a2ebc7",
+    "unitNumber": 0,
+    "text": "3 × 4 × 2 boyutlarında üç boyutlu bir dizi toplam kaç eleman içerir?",
+    "options": {
+      "A": "9",
+      "B": "14",
+      "C": "18",
+      "D": "36",
+      "E": "24"
+    },
+    "correctAnswer": "E",
+    "explanation": "Üç boyutlu dizideki eleman sayısı boyutların çarpımına eşittir: 3 × 4 × 2 = 24.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1988d07ff385",
+    "unitNumber": 0,
+    "text": "Bağlı listeyi oluşturan bir düğüm (node) genel olarak hangi bölümlerden oluşur?",
+    "options": {
+      "A": "Veri alanı ile bir sonraki düğümü gösteren bağlantı (işaretçi) alanından",
+      "B": "Yalnızca veri alanından",
+      "C": "Yalnızca bir sonraki düğümün adresinden",
+      "D": "Listenin uzunluğu ile son düğümün adresinden",
+      "E": "Dizin numarası ve boyut bilgisinden"
+    },
+    "correctAnswer": "A",
+    "explanation": "Bağlı liste düğümü, saklanacak veriyi tutan alan ile listedeki bir sonraki düğümü gösteren bağlantı alanından oluşur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-301be470264d",
+    "unitNumber": 0,
+    "text": "Tek yönlü bir bağlı listede son düğümün bağlantı (sonraki) alanı genellikle neyi gösterir?",
+    "options": {
+      "A": "İlk düğümü",
+      "B": "Bir önceki düğümü",
+      "C": "Kendisini",
+      "D": "Listenin ortasındaki düğümü",
+      "E": "NULL değerini"
+    },
+    "correctAnswer": "E",
+    "explanation": "Tek yönlü bağlı listede son düğümün sonraki alanı NULL değerini taşır ve bu, listenin sonuna gelindiğini gösterir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-03229134263e",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sözde kod, 4 → 7 → 9 → 2 biçimindeki tek yönlü listeye (bas ilk düğümü gösteriyor) uygulanırsa hangi değer döndürülür?<br><br>p = bas<br>while p.sonraki != NULL:<br>    p = p.sonraki<br>return p.veri",
+    "options": {
+      "A": "NULL",
+      "B": "7",
+      "C": "2",
+      "D": "9",
+      "E": "4"
+    },
+    "correctAnswer": "C",
+    "explanation": "Döngü sonraki alanı NULL olan düğüme, yani son düğüme kadar ilerler; son düğümün verisi 2'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d0b4bc3d269f",
+    "unitNumber": 0,
+    "text": "Bağlı listelerin dizilere göre aşağıdaki özelliklerden hangisi bir avantajıdır?",
+    "options": {
+      "A": "Elemanların bellekte ardışık yer alması",
+      "B": "k. elemana sabit sürede ulaşılabilmesi",
+      "C": "Her eleman için ek bağlantı belleği gerektirmemesi",
+      "D": "Araya eleman eklerken mevcut elemanları kaydırma gereği olmaması",
+      "E": "İndis kullanılarak herhangi bir elemana doğrudan erişilmesi"
+    },
+    "correctAnswer": "D",
+    "explanation": "Bağlı listede araya ekleme yalnızca bağlantıların güncellenmesiyle yapılır; dizide ise sonraki elemanların kaydırılması gerekir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3207f255ecac",
+    "unitNumber": 0,
+    "text": "Tek yönlü bir bağlı listede p düğümünün hemen arkasına yeni düğümü eklemek için aşağıdaki işlem sıralarından hangisi doğrudur?",
+    "options": {
+      "A": "yeni.sonraki = p; p.sonraki = yeni",
+      "B": "bas = yeni; yeni.sonraki = p",
+      "C": "p.sonraki = yeni.sonraki; yeni.sonraki = p",
+      "D": "p.sonraki = yeni; yeni.sonraki = p.sonraki",
+      "E": "yeni.sonraki = p.sonraki; p.sonraki = yeni"
+    },
+    "correctAnswer": "E",
+    "explanation": "Önce yeni düğüm p'nin eski sonrasına bağlanmalı, sonra p yeni düğümü göstermelidir. Sıra ters olursa p'nin arkasındaki düğümler kaybolur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8b21fff76710",
+    "unitNumber": 0,
+    "text": "Çift yönlü bağlı listedeki bir düğüm, veri alanının yanı sıra aşağıdakilerden hangisini taşır?",
+    "options": {
+      "A": "Yalnızca önceki düğümün adresini",
+      "B": "Yalnızca sonraki düğümün adresini",
+      "C": "Hem önceki hem de sonraki düğümün adresini",
+      "D": "Düğümün dizideki indis numarasını",
+      "E": "Üç farklı düğümün adresini"
+    },
+    "correctAnswer": "C",
+    "explanation": "Çift yönlü bağlı listede her düğümde önceki ve sonraki olmak üzere iki bağlantı alanı bulunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0a0ff9f5fcfe",
+    "unitNumber": 0,
+    "text": "Tek yönlü dairesel bağlı listede son düğümün sonraki alanı neyi gösterir?",
+    "options": {
+      "A": "Bir önceki düğümü",
+      "B": "NULL değerini",
+      "C": "İlk düğümü",
+      "D": "Listenin ortasındaki düğümü",
+      "E": "Boş bir bellek bölgesini"
+    },
+    "correctAnswer": "C",
+    "explanation": "Dairesel bağlı listede son düğüm NULL yerine ilk düğümü göstererek halka oluşturur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f4a58f42da2a",
+    "unitNumber": 0,
+    "text": "Tek yönlü bağlı listede (bas ilk düğümü gösteriyor ve liste boş değil) baştaki düğümü silmek için aşağıdakilerden hangisi uygulanır?",
+    "options": {
+      "A": "bas.sonraki = bas.sonraki.sonraki",
+      "B": "bas = NULL",
+      "C": "bas.sonraki = NULL",
+      "D": "bas = bas.sonraki",
+      "E": "bas.sonraki = bas"
+    },
+    "correctAnswer": "D",
+    "explanation": "Baş işaretçisi ikinci düğüme kaydırılırsa ilk düğüm listeden çıkarılmış olur. Diğer seçenekler tüm listeyi kaybettirir veya ikinci düğümü siler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9fa243572fa3",
+    "unitNumber": 0,
+    "text": "Çift yönlü bağlı listenin tek yönlü bağlı listeye göre sağladığı temel avantaj aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Düğüm başına daha az bellek kullanılması",
+      "B": "Boyutunun önceden sabitlenmesi",
+      "C": "Aramanın O(log n) sürede yapılması",
+      "D": "Bir düğümden önceki düğüme doğrudan geçilebilmesi ve listenin geriye doğru dolaşılabilmesi",
+      "E": "İndis ile sabit sürede erişim sağlaması"
+    },
+    "correctAnswer": "D",
+    "explanation": "Çift yönlü listede önceki alanı sayesinde geriye doğru ilerlemek mümkündür; ancak her düğümde fazladan bir bağlantı alanı bellek harcar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5e971a9bca9d",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi bağlı listelerin dizilere göre bir dezavantajıdır?",
+    "options": {
+      "A": "Ortadan silmede elemanların kaydırılmasını gerektirmesi",
+      "B": "Boyutunun önceden belirlenmesinin zorunlu olması",
+      "C": "Başa eklemenin O(n) sürmesi",
+      "D": "k. elemana ulaşmak için baştan itibaren düğüm düğüm ilerlemek gerekmesi",
+      "E": "Çalışma zamanında büyüyememesi"
+    },
+    "correctAnswer": "D",
+    "explanation": "Bağlı listede rastgele erişim yoktur; k. elemana ulaşmak için baştan itibaren bağlantılar izlenmelidir. Dizide ise indisle doğrudan erişilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8147efc16246",
+    "unitNumber": 0,
+    "text": "Aşağıdaki sözde kod, 3 → 8 → 5 → 10 → 6 listesine uygulandığında sayac değişkeninin son değeri kaç olur?<br><br>sayac = 0<br>p = bas<br>while p != NULL:<br>    if p.veri &gt; 5: sayac = sayac + 1<br>    p = p.sonraki",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "1",
+      "D": "2",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "Verisi 5'ten büyük olan düğümler 8, 10 ve 6'dır; dolayısıyla sayac 3 olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-168109fd3905",
+    "unitNumber": 0,
+    "text": "Yığın (stack) veri yapısının çalışma ilkesi olan LIFO aşağıdakilerden hangisini ifade eder?",
+    "options": {
+      "A": "Önce giren eleman önce çıkar",
+      "B": "Ortadaki eleman önce çıkar",
+      "C": "Elemanlar küçükten büyüğe sıralı çıkar",
+      "D": "Son giren eleman ilk çıkar",
+      "E": "Elemanlar rastgele sırayla çıkar"
+    },
+    "correctAnswer": "D",
+    "explanation": "LIFO (Last In First Out), yığına en son eklenen elemanın ilk çıkarılması anlamına gelir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d780a9701ff2",
+    "unitNumber": 0,
+    "text": "Yığında push işlemi aşağıdakilerden hangisini yapar?",
+    "options": {
+      "A": "Tepedeki elemanı yığından çıkarır",
+      "B": "Yığının alt elemanını çıkarır",
+      "C": "Yığındaki tüm elemanları siler",
+      "D": "Tepedeki elemanı silmeden okur",
+      "E": "Yeni bir elemanı yığının tepesine ekler"
+    },
+    "correctAnswer": "E",
+    "explanation": "Push, yeni elemanı yığının tepesine ekleyen işlemdir. Eleman çıkarma işlemi pop'tur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-859094f915a5",
+    "unitNumber": 0,
+    "text": "Boş bir yığından pop işlemi yapılmaya çalışılırsa hangi durum oluşur?",
+    "options": {
+      "A": "Tepedeki eleman 0 olarak döner",
+      "B": "Yığın alt taşması (underflow)",
+      "C": "Yığın otomatik olarak büyür",
+      "D": "Yığın taşması (overflow)",
+      "E": "Yığın tersine döner"
+    },
+    "correctAnswer": "B",
+    "explanation": "Boş yığından eleman çıkarmaya çalışmak alt taşma (underflow) hatasıdır; dolu yığına eklemek ise taşma (overflow) hatasıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0e665515e9b9",
+    "unitNumber": 0,
+    "text": "Dizi ile gerçeklenmiş, kapasitesi dolu bir yığına push işlemi uygulanırsa ne olur?",
+    "options": {
+      "A": "En alttaki eleman silinir ve yeni eleman eklenir",
+      "B": "Yığın otomatik olarak iki katına çıkar",
+      "C": "Tepedeki eleman iki kez saklanır",
+      "D": "Taşma (overflow) durumu oluşur",
+      "E": "Alt taşma (underflow) durumu oluşur"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sabit boyutlu diziyle gerçeklenen yığın doluyken yeni eleman eklenemez; bu duruma taşma (overflow) denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-41d1087d94f7",
+    "unitNumber": 0,
+    "text": "Başlangıçta boş olan bir yığına sırasıyla şu işlemler uygulanıyor:<br><br>push(3), push(5), pop(), push(8), pop(), pop()<br><br>Son pop işlemiyle yığından çıkan değer kaçtır?",
+    "options": {
+      "A": "8",
+      "B": "5",
+      "C": "3",
+      "D": "0",
+      "E": "Yığın boş olduğu için değer yoktur"
+    },
+    "correctAnswer": "C",
+    "explanation": "Yığın sırasıyla [3], [3,5], [3], [3,8], [3] olur. Son pop kalan 3 değerini çıkarır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b946073ca0ab",
+    "unitNumber": 0,
+    "text": "Dizi ile gerçeklenen bir yığında tepe indisi boş yığın için -1 ile başlatılıyor ve her push işleminde önce tepe 1 artırılıp sonra eleman yazılıyor. 4 push işleminden sonra tepe değeri kaç olur?",
+    "options": {
+      "A": "4",
+      "B": "-1",
+      "C": "3",
+      "D": "5",
+      "E": "2"
+    },
+    "correctAnswer": "C",
+    "explanation": "Tepe -1'den başlar ve 4 artırımdan sonra 3 olur. Tepe indisi 3 olduğunda yığında 4 eleman vardır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-faabf2a923bb",
+    "unitNumber": 0,
+    "text": "Yığın tek yönlü bağlı liste ile gerçeklendiğinde push ve pop işlemlerinin her ikisinin de O(1) sürede yapılabilmesi için yığının tepesi listenin neresinde tutulmalıdır?",
+    "options": {
+      "A": "Listenin herhangi bir yerinde, fark etmez",
+      "B": "Listenin sonunda (yalnızca baş işaretçisi varken)",
+      "C": "Dairesel yapının son düğümünün önünde",
+      "D": "Listenin ortasında",
+      "E": "Listenin başında"
+    },
+    "correctAnswer": "E",
+    "explanation": "Başa ekleme ve baştan silme sabit sürede yapılır. Sonda tutulursa tek yönlü listede son düğüme ulaşmak veya sondan silmek O(n) sürer.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-952170423487",
+    "unitNumber": 0,
+    "text": "Özyinelemeli (recursive) bir fonksiyonun çağrıları sırasında yerel değişkenler ve dönüş bilgileri hangi yapıda tutulur?",
+    "options": {
+      "A": "Çağrı yığınında (call stack)",
+      "B": "Karma tabloda",
+      "C": "Kuyrukta",
+      "D": "Sıralı dizide",
+      "E": "İkili ağaçta"
+    },
+    "correctAnswer": "A",
+    "explanation": "Her özyinelemeli çağrı için bir kayıt çağrı yığınına konur ve çağrı bitince çıkarılır. Sonlanmayan özyineleme yığın taşmasına yol açar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e405474ab9fc",
+    "unitNumber": 0,
+    "text": "\"ABCD\" dizgesinin karakterleri soldan sağa sırayla yığına push edilip ardından yığın boşalana kadar pop edilerek yazdırılırsa çıktı ne olur?",
+    "options": {
+      "A": "DABC",
+      "B": "ACBD",
+      "C": "ABCD",
+      "D": "BCDA",
+      "E": "DCBA"
+    },
+    "correctAnswer": "E",
+    "explanation": "LIFO ilkesi gereği en son giren D ilk çıkar; böylece dizge ters çevrilir ve DCBA elde edilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1103a4002407",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi dizi ile gerçeklenen yığının bir sınırlılığıdır?",
+    "options": {
+      "A": "Elemanların bağlantı alanı nedeniyle çok bellek harcaması",
+      "B": "Pop işleminin O(n) sürmesi",
+      "C": "Push işleminin yalnızca boş yığında çalışması",
+      "D": "Tepe elemana erişimin yavaş olması",
+      "E": "Kapasitesinin önceden belirlenmesi gerekmesi ve dolunca taşma oluşması"
+    },
+    "correctAnswer": "E",
+    "explanation": "Dizi sabit boyutludur; kapasite aşılırsa yeni eleman eklenemez. Push ve pop işlemleri ise sabit sürede yapılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-463632fadbc7",
+    "unitNumber": 0,
+    "text": "f(n) = n * f(n-1) ve f(1) = 1 olarak tanımlanan özyinelemeli faktöriyel fonksiyonu için f(4) çağrıldığında, en derin noktada çağrı yığınında aynı anda kaç çağrı kaydı bulunur?",
+    "options": {
+      "A": "24",
+      "B": "1",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "correctAnswer": "D",
+    "explanation": "f(4), f(3), f(2) ve f(1) çağrıları sonuç dönmeden önce birlikte yığında beklediği için en derin noktada 4 kayıt bulunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-dec8968a5067",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi yığın veri yapısının doğal bir kullanım örneğidir?",
+    "options": {
+      "A": "Bir metin düzenleyicide yapılan işlemlerin geri alınması (undo)",
+      "B": "Verilerin en küçükten en büyüğe sıralanması",
+      "C": "Bir dizide ikili arama yapılması",
+      "D": "Banka gişesinde müşterilerin sıra ile hizmet alması",
+      "E": "Yazıcıya gönderilen belgelerin geliş sırasıyla yazdırılması"
+    },
+    "correctAnswer": "A",
+    "explanation": "Geri alma işleminde en son yapılan işlem ilk geri alınır; bu LIFO davranışıdır. Yazıcı ve banka sırası ise ilk gelenin önce hizmet aldığı kuyruk yapısına uyar.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1a953b436d69",
+    "unitNumber": 0,
+    "text": "Kuyruk (queue) veri yapısının çalışma ilkesi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Ortadaki eleman ilk çıkar",
+      "B": "İlk giren ilk çıkar (FIFO)",
+      "C": "Son giren ilk çıkar (LIFO)",
+      "D": "Rastgele eleman çıkar",
+      "E": "En küçük anahtar ilk çıkar"
+    },
+    "correctAnswer": "B",
+    "explanation": "Kuyruk yapısında eleman sondan eklenir, baştan çıkarılır; bu nedenle ilk giren eleman ilk çıkar (FIFO).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9ce1960d0716",
+    "unitNumber": 0,
+    "text": "Kuyruk yapısında enqueue işlemi ne yapar?",
+    "options": {
+      "A": "Kuyruğun tüm elemanlarını siler",
+      "B": "Kuyruğun sonuna eleman ekler",
+      "C": "Kuyruğun başına eleman ekler",
+      "D": "Kuyruğun başındaki elemanı silmeden okur",
+      "E": "Kuyruğun başındaki elemanı siler"
+    },
+    "correctAnswer": "B",
+    "explanation": "Enqueue, yeni elemanı kuyruğun arka ucuna (rear) ekleyen işlemdir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f6e6b67bdaed",
+    "unitNumber": 0,
+    "text": "Kuyruk yapısında dequeue işlemi hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Kuyruğun başındaki eleman çıkarılır",
+      "B": "Kuyruğun sonundaki eleman çıkarılır",
+      "C": "Eleman kuyruğun sonuna eklenir",
+      "D": "Kuyruğun boş olup olmadığını denetler",
+      "E": "Kuyruktaki en büyük eleman çıkarılır"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dequeue, kuyruğun ön ucundaki (front) elemanı kuyruktan çıkarır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-44e86bd5a9b0",
+    "unitNumber": 0,
+    "text": "Dairesel kuyruğun doğrusal dizi ile gerçeklenen kuyruğa göre temel avantajı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Elemanların otomatik sıralanması",
+      "B": "Kapasitenin sınırsız olması",
+      "C": "Her iki uçtan ekleme yapılabilmesi",
+      "D": "Dequeue sonrası boşalan dizi hücrelerinin yeniden kullanılabilmesi",
+      "E": "Bellekte hiç yer kaplamaması"
+    },
+    "correctAnswer": "D",
+    "explanation": "Dairesel kuyrukta indeksler başa sarıldığı için dequeue ile boşalan hücreler tekrar kullanılabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2569aa2b1c1a",
+    "unitNumber": 0,
+    "text": "Bağlı liste ile gerçeklenen kuyrukta enqueue işleminin sabit zamanda yapılabilmesi için aşağıdakilerden hangisi yapılmalıdır?",
+    "options": {
+      "A": "Listenin son düğümünü gösteren bir işaretçi (rear) tutulmalıdır",
+      "B": "Liste her eklemede baştan sona dolaşılmalıdır",
+      "C": "Elemanlar dizide saklanmalıdır",
+      "D": "Düğümlerde yalnızca veri alanı bulunmalı, işaretçi olmamalıdır",
+      "E": "Liste her eklemeden sonra sıralanmalıdır"
+    },
+    "correctAnswer": "A",
+    "explanation": "Son düğümün adresi tutulursa ekleme listeyi dolaşmadan doğrudan sondan yapılır ve işlem O(1) olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-44c4f333ae1e",
+    "unitNumber": 0,
+    "text": "Öncelikli kuyrukta (priority queue) çıkarma işlemi için aşağıdakilerden hangisi geçerlidir?",
+    "options": {
+      "A": "Her zaman en son eklenen eleman çıkar",
+      "B": "Önceliği en yüksek olan eleman, geliş sırasına bakılmaksızın çıkar",
+      "C": "Eleman rastgele seçilir",
+      "D": "Yalnızca ortadaki eleman çıkar",
+      "E": "Her zaman en önce eklenen eleman çıkar"
+    },
+    "correctAnswer": "B",
+    "explanation": "Öncelikli kuyrukta elemanlar öncelik değerine göre çıkarılır; en yüksek öncelikli eleman önce hizmet alır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-87f655759fa3",
+    "unitNumber": 0,
+    "text": "Çift uçlu kuyruk (deque) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Yalnızca sondan ekleme ve baştan silme yapılır",
+      "B": "Yalnızca baştan ekleme ve sondan silme yapılır",
+      "C": "Elemanlar daima sıralı tutulur",
+      "D": "Her iki uçtan da ekleme ve silme yapılabilir",
+      "E": "Yalnızca tek eleman saklanabilir"
+    },
+    "correctAnswer": "D",
+    "explanation": "Deque (double-ended queue) yapısında hem ön hem arka uçtan ekleme ve silme işlemleri yapılabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d92ea7fc5b7b",
+    "unitNumber": 0,
+    "text": "Boş bir kuyruğa sırasıyla şu işlemler uygulanıyor: enqueue(1), enqueue(2), dequeue, enqueue(3), dequeue. Bu işlemlerden sonra kuyrukta hangi eleman bulunur?",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "Kuyruk boştur",
+      "D": "1 ve 3",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "Kuyruk [1,2] olur, dequeue ile 1 çıkar; 3 eklenince [2,3], ikinci dequeue ile 2 çıkar ve kuyrukta 3 kalır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8102704c76a4",
+    "unitNumber": 0,
+    "text": "Kapasitesi 6 olan bir dairesel kuyrukta front = 4 ve rear = 1 ise (rear, front'un önüne sarılmıştır) kuyrukta kaç eleman vardır?",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "5",
+      "D": "3",
+      "E": "2"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dolu hücreler 4, 5, 0 ve 1 numaralı indekslerdir; yani 4 eleman vardır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3cd62b75640a",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi kuyruk yapısının tipik bir kullanım alanıdır?",
+    "options": {
+      "A": "Bir sözcüğün tersten yazılması",
+      "B": "Bir programda geri al (undo) işleminin yapılması",
+      "C": "Aritmetik ifadelerde parantez denetimi",
+      "D": "Yazıcıya gönderilen belgelerin geliş sırasına göre yazdırılması",
+      "E": "İşlev çağrılarının geri dönüş adreslerinin saklanması"
+    },
+    "correctAnswer": "D",
+    "explanation": "Yazdırma işleri geliş sırasına göre işlendiği için FIFO ilkesine uygun kuyruk kullanılır; diğer seçenekler yığın uygulamalarıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bb76812118aa",
+    "unitNumber": 0,
+    "text": "Boş bir kuyruktan dequeue işlemi yapılmaya çalışıldığında oluşan duruma ne ad verilir?",
+    "options": {
+      "A": "Underflow",
+      "B": "Çakışma",
+      "C": "Rotasyon",
+      "D": "Overflow",
+      "E": "Dengesizlik"
+    },
+    "correctAnswer": "A",
+    "explanation": "Boş yapıdan eleman çıkarma girişimine underflow (alttan taşma) denir; overflow ise dolu yapıya ekleme durumudur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-95b67674ba56",
+    "unitNumber": 0,
+    "text": "Bir ağaç yapısında çocuğu bulunmayan düğüme ne ad verilir?",
+    "options": {
+      "A": "Kardeş",
+      "B": "Yaprak",
+      "C": "Ebeveyn",
+      "D": "Kök",
+      "E": "Atadüğüm"
+    },
+    "correctAnswer": "B",
+    "explanation": "Alt düğümü (çocuğu) olmayan düğümlere yaprak (leaf) düğüm denir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e83821e7df04",
+    "unitNumber": 0,
+    "text": "İkili ağaç (binary tree) için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Her düğümün en fazla iki çocuğu vardır",
+      "B": "Yalnızca bir yaprak düğümü bulunur",
+      "C": "Her düğümün tam üç çocuğu vardır",
+      "D": "Her düğümün en az iki çocuğu vardır",
+      "E": "Düğümler daima sıralıdır"
+    },
+    "correctAnswer": "A",
+    "explanation": "İkili ağaçta her düğüm en çok iki çocuğa (sol ve sağ) sahip olabilir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-900e304171ab",
+    "unitNumber": 0,
+    "text": "Kökü 1 olan bir ikili ağaçta 1'in sol çocuğu 2, sağ çocuğu 3'tür; 2'nin sol çocuğu 4, sağ çocuğu 5'tir. Bu ağacın postorder dolaşımı sonucu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "4 2 5 1 3",
+      "B": "4 5 2 3 1",
+      "C": "4 5 2 1 3",
+      "D": "1 2 3 4 5",
+      "E": "1 2 4 5 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Postorder'da önce sol alt ağaç, sonra sağ alt ağaç, en son kök ziyaret edilir: 4 5 2 3 1.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b159ab13ea85",
+    "unitNumber": 0,
+    "text": "Bir ikili arama ağacı inorder dolaşıldığında düğümler hangi sırayla elde edilir?",
+    "options": {
+      "A": "Seviye sırasına göre",
+      "B": "Anahtar değerlerine göre büyükten küçüğe",
+      "C": "Rastgele bir sırayla",
+      "D": "Anahtar değerlerine göre küçükten büyüğe",
+      "E": "Ağaca eklenme sırasına göre"
+    },
+    "correctAnswer": "D",
+    "explanation": "İkili arama ağacında sol &lt; kök &lt; sağ olduğundan inorder (sol-kök-sağ) dolaşım anahtarları artan sırada verir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e1eed515edb1",
+    "unitNumber": 0,
+    "text": "Başlangıçta boş olan bir ikili arama ağacına sırasıyla 50, 30, 70, 20, 40 anahtarları ekleniyor. 40 anahtarı hangi düğümün hangi çocuğu olur?",
+    "options": {
+      "A": "30'un sağ çocuğu",
+      "B": "20'nin sağ çocuğu",
+      "C": "70'in sol çocuğu",
+      "D": "50'nin sağ çocuğu",
+      "E": "30'un sol çocuğu"
+    },
+    "correctAnswer": "A",
+    "explanation": "40 &lt; 50 olduğundan sola, 40 &gt; 30 olduğundan 30'un sağına yerleşir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-26174e1c38bd",
+    "unitNumber": 0,
+    "text": "Sırasıyla 8, 3, 10, 1, 6 anahtarları boş bir ikili arama ağacına eklenmiştir. Ağaçta 6 anahtarı aranırken kaç düğümle karşılaştırma yapılır (6'nın kendisi dahil)?",
+    "options": {
+      "A": "5",
+      "B": "1",
+      "C": "3",
+      "D": "2",
+      "E": "4"
+    },
+    "correctAnswer": "C",
+    "explanation": "Arama yolu 8 → 3 → 6 şeklindedir; 6 &lt; 8 ile sola, 6 &gt; 3 ile sağa gidilir ve 6 bulunur; toplam 3 karşılaştırma yapılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f8eea137a4f4",
+    "unitNumber": 0,
+    "text": "İkili arama ağacında silinecek düğüm yaprak düğüm ise aşağıdakilerden hangisi uygulanır?",
+    "options": {
+      "A": "Sağ alt ağacın en büyük düğümü ile değiştirilir",
+      "B": "Düğüm doğrudan silinir ve ebeveynindeki ilgili işaretçi boş yapılır",
+      "C": "Ağacın tamamı yeniden oluşturulur",
+      "D": "Kök düğümle yer değiştirilir",
+      "E": "Dengeleme için çift döndürme yapılır"
+    },
+    "correctAnswer": "B",
+    "explanation": "Yaprak düğümün alt ağacı olmadığı için düğüm silinir ve ebeveyninin ilgili çocuk işaretçisi boş yapılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-00ae441afe0b",
+    "unitNumber": 0,
+    "text": "İkili arama ağacında iki çocuğu olan bir düğüm silinirken genellikle aşağıdakilerden hangisi yapılır?",
+    "options": {
+      "A": "Ağaç baştan sona yeniden eklenir",
+      "B": "Sağ alt ağacındaki en büyük anahtarlı düğümle değiştirilir ve sıralama bozulur",
+      "C": "Düğümün yalnızca sol çocuğu silinir",
+      "D": "Düğümün değeri sıfırlanır ve düğüm ağaçta bırakılır",
+      "E": "Düğüm sağ alt ağacındaki en küçük anahtarlı düğümle (inorder ardıl) değiştirilir, sonra o düğüm silinir"
+    },
+    "correctAnswer": "E",
+    "explanation": "Sıralamayı korumak için düğüm, inorder ardılı (sağ alt ağacın en küçüğü) veya inorder öncülü ile değiştirilip o düğüm silinir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ebe6d433a709",
+    "unitNumber": 7,
+    "text": "Boş bir ikili arama ağacına 1, 2, 3, 4, 5 anahtarları bu sırayla ekleniyor. Oluşan ağaç için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Ağaç sola yatık bir yapıda olur",
+      "B": "Ağaç bağlı listeye benzeyen, sağa yatık bir yapıda olur ve arama en kötü durumda O(n) sürer",
+      "C": "Arama her zaman O(1) sürer",
+      "D": "Her düğümün iki çocuğu olur",
+      "E": "Ağaç tam dengeli olur"
+    },
+    "correctAnswer": "B",
+    "explanation": "Artan sırada eklemede her anahtar bir öncekinin sağ çocuğu olur; ağaç çarpık bir listeye dönüşür ve arama O(n) olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-80d549b9bd31",
+    "unitNumber": 0,
+    "text": "Maksimum yığın (max heap) ağacı için aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Sol çocuk her zaman sağ çocuktan büyüktür",
+      "B": "Ağaç tam ikili ağaç olmak zorunda değildir",
+      "C": "Her düğümün değeri çocuklarından küçüktür, en büyük eleman yaprakta yer alır",
+      "D": "Her düğümün değeri çocuklarının değerinden büyük veya eşittir, en büyük eleman kökte yer alır",
+      "E": "Ağaç inorder dolaşıldığında sıralı çıkar"
+    },
+    "correctAnswer": "D",
+    "explanation": "Max heap tam ikili ağaçtır ve her düğüm çocuklarından büyük veya eşit olduğundan en büyük eleman kökte bulunur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7be8ddbd206e",
+    "unitNumber": 0,
+    "text": "Yığın (heap) ağacı 1 tabanlı bir dizide saklanıyorsa, dizideki 5. indeksteki düğümün ebeveyni kaçıncı indekste bulunur?",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "5",
+      "D": "3",
+      "E": "1"
+    },
+    "correctAnswer": "A",
+    "explanation": "Ebeveyn indeksi ⌊i/2⌋ ile bulunur; ⌊5/2⌋ = 2'dir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-73e68275a269",
+    "unitNumber": 0,
+    "text": "Yönsüz bir çizgenin komşuluk matrisi ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": {
+      "A": "Matris ana köşegene göre simetriktir.",
+      "B": "Matris yalnızca ağırlıksız çizgeler için kullanılabilir.",
+      "C": "Matrisin boyutu kenar sayısına eşittir.",
+      "D": "Matris her zaman üçgen bir matristir.",
+      "E": "Matrisin tüm elemanları 1'dir."
+    },
+    "correctAnswer": "A",
+    "explanation": "Yönsüz çizgede i ile j arasında kenar varsa j ile i arasında da vardır; bu nedenle A[i][j] = A[j][i] olur ve matris simetriktir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d0f503fa66e8",
+    "unitNumber": 0,
+    "text": "Yönlü bir çizgede bir düğümün çıkış derecesi (out-degree) neyi ifade eder?",
+    "options": {
+      "A": "Çizgedeki toplam kenar sayısı",
+      "B": "Düğümden geçen en uzun yolun uzunluğu",
+      "C": "Düğüme giren kenarların sayısı",
+      "D": "Düğümün komşu olmadığı düğümlerin sayısı",
+      "E": "Düğümden çıkan kenarların sayısı"
+    },
+    "correctAnswer": "E",
+    "explanation": "Çıkış derecesi, ilgili düğümden başlayan yönlü kenarların sayısıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fed01c7617a7",
+    "unitNumber": 0,
+    "text": "Enine arama (BFS) algoritması, ziyaret edilecek düğümleri sıralamak için aşağıdaki veri yapılarından hangisini kullanır?",
+    "options": {
+      "A": "Özet tablosu",
+      "B": "Kuyruk",
+      "C": "Öncelikli yığın",
+      "D": "İkili arama ağacı",
+      "E": "Yığın"
+    },
+    "correctAnswer": "B",
+    "explanation": "BFS düğümleri keşfedildikleri sırayla işlemek için ilk giren ilk çıkar (FIFO) mantığıyla çalışan kuyruk kullanır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-93d678f893ba",
+    "unitNumber": 0,
+    "text": "Komşuluk listesi şöyledir: A:[B,C], B:[A,D], C:[A,D], D:[B,C]. Derinlemesine arama (DFS) A düğümünden başlatılır ve komşular listedeki sırayla ele alınırsa düğümlerin ziyaret sırası nedir?",
+    "options": {
+      "A": "A B D C",
+      "B": "A C B D",
+      "C": "A C D B",
+      "D": "A D B C",
+      "E": "A B C D"
+    },
+    "correctAnswer": "A",
+    "explanation": "A'dan B'ye, B'nin ziyaret edilmemiş komşusu D'ye, D'den C'ye gidilir. Sıra A B D C olur. A B C D ise BFS sırasıdır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d8fe153ad080",
+    "unitNumber": 0,
+    "text": "Dijkstra en kısa yol algoritmasının doğru çalışması için çizgenin hangi özelliği taşıması gerekir?",
+    "options": {
+      "A": "Çizge tam çizge olmalıdır.",
+      "B": "Tüm kenar ağırlıkları birbirine eşit olmalıdır.",
+      "C": "Çizge döngü içermemelidir.",
+      "D": "Çizge yönsüz olmalıdır.",
+      "E": "Kenar ağırlıkları negatif olmamalıdır."
+    },
+    "correctAnswer": "E",
+    "explanation": "Dijkstra algoritması, bir düğüm kesinleştirildiğinde yolunun daha kısalamayacağını varsayar; bu varsayım negatif ağırlıklı kenarlarda bozulur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f99acb3ae69",
+    "unitNumber": 0,
+    "text": "Kenar sayısı düğüm sayısına göre çok az olan (seyrek) bir çizgeyi bellekte tutmak için aşağıdakilerden hangisi genellikle daha verimlidir?",
+    "options": {
+      "A": "Özet tablosu yerine yığın",
+      "B": "Komşuluk listesi",
+      "C": "Komşuluk matrisi",
+      "D": "Sıralı dizi",
+      "E": "Tam dolu iki boyutlu dizi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Komşuluk listesi yalnızca var olan kenarlar için yer harcar. Komşuluk matrisi ise kenar olmasa da n×n yer ayırır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7c3f17e97016",
+    "unitNumber": 0,
+    "text": "Kruskal algoritması asgari yayılan ağacı oluştururken aşağıdaki yaklaşımlardan hangisini izler?",
+    "options": {
+      "A": "Rastgele bir kenar seçip ağırlığına bakmadan ekler.",
+      "B": "Başlangıç düğümünden tüm düğümlere en kısa yolu hesaplar.",
+      "C": "Kenarları ağırlığa göre azalan sırayla ele alıp en büyüğünü seçer.",
+      "D": "Kenarları ağırlığa göre artan sırayla ele alır ve döngü oluşturmayanları seçer.",
+      "E": "Düğümleri derinlik sırasına göre dolaşıp tüm kenarları ekler."
+    },
+    "correctAnswer": "D",
+    "explanation": "Kruskal, kenarları artan ağırlık sırasına dizer ve yalnızca döngü oluşturmayan kenarları ağaca ekler.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6270b76437e4",
+    "unitNumber": 0,
+    "text": "Çizge teorisinde ağaç (tree) aşağıdakilerden hangisi şeklinde tanımlanır?",
+    "options": {
+      "A": "Her düğümün derecesi 2 olan çizge",
+      "B": "Tüm düğümleri birbirine doğrudan bağlı çizge",
+      "C": "Yalnızca yönlü kenarlardan oluşan çizge",
+      "D": "Döngü içermeyen bağlantılı yönsüz çizge",
+      "E": "Hiç kenarı olmayan çizge"
+    },
+    "correctAnswer": "D",
+    "explanation": "Ağaç, bağlantılı ve döngüsüz bir yönsüz çizgedir. n düğümlü ağacın n-1 kenarı vardır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6124e571dbf5",
+    "unitNumber": 0,
+    "text": "7 kenarlı yönsüz bir çizgede tüm düğümlerin derecelerinin toplamı kaçtır?",
+    "options": {
+      "A": "14",
+      "B": "49",
+      "C": "3,5",
+      "D": "21",
+      "E": "7"
+    },
+    "correctAnswer": "A",
+    "explanation": "Her kenar iki düğümün derecesine birer katkı yapar. Dereceler toplamı kenar sayısının 2 katıdır: 2×7 = 14.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-dc7512a6f205",
+    "unitNumber": 0,
+    "text": "Yönlü bir çizgenin komşuluk matrisinde A[i][j] = 1 ise i'den j'ye kenar vardır. Bu matriste i. satırdaki 1'lerin toplamı neyi verir?",
+    "options": {
+      "A": "Çizgedeki toplam kenar sayısını",
+      "B": "i düğümünün en kısa yol uzunluğunu",
+      "C": "i düğümünün bulunduğu bileşendeki düğüm sayısını",
+      "D": "i düğümünün çıkış derecesini",
+      "E": "i düğümünün giriş derecesini"
+    },
+    "correctAnswer": "D",
+    "explanation": "i. satırda 1 olan her sütun, i'den çıkan bir kenara karşılık gelir; bu nedenle satır toplamı çıkış derecesidir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-57e9c405618f",
+    "unitNumber": 0,
+    "text": "A-B kenarı 4, A-C kenarı 1, C-B kenarı 2, B-D kenarı 1 ağırlıklı yönsüz bir çizgede A'dan D'ye en kısa yolun toplam ağırlığı kaçtır?",
+    "options": {
+      "A": "6",
+      "B": "3",
+      "C": "7",
+      "D": "5",
+      "E": "4"
+    },
+    "correctAnswer": "E",
+    "explanation": "A-C-B-D yolu 1+2+1 = 4'tür. A-B-D yolu 5 olduğundan daha uzundur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6de920300fe5",
+    "unitNumber": 0,
+    "text": "İkili arama (binary search) algoritmasının uygulanabilmesi için dizinin sağlaması gereken temel koşul aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Dizideki elemanlar birbirinden farklı olmalıdır.",
+      "B": "Dizinin eleman sayısı çift olmalıdır.",
+      "C": "Dizi sıralı olmalıdır.",
+      "D": "Dizi bağlı liste olarak tutulmalıdır.",
+      "E": "Dizi yalnızca tamsayılardan oluşmalıdır."
+    },
+    "correctAnswer": "C",
+    "explanation": "İkili arama her adımda ortadaki elemanla karşılaştırıp aranan yarıyı seçer. Bu yalnızca sıralı dizide mümkündür.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2e561babcedb",
+    "unitNumber": 5,
+    "text": "15 elemanlı sıralı bir dizide ikili arama ile arama yapıldığında en kötü durumda en fazla kaç karşılaştırma gerekir?",
+    "options": {
+      "A": "3",
+      "B": "15",
+      "C": "7",
+      "D": "4",
+      "E": "8"
+    },
+    "correctAnswer": "D",
+    "explanation": "Her adımda aralık yaklaşık yarıya iner: 15→7→3→1. Böylece en kötü durumda 4 karşılaştırma yeterlidir (⌊log₂15⌋+1 = 4).",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8668afa2956f",
+    "unitNumber": 0,
+    "text": "[5, 1, 4, 2] dizisine kabarcık sıralaması (küçükten büyüğe) algoritmasının ilk geçişi uygulanırsa dizi nasıl olur?",
+    "options": {
+      "A": "[2, 1, 4, 5]",
+      "B": "[1, 5, 4, 2]",
+      "C": "[1, 2, 4, 5]",
+      "D": "[1, 4, 2, 5]",
+      "E": "[5, 1, 4, 2]"
+    },
+    "correctAnswer": "D",
+    "explanation": "İlk geçişte komşu elemanlar karşılaştırılıp gerekirse yer değiştirir: 5 sona taşınır ve dizi [1, 4, 2, 5] olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a9e3f1703020",
+    "unitNumber": 0,
+    "text": "[29, 10, 14, 37, 13] dizisine seçmeli sıralama (küçükten büyüğe) algoritmasının ilk adımı uygulanırsa dizi nasıl olur?",
+    "options": {
+      "A": "[10, 14, 13, 29, 37]",
+      "B": "[10, 14, 29, 37, 13]",
+      "C": "[10, 29, 14, 37, 13]",
+      "D": "[13, 10, 14, 37, 29]",
+      "E": "[29, 10, 14, 13, 37]"
+    },
+    "correctAnswer": "C",
+    "explanation": "En küçük eleman 10 bulunur ve ilk elemanla (29) yer değiştirir. Sonuç [10, 29, 14, 37, 13] olur.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f05d7b16f13",
+    "unitNumber": 0,
+    "text": "Birleştirme sıralaması (merge sort) ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": {
+      "A": "Dizi eleman sayısı 2'nin kuvveti değilse kullanılamaz.",
+      "B": "En kötü durumda O(n²) zamanda çalışır.",
+      "C": "Yalnızca sıralı dizilerde çalışır.",
+      "D": "Hiç ek bellek gerektirmez.",
+      "E": "Her durumda O(n log n) zamanda çalışır ve ek bellek gerektirir."
+    },
+    "correctAnswer": "E",
+    "explanation": "Birleştirme sıralaması diziyi böler ve birleştirir; bu her durumda O(n log n) sürer. Birleştirme için yardımcı bellek ister.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-302d9e43fb52",
+    "unitNumber": 0,
+    "text": "Özet tablosunda h(k) = k mod 7 özet fonksiyonu kullanılıyorsa 23 anahtarı tablonun hangi gözüne yerleşir?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "0",
+      "D": "4",
+      "E": "3"
+    },
+    "correctAnswer": "B",
+    "explanation": "23 mod 7 = 2 olduğundan anahtar 2 numaralı göze yerleşir.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b7699f4e61de",
+    "unitNumber": 0,
+    "text": "Boyutu 7 olan bir özet tablosunda h(k) = k mod 7 ve doğrusal yoklama kullanılıyor. Tabloya önce 15, sonra 22 ekleniyor. Diğer gözler boşsa 22 hangi göze yerleşir?",
+    "options": {
+      "A": "3",
+      "B": "0",
+      "C": "6",
+      "D": "1",
+      "E": "2"
+    },
+    "correctAnswer": "E",
+    "explanation": "15 mod 7 = 1 ve 22 mod 7 = 1'dir. 1. göz dolu olduğundan doğrusal yoklama ile bir sonraki boş göz olan 2 kullanılır.",
+    "source": "deneme"
+  },
+  {
+    "id": "s-23f17b811ad0",
+    "unitNumber": 0,
+    "text": "Özet tablosunda çakışma çözümü için zincirleme (chaining) yöntemi kullanıldığında aynı göze düşen anahtarlar nasıl saklanır?",
+    "options": {
+      "A": "Tablonun bir sonraki boş gözüne yazılır.",
+      "B": "Yeni anahtar eskisinin üzerine yazılır.",
+      "C": "Her gözde bir bağlı liste tutulur ve anahtarlar bu listeye eklenir.",
+      "D": "Tablo boyutu iki katına çıkarılıp anahtar silinir.",
+      "E": "Anahtarlar ikinci bir sıralı dizide saklanır."
+    },
+    "correctAnswer": "C",
+    "explanation": "Zincirleme yönteminde tablonun her gözü bir bağlı listenin başıdır. Aynı özet değerini veren anahtarlar bu listede tutulur.",
+    "source": "deneme"
   }
 ]
