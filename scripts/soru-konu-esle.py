@@ -13,11 +13,14 @@ import json
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-MODELLER = ["gemini-4-argon", "gemini-4-hydrogen"]
+# 8 Dec: gemini-4-* answered 503 (high demand) for whole courses and every batch was dropped silently;
+# fall back to the stable families and wait between rounds.
+MODELLER = ["gemini-4-argon", "gemini-4-hydrogen", "gemini-pro-latest", "gemini-flash-latest"]
 ATLA = re.compile(r"^(değerlendirme soruları|yararlanılan kaynaklar|yararlanılan ve önerilen kaynaklar|kaynakça|özet|özet \(devamı\)|kendimizi sınayalım|sıra sizde)", re.I)
 PARTI = 30
 
@@ -42,7 +45,9 @@ def duz(html: str) -> str:
 
 def gemini(istem: str) -> str:
     son = ""
-    for deneme in range(4):
+    for deneme in range(8):
+        if deneme and deneme % len(MODELLER) == 0:
+            time.sleep(30 * deneme)  # every model busy: back off before the next round
         model = MODELLER[deneme % len(MODELLER)]
         r = subprocess.run(["gapi", "generate", "--stdin", "--model", model], input=istem, capture_output=True, text=True, timeout=900)
         metin = "\n".join(s for s in r.stdout.splitlines() if not s.startswith("Interaction ID"))
@@ -87,7 +92,13 @@ def main() -> None:
     a = ap.parse_args()
 
     soru_yolu = KOK / "data" / "questions" / a.uni / f"{a.ders}.json"
-    paket = json.loads((KOK / "src" / "data" / "calisma-odasi" / f"{a.uni}--{a.ders}.json").read_text())
+    oda = KOK / "src" / "data" / "calisma-odasi"
+    paket_yolu = oda / f"{a.uni}--{a.ders}.json"
+    if not paket_yolu.exists():  # ATA AÖF study rooms are stored without the institution prefix
+        paket_yolu = oda / f"{a.ders}.json"
+    paket = json.loads(paket_yolu.read_text())
+    if paket.get("uni") and paket["uni"] != a.uni:
+        sys.exit(f"{paket_yolu.name} belongs to {paket['uni']}, not {a.uni}")
     sorular = json.loads(soru_yolu.read_text())
     konular = [k for k in paket["konular"] if not ATLA.match(k["baslik"].strip())]
     konu_var = {k["no"]: k["unite"] for k in konular}
@@ -103,7 +114,7 @@ def main() -> None:
         return
 
     kimlik = {str(q["id"]): q for q in sorular}
-    sayac = {"bagli": 0, "unite": 0, "dusuk": 0, "gecersiz": 0}
+    sayac = {"bagli": 0, "unite": 0, "dusuk": 0, "gecersiz": 0, "hatali_parti": 0}
     with ThreadPoolExecutor(a.paralel) as ex:
         isler_f = {ex.submit(isle, paket["ders"], konular, p, u or None): (u, p) for u, p in isler}
         for f in as_completed(isler_f):
@@ -112,6 +123,7 @@ def main() -> None:
                 yanit = f.result()
             except Exception as e:  # noqa: BLE001 - one failed batch must not lose the others
                 print(f"  ünite {u}: {e}", file=sys.stderr, flush=True)
+                sayac["hatali_parti"] += 1
                 continue
             for y in yanit:
                 q = kimlik.get(str(y.get("id")))
