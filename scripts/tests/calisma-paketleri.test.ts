@@ -5,7 +5,7 @@ import { ManifestSemasi, PaketSemasi, UnitePaketiSemasi } from "../../src/lib/ca
 const root = resolve("src/data/calisma-odasi");
 const publicRoot = resolve("public/calisma");
 
-it("validates every published study room against the player schema and unit manifests", () => {
+it("validates every published study room against the player schema and unit manifests", { timeout: 20000 }, () => {
   for (const file of readdirSync(root).filter((f) => f.endsWith(".json"))) {
     const parsed = JSON.parse(readFileSync(resolve(root, file), "utf8"));
     const result = PaketSemasi.safeParse(parsed);

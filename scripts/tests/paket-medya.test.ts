@@ -151,7 +151,7 @@ it("drops empty leaf stubs and merges multi-line headings while keeping parent h
     const out = JSON.parse(readFileSync(join(tmp, "output/yabanci-dil-i.json"), "utf8"));
     expect(out.konular.map((k: { no: string }) => k.no)).toEqual(["1.1", "1.1.2", "1.4"]);
     expect(out.konular[1].baslik).toBe("Çeviri (Diyalog): İnsanlarla tanışma");
-    expect(out.konular[2].baslik).toBe("GERÇEK KİŞİLER DURUMLAR VE YERLEŞİM YERİ");
+    expect(out.konular[2].baslik).toBe("Gerçek Kişiler Durumlar ve Yerleşim Yeri");
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

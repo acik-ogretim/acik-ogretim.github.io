@@ -3,11 +3,17 @@
 //   node scripts/calisma-odasi-denetle.mjs [ders ...]     (npm run calisma:denetle)
 // Hakem uyuşması: data/calisma-odasi/hakem/<ders>-<video>.json varsa (scripts/calisma-odasi-hakem.mjs) raporlanır.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { ATLA_RE } from "./lib/konu-esle.mjs";
 
 const kok = resolve(import.meta.dirname, "..");
 const paketDizin = process.env.CALISMA_PAKET ? resolve(process.env.CALISMA_PAKET) : join(kok, "src", "data", "calisma-odasi");
+const publicPaketDizin = process.env.CALISMA_PUBLIC_PAKET
+  ? resolve(process.env.CALISMA_PUBLIC_PAKET)
+  : process.env.CALISMA_PAKET
+    ? join(paketDizin, "calisma")
+    : join(kok, "public", "calisma");
 const tarih = new Date().toISOString().slice(0, 10);
 const tr = (s) => s.toLocaleLowerCase("tr");
 const secili = process.argv.slice(2);
@@ -120,6 +126,17 @@ for (const ders of dersler) {
   rapor.push(r);
 }
 
+const dokumDenetim = (() => {
+  if (!existsSync(publicPaketDizin)) return null;
+  const args = ["-I", join(kok, "scripts", "calisma-odasi-dokum-denetle.py"), "--json", "--room-dir", paketDizin, "--public-dir", publicPaketDizin];
+  const p = spawnSync("python3", args, { encoding: "utf8" });
+  try {
+    return { cikis: p.status ?? 1, veri: JSON.parse(p.stdout) };
+  } catch {
+    return { cikis: p.status ?? 1, veri: { ok: false, stderr: (p.stderr || p.stdout || "").trim() } };
+  }
+})();
+
 mkdirSync(join(kok, "docs", "denetim"), { recursive: true });
 const jsonYol = join(kok, "docs", "denetim", `calisma-odasi-${tarih}.json`);
 writeFileSync(
@@ -128,7 +145,20 @@ writeFileSync(
     {
       tarih,
       esikler: { dusukGuven: ESIK_DUSUK_G, kisaOzet: KISA_OZET, minMetin: MIN_METIN },
-      ozet: { dersSayisi: rapor.length, bosYaprak: toplamBosYaprak, bosBaslik: toplamBosBaslik },
+      ozet: {
+        dersSayisi: rapor.length,
+        bosYaprak: toplamBosYaprak,
+        bosBaslik: toplamBosBaslik,
+        ...(dokumDenetim?.veri
+          ? {
+              paketBosHata: dokumDenetim.veri.paketBosHata ?? null,
+              beklenmeyenDokumsuzHata: dokumDenetim.veri.beklenmeyenDokumsuzHata ?? null,
+              bilinenDokumsuzUnite: dokumDenetim.veri.bilinenDokumsuzUnite ?? null,
+              kapsamDisiUnite: dokumDenetim.veri.kapsamDisi ?? null,
+            }
+          : {}),
+      },
+      ...(dokumDenetim?.veri ? { uniteDokumDenetimi: dokumDenetim.veri } : {}),
       dersler: rapor,
     },
     null,
@@ -140,6 +170,16 @@ const liste = (a, n = 12) => (a.length ? a.slice(0, n).join(", ") + (a.length > 
 let md = `# Çalışma odası denetimi (${tarih})\n\nSayılar hata listesi değil, durum göstergesidir. Başlık düğümleri (alt konusu olan konular) boş sayılmaz. Konusuz satır: konu atanamayan; bağlı: güven çok düşük olduğu için en yakın konuya bağlanan; düşük güven: güven puanı < ${ESIK_DUSUK_G}; hakem: bağımsız Gemini etiketiyle uyuşma (tam, kavram akrabası dahil).\n\n`;
 md += `## Özet\n\n`;
 md += `**Genel konu anlatımı durumu**: ${rapor.length} ders; boş yaprak konu: ${toplamBosYaprak} (başlık düğümleri: ${toplamBosBaslik}), ${toplamBosYaprak === 0 ? "sorun yok" : `${toplamBosYaprak} yaprak konu boş`}.\n\n`;
+if (dokumDenetim?.veri && typeof dokumDenetim.veri.paketBosHata === "number") {
+  const u = dokumDenetim.veri;
+  md += `**Ünite paketi döküm kapısı**: paket senkron hatası ${u.paketBosHata}, beklenmeyen dökümsüz ${u.beklenmeyenDokumsuzHata}, bilinen dökümsüz ünite ${u.bilinenDokumsuzUnite}, medya kapsamı dışı ünite ${u.kapsamDisi}, dolu ya da medyasız ünite ${u.doluYaDaMedyasiz}.\n\n`;
+  if (Array.isArray(u.bilinenDokumsuzDersler) && u.bilinenDokumsuzDersler.length) {
+    for (const b of u.bilinenDokumsuzDersler) {
+      md += `- Bilinen dökümsüz (${b.ders}, üniteler ${b.uniteler.join(", ")}): ${b.neden}\n`;
+    }
+    md += "\n";
+  }
+}
 for (const r of rapor) {
   const v = r.videolar[0];
   md += `**${r.ders}**: ${r.konuSayisi} konu (${r.baslikSayisi} başlık, boş yaprak ${r.bosYaprak.length}), ${v?.satir ?? 0} satır; konusuz ${v?.konusuz ?? 0}, bağlı ${v?.konusuzBagli ?? 0}, düşük güven ${v?.dusukGuven ?? 0}, geri geçiş ${v?.geriGecis ?? 0}; hakem uyuşma ${v?.hakem ? `${Math.round(v.hakem.tam * 100)}% (akraba dahil ${Math.round(v.hakem.akraba * 100)}%)` : "yok"}; malzemesiz ${r.calisma.eksik.length}, zayıf özet ${r.calisma.ozetZayif.length}, uzunluğa göre yetersiz ${r.calisma.yetersiz.length}, testsiz ${r.calisma.testsiz.length}, kavramsız ${r.calisma.kavramsiz.length}.\n\n`;
@@ -156,3 +196,9 @@ for (const r of rapor) {
 writeFileSync(jsonYol.replace(/\.json$/, ".md"), md);
 console.log(md.split("\n## ")[1]);
 console.log(`yazıldı: docs/denetim/calisma-odasi-${tarih}.{md,json}`);
+if (dokumDenetim && (dokumDenetim.cikis !== 0 || !dokumDenetim.veri?.ok)) {
+  console.error(
+    `[calisma-odasi-denetle] Ünite paketi döküm kapısı başarısız: ${JSON.stringify(dokumDenetim.veri?.hatalar ?? dokumDenetim.veri)}`,
+  );
+  process.exit(1);
+}

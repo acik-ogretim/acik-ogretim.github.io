@@ -7,6 +7,7 @@
 // Node 22.18 ve üstü gerekir (TypeScript modüllerini doğrudan çalıştırır).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
 
 const kok = resolve(import.meta.dirname, "..");
@@ -25,11 +26,19 @@ export function buyukHarfiDuzelt(metin) {
   );
 }
 const kitapKok = resolve(kok, process.env.KITAP_DIZINI ?? "../ders-kitaplari");
-const dokumKok = resolve(kok, process.env.DOKUM_DIZINI ?? "../auzeff-tui/data/ata-aof/yayin/dokum");
 const cikti = process.env.CALISMA_CIKTI ? resolve(kok, process.env.CALISMA_CIKTI) : join(kok, "src", "data", "calisma-odasi");
-// Üniversite: varsayılan ATA AÖF; başka üniversite için CALISMA_UNI=anadolu-aof node scripts/calisma-odasi-paketle.mjs <ders>
-const UNI = process.env.CALISMA_UNI ?? "ataturk-aof";
-// Vize dersleri: kendi YouTube videosu olan Atatürk AÖF dersleri (src/data/youtube-videolar.json) ve döküm dosyası olanlar.
+const TUM_UNIVERSITELER = ["ataturk-aof", "anadolu-aof", "auzef"];
+// Default university when course arguments are passed is ATA AÖF; with no arguments or CALISMA_UNI=all, all three pack.
+let UNI = "ataturk-aof";
+function varsayilanDokumKoku(uni) {
+  if (process.env.DOKUM_DIZINI) return resolve(kok, process.env.DOKUM_DIZINI);
+  const kurum = uni === "ataturk-aof" ? "ata-aof" : uni;
+  const aday1 = resolve(kok, `../auzeff-tui/data/${kurum}/yayin/dokum`);
+  if (existsSync(aday1)) return aday1;
+  const aday2 = resolve(kok, `../../auzeff-tui/data/${kurum}/yayin/dokum`);
+  return existsSync(aday2) ? aday2 : aday1;
+}
+let dokumKok = varsayilanDokumKoku(UNI);
 // Per-course extra data (anlatim, gorsel, adlar) is named like the package: "<ders>" for ATA AÖF, "<uni>--<ders>" for
 // the other universities, so an ATA file with the same course id is never read for another university.
 const ekKok = process.env.CALISMA_EK_DIZINI ? resolve(kok, process.env.CALISMA_EK_DIZINI) : join(kok, "data", "calisma-odasi");
@@ -37,13 +46,29 @@ const ekVeriYolu = (tur, ders) => join(ekKok, tur, `${UNI === "ataturk-aof" ? de
 const RED_ANLATIM_RE =
   /^\s*(?:verilen|sağlanan|paylaşılan|bu görevi?|mevcut\s+(?:girdi|kaynak))[^\n]{0,260}(?:mümkün değildir|yerine getirileme|tamamlanamama|oluşturulamama|hazırlanamama|bulunmamakta|bulunmadığı|bulunmuyor|yeterli değildir|eksiksiz\s+öğrenebileceği)/i;
 const videoKaydi = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8")).dersler ?? {};
-const videolu = Object.keys(videoKaydi).filter((k) => k.startsWith(`${UNI}/`)).map((k) => k.split("/")[1]);
-const DERSLER = [...new Set(videolu)];
+let DERSLER = [];
 const TUR_ADLARI = { "kisa-ozet": "Kısa özet", "uzun-anlatim": "Uzun anlatım", "soru-cozum": "Soru çözümü", diger: "Video" };
 const turBul = (baslik, ad = "") => (/soru/i.test(baslik + ad) ? "soru-cozum" : /uzun/i.test(baslik + ad) ? "uzun-anlatim" : /özet|ozet|vize|kisa/i.test(baslik + ad) ? "kisa-ozet" : "diger");
 // Last unit packed. ATA study rooms keep the vize range (1-7) they were built with; other universities pack the whole
 // book: Zeki (22 Nov 2026): "8 ünitelik dersin 7 ünitesi hazırlanmışsa çöpe atılır". Override with CALISMA_SON_UNITE.
-const SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? (UNI === "ataturk-aof" ? 7 : 99));
+let SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? 7);
+function uniAyarla(uni) {
+  UNI = uni;
+  dokumKok = varsayilanDokumKoku(uni);
+  SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? (uni === "ataturk-aof" ? 7 : 99));
+  const videolu = Object.keys(videoKaydi).filter((k) => k.startsWith(`${uni}/`)).map((k) => k.split("/")[1]);
+  const mevcutOdalar = existsSync(cikti)
+    ? readdirSync(cikti)
+        .filter((f) => f.endsWith(".json"))
+        .flatMap((f) => {
+          const ad = f.slice(0, -5);
+          if (uni === "ataturk-aof") return ad.includes("--") ? [] : [ad];
+          return ad.startsWith(`${uni}--`) ? [ad.slice(uni.length + 2)] : [];
+        })
+    : [];
+  DERSLER = [...new Set([...videolu, ...mevcutOdalar])];
+}
+uniAyarla(process.env.CALISMA_UNI && !["all", "tumu"].includes(process.env.CALISMA_UNI) ? process.env.CALISMA_UNI.split(",")[0].trim() : "ataturk-aof");
 // A media belongs to a unit when its unite field matches, or its title range "(6-10. Ünite)" covers it,
 // so a final summary never shows on a vize unit (6 Dec 2026).
 export const kapsar = (m, no) => {
@@ -185,9 +210,54 @@ function oku(yol) {
   return JSON.parse(readFileSync(yol, "utf8"));
 }
 
+async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
+  const veri = eskiPaketiNormallestir(oku(mevcutYol));
+  const idAl = (url) => /(?:youtu\.be\/|v=)([\w-]{11})/.exec(url ?? "")?.[1] ?? null;
+  let guncellendi = false;
+  if (existsSync(dokumKok) && Array.isArray(veri.medyalar) && Array.isArray(veri.konular) && veri.konular.length) {
+    const dokumAdlari = readdirSync(dokumKok).filter((f) => f.startsWith(`${ders}-`) && f.endsWith(".json"));
+    const dokumHarita = new Map();
+    for (const f of dokumAdlari) {
+      const d = oku(join(dokumKok, f));
+      if (d.ders !== `${UNI}/${ders}` && !(UNI === "ataturk-aof" && d.ders === `ata-aof/${ders}`)) continue;
+      const yt = idAl(d.video);
+      if (yt && Array.isArray(d.bolumler) && d.bolumler.length) dokumHarita.set(yt, d);
+    }
+    const soruVektorleri = soruHazirla(join(kok, "data", "questions", UNI, `${ders}.json`));
+    for (const m of veri.medyalar) {
+      if ((m.satirlar?.length ?? 0) > 0 || m.tur !== "youtube" || !dokumHarita.has(m.kaynak)) continue;
+      const d = dokumHarita.get(m.kaynak);
+      const satirlar = d.bolumler.map((b, i) => ({ i, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: null, g: 0 }));
+      hizalaKonu(satirlar, veri.konular, {});
+      if (m.cesit === "soru-cozum") soruyaBagla(satirlar, soruVektorleri);
+      const konuAraliklari = {};
+      for (const k of veri.konular) {
+        const ilgili = satirlar.filter((s) => s.konu === k.no && !s.y);
+        if (ilgili.length) konuAraliklari[k.no] = { ilk: ilgili[0].i, say: ilgili.length };
+      }
+      m.satirlar = satirlar;
+      m.konuAraliklari = konuAraliklari;
+      if (!m.sure && d.sure) m.sure = d.sure;
+      guncellendi = true;
+    }
+  }
+  if (guncellendi) {
+    writeFileSync(mevcutYol, JSON.stringify(veri));
+    console.log(`[calisma-odasi] ${UNI}/${ders}: mevcut oda dökümlerle zenginleştirildi`);
+  }
+  await unitePaketleriniYaz(veri);
+}
+
 async function paketle(ders) {
   const kitap = join(kitapKok, UNI, ders, "kitap");
-  if (!existsSync(kitap)) return console.warn(`[calisma-odasi] ${ders}: kitap yok, atlandı`);
+  const mevcutYol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
+  if (!existsSync(kitap)) {
+    if (existsSync(mevcutYol)) {
+      await mevcutOdayiDokumleVeBol(ders, mevcutYol);
+      return;
+    }
+    return console.warn(`[calisma-odasi] ${UNI}/${ders}: kitap yok, atlandı`);
+  }
   const uniteler = [];
   for (let n = 1; n <= SON_UNITE; n++) {
     const f = join(kitap, `unite-${String(n).padStart(2, "0")}.mdx`);
@@ -729,14 +799,20 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
   writeFileSync(join(dersDizini, "manifest.json"), JSON.stringify(manifest));
 }
 
-const secili = process.argv.slice(2);
-if (existsSync(kitapKok)) {
-  for (const d of secili.length ? secili : DERSLER) await paketle(d);
-} else if (existsSync(cikti)) {
-  const dosyalar = readdirSync(cikti).filter((f) => f.endsWith(".json")).sort();
-  for (const f of dosyalar) {
-    const ham = oku(join(cikti, f));
-    if (secili.length && !secili.includes(ham.ders) && !secili.includes(f.slice(0, -5))) continue;
-    await unitePaketleriniYaz(ham);
+function hedefUniversiteleriCoz(seciliArgumanlar) {
+  const ham = (process.env.CALISMA_UNI ?? "").trim();
+  if (!ham) return seciliArgumanlar.length ? ["ataturk-aof"] : TUM_UNIVERSITELER;
+  if (ham === "all" || ham === "tumu") return TUM_UNIVERSITELER;
+  return ham.split(",").map((s) => s.trim()).filter(Boolean);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const secili = process.argv.slice(2);
+  const universiteler = hedefUniversiteleriCoz(secili);
+  for (const uni of universiteler) {
+    uniAyarla(uni);
+    if (existsSync(kitapKok) || existsSync(cikti)) {
+      for (const d of secili.length ? secili : DERSLER) await paketle(d);
+    }
   }
 }
