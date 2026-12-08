@@ -304,6 +304,16 @@ async function paketle(ders) {
         for (const s of p.satirlar) satirlar.push({ ...s, i: satirlar.length, bas: s.bas + kayma, bit: s.bit + kayma });
         kayma += p.sure;
       }
+      // A single video of our own narration carries its own transcript file (scripts/medya-dokum-zamanlama.py)
+      if (!satirlar.length && x.dokum) {
+        const dokumYolu = join(medyaKok, ders, basename(x.dokum));
+        const d = existsSync(dokumYolu) ? oku(dokumYolu) : null;
+        for (const b of d?.satirlar ?? []) {
+          satirlar.push({ i: satirlar.length, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0 });
+        }
+        if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, konuListesi, {});
+        kayma = satirlar.at(-1)?.bit ?? 0;
+      }
       // the same video may also be listed in youtube-videolar.json (course page); keep one entry
       const onceki = videolar.findIndex((v) => v.yt === x.kaynak);
       if (onceki >= 0 && !satirlar.length) {
