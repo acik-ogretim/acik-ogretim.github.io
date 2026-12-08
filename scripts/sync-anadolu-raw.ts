@@ -6,12 +6,15 @@ import { cleanHtml, areTextsSimilar, isGarbage, toPlainText } from './utils/clea
 
 // Configurations
 const NUM_WORKERS = 4; // Stable count
-const MCP_ROOT = path.resolve('../acik-ogretim-mcp');
+const MCP_ROOT = path.resolve(process.env.MCP_ROOT ?? '../acik-ogretim-mcp');
 const PORTAL_ROOT = process.cwd();
 
 const RAW_ANADOLU_DIR = path.join(MCP_ROOT, 'data/raw/anadolu-aof');
 const TARGET_ANADOLU_DIR = path.join(PORTAL_ROOT, 'data/questions/anadolu-aof');
 const DEBUG = process.env.DEBUG === '1';
+// Env, not argv: worker threads do not see the parent's arguments.
+if (process.argv.includes('--rebuild')) process.env.SYNC_REBUILD = '1';
+const REBUILD = process.env.SYNC_REBUILD === '1';
 
 // Ensure target directory exists (Main thread only)
 if (isMainThread && !fs.existsSync(TARGET_ANADOLU_DIR)) {
@@ -245,8 +248,24 @@ export async function processCourse(slug: string) {
         return hasCorrectAnswer && hasOptions;
     });
 
-    if (validQuestions.length > 0) {
-        const newContent = JSON.stringify(validQuestions, null, 2);
+    // Append-only by default: the portal file holds later fixes (units, topics, explanations, past-exam
+    // labels) that a rebuild from raw would erase. Existing questions are never touched; a raw question is
+    // added only if neither its id nor its normalized text is already there. --rebuild restores the old overwrite.
+    let output = validQuestions.map(q => ({ ...q, source: (q as any).source ?? 'deneme' }));
+    if (!REBUILD && fs.existsSync(destFilePath)) {
+        const existing: AppQuestion[] = JSON.parse(fs.readFileSync(destFilePath, 'utf-8'));
+        const norm = (s: string) => toPlainText(s || "").toLocaleLowerCase('tr').replace(/\s+/g, " ").trim();
+        const seenIds = new Set(existing.map(q => String(q.id)));
+        const seenTexts = new Set(existing.map(q => norm(q.text)));
+        const added = validQuestions
+            .filter(q => !seenIds.has(q.id) && !seenTexts.has(norm(q.text)))
+            .map(q => ({ ...q, source: (q as any).source ?? 'deneme' }));
+        if (added.length === 0) return;
+        output = [...existing, ...added];
+    }
+
+    if (output.length > 0) {
+        const newContent = JSON.stringify(output, null, 2);
         let shouldWrite = true;
 
         if (fs.existsSync(destFilePath)) {
