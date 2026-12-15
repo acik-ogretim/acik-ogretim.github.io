@@ -4,6 +4,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { courseSchema, questionSchema, universitySchema } from './schemas';
 import type { Course, Department, Question, University } from './types';
+import { soruTanitiminiTemizle } from './soru-tanitimi';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 
@@ -69,7 +70,11 @@ export async function getQuestions(uniId: string, courseId: string): Promise<Que
         const filePath = path.join(DATA_DIR, 'questions', uniId, `${courseId}.json`);
         const content = await fs.readFile(filePath, 'utf-8');
         const data = JSON.parse(content);
-        return validateList<Question>(data, questionSchema);
+        return validateList<Question>(data, questionSchema).map((soru) => ({
+            ...soru,
+            text: soruTanitiminiTemizle(soru.text),
+            ...(soru.bookQuote ? { bookQuote: soruTanitiminiTemizle(soru.bookQuote) } : {}),
+        }));
     } catch {
         return [];
     }

@@ -3,6 +3,7 @@
 // Pure functions only; scripts/konu-parcala.mjs does the file work. Plain type syntax so Node can run it
 // directly (type stripping) and Vitest can import it.
 import { Marked } from "marked";
+import { soruTanitiminiTemizle } from "../soru-tanitimi.ts";
 import type { Calisma } from "./calisma";
 
 export type KonuRef = { no: string; baslik: string };
@@ -61,9 +62,9 @@ export function uniteOku(mdx: string): HamUnite {
     } catch {
       adi = m[2].slice(1, -1);
     }
-    konular.push({ no: m[1], baslik: adi, sayfa: Number.parseInt(m[3], 10), govde: govde.trim() });
+    konular.push({ no: m[1], baslik: soruTanitiminiTemizle(adi), sayfa: Number.parseInt(m[3], 10), govde: soruTanitiminiTemizle(govde.trim()) });
   });
-  return { unite, baslik, konular };
+  return { unite, baslik: soruTanitiminiTemizle(baslik), konular };
 }
 
 // ---- Markdown -> sanitized HTML ----

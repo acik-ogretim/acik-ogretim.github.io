@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, statSy
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
+import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
 
 const kok = resolve(import.meta.dirname, "..");
 
@@ -688,7 +689,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
         return {
           id: String(q.id),
           no: i + 1,
-          text: toPlainText(q.text),
+          text: soruTanitiminiTemizle(toPlainText(q.text)),
           options: opts,
           answer: String(q.correctAnswer ?? q.answer),
           explanation: aciklama,
