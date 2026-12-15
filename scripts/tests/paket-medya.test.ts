@@ -156,3 +156,27 @@ it("drops empty leaf stubs and merges multi-line headings while keeping parent h
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+it("keeps the Risk final recap and its exact timed lines inside units 7–12", () => {
+  const id = "613bd10125e9-final-ozel-ozet-podcast";
+  const root = "public/calisma/auzef/risk-altinda-bulunan-cocuklar-ve-egitimleri";
+  const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
+  const final = manifest.medyalar.find((m: { id: string }) => m.id === id);
+  expect(final.baslik).toBe("Final tekrarı (7–12. Ünite)");
+  const starts: number[] = [];
+  let lines = 0;
+  for (let unit = 1; unit <= 12; unit++) {
+    const pkg = JSON.parse(readFileSync(join(root, `unite-${String(unit).padStart(2, "0")}.json`), "utf8"));
+    const m = pkg.medyalar.find((x: { id: string }) => x.id === id);
+    if (unit < 7) {
+      expect(m).toBeUndefined();
+      continue;
+    }
+    expect(m.satirlar.length).toBeGreaterThan(0);
+    expect(m.satirlar.every((s: { u?: number; bit: number }) => s.u === unit && s.bit <= final.sure)).toBe(true);
+    starts.push(m.satirlar[0].bas);
+    lines += m.satirlar.length;
+  }
+  expect(starts).toEqual([0.3, 178.2, 296.9, 374.5, 433.7, 496.3]);
+  expect(lines).toBe(115);
+});

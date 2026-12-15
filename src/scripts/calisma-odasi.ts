@@ -16,9 +16,9 @@ import {
   type UnitSectionId,
 } from "../lib/calisma-odasi/metinler";
 import {
-  CESIT_ADI,
   ManifestSemasi,
   medyaAdi,
+  medyaUniteyiKapsar,
   saatYaz,
   satirBul,
   unitePaketiHazirla,
@@ -569,7 +569,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     konuHaritasi = new Map(pkg.konular.map((k, i) => [k.no, { k, i }]));
     videolar = pkg.medyalar.length
       ? pkg.medyalar
-      : manifest.medyalar.map((m) => ({ ...m, satirlar: [] }));
+      : manifest.medyalar.filter((m) => medyaUniteyiKapsar(m, pkg.unite)).map((m) => ({ ...m, satirlar: [] }));
     const currentMediaId = video?.id;
     const foundIdx = currentMediaId ? videolar.findIndex((v) => v.id === currentMediaId) : 0;
     vi = Math.max(0, foundIdx);
@@ -1082,7 +1082,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     if (!el || !sesOynatici) return;
     if (el.getAttribute("src") !== m.kaynak) sesOynatici.loadVideoById?.(m.kaynak);
     const bEl = document.getElementById("co-ses-baslik");
-    if (bEl) bEl.textContent = medyaAdi(m);
+    if (bEl) bEl.textContent = m.baslik.trim() || medyaAdi(m);
     const bars = dalgaCubuklari(m)
       .map((x) => `<i style="height:${Math.round(x * 100)}%"></i>`)
       .join("");
@@ -1135,7 +1135,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     kab.innerHTML = videolar
       .map((v) => {
         const etkin = v.id === video?.id;
-        const ad = CESIT_ADI[v.cesit] ?? medyaAdi(v);
+        const ad = v.baslik.trim() || medyaAdi(v);
         return `<button type="button" data-video-sec="${esc(v.id)}" aria-pressed="${etkin}" title="${esc(v.baslik)}">${ikon(v.tur === "ses" ? "Headphones" : "Play")}${esc(ad)}</button>`;
       })
       .join("");

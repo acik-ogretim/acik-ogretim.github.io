@@ -1,6 +1,6 @@
 // Bundle written by scripts/calisma-odasi-paketle.mjs (src/data/calisma-odasi/<ders>.json), validated once on load.
 import { z } from "zod";
-import { CalismaSemasi } from "../konu/calisma";
+import { CalismaSemasi } from "../konu/calisma.ts";
 
 const KonuTemel = z.object({
   no: z.string(),
@@ -55,6 +55,12 @@ export const MedyaSemasi = z.object({
 });
 export type CalismaMedyasi = z.infer<typeof MedyaSemasi>;
 export type CalismaVideosu = CalismaMedyasi;
+
+export function medyaUniteyiKapsar(m: { unite?: number; baslik?: string }, no: number): boolean {
+  if (m.unite) return m.unite === no;
+  const aralik = /(?:^|\D)(\d+)\s*[-–—]\s*(\d+)\.\s*Ünite/iu.exec(m.baslik ?? "");
+  return !aralik || (no >= Number(aralik[1]) && no <= Number(aralik[2]));
+}
 
 /** Label of a media item in the selector: "Uzun anlatım · Ünite 3". */
 export const medyaAdi = (m: Pick<CalismaMedyasi, "cesit" | "unite">): string => `${CESIT_ADI[m.cesit]}${m.unite ? ` · Ünite ${m.unite}` : ""}`;

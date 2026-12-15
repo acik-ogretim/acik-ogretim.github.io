@@ -71,11 +71,8 @@ function uniAyarla(uni) {
 uniAyarla(process.env.CALISMA_UNI && !["all", "tumu"].includes(process.env.CALISMA_UNI) ? process.env.CALISMA_UNI.split(",")[0].trim() : "ataturk-aof");
 // A media belongs to a unit when its unite field matches, or its title range "(6-10. Ünite)" covers it,
 // so a final summary never shows on a vize unit (6 Dec 2026).
-export const kapsar = (m, no) => {
-  if (m.unite) return m.unite === no;
-  const r = /(\d+)-(\d+)\. Ünite/.exec(m.baslik ?? "");
-  return !r || (no >= Number(r[1]) && no <= Number(r[2]));
-};
+import { medyaUniteyiKapsar as kapsar } from "../src/lib/calisma-odasi/sema.ts";
+export { kapsar };
 
 const parcala = await import("../src/lib/konu/parcala.ts");
 const { calismaCoz } = await import("../src/lib/konu/calisma.ts");
@@ -371,9 +368,14 @@ async function paketle(ders) {
       if (x.tur !== "ses" || !x.kaynak) continue;
       const dokumYolu = join(medyaKok, ders, basename(x.dokum ?? ""));
       const d = x.dokum && existsSync(dokumYolu) ? oku(dokumYolu) : null;
-      const satirlar = (d?.satirlar ?? []).map((b, i) => ({ i, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0 }));
-      // Konu etiketi yoksa ünitenin konularına sıralı hizalama (Gemini ve önbellek kullanılmaz)
-      if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, x.unite ? konuListesi.filter((k) => k.unite === x.unite) : konuListesi, {});
+      const satirlar = (d?.satirlar ?? []).map((b, i) => ({
+        i, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0,
+        ...(Number.isInteger(b.unite) && b.unite > 0 && kapsar(x, b.unite) ? { u: b.unite } : {}),
+      }));
+      // Açık eşlemede boş bırakılan konuyu tahminle doldurmayız.
+      if (d?.konuEslemesi !== "acik" && satirlar.some((s) => !s.konu)) {
+        hizalaKonu(satirlar, x.unite ? konuListesi.filter((k) => k.unite === x.unite) : konuListesi, {});
+      }
       sesSatirlari.set(x.id, { sure: x.sure ?? 0, satirlar });
       if (videoParcasi.has(x.id)) continue;
       videolar.push({ kod: x.id, ortam: "ses", tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: x.kaynak, sure: x.sure ?? null, unite: x.unite, kapak: x.kapak, satirlar });

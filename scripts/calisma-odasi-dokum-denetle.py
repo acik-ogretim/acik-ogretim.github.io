@@ -45,7 +45,7 @@ KNOWN_TRANSCRIPTLESS_REASONS: dict[str, str] = {
     ),
 }
 
-UNIT_RANGE_RE = re.compile(r"(\d+)-(\d+)\.\s*Ünite")
+UNIT_RANGE_RE = re.compile(r"(?:^|\D)(\d+)\s*[-–—]\s*(\d+)\.\s*Ünite", re.IGNORECASE)
 
 
 def kapsar(media: dict[str, Any], unit_no: int) -> bool:
