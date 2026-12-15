@@ -49,9 +49,11 @@ const RED_ANLATIM_RE =
 const videoKaynak = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8"));
 const videoKaydi = videoKaynak.dersler ?? {};
 const calismaDisi = videoKaynak.calismaDisi ?? {};
+const yayinDisi = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-yayin-disi.json"), "utf8"));
 
 function dislananVideo(uni, ders, id) {
-  const ids = calismaDisi[`${uni}/${ders}`];
+  const key = `${uni}/${ders}`;
+  const ids = [...(yayinDisi[key] ?? []), ...(calismaDisi[key] ?? [])];
   return Boolean(id) && Array.isArray(ids) && ids.includes(id);
 }
 

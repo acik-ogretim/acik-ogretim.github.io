@@ -106,7 +106,7 @@ export function refreshInventoryVideos(root, inventory, courseIds) {
     const { videos, shortVideo, longVideo } = videoFields(
       records[row.id] ?? [],
       contract,
-      calismaDisi[row.id],
+      [...(read(join(root, "src/data/youtube-yayin-disi.json"), {})[row.id] ?? []), ...(calismaDisi[row.id] ?? [])],
     );
     return {
       ...row,
@@ -326,7 +326,7 @@ export function inventory(root, bookRoot, productionRoot) {
     const { videos, shortVideo, longVideo } = videoFields(
       videoRecords[row.id] ?? [],
       contract,
-      calismaDisi[row.id],
+      [...(read(join(root, "src/data/youtube-yayin-disi.json"), {})[row.id] ?? []), ...(calismaDisi[row.id] ?? [])],
     );
     const dept = row.departments.find((d) => !d.pool) ?? row.departments[0];
     const page = ortakMap.has(row.id)

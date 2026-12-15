@@ -34,6 +34,9 @@ export function mergeVideo(media, video) {
 export function connect(root, production, content) {
   const path = join(root, "src/data/youtube-videolar.json");
   const source = JSON.parse(readFileSync(path, "utf8"));
+  const policyPath = join(root, "src/data/youtube-yayin-disi.json");
+  const policy = existsSync(policyPath) ? JSON.parse(readFileSync(policyPath, "utf8")) : {};
+  const excluded = (key, id) => (policy[key] ?? []).includes(id) || (source.calismaDisi?.[key] ?? []).includes(id);
   const ids = JSON.parse(
     readFileSync(
       join(production, "data/ata-aof/yayin/youtube/grafik-idler.json"),
@@ -100,6 +103,8 @@ export function connect(root, production, content) {
       (space ? JSON.stringify(nextValue, null, space) : JSON.stringify(nextValue)) + "\n",
     );
   };
+  for (const [key, videos] of Object.entries(source.dersler))
+    source.dersler[key] = videos.filter((v) => !excluded(key, videoId(v.url)));
   writeJsonIfChanged(path, source, 2);
   let count = 0;
   for (const [key, videos] of Object.entries(source.dersler)) {
@@ -113,6 +118,7 @@ export function connect(root, production, content) {
     const contract = existsSync(contractPath)
       ? JSON.parse(readFileSync(contractPath, "utf8"))
       : { v: 1, uni, ders, medyalar: [] };
+    contract.medyalar = contract.medyalar.filter((m) => m.tur !== "youtube" || !excluded(key, m.kaynak));
     for (const video of videos)
       contract.medyalar = mergeVideo(contract.medyalar, video);
     mkdirSync(join(root, "data/calisma-odasi-medya"), { recursive: true });
@@ -120,6 +126,7 @@ export function connect(root, production, content) {
     const roomPath = join(root, "src/data/calisma-odasi", `${fileKey}.json`);
     if (existsSync(roomPath)) {
       const room = JSON.parse(readFileSync(roomPath, "utf8"));
+      room.medyalar = room.medyalar.filter((m) => m.tur !== "youtube" || !excluded(key, m.kaynak));
       for (const video of videos) {
         const id = videoId(video.url);
         if (

@@ -4,6 +4,7 @@
 // The data files keep their Turkish keys (quoted below); everything in code is English.
 import { z } from "zod";
 import raw from "../data/youtube-videolar.json";
+import yayinDisi from "../data/youtube-yayin-disi.json";
 
 export interface Chapter {
   sec: number;
@@ -96,5 +97,10 @@ const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { ea
 export function courseMedia(uni: string, course: string): CourseMedia {
   const key = uni === "ataturk-aof" ? course : `${uni}--${course}`;
   const summaries = (raw.dersler as Record<string, unknown[]>)[`${uni}/${course}`] ?? [];
-  return mergeMedia(summaries, contracts[`../../data/calisma-odasi-medya/${key}.json`]);
+  const scope = `${uni}/${course}`;
+  const legacy = (raw as { calismaDisi?: Record<string, string[]> }).calismaDisi;
+  const excluded = new Set([...(yayinDisi as Record<string, string[]>)[scope] ?? [], ...(legacy?.[scope] ?? [])]);
+  const merged = mergeMedia(summaries, contracts[`../../data/calisma-odasi-medya/${key}.json`]);
+  const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id));
+  return { ...merged, videos, empty: videos.length + merged.audios.length === 0 };
 }

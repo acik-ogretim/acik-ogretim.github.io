@@ -50,10 +50,13 @@ describe("published media connections", () => {
           dersler: {
             [selected.id]: [
               { baslik: "Vize özeti", url: "https://youtu.be/F-HSY1uzhBc" },
+              { baslik: "Eski final", url: "https://youtu.be/B_rlU__QXXU" },
             ],
           },
         }),
       );
+      // The regenerated catalogue no longer contains the old inline exclusions.
+      writeFileSync(join(root, "src/data/youtube-yayin-disi.json"), JSON.stringify({ [selected.id]: ["B_rlU__QXXU"] }));
       const result = refreshInventoryVideos(root, source, [selected.id]);
       expect(result.rows[0].videos).toEqual([
         { url: "https://youtu.be/F-HSY1uzhBc", long: false },
