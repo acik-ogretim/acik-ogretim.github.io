@@ -180,6 +180,19 @@ export function aramaYap(konular: CalismaKonu[], kavramlar: CalismaKavrami[], so
   return sonuc;
 }
 
+/** A summary never stands in for the topic body (or vice versa). */
+export function dersAnlatimiHtml(k: CalismaKonu): string {
+  const duz = (s?: string) => (s ?? "").replace(/\s+/g, " ").trim();
+  const ozet = duz(k.calisma?.ozet);
+  if (duz(k.anlatim) && duz(k.anlatim) !== ozet) return mdHtml(k.anlatim!);
+  if (!duz(k.metin) || duz(k.metin) === ozet) return "";
+  return k.metin.split("\n").filter((s) => s.trim()).map((s) => `<p>${esc(s)}</p>`).join("");
+}
+
+export function konuOzetiHtml(k: CalismaKonu): string {
+  return anlatimHtml(k) + dusunHtml(k);
+}
+
 /** Ünite çalışma kâğıdı: konu konu anlatım, kavramlar, sorular; cevap anahtarı sonda. */
 export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKonu[], kavramlar: CalismaKavrami[], sorular: Map<string, AkisSoru[]>, bolum: "anlatim" | "ozet" = "ozet"): string {
   let sayac = 0;
@@ -188,9 +201,7 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
     .map((k) => {
       const kav = kavramlar.filter((v) => v.konu === k.no);
       const sor = sorular.get(k.no) ?? [];
-      const paragraflar = (n?: number): string => k.metin.split("\n").filter((x) => x.trim()).slice(0, n).map((x) => `<p>${esc(x)}</p>`).join("");
-      // The explanation tab prints the whole written explanation (or the book text); the summary tab prints the summary.
-      const icerik = bolum === "anlatim" ? (k.anlatim ? mdHtml(k.anlatim) : paragraflar()) : anlatimHtml(k) + (k.calisma ? "" : paragraflar(6));
+      const icerik = bolum === "anlatim" ? dersAnlatimiHtml(k) : konuOzetiHtml(k);
       return (
         `<section class="co-baski-konu"><h2><span>${esc(k.goster ?? k.no)}</span> ${esc(k.baslik)}</h2>` +
         icerik +

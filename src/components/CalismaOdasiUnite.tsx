@@ -35,7 +35,7 @@ import {
   type CSSProperties,
   type Ref,
 } from "react";
-import { anlatimHtml, dusunHtml, esc, kitaptaParagraf, mdHtml } from "../lib/calisma-odasi/akis";
+import { anlatimHtml, dersAnlatimiHtml, dusunHtml, esc, kitaptaParagraf, konuOzetiHtml, mdHtml } from "../lib/calisma-odasi/akis";
 import {
   htmlKavramlariniSar,
   kavramMotoru,
@@ -120,20 +120,7 @@ function findNearestTopic(sectionNo: string | undefined, topics: CalismaKonu[]):
 }
 
 function buildTopicSummaryHtml(topic: CalismaKonu, motor: KavramMotoru): string {
-  const structured = anlatimHtml(topic) + dusunHtml(topic);
-  if (structured) {
-    return htmlKavramlariniSar(structured, motor);
-  }
-  const source = (topic.anlatim ?? topic.metin ?? "").trim();
-  if (!source) return "";
-  const firstParagraphs = source
-    .split(/\n+/)
-    .map((line) => line.replace(/^#{1,6}\s+/, "").trim())
-    .filter((line) => line.length >= 30)
-    .slice(0, 3);
-  if (!firstParagraphs.length) return "";
-  const rawHtml = firstParagraphs.map((p) => mdHtml(p)).join("");
-  return htmlKavramlariniSar(rawHtml, motor);
+  return htmlKavramlariniSar(konuOzetiHtml(topic), motor);
 }
 
 function TopicBlock({
@@ -164,28 +151,10 @@ function TopicBlock({
   const strings = STUDY_ROOM_STRINGS;
 
   // Deterministic concept wrapping inside useMemo so React re-renders never wipe out .co-kavram buttons
-  const bodyHtml = useMemo(() => {
-    let raw = "";
-    if (topic.anlatim) {
-      raw = `<div class="co-ak-anlatim">${mdHtml(topic.anlatim)}</div>`;
-    } else {
-      const notes = anlatimHtml(topic);
-      if (notes) {
-        raw = `<div class="co-ak-anlatim">${notes}</div>`;
-      } else {
-        const paragraphs = topic.metin
-          .split("\n")
-          .filter((x) => x.trim())
-          .map(
-            (x) =>
-              `<p>${x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
-          )
-          .join("");
-        raw = paragraphs ? `<div class="co-ak-anlatim co-ak-kitapmetni">${paragraphs}</div>` : "";
-      }
-    }
-    return htmlKavramlariniSar(raw, conceptMotor);
-  }, [topic, conceptMotor]);
+  const bodyHtml = useMemo(
+    () => htmlKavramlariniSar(dersAnlatimiHtml(topic), conceptMotor),
+    [topic, conceptMotor],
+  );
 
   const notesHtml = useMemo(
     () => htmlKavramlariniSar(anlatimHtml(topic), conceptMotor),
@@ -642,14 +611,7 @@ export default function CalismaOdasiUnite({
 
   const summaryCount = useMemo(() => {
     if (!unitData) return currentUnitMeta?.konular.length ?? 0;
-    return unitData.konular.filter((k) =>
-      Boolean(
-        k.calisma?.ozet ||
-          k.calisma?.temelNoktalar?.length ||
-          k.calisma?.tartismaSorulari?.length ||
-          (k.anlatim ?? k.metin ?? "").trim().length >= 30,
-      ),
-    ).length;
+    return unitData.konular.filter((k) => Boolean(konuOzetiHtml(k))).length;
   }, [unitData, currentUnitMeta]);
 
   const topicSummaries = useMemo(() => {
