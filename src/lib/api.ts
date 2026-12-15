@@ -134,6 +134,17 @@ export async function getKitapKonulari(uniId: string, courseId: string): Promise
     }
 }
 
+/** Original course notes, when available for the current curriculum. */
+export async function getDersOzetleri(uniId: string, courseId: string): Promise<{ unite: number; baslik: string; ozet: string }[]> {
+    try {
+        const raw = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'ozetler', uniId, `${courseId}.json`), 'utf-8'));
+        return Array.isArray(raw.uniteler) ? raw.uniteler.filter((u: {unite?: unknown; baslik?: unknown; ozet?: unknown} | null) =>
+            u !== null && Number.isInteger(u.unite) && typeof u.baslik === 'string' && typeof u.ozet === 'string') : [];
+    } catch {
+        return [];
+    }
+}
+
 const kitapUniteOnbellek = new Map<string, Record<string, string[]>>();
 
 /** Book unit titles in order (data/kitap-uniteleri/<uni>.json, keyed by course code), e.g. from Anadolu eKampüs. */
