@@ -212,7 +212,7 @@ async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
   const veri = eskiPaketiNormallestir(oku(mevcutYol));
   const idAl = (url) => /(?:youtu\.be\/|v=)([\w-]{11})/.exec(url ?? "")?.[1] ?? null;
   let guncellendi = false;
-  if (existsSync(dokumKok) && Array.isArray(veri.medyalar) && Array.isArray(veri.konular) && veri.konular.length) {
+  if (!veri.kitapYayini && existsSync(dokumKok) && Array.isArray(veri.medyalar) && Array.isArray(veri.konular) && veri.konular.length) {
     const dokumAdlari = readdirSync(dokumKok).filter((f) => f.startsWith(`${ders}-`) && f.endsWith(".json"));
     const dokumHarita = new Map();
     for (const f of dokumAdlari) {
@@ -256,14 +256,26 @@ async function paketle(ders) {
     }
     return console.warn(`[calisma-odasi] ${UNI}/${ders}: kitap yok, atlandı`);
   }
+  const yayinYolu = join(kitap, "calisma-yayin.json");
+  const kitapYayini = existsSync(yayinYolu) ? oku(yayinYolu) : null;
+  if (kitapYayini && (kitapYayini.evre !== "metin" ||
+      !Number.isInteger(kitapYayini.uniteSayisi) || kitapYayini.uniteSayisi < 1 ||
+      kitapYayini.uniteSayisi > SON_UNITE || !/^[0-9a-f]{64}$/.test(kitapYayini.pdfSha256))) {
+    throw new Error("Geçersiz kitap yayın belgesi: " + UNI + "/" + ders);
+  }
+  const sonUnite = kitapYayini?.uniteSayisi ?? SON_UNITE;
   const uniteler = [];
-  for (let n = 1; n <= SON_UNITE; n++) {
+  for (let n = 1; n <= sonUnite; n++) {
     const f = join(kitap, `unite-${String(n).padStart(2, "0")}.mdx`);
     if (!existsSync(f)) continue;
     const u = parcala.uniteOku(readFileSync(f, "utf8"));
     if (u.konular.length) uniteler.push(u);
   }
+  if (kitapYayini && uniteler.length !== sonUnite) {
+    throw new Error("Güncel kitap ünitesi eksik: " + UNI + "/" + ders);
+  }
   const { konular } = parcala.dersiParcala(uniteler, UNI, ders);
+  const yeniKonuUnite = new Map(konular.map((k) => [k.no, k.unite]));
 
   // Çalışma malzemesi
   const calisma = new Map();
@@ -284,7 +296,8 @@ async function paketle(ders) {
   const sorular = {};
   if (existsSync(soruDosyasi)) {
     for (const q of oku(soruDosyasi)) {
-      if (q.unitNumber >= 1 && q.unitNumber <= SON_UNITE) (sorular[q.unitNumber] ??= []).push(String(q.id));
+      if (q.unitNumber >= 1 && q.unitNumber <= sonUnite &&
+          (!kitapYayini || guncelKitapSorusu(q, yeniKonuUnite))) (sorular[q.unitNumber] ??= []).push(String(q.id));
     }
   }
 
@@ -311,7 +324,7 @@ async function paketle(ders) {
     kavramlar.set(a, { terim: terim.trim(), tanim, konu: no, kaynak });
   };
   for (const k of konuListesi) for (const c of k.calisma?.kavramlar ?? []) ekle(c.terim, c.tanim, k.no, "etkinlik");
-  for (const k of konuListesi) {
+  if (!kitapYayini) for (const k of konuListesi) {
     for (const t of k.kitapKavramlari) {
       const kelime = t.split(/\s+/).length;
       if (t.length < 4 || t.length > 60 || kelime > 6 || KUTU_ADLARI.has(tr(t)) || ETIKET_ONEKI.test(t)) continue;
@@ -322,8 +335,8 @@ async function paketle(ders) {
 
   // Videolar: youtube-videolar.json kaydı + varsa döküm dosyaları (<ders>-<ad>.json; kisa-vize kısa özettir)
   const videolar = [];
-  const kayitlar = videoKaydi[`${UNI}/${ders}`] ?? [];
-  const dokumAdlari = existsSync(dokumKok) ? readdirSync(dokumKok).filter((f) => f.startsWith(`${ders}-`) && f.endsWith(".json")) : [];
+  const kayitlar = kitapYayini ? [] : videoKaydi[`${UNI}/${ders}`] ?? [];
+  const dokumAdlari = !kitapYayini && existsSync(dokumKok) ? readdirSync(dokumKok).filter((f) => f.startsWith(`${ders}-`) && f.endsWith(".json")) : [];
   const idAl = (url) => /(?:youtu\.be\/|v=)([\w-]{11})/.exec(url ?? "")?.[1] ?? null;
   const kullanilan = new Set();
   for (const k of kayitlar) {
@@ -358,7 +371,7 @@ async function paketle(ders) {
   // Sesler: medya ajanının sözleşmesi (data/calisma-odasi-medya/<ders>.json, dökümler <ders>/ klasöründe)
   const medyaKok = join(kok, "data", "calisma-odasi-medya");
   const sozlesme = join(medyaKok, `${UNI === "ataturk-aof" ? ders : `${UNI}--${ders}`}.json`);
-  if (existsSync(sozlesme)) {
+  if (!kitapYayini && existsSync(sozlesme)) {
     const kayitlarM = oku(sozlesme).medyalar ?? [];
     // A YouTube entry with "parcalar" is one video made by joining those audio parts end to end (the long narration
     // video, Zeki 21 Nov 2026: "ses yerine video ekle"); it replaces them and takes their transcripts, shifted by the
@@ -581,6 +594,7 @@ async function paketle(ders) {
     uni: UNI,
     uretim: new Date().toISOString().slice(0, 10),
     ...(dersBilgisi ? { dersBilgisi } : {}),
+    ...(kitapYayini ? { kitapYayini } : {}),
     medyalar,
     uniteler: uniteler.map((u) => ({ no: u.unite, baslik: buyukHarfiDuzelt(u.baslik), konular: konuListesi.filter((k) => k.unite === u.unite).map((k) => k.no) })),
     konular: konuListesi.map(({ kitapKavramlari, ...k }) => {
@@ -605,6 +619,11 @@ async function paketle(ders) {
     `[calisma-odasi] ${ders}: ${veri.konular.length} konu (${calismali} çalışma malzemeli, ${etkinlikDosya} etkinlik dosyası), ${videolar.length} medya, ${satirSayisi} satır, ${veri.kavramlar.length} kavram, ${kb} KB`,
   );
   await unitePaketleriniYaz(veri, takma);
+}
+
+function guncelKitapSorusu(q, konuUnite) {
+  return ["ayni-konu", "konu-tasindi", "guncel-konu"].includes(q.mufredatDurumu) &&
+    konuUnite.get(String(q.section ?? "")) === q.unitNumber;
 }
 
 async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
@@ -678,7 +697,8 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
     }
 
     const uniteSorulari = tumSorular
-      .filter((q) => q.unitNumber === u.no && (q.correctAnswer || q.answer))
+      .filter((q) => q.unitNumber === u.no && (q.correctAnswer || q.answer) &&
+        (!veri.kitapYayini || guncelKitapSorusu(q, konuUnite)))
       .map((q, i) => {
         const opts = Array.isArray(q.options)
           ? Object.fromEntries(q.options.map((o) => [o.key, toPlainText(o.text)]))

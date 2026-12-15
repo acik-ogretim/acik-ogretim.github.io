@@ -35,7 +35,11 @@ it("rejects stale topics and undocumented audio without blocking a text-only roo
     media.kaynak = "https://external.example/whatever.m4a";
     save();
     expect(run("ses")[0]).toBe(1);
+    expect(run("metin")[0]).toBe(1);
+    unit.medyalar = [];
+    save();
     expect(run("metin")[0]).toBe(0);
+    unit.medyalar = [media];
     media.kaynak = "https://medya.zeki.website/old.mp3";
     save();
     expect(run("ses")[0]).toBe(1);

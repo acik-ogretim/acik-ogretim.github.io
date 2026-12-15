@@ -33,6 +33,7 @@ if (secili[0] === "--kitap-kapsam") {
   const ayniListe = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
   const hatalar = [];
   const sesBekliyor = [];
+  const medyaHatasi = [];
   const semaBekliyor = [];
   const bulgular = [];
   const beklenen = katalog.uniteler.map((u) => u.unite);
@@ -40,6 +41,8 @@ if (secili[0] === "--kitap-kapsam") {
   if (manifest.ders !== katalogDers || !ayniListe(manifest.uniteler.map((u) => u.no), beklenen)) {
     hatalar.push("Ders kimliği veya ünite dizisi güncel kitapla aynı değil.");
   }
+  // A text delivery must not bring back legacy podcasts or reference videos.
+  if (kip === "metin" && (manifest.medyalar ?? []).length) medyaHatasi.push("Metin paketinde eski medya bulunuyor.");
   for (const u of katalog.uniteler) {
     const no = u.unite;
     const od = manifest.uniteler.find((p) => p.no === no);
@@ -67,11 +70,18 @@ if (secili[0] === "--kitap-kapsam") {
     if (!p.konular.some((k) => String(k.gorsel ?? "").toLowerCase().split("?")[0].endsWith(".webp"))) semaBekliyor.push(no);
     const eslesen = new Set();
     for (const m of p.medyalar ?? []) {
-      if (m.tur !== "ses") continue;
+      if (kip === "metin") {
+        medyaHatasi.push("Metin paketinde medya bulunuyor: ünite " + no);
+        break;
+      }
       let url;
-      try { url = new URL(m.kaynak); } catch { continue; }
-      if (url.protocol !== "https:" || url.hostname !== "medya.zeki.website" || !url.pathname.toLowerCase().endsWith(".m4a") ||
-          typeof m.sure !== "number" || m.sure <= 0 || (m.unite && m.unite !== no)) continue;
+      try { url = new URL(m.kaynak); } catch {}
+      if (m.tur !== "ses" || !url || url.protocol !== "https:" || url.hostname !== "medya.zeki.website" ||
+          !url.pathname.toLowerCase().endsWith(".m4a") ||
+          typeof m.sure !== "number" || m.sure <= 0 || (m.unite && m.unite !== no)) {
+        medyaHatasi.push("Doğrulanmamış medya: ünite " + no);
+        continue;
+      }
       let son = 0;
       const satirlar = m.satirlar ?? [];
       if (!satirlar.length || satirlar.some((s) => {
@@ -79,7 +89,10 @@ if (secili[0] === "--kitap-kapsam") {
           s.bit <= s.bas || s.bit > m.sure + .1 || (s.u && s.u !== no) || (s.konu && !idler.includes(s.konu));
         son = s.bit;
         return yanlis;
-      }) || son < m.sure - 5) continue;
+      }) || son < m.sure - 5) {
+        medyaHatasi.push("Kayıt dökümü yok ya da zaman kodu geçersiz: ünite " + no);
+        continue;
+      }
       for (const s of satirlar) if (s.konu) eslesen.add(s.konu);
     }
     const noksan = idler.filter((k) => !eslesen.has(k));
@@ -88,8 +101,8 @@ if (secili[0] === "--kitap-kapsam") {
   }
   const konuSayisi = katalog.uniteler.reduce((s, u) => s + tumKonular(u.konular ?? []).length, 0);
   if (manifest.konuSayisi !== konuSayisi) hatalar.push("Manifest konu sayısı güncel kitapla aynı değil.");
-  const ok = !hatalar.length && (kip === "metin" || (!sesBekliyor.length && !semaBekliyor.length));
-  console.log(JSON.stringify({ ok, kip, hatalar, sesBekliyor, semaBekliyor, bulgular }, null, 2));
+  const ok = !hatalar.length && !medyaHatasi.length && (kip === "metin" || (!sesBekliyor.length && !semaBekliyor.length));
+  console.log(JSON.stringify({ ok, kip, hatalar, medyaHatasi, sesBekliyor, semaBekliyor, bulgular }, null, 2));
   process.exit(ok ? 0 : 1);
 }
 
