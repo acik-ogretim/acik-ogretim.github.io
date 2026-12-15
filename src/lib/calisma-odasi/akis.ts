@@ -25,14 +25,14 @@ export function anlatimHtml(k: CalismaKonu): string {
   const c = k.calisma;
   if (!c) return "";
   const liste = (baslik: string, x: string[] | undefined): string =>
-    x?.length ? `<h4 class="co-alt-baslik">${baslik}</h4><ul class="co-noktalar">${x.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "";
+    x?.length ? `<h4 class="co-alt-baslik">${baslik}</h4><ul class="co-noktalar">${x.map((m) => `<li>${inline(m)}</li>`).join("")}</ul>` : "";
   const sebep = c.sebepSonuclar?.length
-    ? `<h4 class="co-alt-baslik">Sebep ve sonuç</h4><ul class="co-noktalar">${c.sebepSonuclar.map((x) => `<li><b>Sebep:</b> ${esc(x.sebep)} <b>Sonuç:</b> ${esc(x.sonuc)}</li>`).join("")}</ul>`
+    ? `<h4 class="co-alt-baslik">Sebep ve sonuç</h4><ul class="co-noktalar">${c.sebepSonuclar.map((x) => `<li><b>Sebep:</b> ${inline(x.sebep)} <b>Sonuç:</b> ${inline(x.sonuc)}</li>`).join("")}</ul>`
     : "";
-  return (c.ozet ? `<p class="co-ozet">${esc(c.ozet)}</p>` : "") + liste("Temel noktalar", c.temelNoktalar) + sebep + liste("Örnekler", c.ornekler) + liste("Benzetmeler", c.benzetmeler);
+  return (c.ozet ? `<p class="co-ozet">${inline(c.ozet)}</p>` : "") + liste("Temel noktalar", c.temelNoktalar) + sebep + liste("Örnekler", c.ornekler) + liste("Benzetmeler", c.benzetmeler);
 }
-/** Generated topic explanations (Markdown) to HTML with marked. Raw HTML, links and images in the source are shown as
- * text, so generated content cannot inject markup; headings become the block's subheadings. */
+/** Generated topic explanations (Markdown) to HTML with marked. Raw HTML and images stay text; reference links use the checked web renderer.
+ * Headings become the block's subheadings. */
 const anlatimMarked = new Marked({
   gfm: true,
   renderer: {
@@ -46,8 +46,21 @@ const anlatimMarked = new Marked({
       const etiket = token.ordered ? "ol" : "ul";
       return `<${etiket} class="co-ak-liste">${token.items.map((x) => this.listitem(x)).join("")}</${etiket}>`;
     },
-    link({ tokens }) {
-      return this.parser.parseInline(tokens);
+    link({ href, tokens }) {
+      const label = this.parser.parseInline(tokens);
+      // Course sources can link to references, but may not inject raw HTML or non-web schemes.
+      const url = String(href ?? "").trim();
+      if (/^https?:\/\//i.test(url)) {
+        try {
+          const parsed = new URL(url);
+          if (!parsed.hostname || parsed.username || parsed.password) return label;
+          return `<a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+        } catch { return label; }
+      }
+      if (/^(?:#[\w.-]+|\/(?!\/)[^\\]*)$/u.test(url)) {
+        return `<a href="${esc(url)}">${label}</a>`;
+      }
+      return label;
     },
     image({ text }) {
       return esc(text);
@@ -104,7 +117,7 @@ export const mdHtml = (md: string): string => {
 
 export const dusunHtml = (k: CalismaKonu): string =>
   k.calisma?.tartismaSorulari?.length
-    ? `<h4 class="co-alt-baslik">Üzerine düşün</h4><ul class="co-noktalar">${k.calisma.tartismaSorulari.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`
+    ? `<h4 class="co-alt-baslik">Üzerine düşün</h4><ul class="co-noktalar">${k.calisma.tartismaSorulari.map((m) => `<li>${inline(m)}</li>`).join("")}</ul>`
     : "";
 
 /** Kitap metninden soruya en çok dayanak olan paragraf (ortak gövde sayısı en az 3); yoksa null. */
@@ -186,7 +199,7 @@ export function dersAnlatimiHtml(k: CalismaKonu): string {
   const ozet = duz(k.calisma?.ozet);
   if (duz(k.anlatim) && duz(k.anlatim) !== ozet) return mdHtml(k.anlatim!);
   if (!duz(k.metin) || duz(k.metin) === ozet) return "";
-  return k.metin.split("\n").filter((s) => s.trim()).map((s) => `<p>${esc(s)}</p>`).join("");
+  return k.metin.split("\n").filter((s) => s.trim()).map((s) => `<p>${inline(s)}</p>`).join("");
 }
 
 export function konuOzetiHtml(k: CalismaKonu): string {

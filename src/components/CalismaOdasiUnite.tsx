@@ -151,10 +151,10 @@ function TopicBlock({
   const strings = STUDY_ROOM_STRINGS;
 
   // Deterministic concept wrapping inside useMemo so React re-renders never wipe out .co-kavram buttons
-  const bodyHtml = useMemo(
-    () => htmlKavramlariniSar(dersAnlatimiHtml(topic), conceptMotor),
-    [topic, conceptMotor],
-  );
+  const bodyHtml = useMemo(() => {
+    const raw = dersAnlatimiHtml(topic);
+    return raw ? htmlKavramlariniSar(`<div class="co-ak-anlatim">${raw}</div>`, conceptMotor) : "";
+  }, [topic, conceptMotor]);
 
   const notesHtml = useMemo(
     () => htmlKavramlariniSar(anlatimHtml(topic), conceptMotor),

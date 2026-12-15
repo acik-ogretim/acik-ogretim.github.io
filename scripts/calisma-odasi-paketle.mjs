@@ -298,6 +298,14 @@ async function paketle(ders) {
   }
   const { konular } = parcala.dersiParcala(uniteler, UNI, ders);
   const yeniKonuUnite = new Map(konular.map((k) => [k.no, k.unite]));
+  // The reviewed book bodies are already Markdown. Keep their structure for the room;
+  // plain text remains available for search and speech. Only opted-in book packages use this.
+  const kitapAnlatimlari = new Map(
+    kitapYayini ? uniteler.flatMap((u) => u.konular.map((k) => [
+      k.no,
+      k.govde.replace(/^#{1,6}[ \t]+\d+(?:\.\d+)*[ \t][^\n]*\n?/, "").trim(),
+    ])) : [],
+  );
 
   // Çalışma malzemesi
   const calisma = new Map();
@@ -333,6 +341,7 @@ async function paketle(ders) {
       sayfa: k.sayfa,
       html: k.html,
       metin: k.metin,
+      ...(kitapAnlatimlari.get(k.no) ? { anlatim: kitapAnlatimlari.get(k.no) } : {}),
       kitapKavramlari: k.kavramlar,
       ...(c ? { calisma: c } : {}),
     };
@@ -763,20 +772,22 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
 
     const hafifKonular = uniteKonulari.map((k) => {
       const anlatimVar = Boolean(k.anlatim);
+      const kipTamMetin = Boolean(veri.kitapYayini);
+      const kisalt = anlatimVar && !kipTamMetin;
       const calisma = k.calisma
         ? (() => {
             const { kavramlar: _kav, temelNoktalar, miniTest, sebepSonuclar, ornekler, benzetmeler, tartismaSorulari, ...kalanCalisma } = k.calisma;
             void _kav;
             return {
               ...kalanCalisma,
-              ...(temelNoktalar?.length ? { temelNoktalar: anlatimVar ? temelNoktalar.slice(0, 4) : temelNoktalar } : {}),
-              ...(sebepSonuclar?.length ? { sebepSonuclar: anlatimVar ? sebepSonuclar.slice(0, 2) : sebepSonuclar } : {}),
-              ...(ornekler?.length ? { ornekler: anlatimVar ? ornekler.slice(0, 2) : ornekler } : {}),
-              ...(benzetmeler?.length ? { benzetmeler: anlatimVar ? benzetmeler.slice(0, 2) : benzetmeler } : {}),
-              ...(tartismaSorulari?.length ? { tartismaSorulari: anlatimVar ? tartismaSorulari.slice(0, 2) : tartismaSorulari } : {}),
+              ...(temelNoktalar?.length ? { temelNoktalar: kisalt ? temelNoktalar.slice(0, 4) : temelNoktalar } : {}),
+              ...(sebepSonuclar?.length ? { sebepSonuclar: kisalt ? sebepSonuclar.slice(0, 2) : sebepSonuclar } : {}),
+              ...(ornekler?.length ? { ornekler: kisalt ? ornekler.slice(0, 2) : ornekler } : {}),
+              ...(benzetmeler?.length ? { benzetmeler: kisalt ? benzetmeler.slice(0, 2) : benzetmeler } : {}),
+              ...(tartismaSorulari?.length ? { tartismaSorulari: kisalt ? tartismaSorulari.slice(0, 2) : tartismaSorulari } : {}),
               ...(miniTest?.length
                 ? {
-                    miniTest: (anlatimVar ? miniTest.slice(0, 2) : miniTest).map((m) => ({
+                    miniTest: (kisalt ? miniTest.slice(0, 2) : miniTest).map((m) => ({
                       ...m,
                       ...(m.dayanak
                         ? {
@@ -801,7 +812,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
         ...(k.anlatim ? { anlatim: k.anlatim } : {}),
         ...(calisma ? { calisma } : {}),
         ...(k.gorsel ? { gorsel: k.gorsel } : {}),
-        ...(anlatimVar ? {} : { metin: k.metin }),
+        ...(!anlatimVar || kipTamMetin ? { metin: k.metin } : {}),
       };
     });
 
