@@ -55,7 +55,7 @@ const files = (p) => (existsSync(p) ? readdirSync(p) : []);
 const contractKey = ({ university, course }) =>
   university === "ataturk-aof" ? course : `${university}--${course}`;
 
-function videoFields(records, contract) {
+function videoFields(records, contract, excluded = []) {
   const candidates = [
     ...records
       .filter((v) => !/soru/i.test(v.baslik))
@@ -70,7 +70,18 @@ function videoFields(records, contract) {
       .filter((m) => m.tur === "video" && m.cesit !== "soru-cozum")
       .map((m) => ({ url: m.kaynak, long: m.cesit === "uzun-anlatim" })),
   ];
-  const videos = [...new Map(candidates.map((v) => [v.url, v])).values()];
+  const removed = new Set(excluded);
+  const visible = candidates.filter((v) => {
+    if (!removed.size) return true;
+    try {
+      const url = new URL(v.url);
+      if (url.hostname === "youtu.be") return !removed.has(url.pathname.slice(1));
+      if (["www.youtube.com", "youtube.com", "m.youtube.com"].includes(url.hostname))
+        return !removed.has(url.searchParams.get("v") ?? url.pathname.split("/").filter(Boolean).at(-1));
+    } catch { /* Non-URL sources are not YouTube IDs. */ }
+    return true;
+  });
+  const videos = [...new Map(visible.map((v) => [v.url, v])).values()];
   return {
     videos,
     shortVideo: metric(
@@ -84,7 +95,7 @@ function videoFields(records, contract) {
 }
 
 export function refreshInventoryVideos(root, inventory, courseIds) {
-  const records = read(join(root, "src/data/youtube-videolar.json")).dersler;
+  const { dersler: records, calismaDisi = {} } = read(join(root, "src/data/youtube-videolar.json"));
   const pending = new Set(courseIds);
   const rows = inventory.rows.map((row) => {
     if (!pending.delete(row.id)) return row;
@@ -95,6 +106,7 @@ export function refreshInventoryVideos(root, inventory, courseIds) {
     const { videos, shortVideo, longVideo } = videoFields(
       records[row.id] ?? [],
       contract,
+      calismaDisi[row.id],
     );
     return {
       ...row,
@@ -137,8 +149,8 @@ function dates(root, added = false) {
 }
 export function inventory(root, bookRoot, productionRoot) {
   const universities = read(join(root, "data/universities.json"), []);
-  const videoRecords =
-    read(join(root, "src/data/youtube-videolar.json"), {}).dersler ?? {};
+  const { dersler: videoRecords = {}, calismaDisi = {} } =
+    read(join(root, "src/data/youtube-videolar.json"), {});
   const history = dates(root),
     bookHistory = dates(bookRoot),
     productionHistory = dates(productionRoot);
@@ -314,6 +326,7 @@ export function inventory(root, bookRoot, productionRoot) {
     const { videos, shortVideo, longVideo } = videoFields(
       videoRecords[row.id] ?? [],
       contract,
+      calismaDisi[row.id],
     );
     const dept = row.departments.find((d) => !d.pool) ?? row.departments[0];
     const page = ortakMap.has(row.id)
