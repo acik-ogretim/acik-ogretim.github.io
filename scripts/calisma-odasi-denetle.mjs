@@ -204,10 +204,18 @@ for (const ders of dersler) {
       return (c.temelNoktalar?.length ?? 0) < bekTn || (c.miniTest?.length ?? 0) < bekMt;
     })
     .map((k) => k.no);
-  r.calisma = { eksik, ozetZayif, testsiz, kavramsiz, yetersiz };
-  // Üretici betiğin okuyacağı istek: ünite -> konu numaraları (eksik + özeti zayıf + testsiz)
+  const ozetiDuzelt = (s) => String(s ?? "").normalize("NFKC").toLocaleLowerCase("tr")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const ozetKopya = p.konular.filter((k) => {
+    const ozet = ozetiDuzelt(k.calisma?.ozet);
+    if (ozet.split(" ").length < 12) return false;
+    return [k.anlatim, k.metin].some((metin) =>
+      ` ${ozetiDuzelt(metin)} `.includes(` ${ozet} `));
+  }).map((k) => k.no);
+  r.calisma = { eksik, ozetZayif, ozetKopya, testsiz, kavramsiz, yetersiz };
+  // Üretici betiğin okuyacağı istek: kanıtlanmış eksik veya kopya öğeler, ünite ve konu numarasıyla.
   const istek = {};
-  for (const no of new Set([...eksik, ...ozetZayif, ...testsiz, ...yetersiz])) {
+  for (const no of new Set([...eksik, ...ozetZayif, ...ozetKopya, ...testsiz, ...kavramsiz, ...yetersiz])) {
     const k = p.konular[idx.get(no)];
     if (uretilebilir(k)) (istek[k.unite] ??= []).push(no);
   }
@@ -280,7 +288,7 @@ for (const r of rapor) {
     md += `\n- Videoda hiç geçmeyen konu: ${v.videodaGecmeyenKonu.length} (${liste(v.videodaGecmeyenKonu)})\n`;
     if (v.siraBozukOrnek.length) md += `- Sırası bozuk geçişler (ilk ${v.siraBozukOrnek.length}): ${v.siraBozukOrnek.map((x) => `${x.kimden}→${x.kime}@${x.satir}${x.tekrarKipi ? "*" : ""}`).join(", ")}  (* tekrar kipi)\n`;
   }
-  md += `\n**Çalışma malzemesi**\n\n- Malzemesi olmayan konu: ${r.calisma.eksik.length} (${liste(r.calisma.eksik)})\n- Boş ya da çok kısa özet: ${r.calisma.ozetZayif.length} (${liste(r.calisma.ozetZayif)})\n- Uzunluğa göre yetersiz (uzun konuda az temel nokta ya da mini test): ${r.calisma.yetersiz.length} (${liste(r.calisma.yetersiz)})\n- Mini testi olmayan: ${r.calisma.testsiz.length} (${liste(r.calisma.testsiz)})\n- Kavramı olmayan (uzun konu): ${r.calisma.kavramsiz.length} (${liste(r.calisma.kavramsiz)})\n`;
+  md += `\n**Çalışma malzemesi**\n\n- Malzemesi olmayan konu: ${r.calisma.eksik.length} (${liste(r.calisma.eksik)})\n- Boş ya da çok kısa özet: ${r.calisma.ozetZayif.length} (${liste(r.calisma.ozetZayif)})\n- Anlatım veya kitap metninden birebir alınmış özet: ${r.calisma.ozetKopya.length} (${liste(r.calisma.ozetKopya)})\n- Uzunluğa göre yetersiz (uzun konuda az temel nokta ya da mini test): ${r.calisma.yetersiz.length} (${liste(r.calisma.yetersiz)})\n- Mini testi olmayan: ${r.calisma.testsiz.length} (${liste(r.calisma.testsiz)})\n- Kavramı olmayan (uzun konu): ${r.calisma.kavramsiz.length} (${liste(r.calisma.kavramsiz)})\n`;
 }
 writeFileSync(jsonYol.replace(/\.json$/, ".md"), md);
 console.log(md.split("\n## ")[1]);
