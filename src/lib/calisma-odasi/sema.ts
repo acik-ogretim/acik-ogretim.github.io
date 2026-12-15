@@ -47,6 +47,7 @@ export const MedyaSemasi = z.object({
   kaynak: z.string(),
   sure: z.number().nullable(),
   unite: z.number().optional(),
+  acikUnite: z.boolean().optional(),
   kapak: z.string().optional(),
   /** Peaks 0..1 for the audio waveform (optional). */
   dalga: z.array(z.number()).optional(),

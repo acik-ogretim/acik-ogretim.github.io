@@ -294,7 +294,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
   function medyaVarMi(): boolean {
     return (
-      manifest.medyalar.length > 0 &&
+      (activeUnitData ? video !== null : manifest.medyalar.length > 0) &&
       !kok!.classList.contains("co-videosuz") &&
       !kok!.hasAttribute("data-medyasiz")
     );
@@ -569,7 +569,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     konuHaritasi = new Map(pkg.konular.map((k, i) => [k.no, { k, i }]));
     videolar = pkg.medyalar.length
       ? pkg.medyalar
-      : manifest.medyalar.filter((m) => medyaUniteyiKapsar(m, pkg.unite)).map((m) => ({ ...m, satirlar: [] }));
+      : manifest.medyalar.filter((m) => !m.acikUnite && medyaUniteyiKapsar(m, pkg.unite)).map((m) => ({ ...m, satirlar: [] }));
     const currentMediaId = video?.id;
     const foundIdx = currentMediaId ? videolar.findIndex((v) => v.id === currentMediaId) : 0;
     vi = Math.max(0, foundIdx);
@@ -583,6 +583,10 @@ export async function calismaOdasiBaslat(): Promise<void> {
     videoSecCiz();
     if (video) {
       medyaAktifEt(video);
+    } else {
+      sesEl()?.pause();
+      ytOynatici?.pauseVideo?.();
+      medyaGoster(null);
     }
     kucukDurumuUygula();
   }

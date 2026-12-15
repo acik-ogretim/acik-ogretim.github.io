@@ -93,6 +93,7 @@ function uniAyarla(uni) {
 uniAyarla(process.env.CALISMA_UNI && !["all", "tumu"].includes(process.env.CALISMA_UNI) ? process.env.CALISMA_UNI.split(",")[0].trim() : "ataturk-aof");
 // A media belongs to a unit when its unite field matches, or its title range "(6-10. Ünite)" covers it,
 // so a final summary never shows on a vize unit (6 Dec 2026).
+import { acikSahipliVideoDokumu } from "./lib/acik-video-dokumu.mjs";
 import { medyaUniteyiKapsar as kapsar } from "../src/lib/calisma-odasi/sema.ts";
 export { kapsar };
 
@@ -420,6 +421,7 @@ async function paketle(ders) {
       if (x.tur !== "youtube" || !x.kaynak || dislananVideo(UNI, ders, x.kaynak)) continue;
       const satirlar = [];
       let kayma = 0;
+      let acikUnite = false;
       for (const id of x.parcalar ?? []) {
         const p = sesSatirlari.get(id);
         if (!p) continue;
@@ -430,10 +432,25 @@ async function paketle(ders) {
       if (!satirlar.length && x.dokum) {
         const dokumYolu = join(medyaKok, ders, basename(x.dokum));
         const d = existsSync(dokumYolu) ? oku(dokumYolu) : null;
-        for (const b of d?.satirlar ?? []) {
-          satirlar.push({ i: satirlar.length, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0 });
+        const acik = acikSahipliVideoDokumu(d, x, `${UNI}/${ders}`, new Map(konuListesi.map((k) => [k.no, k.unite])), kapsar);
+        if (acik) {
+          if (!acik.gecerli) {
+            const onceki = videolar.findIndex((v) => v.yt === x.kaynak);
+            if (onceki >= 0) {
+              kullanilan.delete(videolar[onceki].kod);
+              videolar.splice(onceki, 1);
+            }
+            console.warn(`[calisma-odasi] ${UNI}/${ders}: sahiplik veya zaman doğrulanamadı, ${x.id} yan dökümü alınmadı`);
+            continue;
+          }
+          acikUnite = true;
+          satirlar.push(...acik.satirlar);
+        } else {
+          for (const b of d?.satirlar ?? []) {
+            satirlar.push({ i: satirlar.length, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0 });
+          }
+          if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, konuListesi, {});
         }
-        if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, konuListesi, {});
         kayma = satirlar.at(-1)?.bit ?? 0;
       }
       // the same video may also be listed in youtube-videolar.json (course page); keep one entry
@@ -448,7 +465,7 @@ async function paketle(ders) {
         kullanilan.delete(videolar[onceki].kod);
         videolar.splice(onceki, 1);
       }
-      videolar.push({ kod: x.id, tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: `https://youtu.be/${x.kaynak}`, sure: x.sure ?? kayma, satirlar });
+      videolar.push({ kod: x.id, tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: `https://youtu.be/${x.kaynak}`, sure: x.sure ?? kayma, satirlar, ...(acikUnite ? { acikUnite } : {}) });
     }
   }
   // Written topic explanations: data/calisma-odasi/anlatim/<ders>.json ({no: markdown}) from scripts/konu-anlatimi-uret.py.
@@ -605,6 +622,7 @@ async function paketle(ders) {
       sure: v.sure,
       ...(v.unite ? { unite: v.unite } : {}),
       ...(v.kapak ? { kapak: v.kapak } : {}),
+      ...(v.acikUnite ? { acikUnite: true } : {}),
       satirlar: v.satirlar,
       konuAraliklari,
     };
@@ -667,6 +685,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
     } else {
       let sonUnite = ilkUniteNo;
       for (const s of m.satirlar) {
+        if (m.acikUnite && !s.u) continue;
         const uNo =
           (s.u && Number.isFinite(s.u) ? s.u : null) ??
           (s.konu ? (konuUnite.get(s.konu) ?? Number.parseInt(s.konu.split(".")[0], 10)) : null) ??
@@ -816,7 +835,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
       adres,
       boyut,
       sure,
-      videoId: ilkMedya?.kaynak ?? veri.medyalar.find((m) => kapsar(m, u.no))?.kaynak ?? null,
+      videoId: ilkMedya?.kaynak ?? veri.medyalar.find((m) => kapsar(m, u.no) && (!m.acikUnite || medyaUniteSatirlari.get(m.id)?.has(u.no)))?.kaynak ?? null,
       konular: u.konular,
       konuBasliklari: uniteKonulari
         .filter((k) => k.no.split(".").length <= 2)
