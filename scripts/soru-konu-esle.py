@@ -83,7 +83,7 @@ def isle(ders_adi: str, konular: list, parti: list, unite: int | None) -> list:
 
 import collections, unicodedata
 from pathlib import Path
-SLUGS="anne-baba-egitimi okul-oncesi-donemde-duyu-egitimi ilkokula-hazirlik oyun-ve-oyun-terapisi cocuk-gelisimi-uygulamalari-i cocuklukta-yabanci-dil-olarak-turkce-ogretimi gelisimsel-psikopatoloji okul-oncesi-egitim-programlari-ii aile-danismanligi ahlaki-gelisim-ve-degerler-egitimi cocuk-gelisimi-arastirmalari cocuk-ve-muzik erken-cocukluk-doneminde-yabanci-dil-egitimi cocuk-gelisiminde-girisimcilik cocuklukta-beyin-gelisimi cocuk-gelisimi-uygulamalari-ii risk-altinda-bulunan-cocuklar-ve-egitimleri yonetim-ve-liderlik".split()
+SLUGS="anne-baba-egitimi okul-oncesi-donemde-duyu-egitimi ilkokula-hazirlik oyun-ve-oyun-terapisi cocuk-gelisimi-uygulamalari-i cocuklukta-yabanci-dil-olarak-turkce-ogretimi gelisimsel-psikopatoloji okul-oncesi-egitim-programlari-ii aile-danismanligi ahlaki-gelisim-ve-degerler-egitimi cocuk-gelisimi-arastirmalari cocuk-ve-muzik erken-cocukluk-doneminde-yabanci-dil-egitimi cocuk-gelisiminde-girisimcilik cocuklukta-beyin-gelisimi cocuk-gelisimi-uygulamalari-ii risk-altinda-bulunan-cocuklar-ve-egitimleri yonetim-ve-liderlik aile-danismanligi ahlaki-gelisim-ve-degerler-egitimi cocuk-gelisimi-arastirmalari okul-oncesi-egitim-programlari-ii".split()
 SKIP=re.compile(r"^(ozet|kaynakca|giris|degerlendirme sorulari|bolum ozeti|birlikte dusunelim|kazanimlar|sorular|sonuc)$")
 def norm(s):
     s=unicodedata.normalize("NFKD",s.casefold().replace("ı","i"))
@@ -132,8 +132,8 @@ def revizyon_update(root,slug,new,base,apply):
         if len(matches)==1:
             found=matches[0]
             q["section"]=found;q["unitNumber"]=int(found.split(".")[0])
-            label="ayni-konu" if section==found else "konu-tasindi"
-        elif heading and main and str(main) not in new["units"] and not matches and len(h)>=12 and not SKIP.fullmatch(h):
+            label="guncel-konu" if not heading else ("ayni-konu" if section==found else "konu-tasindi")
+        elif slug=="cocuk-gelisimi-uygulamalari-i" and main in {11,12} and heading and str(main) not in new["units"] and not matches and len(h)>=12 and not SKIP.fullmatch(h):
             q.pop("section",None);q["unitNumber"]=0;label="eski-mufredat"
         else:
             q.pop("section",None)

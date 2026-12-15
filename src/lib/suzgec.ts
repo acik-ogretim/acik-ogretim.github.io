@@ -41,7 +41,7 @@ export function yariNoktasi(uniteler: number[], toplam = 0): { orta: number; son
 }
 
 export function mufredatGuncel(durum?: string): boolean {
-  return durum === "ayni-konu" || durum === "konu-tasindi";
+  return durum === "guncel-konu" || durum === "ayni-konu" || durum === "konu-tasindi";
 }
 
 /** Audited study-room banks must not attach uncertain or archived questions to the current book. */
