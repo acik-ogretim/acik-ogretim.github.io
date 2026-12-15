@@ -40,9 +40,20 @@ export function yariNoktasi(uniteler: number[], toplam = 0): { orta: number; son
   return { orta: Math.ceil(son / 2), son };
 }
 
+export function mufredatGuncel(durum?: string): boolean {
+  return durum === "ayni-konu" || durum === "konu-tasindi";
+}
+
+/** Audited study-room banks must not attach uncertain or archived questions to the current book. */
+export function calismaMufredati<T extends { mufredatDurumu?: string }>(sorular: T[]): T[] {
+  return sorular.some((q) => q.mufredatDurumu)
+    ? sorular.filter((q) => mufredatGuncel(q.mufredatDurumu))
+    : sorular;
+}
+
 export function suz<T extends SuzulecekSoru>(sorular: T[], a: SuzgecAyar, ilerleme: Ilerleme, toplam = 0): T[] {
   let sonuc = sorular;
-  if (a.filterMufredat === "guncel") sonuc = sonuc.filter((q) => q.mufredat === "ayni-konu" || q.mufredat === "konu-tasindi");
+  if (a.filterMufredat === "guncel") sonuc = sonuc.filter((q) => mufredatGuncel(q.mufredat));
   else if (a.filterMufredat && a.filterMufredat !== "all") sonuc = sonuc.filter((q) => q.mufredat === a.filterMufredat);
   if (a.filterUnite !== "all") {
     const { orta } = yariNoktasi(sorular.map((q) => q.unitNumber), toplam);

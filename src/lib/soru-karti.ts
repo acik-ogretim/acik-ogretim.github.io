@@ -72,7 +72,7 @@ export const KONTROL: Record<string, string> = {
   "kaynak-celiskili": "Kaynak bu soruya farklı yerlerde farklı cevap vermiş.",
 };
 
-const MUFREDAT = {"ayni-konu": "Güncel müfredatta aynı konu", "konu-tasindi": "Güncel müfredatta yeri değişti", "eski-mufredat": "Eski müfredat", "belirsiz": "Müfredat eşleşmesi inceleniyor"} as const;
+const MUFREDAT = {"ayni-konu": "Güncel konu, aynı konum", "konu-tasindi": "Güncel müfredatta yeri değişti", "eski-mufredat": "Eski müfredat", "belirsiz": "Müfredat eşleşmesi inceleniyor"} as const;
 
 /** Id the discussion and explanation scripts share: content-<unit>-<index>. */
 export const icerikKimligi = (unit: number, idx: number): string => `content-${unit}-${idx}`;

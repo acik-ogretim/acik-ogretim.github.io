@@ -4,6 +4,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getQuestions } from "../../../../lib/api";
 import { examLine, kunyeOzeti } from "../../../../lib/soru-karti";
+import { calismaMufredati } from "../../../../lib/suzgec";
 import { toPlainText } from "../../../../../scripts/utils/clean-html";
 
 type Alan = Parameters<typeof examLine>[0];
@@ -12,7 +13,7 @@ export const getStaticPaths = (async () => {
   const paketler = import.meta.glob<{ ders: string; uni: string; uniteler?: { no: number }[] }>("../../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
   const yollar = [];
   for (const p of Object.values(paketler)) {
-    const sorular = await getQuestions(p.uni, p.ders);
+    const sorular = calismaMufredati(await getQuestions(p.uni, p.ders));
     // The book decides the unit count: Anadolu books run from 4 to 12 units, so a fixed 7 dropped unit 8 and later
     // questions from the Sınav tab (27 Nov 2026).
     const sonUnite = Math.max(0, ...(p.uniteler ?? []).map((u) => u.no));

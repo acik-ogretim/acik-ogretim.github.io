@@ -1,3 +1,4 @@
+import { calismaMufredati } from "./suzgec";
 import { describe, expect, it } from "vitest";
 import { sinavEtiketi, suz, suzgecEtkin, suzgecOku, suzgecYaz, VARSAYILAN_SUZGEC, type SuzulecekSoru } from "./suzgec";
 
@@ -57,4 +58,17 @@ it("eski sınavı eski müfredatla karıştırmaz", () => {
   expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "guncel" }, {}))).toEqual(["a", "d"]);
   expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "eski-mufredat" }, {}))).toEqual(["b"]);
   expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "belirsiz" }, {}))).toEqual(["c"]);
+});
+
+it("güncel çalışma odası arşiv ve belirsiz soruyu ayırır", () => {
+  const untouched = [{ id: "x", mufredatDurumu: undefined }];
+  expect(calismaMufredati(untouched)).toBe(untouched);
+  const bank = [
+    { id: "a", mufredatDurumu: "ayni-konu" },
+    { id: "b", mufredatDurumu: "konu-tasindi" },
+    { id: "c", mufredatDurumu: "eski-mufredat" },
+    { id: "d", mufredatDurumu: "belirsiz" },
+    { id: "e", mufredatDurumu: undefined },
+  ];
+  expect(calismaMufredati(bank).map((q) => q.id)).toEqual(["a", "b"]);
 });
