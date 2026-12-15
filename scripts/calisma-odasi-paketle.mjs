@@ -270,10 +270,48 @@ async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
   await unitePaketleriniYaz(veri);
 }
 
+
+// The Duyu source is a private AUZEF textbook. The public room publishes original notes,
+// structured exercises and owned captions; the underlying MDX remains in the book repository.
+function protectedRoom(uni, ders) {
+  return uni === "auzef" && ["okul-oncesi-donemde-duyu-egitimi", "cocuklukta-yabanci-dil-olarak-turkce-ogretimi"].includes(ders);
+}
+export function guvenliOdaCiktisi(veri) {
+  if (!protectedRoom(veri.uni, veri.ders)) return veri;
+  const tokens = (s) => (s ?? "").normalize("NFKC").toLocaleLowerCase("tr").match(/[\p{L}\p{N}]+/gu) ?? [];
+  const phrases = (s) => {
+    const a = tokens(s);
+    return Array.from({ length: Math.max(0, a.length - 24) }, (_, i) => a.slice(i, i + 25).join(" "));
+  };
+  const corpus = new Set(veri.konular.flatMap((k) => phrases(k.metin)));
+  function editorial(value) {
+    if (typeof value === "string") {
+      return value.split(/\n\s*\n/).filter((p) => !phrases(p).some((s) => corpus.has(s))).join("\n\n").trim();
+    }
+    if (Array.isArray(value)) return value.map(editorial).filter(Boolean);
+    if (value && typeof value === "object") return Object.fromEntries(
+      Object.entries(value).filter(([k]) => k !== "dayanak")
+        .map(([k, v]) => [k, editorial(v)])
+        .filter(([, v]) => v !== "" && (!Array.isArray(v) || v.length)),
+    );
+    return value;
+  }
+  return {
+    ...veri,
+    kavramlar: veri.kavramlar.filter((k) => k.kaynak !== "kitap").map(editorial).filter((k) => k.tanim),
+    konular: veri.konular.map(({ metin, html, anlatim, calisma, ...k }) => {
+      const note = anlatim && editorial(anlatim);
+      const exercise = calisma && editorial(calisma);
+      return { ...k, ...(note ? { anlatim: note } : {}), ...(exercise ? { calisma: exercise } : {}) };
+    }),
+  };
+}
+
 async function paketle(ders) {
   const kitap = join(kitapKok, UNI, ders, "kitap");
   const mevcutYol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
   if (!existsSync(kitap)) {
+    if (protectedRoom(UNI, ders)) throw new Error("Korumalı oda için doğrulanmış kitap girdisi yok: " + ders);
     if (existsSync(mevcutYol)) {
       await mevcutOdayiDokumleVeBol(ders, mevcutYol);
       return;
@@ -662,14 +700,15 @@ async function paketle(ders) {
   mkdirSync(cikti, { recursive: true });
   // aynı ders kimliği başka üniversitelerde de var: ATA dışındaki paketler üniversite önekli adlanır
   const yol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
-  writeFileSync(yol, JSON.stringify(veri));
+  const publicRoom = guvenliOdaCiktisi(veri);
+  writeFileSync(yol, JSON.stringify(publicRoom));
   const kb = Math.round(statSync(yol).size / 1024);
   const satirSayisi = videolar.reduce((t, v) => t + v.satirlar.length, 0);
   const calismali = veri.konular.filter((k) => k.calisma).length;
   console.log(
     `[calisma-odasi] ${ders}: ${veri.konular.length} konu (${calismali} çalışma malzemeli, ${etkinlikDosya} etkinlik dosyası), ${videolar.length} medya, ${satirSayisi} satır, ${veri.kavramlar.length} kavram, ${kb} KB`,
   );
-  await unitePaketleriniYaz(veri, takma);
+  await unitePaketleriniYaz(publicRoom, takma);
 }
 
 function guncelKitapSorusu(q, konuUnite) {
