@@ -87,7 +87,7 @@ export async function getStaticPaths() {
 
 const { dersKodu, uniAdi, bolumId, bolumAdi, bolumSayisi, yonlendirHedef } = Astro.props;
 const { manifest, dersAdi, dersYolu } = Astro.props;
-if (eskiCalismaOdasi(manifest.uni, manifest.ders)) return Astro.redirect(`${dersYolu}/#guncel-unite-anlatimlari`);
+if (eskiCalismaOdasi(manifest.uni, manifest.ders)) return Astro.redirect(`${dersYolu}/materyaller/`);
 if (yonlendirHedef) return Astro.redirect(yonlendirHedef);
 const calismaKitabi = manifest.uni === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[manifest.ders] ?? []).find(
