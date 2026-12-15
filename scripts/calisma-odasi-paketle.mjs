@@ -46,7 +46,28 @@ const ekKok = process.env.CALISMA_EK_DIZINI ? resolve(kok, process.env.CALISMA_E
 const ekVeriYolu = (tur, ders) => join(ekKok, tur, `${UNI === "ataturk-aof" ? ders : `${UNI}--${ders}`}.json`);
 const RED_ANLATIM_RE =
   /^\s*(?:verilen|sağlanan|paylaşılan|bu görevi?|mevcut\s+(?:girdi|kaynak))[^\n]{0,260}(?:mümkün değildir|yerine getirileme|tamamlanamama|oluşturulamama|hazırlanamama|bulunmamakta|bulunmadığı|bulunmuyor|yeterli değildir|eksiksiz\s+öğrenebileceği)/i;
-const videoKaydi = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8")).dersler ?? {};
+const videoKaynak = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8"));
+const videoKaydi = videoKaynak.dersler ?? {};
+const calismaDisi = videoKaynak.calismaDisi ?? {};
+
+function dislananVideo(uni, ders, id) {
+  const ids = calismaDisi[`${uni}/${ders}`];
+  return Boolean(id) && Array.isArray(ids) && ids.includes(id);
+}
+
+function calismaMedyasiniAyikla(veri, uni, ders) {
+  const kalan = (veri.medyalar ?? []).filter((m) => m.tur !== "youtube" || !dislananVideo(uni, ders, m.kaynak));
+  const eski = Array.isArray(veri.videolar)
+    ? veri.videolar.filter((v) => !dislananVideo(uni, ders, v.yt))
+    : null;
+  const degisti = kalan.length !== (veri.medyalar ?? []).length
+    || (eski !== null && eski.length !== veri.videolar.length);
+  if (degisti) {
+    veri.medyalar = kalan;
+    if (eski !== null) veri.videolar = eski;
+  }
+  return degisti;
+}
 let DERSLER = [];
 const TUR_ADLARI = { "kisa-ozet": "Kısa özet", "uzun-anlatim": "Uzun anlatım", "soru-cozum": "Soru çözümü", diger: "Video" };
 const turBul = (baslik, ad = "") => (/soru/i.test(baslik + ad) ? "soru-cozum" : /uzun/i.test(baslik + ad) ? "uzun-anlatim" : /özet|ozet|vize|kisa/i.test(baslik + ad) ? "kisa-ozet" : "diger");
@@ -211,7 +232,7 @@ function oku(yol) {
 async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
   const veri = eskiPaketiNormallestir(oku(mevcutYol));
   const idAl = (url) => /(?:youtu\.be\/|v=)([\w-]{11})/.exec(url ?? "")?.[1] ?? null;
-  let guncellendi = false;
+  let guncellendi = calismaMedyasiniAyikla(veri, UNI, ders);
   if (!veri.kitapYayini && existsSync(dokumKok) && Array.isArray(veri.medyalar) && Array.isArray(veri.konular) && veri.konular.length) {
     const dokumAdlari = readdirSync(dokumKok).filter((f) => f.startsWith(`${ders}-`) && f.endsWith(".json"));
     const dokumHarita = new Map();
@@ -219,7 +240,7 @@ async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
       const d = oku(join(dokumKok, f));
       if (d.ders !== `${UNI}/${ders}` && !(UNI === "ataturk-aof" && d.ders === `ata-aof/${ders}`)) continue;
       const yt = idAl(d.video);
-      if (yt && Array.isArray(d.bolumler) && d.bolumler.length) dokumHarita.set(yt, d);
+      if (yt && !dislananVideo(UNI, ders, yt) && Array.isArray(d.bolumler) && d.bolumler.length) dokumHarita.set(yt, d);
     }
     const soruVektorleri = soruHazirla(join(kok, "data", "questions", UNI, `${ders}.json`));
     for (const m of veri.medyalar) {
@@ -341,12 +362,13 @@ async function paketle(ders) {
   const kullanilan = new Set();
   for (const k of kayitlar) {
     const yt = idAl(k.url);
-    if (yt) videolar.push({ yt, url: k.url, baslik: k.baslik, tur: turBul(k.baslik), sure: null, dokum: null });
+    if (yt && !dislananVideo(UNI, ders, yt)) videolar.push({ yt, url: k.url, baslik: k.baslik, tur: turBul(k.baslik), sure: null, dokum: null });
   }
   for (const f of dokumAdlari) {
     const d = oku(join(dokumKok, f));
     if (d.ders !== `${UNI}/${ders}` && !(UNI === "ataturk-aof" && d.ders === `ata-aof/${ders}`)) continue;
     const yt = idAl(d.video);
+    if (!yt || dislananVideo(UNI, ders, yt)) continue;
     let v = videolar.find((x) => x.yt === yt);
     if (!v) {
       const ad = f.slice(ders.length + 1, -5);
@@ -395,7 +417,7 @@ async function paketle(ders) {
       videolar.push({ kod: x.id, ortam: "ses", tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: x.kaynak, sure: x.sure ?? null, unite: x.unite, kapak: x.kapak, satirlar });
     }
     for (const x of kayitlarM) {
-      if (x.tur !== "youtube" || !x.kaynak) continue;
+      if (x.tur !== "youtube" || !x.kaynak || dislananVideo(UNI, ders, x.kaynak)) continue;
       const satirlar = [];
       let kayma = 0;
       for (const id of x.parcalar ?? []) {
@@ -628,6 +650,7 @@ function guncelKitapSorusu(q, konuUnite) {
 
 async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
   const veri = eskiPaketiNormallestir(hamVeri);
+  calismaMedyasiniAyikla(veri, veri.uni, veri.ders);
   const dersDizini = join(publicCikti, veri.uni, veri.ders);
   mkdirSync(dersDizini, { recursive: true });
   const soruYolu = join(kok, "data", "questions", veri.uni, `${veri.ders}.json`);
