@@ -151,18 +151,54 @@ def revizyon_update(root,slug,new,base,apply):
         tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
         tmp.replace(f)
     return dict(counts)
+
+# Vetted wording in question stems, independent of exam year and option distractors.
+# Sources: 15 Dec 2026 AUZEF books and matching numbered section catalogue.
+KANITLI_ESLESTIRMELER = {"cocuk-gelisimi-uygulamalari-i":{"2.1":"cocugu tanima ve degerlendirme.{0,45}amac","9.4":"(?=.*aile danismanligi merkez)(?=.*(?:acma|kurma))"},"ilkokula-hazirlik":{"1.3":"(?=.*hazirbulunuslug)(?=.*(?:stanley hall|arnold gess|degerlendiren kuramlar))","5.1.1":"1924.{0,15}ilkokul program","5.1.2":"1926.{0,15}ilkokul program","5.1.3":"1936.{0,15}ilkokul program","5.1.4":"1948.{0,15}ilkokul program","5.1.5":"(?:1962|1968).{0,15}ilkokul program","5.2.1":"1998.{0,15}(?:ilkokul|ilkogretim) program","5.2.2":"2005.{0,15}(?:ilkokul|ilkogretim) program","5.2.3":"2018.{0,15}ilkokul program","6.2.1":"otoriter.{0,12}(?:aile|ebeveyn)","6.2.2":"asiri hosgorulu.{0,12}(?:aile|ebeveyn)","6.2.3":"ilgisiz.{0,12}(?:aile|ebeveyn)","6.2.4":"demokratik.{0,12}(?:aile|ebeveyn)"},"oyun-ve-oyun-terapisi":{"6.6":"(?=.*filial terap)(?=.*ev uygulama)","6.8":"(?=.*filial terap)(?=.*etkilil)(?=.*arastirma)","1.3":"oyunun terapotik islev","2.1":"oyun terapisi odas.{0,35}fiziksel duzen","4.4":"(?=.*ebeveyn danismanlik)(?=.*(?:amac|landreth))"},"cocuklukta-yabanci-dil-olarak-turkce-ogretimi":{"8.3.2.2":"(?=.*girdi)(?=.*(?:ozgun|gercek hayattaki durum|gercek hayatta kullanilan))","3.1":"soz varligi.{0,30}(?:tanim|ilgili soyle|bir dilde var olan)"}}
+
+def revizyon_kanitli(root,slug,source,apply):
+    path=root/"data/questions/auzef"/f"{slug}.json"
+    catalog=json.loads((root/"data/konular/auzef"/f"{slug}.json").read_text())
+    def walk(items):
+        for t in items:
+            yield str(t["no"]), t["baslik"]
+            yield from walk(t.get("alt",[]))
+    available=dict(pair for unit in catalog["uniteler"] for pair in walk(unit.get("konular",[])))
+    safe={n:p for n,p in KANITLI_ESLESTIRMELER.get(slug,{}).items()
+          if n in available and n in source["topics"] and norm(available[n])==norm(source["topics"][n][0])}
+    before=json.loads(path.read_text())
+    after=[]; stats=collections.Counter()
+    for q in before:
+        prev=q.get("oncekiMufredat") or {}
+        section=str(prev.get("konu") or "")
+        matches=[n for n,p in safe.items() if re.search(p,norm(duz(q["text"])))]
+        if q.get("mufredatDurumu")=="belirsiz" and section and len(matches)==1:
+            n=matches[0]
+            after.append({**q,"section":n,"unitNumber":int(n.split(".")[0]),"mufredatDurumu":"ayni-konu" if n==section else "konu-tasindi"})
+            stats[n]+=1
+        else:
+            after.append(q)
+    assert [q["id"] for q in before]==[q["id"] for q in after]
+    if apply and stats:
+        tmp=path.with_suffix(".mufredat.tmp")
+        tmp.write_text(json.dumps(after,ensure_ascii=False,indent=2)+"\n")
+        tmp.replace(path)
+    return dict(stats)
+
+
 def revizyon_run(args):
     root=Path.cwd(); p=Path(args.index)
     sources={b["index"]:b for i in range(4) for b in json.loads((p/f"source-fixed-{i}.json").read_text())}
     for i in args.ids:
-        print(SLUGS[i],revizyon_update(root,SLUGS[i],sources[i],args.base,args.apply),flush=True)
+        result=revizyon_kanitli(root,SLUGS[i],sources[i],args.apply) if args.kanitli_ek else revizyon_update(root,SLUGS[i],sources[i],args.base,args.apply)
+        print(SLUGS[i],result,flush=True)
 
 
 def main() -> None:
     if len(sys.argv)>1 and sys.argv[1]=="--mufredat-revizyonu":
         r=argparse.ArgumentParser()
         r.add_argument("--index",required=True);r.add_argument("--base",required=True)
-        r.add_argument("--apply",action="store_true");r.add_argument("ids",type=int,nargs="+")
+        r.add_argument("--apply",action="store_true");r.add_argument("--kanitli-ek",action="store_true");r.add_argument("ids",type=int,nargs="+")
         revizyon_run(r.parse_args(sys.argv[2:]));return
     ap = argparse.ArgumentParser()
     ap.add_argument("uni")
