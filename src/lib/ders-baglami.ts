@@ -70,6 +70,7 @@ export function paketUnitesi(b: DersBaglami, unit: number): { v: 1; unite: numbe
         ...(q.year ? { year: String(q.year) } : {}),
         examType: q.examType,
         ...(q.sinavlar?.length ? { sinavlar: q.sinavlar } : {}),
+        ...(q.mufredatDurumu ? { mufredatDurumu: q.mufredatDurumu } : {}),
         ...(q.kontrol ? { kontrol: q.kontrol } : {}),
       })),
   };

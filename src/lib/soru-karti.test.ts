@@ -91,3 +91,9 @@ describe("soru kartı", () => {
     expect([...SINAV_TURLERI]).toEqual(ExamTypeEnum.options);
   });
 });
+
+it("müfredat durumunu kart metnine ve filtre alanına yazar", () => {
+  const html = soruKartiHtml({ ...q, mufredatDurumu: "eski-mufredat" }, 0, baglam);
+  expect(html).toContain('data-mufredat="eski-mufredat"');
+  expect(html).toContain("Eski müfredat");
+});

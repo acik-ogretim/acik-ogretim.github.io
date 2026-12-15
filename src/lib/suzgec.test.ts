@@ -46,3 +46,15 @@ describe("quiz-settings okuma ve yazma", () => {
     expect(sinavEtiketi(" genel")).toBe("Yılı bilinmeyen");
   });
 });
+
+it("eski sınavı eski müfredatla karıştırmaz", () => {
+  const sorular = [
+    { id: "a", unitNumber: 1, source: "cikmis-soru", sinavlar: ["2019 final"], mufredat: "ayni-konu" },
+    { id: "b", unitNumber: 0, source: "deneme", sinavlar: [], mufredat: "eski-mufredat" },
+    { id: "c", unitNumber: 2, source: "cikmis-soru", sinavlar: ["2026 final"], mufredat: "belirsiz" },
+    { id: "d", unitNumber: 4, source: "deneme", sinavlar: [], mufredat: "konu-tasindi" },
+  ];
+  expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "guncel" }, {}))).toEqual(["a", "d"]);
+  expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "eski-mufredat" }, {}))).toEqual(["b"]);
+  expect(ids(suz(sorular, { ...VARSAYILAN_SUZGEC, filterMufredat: "belirsiz" }, {}))).toEqual(["c"]);
+});

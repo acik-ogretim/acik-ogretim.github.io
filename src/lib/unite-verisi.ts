@@ -19,6 +19,7 @@ export const soruKaydiSchema = z.object({
   examType: z.enum(SINAV_TURLERI).optional(),
   sinavlar: z.array(z.object({ year: z.string(), examType: z.enum(SINAV_TURLERI), kitapcik: z.string().optional() })).optional(),
   kontrol: z.enum(["cevap-celiskisi", "sik-farkli", "kaynak-celiskili"]).optional(),
+  mufredatDurumu: z.enum(["ayni-konu", "konu-tasindi", "eski-mufredat", "belirsiz"]).optional(),
   /** Topic id (the book number); equals `section`. */
   konu: z.string().optional(),
 });

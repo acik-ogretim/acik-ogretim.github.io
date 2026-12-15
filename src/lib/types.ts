@@ -43,11 +43,13 @@ export interface PlayerQuestion {
     source: Source;
     /** Exams the question appeared in, as "2025-2026 vize" */
     sinavlar: string[];
+    mufredat?: string;
     el: HTMLElement | null;
     options: { key: OptionKey; text: string }[];
 }
 
 export interface QuizSettings {
+    filterMufredat?: "all" | "guncel" | "eski-mufredat" | "belirsiz";
     filterUnite: string;
     filterSource: 'all' | 'cikmis-soru' | 'alistirma';
     /** 'all' or one exam, e.g. "2025-2026 vize" */

@@ -31,6 +31,7 @@ function kartlariOku(): SuzulecekSoru[] {
     id: el.dataset.anahtar ?? el.dataset.id ?? el.id,
     unitNumber: Number.parseInt(el.dataset.unit ?? "0", 10),
     source: el.dataset.source ?? "soru-bankasi",
+    mufredat: el.dataset.mufredat,
     sinavlar: (el.dataset.sinav ?? "").split(";").filter(Boolean),
   }));
 }
@@ -137,6 +138,14 @@ export default function Suzgec({ ders }: { ders: string }) {
                   Cevaplanmamış · {bosSayisi}
                 </Cip>
               </Grup>
+              {sorular.some((q) => q.mufredat) && (
+                <fieldset aria-label="Müfredat">
+                  <legend>Müfredat</legend>
+                  {([["all", "Tümü"], ["guncel", "Güncel konular"], ["eski-mufredat", "Eski müfredat"], ["belirsiz", "İncelenecek"]] as const).map(([value, label]) => (
+                    <Cip key={value} secili={(taslak.filterMufredat ?? "all") === value} onClick={() => degistir({ filterMufredat: value })}>{label}</Cip>
+                  ))}
+                </fieldset>
+              )}
               {sinavlar.length > 0 && (
                 <Grup baslik="Sınav">
                   <Cip secili={taslak.filterExam === "all"} onClick={() => degistir({ filterExam: "all" })}>

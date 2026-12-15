@@ -81,7 +81,89 @@ def isle(ders_adi: str, konular: list, parti: list, unite: int | None) -> list:
     return json.loads(gemini(istem))
 
 
+import collections, unicodedata
+from pathlib import Path
+SLUGS="anne-baba-egitimi okul-oncesi-donemde-duyu-egitimi ilkokula-hazirlik oyun-ve-oyun-terapisi cocuk-gelisimi-uygulamalari-i cocuklukta-yabanci-dil-olarak-turkce-ogretimi gelisimsel-psikopatoloji okul-oncesi-egitim-programlari-ii aile-danismanligi ahlaki-gelisim-ve-degerler-egitimi cocuk-gelisimi-arastirmalari cocuk-ve-muzik erken-cocukluk-doneminde-yabanci-dil-egitimi cocuk-gelisiminde-girisimcilik cocuklukta-beyin-gelisimi cocuk-gelisimi-uygulamalari-ii risk-altinda-bulunan-cocuklar-ve-egitimleri yonetim-ve-liderlik".split()
+SKIP=re.compile(r"^(ozet|kaynakca|giris|degerlendirme sorulari|bolum ozeti|birlikte dusunelim|kazanimlar|sorular|sonuc)$")
+def norm(s):
+    s=unicodedata.normalize("NFKD",s.casefold().replace("ı","i"))
+    return " ".join(re.findall("[a-z0-9]+","".join(x for x in s if not unicodedata.combining(x))))
+def revizyon_update(root,slug,new,base,apply):
+    f=root/"data/questions/auzef"/f"{slug}.json"
+    if not f.is_file():return {"eksik":"soru dosyası"}
+    src=f"src/data/calisma-odasi/auzef--{slug}.json"
+    oldraw=subprocess.run(["git","show",f"{base}:{src}"],cwd=root,capture_output=True,text=True)
+    old=json.loads(oldraw.stdout) if oldraw.returncode==0 else {}
+    before={str(t["no"]):t["baslik"] for t in old.get("konular",[]) if "no" in t and "baslik" in t}
+    newtopics={str(n):v[0] for n,v in new["topics"].items()}
+    if apply:
+        catalog=json.loads((root/"data/konular/auzef"/f"{slug}.json").read_text())
+        def walk(items):
+            for node in items:
+                yield str(node["no"]),node["baslik"]
+                yield from walk(node.get("alt",[]))
+        catalog_topics=dict(pair for unit in catalog["uniteler"] for pair in walk(unit.get("konular",[])))
+        actual={str(unit["unite"]):norm(unit["baslik"]) for unit in catalog["uniteler"]}
+        if actual!={str(n):norm(h) for n,h in new["units"].items()}:
+            raise ValueError(f"{slug}: active unit catalogue differs from extracted PDF")
+        newtopics={n:h for n,h in newtopics.items() if n in catalog_topics and norm(h)==norm(catalog_topics[n])}
+    bins=collections.defaultdict(list)
+    for no,head in newtopics.items():
+        h=norm(head)
+        if len(h)>=12 and not SKIP.fullmatch(h):bins[h].append(no)
+    counts=collections.Counter()
+    qrows=json.loads(f.read_text())
+    out=[]
+    for raw in qrows:
+        q=raw.copy()
+        prior=q.get("oncekiMufredat",{"unite":q.get("unitNumber"),"konu":q.get("section")})
+        main=int(prior.get("unite") or 0); section=str(prior.get("konu") or "")
+        heading=before.get(section,""); h=norm(heading)
+        matches=bins.get(h,[])
+        # Only accept a question-text fallback with one distinctive, literal book heading.
+        # Year and booklet provenance are deliberately ignored.
+        if not matches:
+            opt=q.get("options") or {}
+            right=opt.get(q.get("correctAnswer"),"") if isinstance(opt,dict) else ""
+            witness=" "+norm(" ".join(str(x or "") for x in [duz(q.get("text")),duz(right)]))+" "
+            found_by_text={xs[0] for tag,xs in bins.items() if len(xs)==1 and len(tag.split())>=3 and len(tag)>=22 and " "+tag+" " in witness}
+            if len(found_by_text)==1:
+                matches=list(found_by_text)
+        if len(matches)==1:
+            found=matches[0]
+            q["section"]=found;q["unitNumber"]=int(found.split(".")[0])
+            label="ayni-konu" if section==found else "konu-tasindi"
+        elif heading and main and str(main) not in new["units"] and not matches and len(h)>=12 and not SKIP.fullmatch(h):
+            q.pop("section",None);q["unitNumber"]=0;label="eski-mufredat"
+        else:
+            q.pop("section",None)
+            q["unitNumber"]=main if str(main) in new["units"] else 0
+            label="belirsiz"
+        q["mufredatDurumu"]=label
+        q["oncekiMufredat"]=prior
+        counts[label]+=1
+        for key,value in raw.items():
+            if key not in {"section","unitNumber","mufredatDurumu","oncekiMufredat"}:assert q[key]==value
+        out.append(q)
+    assert [q.get("id") for q in qrows]==[q.get("id") for q in out]
+    if apply:
+        tmp=f.with_suffix(".mufredat.tmp")
+        tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
+        tmp.replace(f)
+    return dict(counts)
+def revizyon_run(args):
+    root=Path.cwd(); p=Path(args.index)
+    sources={b["index"]:b for i in range(4) for b in json.loads((p/f"source-fixed-{i}.json").read_text())}
+    for i in args.ids:
+        print(SLUGS[i],revizyon_update(root,SLUGS[i],sources[i],args.base,args.apply),flush=True)
+
+
 def main() -> None:
+    if len(sys.argv)>1 and sys.argv[1]=="--mufredat-revizyonu":
+        r=argparse.ArgumentParser()
+        r.add_argument("--index",required=True);r.add_argument("--base",required=True)
+        r.add_argument("--apply",action="store_true");r.add_argument("ids",type=int,nargs="+")
+        revizyon_run(r.parse_args(sys.argv[2:]));return
     ap = argparse.ArgumentParser()
     ap.add_argument("uni")
     ap.add_argument("ders")
@@ -103,7 +185,7 @@ def main() -> None:
     konular = [k for k in paket["konular"] if not ATLA.match(k["baslik"].strip())]
     konu_var = {k["no"]: k["unite"] for k in konular}
 
-    hedef = [q for q in sorular if a.hepsi or not q.get("section") or not q.get("unitNumber")]
+    hedef = [q for q in sorular if not q.get("mufredatDurumu") and (a.hepsi or not q.get("section") or not q.get("unitNumber"))]
     gruplar: dict = {}
     for q in hedef:
         u_key = 0 if a.tum_kitap else (q.get("unitNumber") or 0)

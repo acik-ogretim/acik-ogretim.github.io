@@ -290,6 +290,7 @@ export class QuizPlayer {
         explanation,
         unitNumber,
         source: (el.getAttribute('data-source') || 'soru-bankasi') as Source,
+        mufredat: el.getAttribute('data-mufredat') ?? undefined,
         sinavlar: (el.getAttribute('data-sinav') || '').split(';').filter(Boolean),
         el: el as HTMLElement,
         options

@@ -136,6 +136,7 @@ export const questionSchema = z.object({
     // cevap-celiskisi: şıklar aynı, kaynaklar farklı şıkkı doğru diyor; sik-farkli: şıklar kısmen farklı;
     // kaynak-celiskili: aynı kaynak soruya farklı yerlerde farklı cevap vermiş
     kontrol: z.enum(['cevap-celiskisi', 'sik-farkli', 'kaynak-celiskili']).optional().catch(undefined),
+  mufredatDurumu: z.enum(["ayni-konu", "konu-tasindi", "eski-mufredat", "belirsiz"]).optional(),
     difficulty: DifficultyEnum.default('orta'),
     topics: z.array(z.string()).default([]),
 });

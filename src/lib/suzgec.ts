@@ -4,16 +4,17 @@ import type { QuizSettings } from "./types";
 
 export type SuzgecAyar = Pick<
   QuizSettings,
-  "filterUnite" | "filterSource" | "filterExam" | "filterIncorrect" | "filterUnanswered"
+  "filterMufredat" | "filterUnite" | "filterSource" | "filterExam" | "filterIncorrect" | "filterUnanswered"
 >;
 
 /** The fields of a question the filters look at (PlayerQuestion and the DOM cards both provide them). */
-export type SuzulecekSoru = { id: string; unitNumber: number; source: string; sinavlar: string[] };
+export type SuzulecekSoru = { id: string; unitNumber: number; source: string; sinavlar: string[]; mufredat?: string };
 
 /** quiz-progress-<course>: question id -> last results (true = correct). */
 export type Ilerleme = Record<string, boolean[]>;
 
 export const VARSAYILAN_SUZGEC: SuzgecAyar = {
+  filterMufredat: "all",
   filterUnite: "all",
   filterSource: "all",
   filterExam: "all",
@@ -25,7 +26,7 @@ export const SUZGEC_ANAHTARLARI = Object.keys(VARSAYILAN_SUZGEC) as (keyof Suzge
 
 /** True when any filter differs from "show everything". */
 export const suzgecEtkin = (a: SuzgecAyar): boolean =>
-  SUZGEC_ANAHTARLARI.some((k) => a[k] !== VARSAYILAN_SUZGEC[k]);
+  SUZGEC_ANAHTARLARI.some((k) => (a[k] ?? VARSAYILAN_SUZGEC[k]) !== VARSAYILAN_SUZGEC[k]);
 
 export const yanlisVar = (ilerleme: Ilerleme, id: string): boolean => (ilerleme[id] ?? []).includes(false);
 export const cevaplanmamis = (ilerleme: Ilerleme, id: string): boolean => (ilerleme[id] ?? []).length === 0;
@@ -41,6 +42,8 @@ export function yariNoktasi(uniteler: number[], toplam = 0): { orta: number; son
 
 export function suz<T extends SuzulecekSoru>(sorular: T[], a: SuzgecAyar, ilerleme: Ilerleme, toplam = 0): T[] {
   let sonuc = sorular;
+  if (a.filterMufredat === "guncel") sonuc = sonuc.filter((q) => q.mufredat === "ayni-konu" || q.mufredat === "konu-tasindi");
+  else if (a.filterMufredat && a.filterMufredat !== "all") sonuc = sonuc.filter((q) => q.mufredat === a.filterMufredat);
   if (a.filterUnite !== "all") {
     const { orta } = yariNoktasi(sorular.map((q) => q.unitNumber), toplam);
     if (a.filterUnite === "first_half") sonuc = sonuc.filter((q) => q.unitNumber <= orta);
@@ -71,6 +74,7 @@ export function suzgecOku(ham: string | null): SuzgecAyar {
     const veri = JSON.parse(ham) as Partial<Record<keyof SuzgecAyar, unknown>>;
     const kaynak = veri.filterSource;
     return {
+      filterMufredat: veri.filterMufredat === "guncel" || veri.filterMufredat === "eski-mufredat" || veri.filterMufredat === "belirsiz" ? veri.filterMufredat : "all",
       filterUnite: typeof veri.filterUnite === "string" ? veri.filterUnite : "all",
       filterSource: kaynak === "cikmis-soru" || kaynak === "alistirma" ? kaynak : "all",
       filterExam: typeof veri.filterExam === "string" ? veri.filterExam : "all",
