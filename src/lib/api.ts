@@ -134,6 +134,11 @@ export async function getKitapKonulari(uniId: string, courseId: string): Promise
     }
 }
 
+/** Existing study-room package still points at the superseded AUZEF final material. */
+export function eskiCalismaOdasi(uniId: string, courseId: string): boolean {
+    return uniId === 'auzef' && (courseId === 'cocuk-gelisimi-uygulamalari-i' || courseId === 'ilkokula-hazirlik');
+}
+
 /** Original course notes, when available for the current curriculum. */
 export async function getDersOzetleri(uniId: string, courseId: string): Promise<{ unite: number; baslik: string; ozet: string }[]> {
     try {

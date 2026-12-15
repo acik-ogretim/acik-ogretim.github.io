@@ -5,7 +5,7 @@
 // Davranış: src/scripts/calisma-odasi.ts ve src/components/CalismaOdasiUnite.tsx.
 import Layout from "../../../../layouts/Layout.astro";
 import Simge from "../../../../components/Simge.astro";
-import { getCourses, getUniversities } from "../../../../lib/api";
+import { eskiCalismaOdasi, getCourses, getUniversities } from "../../../../lib/api";
 import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../../lib/kanonik";
 import { ManifestSemasi } from "../../../../lib/calisma-odasi/sema";
 import anadoluMaterialsData from "../../../../data/anadolu-materials.json";
@@ -87,6 +87,7 @@ export async function getStaticPaths() {
 
 const { dersKodu, uniAdi, bolumId, bolumAdi, bolumSayisi, yonlendirHedef } = Astro.props;
 const { manifest, dersAdi, dersYolu } = Astro.props;
+if (eskiCalismaOdasi(manifest.uni, manifest.ders)) return Astro.redirect(`${dersYolu}/#guncel-unite-anlatimlari`);
 if (yonlendirHedef) return Astro.redirect(yonlendirHedef);
 const calismaKitabi = manifest.uni === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[manifest.ders] ?? []).find(
