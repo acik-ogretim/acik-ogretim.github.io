@@ -194,7 +194,106 @@ def revizyon_run(args):
         print(SLUGS[i],result,flush=True)
 
 
+
+def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
+    # Import only in the explicit current-book workflow. Old CLI and tests stay usable.
+    import hashlib
+    import os
+    import tempfile
+    import pymupdf
+
+    def digest(content):
+        return hashlib.sha256(content).hexdigest()
+
+    review = json.loads(review_path.read_bytes())
+    slug = review["slug"]
+    if not re.fullmatch(r"[a-z0-9-]+", slug):
+        raise ValueError("Ders kodu geçersiz.")
+    qpath = root / "data" / "questions" / "auzef" / f"{slug}.json"
+    catalogue = json.loads((root / "data" / "konular" / "auzef" / f"{slug}.json").read_bytes())
+    bank_bytes = qpath.read_bytes()
+    pdf_bytes = pdf_path.read_bytes()
+    if digest(bank_bytes) != review["bankSha"]:
+        raise ValueError("Soru bankası inceleme sürümünden farklı; aynı değişiklik tekrar uygulanmadı.")
+    if digest(pdf_bytes) != review["books"]["sha256"]:
+        raise ValueError("PDF inceleme sürümünden farklı; yayımlama durdu.")
+    source_canon = {str(unit["unite"]): str(unit["baslik"]) for unit in catalogue["uniteler"]}
+
+    def walk(items):
+        for item in items:
+            yield item
+            yield from walk(item.get("alt", []))
+
+    current = {
+        (int(u["unite"]), str(t["no"])): t
+        for u in catalogue["uniteler"] for t in walk(u["konular"])
+    }
+    rows = json.loads(bank_bytes)
+    ids = collections.Counter(str(q["id"]) for q in rows)
+    accepted = review["matches"]
+    if not accepted:
+        raise ValueError("Onaylı soru eşleşmesi yok.")
+    requested = {}
+    doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    for entry in accepted:
+        qid = str(entry["id"])
+        no, unit, page = str(entry["konu"]), entry["unite"], entry["sayfa"]
+        if (qid in requested or ids[qid] != 1 or type(unit) is not int
+            or not re.fullmatch(r"\d+(?:\.\d+)+", no)
+            or int(no.split(".")[0]) != unit or str(unit) not in source_canon):
+            raise ValueError(f"{qid}: soru kimliği ya da konu/ünite geçersiz.")
+        topic = current.get((unit, no))
+        if not topic or norm(topic["baslik"]) != norm(entry["baslik"]):
+            raise ValueError(f"{qid}: konu güncel katalogda yok.")
+        evidence = norm(entry.get("kitapAlintisi") or "")
+        if (type(page) is not int or not 1 <= page <= len(doc)
+            or len(evidence.split()) < 6 or not str(entry.get("elleDenetim") or "").strip()):
+            raise ValueError(f"{qid}: kitap sayfası, alıntı veya editör kararı eksik.")
+        # A quote may continue on exactly the following page.
+        pages = {sort: [norm(doc[j].get_text(sort=sort)) for j in range(page-1, min(page+1, len(doc)))] for sort in (False, True)}
+        if not any(evidence in " ".join(seq) for seq in pages.values()):
+            raise ValueError(f"{qid}: alıntı birebir kaynak PDF'de bulunamadı.")
+        requested[qid] = entry
+
+    for q in rows:
+        qid = str(q["id"])
+        entry = requested.get(qid)
+        if not entry:
+            continue
+        prior = q.get("oncekiMufredat")
+        if q.get("mufredatDurumu") != "belirsiz" or prior != entry["oncekiMufredat"]:
+            raise ValueError(f"{qid}: yalnız kaynak provenansı değişmemiş belirsiz soru güncellenebilir.")
+        if duz(q.get("text")) != entry["soru"]:
+            raise ValueError(f"{qid}: soru gövdesi incelemeden sonra değişmiş.")
+        no, unit = str(entry["konu"]), entry["unite"]
+        old_no = prior.get("konu") if prior else None
+        q["section"], q["unitNumber"] = no, unit
+        q["mufredatDurumu"] = "ayni-konu" if no == str(old_no) else "konu-tasindi" if old_no else "guncel-konu"
+    if apply:
+        if qpath.read_bytes() != bank_bytes:
+            raise ValueError("Soru bankası eşzamanlı değişti; yazılmadı.")
+        fd, name = tempfile.mkstemp(prefix=qpath.name + ".", suffix=".tmp", dir=qpath.parent)
+        staged = Path(name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                json.dump(rows, out, ensure_ascii=False, indent=2)
+                out.write("\n")
+            staged.chmod(qpath.stat().st_mode & 0o777)
+            staged.replace(qpath)
+        finally:
+            staged.unlink(missing_ok=True)
+    print(json.dumps({"ders":slug,"onayli":len(requested),"yazildi":apply}, ensure_ascii=False))
+    return rows
+
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "--mufredat-kanitli-dosya":
+        r = argparse.ArgumentParser()
+        r.add_argument("--inceleme", type=Path, required=True)
+        r.add_argument("--kitap", type=Path, required=True)
+        r.add_argument("--apply", action="store_true")
+        a = r.parse_args(sys.argv[2:])
+        revizyon_dosyadan(KOK, a.inceleme, a.kitap, a.apply)
+        return
     if len(sys.argv)>1 and sys.argv[1]=="--mufredat-revizyonu":
         r=argparse.ArgumentParser()
         r.add_argument("--index",required=True);r.add_argument("--base",required=True)
