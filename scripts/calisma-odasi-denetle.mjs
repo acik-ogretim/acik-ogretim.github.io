@@ -17,6 +17,82 @@ const publicPaketDizin = process.env.CALISMA_PUBLIC_PAKET
 const tarih = new Date().toISOString().slice(0, 10);
 const tr = (s) => s.toLocaleLowerCase("tr");
 const secili = process.argv.slice(2);
+// Explicit release check: compare the generated room with the accepted current catalogue.
+// The default portfolio audit and its report format remain unchanged.
+if (secili[0] === "--kitap-kapsam") {
+  const [, katalogYolu, odaYolu, kip = "metin"] = secili;
+  if (!katalogYolu || !odaYolu || !["metin", "ses"].includes(kip)) {
+    console.error("Kullanım: calisma-odasi-denetle.mjs --kitap-kapsam <konular.json> <oda-paket-dizini> [metin|ses]");
+    process.exit(2);
+  }
+  const oku = (p) => JSON.parse(readFileSync(p, "utf8"));
+  const katalog = oku(katalogYolu);
+  const manifest = oku(join(odaYolu, "manifest.json"));
+  const duz = (s) => String(s ?? "").normalize("NFKC").toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const tumKonular = (a) => a.flatMap((k) => [k, ...tumKonular(k.alt ?? [])]);
+  const ayniListe = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
+  const hatalar = [];
+  const sesBekliyor = [];
+  const semaBekliyor = [];
+  const bulgular = [];
+  const beklenen = katalog.uniteler.map((u) => u.unite);
+  const katalogDers = katalogYolu.split("/").at(-1)?.replace(/\.json$/, "");
+  if (manifest.ders !== katalogDers || !ayniListe(manifest.uniteler.map((u) => u.no), beklenen)) {
+    hatalar.push("Ders kimliği veya ünite dizisi güncel kitapla aynı değil.");
+  }
+  for (const u of katalog.uniteler) {
+    const no = u.unite;
+    const od = manifest.uniteler.find((p) => p.no === no);
+    const dosya = join(odaYolu, "unite-" + String(no).padStart(2, "0") + ".json");
+    if (!od || !existsSync(dosya)) {
+      hatalar.push("Eksik ünite dosyası: " + no);
+      continue;
+    }
+    const p = oku(dosya);
+    // PDF extraction can emit a subheading late. The native room follows its numbered hierarchy.
+    const ks = tumKonular(u.konular ?? []).sort((a, b) => a.no.localeCompare(b.no, "tr", { numeric: true }));
+    const idler = ks.map((k) => k.no);
+    if (p.uni !== manifest.uni || p.ders !== manifest.ders || p.unite !== no ||
+        duz(p.baslik) !== duz(u.baslik) || !ayniListe(p.konular.map((k) => k.no), idler)) {
+      hatalar.push("Kitap başlığı/konu sırası uyuşmuyor: ünite " + no);
+      continue;
+    }
+    for (const [i, k] of p.konular.entries()) {
+      if (duz(k.baslik) !== duz(ks[i].baslik)) hatalar.push("Kitap konu başlığı farklı: " + k.no);
+      const metin = String(k.anlatim ?? k.metin ?? "").trim();
+      if (duz(metin).split(/\s+/).filter(Boolean).length < 60) hatalar.push("Konu anlatımı eksik ya da çok kısa: " + k.no);
+      if (duz(k.calisma?.ozet).split(/\s+/).filter(Boolean).length < 12) hatalar.push("Konu özeti eksik: " + k.no);
+    }
+    if (!p.kavramlar?.length) hatalar.push("Kavram dizini boş: ünite " + no);
+    if (!p.konular.some((k) => String(k.gorsel ?? "").toLowerCase().split("?")[0].endsWith(".webp"))) semaBekliyor.push(no);
+    const eslesen = new Set();
+    for (const m of p.medyalar ?? []) {
+      if (m.tur !== "ses") continue;
+      let url;
+      try { url = new URL(m.kaynak); } catch { continue; }
+      if (url.protocol !== "https:" || url.hostname !== "medya.zeki.website" || !url.pathname.toLowerCase().endsWith(".m4a") ||
+          typeof m.sure !== "number" || m.sure <= 0 || (m.unite && m.unite !== no)) continue;
+      let son = 0;
+      const satirlar = m.satirlar ?? [];
+      if (!satirlar.length || satirlar.some((s) => {
+        const yanlis = !Number.isFinite(s.bas) || !Number.isFinite(s.bit) || s.bas < son - .025 ||
+          s.bit <= s.bas || s.bit > m.sure + .1 || (s.u && s.u !== no) || (s.konu && !idler.includes(s.konu));
+        son = s.bit;
+        return yanlis;
+      }) || son < m.sure - 5) continue;
+      for (const s of satirlar) if (s.konu) eslesen.add(s.konu);
+    }
+    const noksan = idler.filter((k) => !eslesen.has(k));
+    if (noksan.length) sesBekliyor.push({ unite: no, konular: noksan });
+    bulgular.push({ unite: no, konu: idler.length, kavram: p.kavramlar?.length ?? 0, sesliKonu: eslesen.size });
+  }
+  const konuSayisi = katalog.uniteler.reduce((s, u) => s + tumKonular(u.konular ?? []).length, 0);
+  if (manifest.konuSayisi !== konuSayisi) hatalar.push("Manifest konu sayısı güncel kitapla aynı değil.");
+  const ok = !hatalar.length && (kip === "metin" || (!sesBekliyor.length && !semaBekliyor.length));
+  console.log(JSON.stringify({ ok, kip, hatalar, sesBekliyor, semaBekliyor, bulgular }, null, 2));
+  process.exit(ok ? 0 : 1);
+}
+
 const dersler = (secili.length ? secili : readdirSync(paketDizin).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))).sort();
 
 const akraba = (a, b) => a === b || a.startsWith(b + ".") || b.startsWith(a + ".");
