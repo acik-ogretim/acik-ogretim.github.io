@@ -98,6 +98,7 @@ const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { ea
 const transcriptSources = import.meta.glob([
   "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-JTEzQ7ke1cI.json",
   "../../data/calisma-odasi-medya/kamu-yonetimi/youtube-sTfYZ1QXpbg.json",
+  "../../data/calisma-odasi-medya/iletisime-giris/youtube-tSGjfpnvTTk.json",
 ], { eager: true, import: "default" });
 const transcriptSchema = z.object({
   ders: z.string(), medya: z.string(), videoId: z.string(), sure: z.number().positive(),

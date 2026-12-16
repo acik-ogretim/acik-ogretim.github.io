@@ -87,3 +87,16 @@ describe("ATA SOH1009 exact video crosswalk", () => {
     }
   });
 });
+
+describe("ATA İletişime Giriş exact Final", () => {
+  it("keeps one final and the vize, without changing vize captions", () => {
+    const videos = courseMedia("ataturk-aof", "iletisime-giris").videos;
+    const finals = videos.filter((v) => v.id === "tSGjfpnvTTk");
+    expect(finals).toHaveLength(1);
+    expect(finals[0]?.chapters).toHaveLength(40);
+    expect(finals[0]?.transcript).toHaveLength(726);
+    expect(videos.filter((v) => v.id === "-3GmS9PO9y4")).toHaveLength(1);
+    expect(videos.find((v) => v.id === "-3GmS9PO9y4")?.transcript).toBeUndefined();
+    expect(courseMedia("anadolu-aof", "iletisime-giris").videos.some((v) => v.id === "tSGjfpnvTTk")).toBe(false);
+  });
+});
