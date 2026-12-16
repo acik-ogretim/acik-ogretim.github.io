@@ -451,7 +451,7 @@ def unit_evidence_candidates(root, args, provider=None):
     selected_units = set(selected_unit if isinstance(selected_unit,list) else [selected_unit]) if selected_unit is not None else None
     evidence_checkpoints = getattr(args, "kanit_adaylarindan", None) or []
     max_questions = getattr(args, "en_cok_soru", None)
-    if (selected_units is not None or max_questions is not None or evidence_checkpoints) and resumed is None:
+    if (max_questions is not None or evidence_checkpoints) and resumed is None:
         raise ValueError("Sınırlı kanıt çalışması için tamamlanmış ünite aday dosyası gerekir.")
     if selected_units is not None and not selected_units <= set(units):
         raise ValueError("Seçilen ünite kitapta yok.")
