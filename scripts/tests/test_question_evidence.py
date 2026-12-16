@@ -17,6 +17,17 @@ QUOTE = "A shared classroom supports learning with suitable adaptations."
 EXPLANATION = "Students remain with their peers and receive adjustments suited to their individual needs."
 
 
+class PageWindowTest(unittest.TestCase):
+    def test_oversized_units_are_partitioned_without_clipping_pages(self):
+        pages = {3:"a"*24,4:"b"*18,5:"c"*17,6:"d"*32,7:"e"*31}
+        windows = MATCHER.evidence_page_windows(pages,3,7,max_chars=45)
+        self.assertEqual([list(w) for w in windows],[[3,4],[4,5],[6],[7]])
+        self.assertTrue(all(sum(map(len,w.values()))<=45 for w in windows))
+        self.assertEqual({k:v for w in windows for k,v in w.items()},pages)
+        with self.assertRaisesRegex(ValueError,"Tek fiziksel"):
+            MATCHER.evidence_page_windows({5:"x"*46},5,5,max_chars=45)
+
+
 class StructuredProviderTest(unittest.TestCase):
     def test_schema_body_and_exact_enum(self):
         from unittest.mock import patch
@@ -29,6 +40,15 @@ class StructuredProviderTest(unittest.TestCase):
         schema=json.loads(command[command.index("--body")+1])["response_format"]["schema"]
         self.assertEqual(schema["properties"]["results"]["items"]["properties"], fields)
         self.assertIn("--stream=false",command)
+
+    def test_cli_machine_interaction_body(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        payload=json.dumps({"results":[{"karar":"bekle"}]})
+        stdout=json.dumps({"object":"interaction","steps":[{"type":"model_output","content":[{"type":"text","text":payload}]}]})
+        with patch.object(MATCHER.subprocess,"run",return_value=SimpleNamespace(stdout=stdout,stderr="",returncode=0)) as run:
+            self.assertEqual(json.loads(MATCHER.gemini("input",response_fields={"karar":{"type":"string"}})),[{"karar":"bekle"}])
+        self.assertIn("--output-format",run.call_args.args[0])
 
     def test_structured_mode_rejects_unwrapped_array(self):
         from unittest.mock import patch

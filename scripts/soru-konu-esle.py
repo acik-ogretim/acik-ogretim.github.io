@@ -55,7 +55,7 @@ def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None, re
             if response_fields is not None:
                 schema = {"type":"object","properties":{"results":{"type":"array","items":{
                     "type":"object","properties":response_fields,"required":list(response_fields)}}},"required":["results"]}
-                command += ["--stream=false", "--body", json.dumps({"response_format":{
+                command += ["--stream=false", "--output-format", "json", "--body", json.dumps({"response_format":{
                     "type":"text","mime_type":"application/json","schema":schema}})]
             r = subprocess.run(command, input=istem, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -64,7 +64,27 @@ def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None, re
         metin = "\n".join(s for s in r.stdout.splitlines() if not s.startswith("Interaction ID"))
         if response_fields is not None and r.returncode == 0:
             try:
-                body = json.loads(metin)
+                payload = metin.strip()
+                fence = re.fullmatch(r"```(?:json)?\s*([\s\S]+?)\s*```", payload, re.IGNORECASE)
+                body = json.loads(fence.group(1) if fence else payload)
+                if isinstance(body, dict) and body.get("object") == "interaction":
+                    pieces = []
+                    def collect(node):
+                        if isinstance(node, list):
+                            for value in node:
+                                collect(value)
+                        elif isinstance(node,dict):
+                            if node.get("type") == "text" and isinstance(node.get("text"),str):
+                                pieces.append(node["text"])
+                            else:
+                                for key in ("content","output","outputs","steps"):
+                                    if key in node:
+                                        collect(node[key])
+                    for key in ("steps","outputs","output"):
+                        if key in body:
+                            collect(body[key])
+                            break
+                    body = json.loads("".join(pieces))
                 if isinstance(body, dict) and isinstance(body.get("results"), list):
                     return json.dumps(body["results"], ensure_ascii=False)
             except json.JSONDecodeError:
@@ -72,7 +92,10 @@ def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None, re
         m = re.search(r"\[[\s\S]*\]", metin)
         if response_fields is None and r.returncode == 0 and m:
             return m.group(0)
-        son = (r.stderr or r.stdout)[-300:]
+        if response_fields is not None:
+            son = "structured-envelope-invalid" if r.returncode == 0 else f"structured-cli-exit-{r.returncode}"
+        else:
+            son = (r.stderr or r.stdout)[-300:]
     raise RuntimeError(f"yanıt alınamadı: {son}")
 
 
@@ -324,6 +347,27 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
     print(json.dumps({"ders":slug,"onayli":len(requested),"aciklama":explanation_count,"yazildi":apply}, ensure_ascii=False))
     return rows
 
+def evidence_page_windows(pages, first, last, max_chars=48000):
+    """Cover every page in bounded contiguous windows; no clipped evidence."""
+    windows = []
+    group = {}
+    size = 0
+    for page in range(first, last + 1):
+        text = pages[page]
+        if len(text) > max_chars:
+            raise ValueError("Tek fiziksel sayfa kanıt sınırını aşıyor.")
+        if group and size + len(text) > max_chars:
+            windows.append(group)
+            previous = page - 1
+            group = {previous:pages[previous]} if len(pages[previous]) + len(text) <= max_chars else {}
+            size = sum(map(len,group.values()))
+        group[page] = text
+        size += len(text)
+    if group:
+        windows.append(group)
+    return windows
+
+
 def checkpoint_unit_routing(path, expected_meta, by_id):
     """Require a complete, successful phase-one checkpoint from these exact inputs."""
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
@@ -438,6 +482,9 @@ def unit_evidence_candidates(root, args, provider=None):
                     result=f.result()
                 except Exception as exc:
                     error=type(exc).__name__
+                    structured_reason = re.fullmatch(r"yanıt alınamadı: (structured-envelope-invalid|structured-cli-exit-\d+|sağlayıcı zaman aşımı)", str(exc))
+                    if structured_reason:
+                        error += ":" + structured_reason.group(1)
                 source_rows = item if stage=="unite" else item[1]
                 output.write(json.dumps({"asama":stage,"ids":[str(q["id"]) for q in source_rows],"sonuc":result,"hata":error},ensure_ascii=False)+"\n")
                 output.flush()
@@ -459,21 +506,35 @@ def unit_evidence_candidates(root, args, provider=None):
             def evidence(item):
                 n, rows = item
                 first,last=ranges[n]
-                source={"unit":n,"topics":{code:title for (u,code),title in canonical.items() if u==n},
-                        "pages":{i:pages[i] for i in range(first,last+1)}}
-                if sum(map(len,source["pages"].values())) > 48000:
-                    raise ValueError("Ünite tek kaynak paketi için fazla uzun; sayfa aralıklarına bölünmeli.")
-                out=request("Sadece verilen güncel üniteyi kullan. Her ID için en dar konu kodu, fiziksel sayfa, 6–18 sözcük harfi harfine kaynak, özgün 8–180 sözcük açıklama. Konu, birebir kitap alıntısı ve özgün açıklama mevcutsa karar=aday. Cevap anahtarı kaynakla çelişirse karar=cevap-celisiyor; konu veya kanıt yoksa karar=bekle ve kanıt alanlarına null yaz. JSON dizi [{id,karar,konu,sayfa,alinti,aciklama}]. Hiçbir seçeneği zorla eşleme.",rows,source,evidence_fields)
-                for result in out:
-                    no,page=result.get("konu"),result.get("sayfa")
-                    quote,explanation=result.get("alinti"),result.get("aciklama")
-                    ok=(result.get("karar")=="aday" and isinstance(no,str) and (n,no) in canonical and type(page) is int
-                        and first<=page<=last and isinstance(quote,str) and 6<=len(quote.split())<=18
-                        and norm(quote) in norm(pages[page]) and isinstance(explanation,str) and 8<=len(explanation.split())<=180
-                        and norm(quote) not in norm(explanation))
-                    result["unit"]=n
-                    result["kanit_dogrulandi"]=bool(ok)
-                return out
+                topics={code:title for (u,code),title in canonical.items() if u==n}
+                windows=evidence_page_windows(pages, first, last)
+                by_question={str(q["id"]):[] for q in rows}
+                for window in windows:
+                    source={"unit":n,"topics":topics,"pages":window}
+                    out=request("Sadece verilen güncel üniteyi kullan. Her ID için en dar konu kodu, fiziksel sayfa, 6–18 sözcük harfi harfine kaynak, özgün 8–180 sözcük açıklama. Konu, birebir kitap alıntısı ve özgün açıklama mevcutsa karar=aday. Cevap anahtarı kaynakla çelişirse karar=cevap-celisiyor; konu veya kanıt yoksa karar=bekle ve kanıt alanlarına null yaz. JSON dizi [{id,karar,konu,sayfa,alinti,aciklama}]. Hiçbir seçeneği zorla eşleme.",rows,source,evidence_fields)
+                    for result in out:
+                        no,page=result.get("konu"),result.get("sayfa")
+                        quote,explanation=result.get("alinti"),result.get("aciklama")
+                        ok=(result.get("karar")=="aday" and isinstance(no,str) and (n,no) in canonical and type(page) is int
+                            and page in window and isinstance(quote,str) and 6<=len(quote.split())<=18
+                            and norm(quote) in norm(pages[page]) and isinstance(explanation,str) and 8<=len(explanation.split())<=180
+                            and norm(quote) not in norm(explanation))
+                        result["unit"]=n
+                        result["kanit_dogrulandi"]=bool(ok)
+                        by_question[str(result["id"])].append(result)
+                merged=[]
+                for qid, results in by_question.items():
+                    strict=[r for r in results if r["kanit_dogrulandi"]]
+                    conflicting=next((r for r in results if r.get("karar")=="cevap-celisiyor"),None)
+                    if conflicting is not None:
+                        item=conflicting
+                    elif len({r["konu"] for r in strict})>1:
+                        item={"id":qid,"unit":n,"karar":"bekle","kanit_dogrulandi":False,
+                              "neden":"farkli-sayfa-paketlerinde-farkli-konu"}
+                    else:
+                        item=strict[0] if strict else results[0]
+                    merged.append(item)
+                return merged
             evidence_batches=[]
             remaining=max_questions
             for n, rows in sorted(grouped.items()):
