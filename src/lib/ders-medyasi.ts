@@ -115,13 +115,34 @@ export function ownedTranscript(raw: unknown, scope: string, id: string): Chapte
   return d.satirlar.map((r) => ({sec: r.bas, title: r.metin}));
 }
 
-export function courseMedia(uni: string, course: string): CourseMedia {
+const SOCIAL_WORK_SOCIOLOGY_DEPARTMENTS = new Set(["sosyal-hizmet", "sosyal-hizmetler"]);
+const SOCIAL_WORK_SOCIOLOGY_EPISODES = new Set(["1CsJ2AeNWws", "WEfBq0Yt734"]);
+
+export function courseMedia(uni: string, course: string, route?: { department: string; code?: string }): CourseMedia {
   const key = uni === "ataturk-aof" ? course : `${uni}--${course}`;
   const summaries = (raw.dersler as Record<string, unknown[]>)[`${uni}/${course}`] ?? [];
   const scope = `${uni}/${course}`;
   const legacy = (raw as { calismaDisi?: Record<string, string[]> }).calismaDisi;
   const excluded = new Set([...(yayinDisi as Record<string, string[]>)[scope] ?? [], ...(legacy?.[scope] ?? [])]);
-  const merged = mergeMedia(summaries, contracts[`../../data/calisma-odasi-medya/${key}.json`]);
+  // Official ATA SOH1009 syllabus matches all 14 ordered units in Sosyolojiye Giriş.
+  // Reuse only these two public exam videos and chapter markers; never copy source room/transcript tags.
+  const aliasSummaries = uni === "ataturk-aof" && course === "sosyoloji" && route?.code === "SOH1009" &&
+    SOCIAL_WORK_SOCIOLOGY_DEPARTMENTS.has(route.department)
+    ? (() => {
+        const source = "ataturk-aof/sosyolojiye-giris";
+        const sourceExcluded = new Set([...(yayinDisi as Record<string, string[]>)[source] ?? [], ...(legacy?.[source] ?? [])]);
+        const existing = new Set(summaries.flatMap((entry) => {
+          const result = summarySchema.safeParse(entry);
+          return result.success ? [result.data.id] : [];
+        }));
+        return ((raw.dersler as Record<string, unknown[]>)[source] ?? []).filter((entry) => {
+          const result = summarySchema.safeParse(entry);
+          const id = result.success ? result.data.id : undefined;
+          return !!id && SOCIAL_WORK_SOCIOLOGY_EPISODES.has(id) && !sourceExcluded.has(id) && !existing.has(id);
+        });
+      })()
+    : [];
+  const merged = mergeMedia([...summaries, ...aliasSummaries], contracts[`../../data/calisma-odasi-medya/${key}.json`]);
   const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id)).map((v) => {
     if (uni !== "ataturk-aof" || !v.id) return v;
     const key = "../../data/calisma-odasi-medya/" + course + "/youtube-" + v.id + ".json";

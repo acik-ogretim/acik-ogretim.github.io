@@ -69,3 +69,21 @@ describe("ATA first-party final captions", () => {
     expect(ownedTranscript({...valid,satirlar:[{bas:0,bit:5,metin:"Eksik kayıt"}]}, valid.ders, valid.videoId)).toBeUndefined();
   });
 });
+
+
+describe("ATA SOH1009 exact video crosswalk", () => {
+  it.each(["sosyal-hizmet", "sosyal-hizmetler"])("reuses verified chapters without transcript tags for %s", (department) => {
+    const videos = courseMedia("ataturk-aof", "sosyoloji", { department, code: "SOH1009" }).videos;
+    expect(videos.filter((v) => v.id === "1CsJ2AeNWws")).toHaveLength(1);
+    const finals = videos.filter((v) => v.id === "WEfBq0Yt734");
+    expect(finals).toHaveLength(1);
+    expect(finals[0]?.chapters).toHaveLength(37);
+    expect(finals[0]?.transcript).toBeUndefined();
+  });
+  it("does not alias an unverified program, course code, or unknown route", () => {
+    const ids = ["1CsJ2AeNWws", "WEfBq0Yt734"];
+    for (const route of [undefined, {department:"halkla-iliskiler-ve-tanitim",code:"SOH1009"}, {department:"sosyal-hizmet",code:"SOH1007"}]) {
+      expect(courseMedia("ataturk-aof", "sosyoloji", route).videos.some(v => ids.includes(v.id ?? ""))).toBe(false);
+    }
+  });
+});
