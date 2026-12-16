@@ -169,6 +169,19 @@ class EvidenceQuestionsTest(unittest.TestCase):
         self.assertTrue(replay[2]["sonuc"][0]["kanit_dogrulandi"])
         self.assertEqual(self.bank.read_bytes(),raw)
 
+        # Strictly replay the already verified evidence; no provider call this time.
+        args.yalniz_unite = [6]
+        args.kanit_adaylarindan = [args.cikti]
+        args.cikti = self.root / "evidence-reused.jsonl"
+        phase.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root,args,provider)
+        self.assertEqual(phase, [])
+        previously = [json.loads(line) for line in args.cikti.read_text().splitlines()]
+        self.assertTrue(previously[2]["yenidenKullanildi"])
+        self.assertTrue(previously[2]["sonuc"][0]["kanit_dogrulandi"])
+        self.assertEqual(self.bank.read_bytes(),raw)
+
         incomplete = self.root / "incomplete.jsonl"
         incomplete.write_text(output.read_text().splitlines()[0] + "\n")
         args.unite_adaylarindan = incomplete

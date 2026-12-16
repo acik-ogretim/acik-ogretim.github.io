@@ -448,10 +448,12 @@ def unit_evidence_candidates(root, args, provider=None):
     checkpoint = getattr(args, "unite_adaylarindan", None)
     resumed = checkpoint_unit_routing(checkpoint, meta, by_id) if checkpoint else None
     selected_unit = getattr(args, "yalniz_unite", None)
+    selected_units = set(selected_unit if isinstance(selected_unit,list) else [selected_unit]) if selected_unit is not None else None
+    evidence_checkpoints = getattr(args, "kanit_adaylarindan", None) or []
     max_questions = getattr(args, "en_cok_soru", None)
-    if (selected_unit is not None or max_questions is not None) and resumed is None:
+    if (selected_units is not None or max_questions is not None or evidence_checkpoints) and resumed is None:
         raise ValueError("Sınırlı kanıt çalışması için tamamlanmış ünite aday dosyası gerekir.")
-    if selected_unit is not None and selected_unit not in units:
+    if selected_units is not None and not selected_units <= set(units):
         raise ValueError("Seçilen ünite kitapta yok.")
     if max_questions is not None and not 1 <= max_questions <= 24:
         raise ValueError("Sınırlı kanıt çalışması 1–24 soruyu kapsayabilir.")
@@ -535,11 +537,40 @@ def unit_evidence_candidates(root, args, provider=None):
                         item=strict[0] if strict else results[0]
                     merged.append(item)
                 return merged
+            restored = {}
+            routed_units = {str(q["id"]): n for n, rows in grouped.items() for q in rows}
+            for path in evidence_checkpoints:
+                checkpoint_unit_routing(path, meta, by_id)
+                for rec in map(json.loads, path.read_text().splitlines()):
+                    if rec.get("asama") != "kanit" or rec.get("hata") is not None:
+                        continue
+                    for result in rec.get("sonuc", []):
+                        qid = str(result.get("id"))
+                        n, no, page = result.get("unit"), result.get("konu"), result.get("sayfa")
+                        quote, explanation = result.get("alinti"), result.get("aciklama")
+                        if (type(n) is not int or n != routed_units.get(qid) or qid not in rec["ids"]
+                            or (selected_units is not None and n not in selected_units)
+                            or not result.get("kanit_dogrulandi") or result.get("karar") != "aday"
+                            or not isinstance(no,str) or (n,no) not in canonical
+                            or type(page) is not int or not ranges[n][0] <= page <= ranges[n][1]
+                            or not isinstance(quote,str) or not 6 <= len(quote.split()) <= 18
+                            or norm(quote) not in norm(pages[page])
+                            or not isinstance(explanation,str) or not 8 <= len(explanation.split()) <= 180
+                            or norm(quote) in norm(explanation)):
+                            continue
+                        if qid in restored and restored[qid] != result:
+                            raise ValueError("Aynı soru için önceki kanıt kayıtları çelişiyor.")
+                        restored[qid] = result
+            if restored:
+                output.write(json.dumps({"asama":"kanit","ids":list(restored),"sonuc":list(restored.values()),
+                                         "hata":None,"yenidenKullanildi":True},ensure_ascii=False)+"\n")
+                output.flush()
             evidence_batches=[]
             remaining=max_questions
             for n, rows in sorted(grouped.items()):
-                if selected_unit is not None and n != selected_unit:
+                if selected_units is not None and n not in selected_units:
                     continue
+                rows=[q for q in rows if str(q["id"]) not in restored]
                 if remaining is not None:
                     rows=rows[:remaining]
                     remaining-=len(rows)
@@ -560,7 +591,8 @@ def main() -> None:
         p.add_argument("--kitap-sha256", required=True)
         p.add_argument("--cikti", type=Path)
         p.add_argument("--unite-adaylarindan", type=Path, help="Tam ve aynı banka/kitap/indeks SHA taşıyan yönlendirme JSONL dosyasını yeniden kullan.")
-        p.add_argument("--yalniz-unite", type=int)
+        p.add_argument("--yalniz-unite", type=int, action="append", help="Birden çok ünite için tekrarlanabilir.")
+        p.add_argument("--kanit-adaylarindan", type=Path, action="append", help="Aynı kaynaklara bağlı, tekrar doğrulanan eski kanıt adaylarını yeniden kullan.")
         p.add_argument("--en-cok-soru", type=int)
         p.add_argument("--paralel", type=int, default=3, choices=range(1,5))
         p.add_argument("--paket", type=int, default=20, choices=range(1,25))
