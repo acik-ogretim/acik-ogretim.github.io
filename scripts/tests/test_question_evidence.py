@@ -88,6 +88,31 @@ class EvidenceQuestionsTest(unittest.TestCase):
             self.run_evidence(True)
         self.assertEqual(self.bank.read_bytes(), original)
 
+    def test_unit_batches_use_only_assigned_book_pages_without_bank_writes(self):
+        from types import SimpleNamespace
+        raw = self.prepare()
+        source = self.root / "index.json"
+        source.write_text(json.dumps({"uniteler":[{"no":6,"baslik":"Unit","basliklar":[{"no":"6.1","metin":"Scope"}],"kaynak_sayfalari":[1,1]}]}))
+        output = self.root / "review.jsonl"
+        phase = []
+        def provider(prompt):
+            payload = json.loads(prompt.split("\n",1)[1])
+            q = payload["sorular"]
+            phase.append(payload["kaynak"])
+            if isinstance(payload["kaynak"],list):
+                return [{"id":r["id"],"unite":6 if r["id"]=="final" else None,"guven":.95} for r in q]
+            return [{"id":r["id"],"karar":"aday","konu":"6.1","sayfa":1,"alinti":QUOTE,"aciklama":EXPLANATION} for r in q]
+        args=SimpleNamespace(ders="fixture",kitap=self.pdf,indeks=source,kitap_sha256=hashlib.sha256(self.pdf.read_bytes()).hexdigest(),
+                             cikti=output,paralel=1,paket=2,kuru=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root,args,provider)
+        self.assertNotIn("pages",phase[0][0])
+        self.assertEqual(set(phase[1]["pages"]),{"1"})
+        records=[json.loads(line) for line in output.read_text().splitlines()]
+        self.assertEqual(records[2]["ids"],["final"])
+        self.assertTrue(records[2]["sonuc"][0]["kanit_dogrulandi"])
+        self.assertEqual(self.bank.read_bytes(),raw)
+
     def test_rejects_private_quote_in_explanation(self):
         self.entry["aciklama"] = QUOTE + " See also the specific context."
         original = self.prepare()

@@ -43,13 +43,18 @@ def duz(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
 
 
-def gemini(istem: str) -> str:
+def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None) -> str:
     son = ""
-    for deneme in range(8):
-        if deneme and deneme % len(MODELLER) == 0:
+    models = models or MODELLER
+    for deneme in range(attempts):
+        if deneme and deneme % len(models) == 0:
             time.sleep(30 * deneme)  # every model busy: back off before the next round
-        model = MODELLER[deneme % len(MODELLER)]
-        r = subprocess.run(["gapi", "generate", "--stdin", "--model", model], input=istem, capture_output=True, text=True, timeout=900)
+        model = models[deneme % len(models)]
+        try:
+            r = subprocess.run(["gapi", "generate", "--stdin", "--model", model], input=istem, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            son = "sağlayıcı zaman aşımı"
+            continue
         metin = "\n".join(s for s in r.stdout.splitlines() if not s.startswith("Interaction ID"))
         m = re.search(r"\[[\s\S]*\]", metin)
         if r.returncode == 0 and m:
@@ -306,7 +311,129 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
     print(json.dumps({"ders":slug,"onayli":len(requested),"aciklama":explanation_count,"yazildi":apply}, ensure_ascii=False))
     return rows
 
+def unit_evidence_candidates(root, args, provider=None):
+    """Build review artifacts only: bank -> unit router -> one physical book unit per evidence request."""
+    import hashlib
+    import os
+    import pymupdf
+    provider = provider or (lambda prompt: json.loads(gemini(prompt, attempts=2, timeout=90, models=("gemini-flash-latest","gemini-pro-latest"))))
+    slug = args.ders
+    if not re.fullmatch(r"[a-z0-9-]+", slug):
+        raise ValueError("Ders kodu geçersiz.")
+    bank_path = root / "data/questions/auzef" / f"{slug}.json"
+    bank_bytes, pdf_bytes, index_bytes = bank_path.read_bytes(), args.kitap.read_bytes(), args.indeks.read_bytes()
+    sha = lambda data: hashlib.sha256(data).hexdigest()
+    meta = {"slug": slug, "bankSha": sha(bank_bytes), "books": {"sha256": sha(pdf_bytes)}, "indexSha": sha(index_bytes)}
+    bank = json.loads(bank_bytes)
+    by_id = {str(q["id"]):q for q in bank}
+    if len(by_id) != len(bank) or not bank:
+        raise ValueError("Soru bankası boş veya yinelenen kimlik var.")
+    unit_rows = json.loads(index_bytes)["uniteler"]
+    units = {int(item["no"]):item for item in unit_rows}
+    portal = json.loads((root / "data/konular/auzef" / f"{slug}.json").read_bytes())
+    def walk(items):
+        for item in items:
+            yield item
+            yield from walk(item.get("alt", []))
+    canonical = {(int(u["unite"]), str(t["no"])): t["baslik"] for u in portal["uniteler"] for t in walk(u["konular"])}
+    book_topics = {(n, str(t["no"])): t["metin"] for n, u in units.items() for t in u["basliklar"]}
+    if set(canonical) != set(book_topics) or any(norm(canonical[k]) != norm(book_topics[k]) for k in canonical):
+        raise ValueError("Portal ile güncel kitap konu indeksi aynı değil.")
+    groups = collections.Counter(str(q.get("unitNumber") or "etiketsiz") for q in bank)
+    book_sha = args.kitap_sha256
+    if not re.fullmatch(r"[a-f0-9]{64}", book_sha) or book_sha != meta["books"]["sha256"]:
+        raise ValueError("Güncel fiziksel PDF SHA ile uyuşmuyor.")
+    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as book:
+        ranges = {n: tuple(u["kaynak_sayfalari"]) for n,u in units.items()}
+        if any(not 1 <= first <= last <= len(book) for first,last in ranges.values()):
+            raise ValueError("Fiziksel ünite sayfa aralığı geçersiz.")
+        pages = {i+1: duz(page.get_text()) for i,page in enumerate(book)}
+    chunks = lambda rows: [rows[i:i+args.paket] for i in range(0,len(rows),args.paket)]
+    task_batches = chunks(bank)
+    print(json.dumps({"ders":slug,"soru":len(bank),"uniteler":len(units),"konu":len(canonical),"ilkTurPaket":len(task_batches),
+                      "eskiEtiketDagilimi":groups,"kaynakSayfalari":ranges},ensure_ascii=False),flush=True)
+    if args.kuru:
+        return
+    if not 1 <= args.paralel <= 4 or not 1 <= args.paket <= 24:
+        raise ValueError("Paralellik 1–4, paket boyutu 1–24 olmalı.")
+    if args.cikti is None:
+        raise ValueError("Aday dosyası gerekli.")
+    with os.fdopen(os.open(args.cikti,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as output:
+        output.write(json.dumps({"asama":"meta",**meta},ensure_ascii=False)+"\n")
+        output.flush()
+        def summary(q):
+            return {"id":str(q["id"]),"soru":duz(q.get("text")),"secenekler":q.get("options"),"anahtar":q.get("correctAnswer")}
+        def request(prompt, rows, source):
+            expected = {str(q["id"]) for q in rows}
+            results = provider(prompt + "\n" + json.dumps({"kaynak":source,"sorular":[summary(q) for q in rows]},ensure_ascii=False))
+            if not isinstance(results,list):
+                raise ValueError("Sağlayıcı dizi döndürmedi.")
+            ids = [str(item.get("id")) for item in results if isinstance(item,dict)]
+            if len(ids)!=len(results) or len(ids)!=len(expected) or set(ids)!=expected:
+                raise ValueError("Sağlayıcı eksik veya yinelenen soru kimliği döndürdü.")
+            return results
+        outlines = [{"unite":n,"baslik":u["baslik"],"konular":[h["metin"] for h in u["basliklar"]]} for n,u in units.items()]
+        grouped = {n:[] for n in units}
+        def parallel(ex, batches, task, stage):
+            futures={ex.submit(task,item):item for item in batches}
+            for i,f in enumerate(as_completed(futures),1):
+                item=futures[f]; result=[]; error=None
+                try:
+                    result=f.result()
+                except Exception as exc:
+                    error=type(exc).__name__
+                source_rows = item if stage=="unite" else item[1]
+                output.write(json.dumps({"asama":stage,"ids":[str(q["id"]) for q in source_rows],"sonuc":result,"hata":error},ensure_ascii=False)+"\n")
+                output.flush()
+                print(f"{stage} {i}/{len(batches)}: {len(result)} aday" + ("; tekrar incele" if error else ""),flush=True)
+                yield result
+        with ThreadPoolExecutor(max_workers=args.paralel) as ex:
+            def classify(rows):
+                return request("Yalnız ünite ve konu başlıklarından hareketle her sorunun en olası güncel ünitesini seç. Belirsiz, eski ya da kanıt bulunamazsa unite null. Eski etiketi varsayma. Yalnız JSON dizi [{id,unite,guven}], her ID bir kere.",rows,outlines)
+            for result in parallel(ex, task_batches, classify,"unite"):
+                for item in result:
+                    n = item.get("unite"); score = item.get("guven")
+                    if type(n) is int and n in grouped and type(score) in (float,int) and .7 <= score <= 1:
+                        grouped[n].append(by_id[str(item["id"])])
+            def evidence(item):
+                n, rows = item
+                first,last=ranges[n]
+                source={"unit":n,"topics":{code:title for (u,code),title in canonical.items() if u==n},
+                        "pages":{i:pages[i] for i in range(first,last+1)}}
+                if sum(map(len,source["pages"].values())) > 48000:
+                    raise ValueError("Ünite tek kaynak paketi için fazla uzun; sayfa aralıklarına bölünmeli.")
+                out=request("Sadece verilen güncel üniteyi kullan. Her ID için en dar konu kodu, fiziksel sayfa, 6–18 sözcük harfi harfine kaynak, özgün 8–180 sözcük açıklama. Cevap anahtarı kaynakla çelişirse karar=cevap-celisiyor; konu veya kanıt yoksa karar=bekle. JSON dizi [{id,karar,konu,sayfa,alinti,aciklama}]. Hiçbir seçeneği zorla eşleme.",rows,source)
+                for result in out:
+                    no,page=result.get("konu"),result.get("sayfa")
+                    quote,explanation=result.get("alinti"),result.get("aciklama")
+                    ok=(result.get("karar")=="aday" and isinstance(no,str) and (n,no) in canonical and type(page) is int
+                        and first<=page<=last and isinstance(quote,str) and 6<=len(quote.split())<=18
+                        and norm(quote) in norm(pages[page]) and isinstance(explanation,str) and 8<=len(explanation.split())<=180
+                        and norm(quote) not in norm(explanation))
+                    result["unit"]=n
+                    result["kanit_dogrulandi"]=bool(ok)
+                return out
+            evidence_batches=[(n,b) for n,rows in sorted(grouped.items()) for b in chunks(rows)]
+            for _ in parallel(ex,evidence_batches,evidence,"kanit"):
+                pass
+        if bank_path.read_bytes()!=bank_bytes:
+            print("Banka değişti: aday dosyası yalnız başlangıç SHA için geçerlidir.",flush=True)
+        print("Aday denetimi bitti; bankaya yazılmadı.",flush=True)
+
+
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "--mufredat-unite-adaylari":
+        p = argparse.ArgumentParser(description="Tüm bankayı önce üniteye, sonra ünite kitabıyla konu ve açıklama adayına ayırır; bankaya yazmaz.")
+        p.add_argument("--ders", required=True)
+        p.add_argument("--indeks", type=Path, required=True)
+        p.add_argument("--kitap", type=Path, required=True)
+        p.add_argument("--kitap-sha256", required=True)
+        p.add_argument("--cikti", type=Path)
+        p.add_argument("--paralel", type=int, default=3, choices=range(1,5))
+        p.add_argument("--paket", type=int, default=20, choices=range(1,25))
+        p.add_argument("--kuru", action="store_true")
+        unit_evidence_candidates(KOK, p.parse_args(sys.argv[2:]))
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "--mufredat-kanitli-dosya":
         r = argparse.ArgumentParser()
         r.add_argument("--inceleme", type=Path, required=True)
