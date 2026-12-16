@@ -17,6 +17,7 @@ export interface Video {
   id?: string;
   playlist?: string;
   chapters?: Chapter[];
+  transcript?: Chapter[];
 }
 export interface AudioTrack {
   title: string;
@@ -52,7 +53,7 @@ const fileSchema = z.object({
   "baslik": z.string(),
   tur: z.enum(["ses", "video"]),
 });
-const youtubeSchema = z.object({ kaynak: z.string().regex(/^[\w-]{11}$/), "baslik": z.string(), tur: z.literal("youtube") });
+const youtubeSchema = z.object({ kaynak: z.string().regex(/^[\w-]{11}$/), "baslik": z.string(), tur: z.literal("youtube"), bolumler: z.array(z.object({ saniye: z.number().nonnegative(), baslik: z.string() })).optional() });
 const contractSchema = z.object({
   medyalar: z.array(z.unknown()).default([]),
   dosyalar: z.array(z.unknown()).default([]),
@@ -76,7 +77,7 @@ export function mergeMedia(summaries: unknown[], contract: unknown): CourseMedia
       const r = youtubeSchema.safeParse(item);
       if (!r.success || seen.has(r.data.kaynak)) continue;
       seen.add(r.data.kaynak);
-      videos.push({ title: r.data["baslik"], url: `https://youtu.be/${r.data.kaynak}`, id: r.data.kaynak });
+      videos.push({ title: r.data["baslik"], url: `https://youtu.be/${r.data.kaynak}`, id: r.data.kaynak, ...(r.data.bolumler ? { chapters: r.data.bolumler.map((c) => ({sec: c.saniye, title: c.baslik})) } : {}) });
     }
     for (const item of [...parsed.data.medyalar, ...parsed.data.dosyalar]) {
       const r = fileSchema.safeParse(item);
@@ -94,6 +95,26 @@ export function mergeMedia(summaries: unknown[], contract: unknown): CourseMedia
 
 const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { eager: true, import: "default" });
 
+const transcriptSources = import.meta.glob([
+  "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-JTEzQ7ke1cI.json",
+  "../../data/calisma-odasi-medya/kamu-yonetimi/youtube-sTfYZ1QXpbg.json",
+], { eager: true, import: "default" });
+const transcriptSchema = z.object({
+  ders: z.string(), medya: z.string(), videoId: z.string(), sure: z.number().positive(),
+  sahiplik: z.literal("birinci-taraf"), yayinaUygun: z.literal(true), konuEslemesi: z.literal("acik"),
+  satirlar: z.array(z.object({ bas: z.number().nonnegative(), bit: z.number().positive(), metin: z.string().trim().min(1) })).min(1),
+});
+export function ownedTranscript(raw: unknown, scope: string, id: string): Chapter[] | undefined {
+  const parsed = transcriptSchema.safeParse(raw);
+  if (!parsed.success) return;
+  const d = parsed.data;
+  if (d.ders !== scope || d.videoId !== id || d.medya !== "youtube-" + id) return;
+  const tolerance = Math.min(30, Math.max(3, d.sure * 0.05));
+  if (d.satirlar[0]!.bas > tolerance || d.satirlar.at(-1)!.bit < d.sure - tolerance ||
+      d.satirlar.some((r, i) => r.bit <= r.bas || r.bit > d.sure + 2 || (i > 0 && r.bas < d.satirlar[i - 1]!.bas))) return;
+  return d.satirlar.map((r) => ({sec: r.bas, title: r.metin}));
+}
+
 export function courseMedia(uni: string, course: string): CourseMedia {
   const key = uni === "ataturk-aof" ? course : `${uni}--${course}`;
   const summaries = (raw.dersler as Record<string, unknown[]>)[`${uni}/${course}`] ?? [];
@@ -101,6 +122,11 @@ export function courseMedia(uni: string, course: string): CourseMedia {
   const legacy = (raw as { calismaDisi?: Record<string, string[]> }).calismaDisi;
   const excluded = new Set([...(yayinDisi as Record<string, string[]>)[scope] ?? [], ...(legacy?.[scope] ?? [])]);
   const merged = mergeMedia(summaries, contracts[`../../data/calisma-odasi-medya/${key}.json`]);
-  const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id));
+  const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id)).map((v) => {
+    if (uni !== "ataturk-aof" || !v.id) return v;
+    const key = "../../data/calisma-odasi-medya/" + course + "/youtube-" + v.id + ".json";
+    const transcript = ownedTranscript(transcriptSources[key], scope, v.id);
+    return transcript ? { ...v, transcript } : v;
+  });
   return { ...merged, videos, empty: videos.length + merged.audios.length === 0 };
 }

@@ -63,6 +63,21 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
                   </ol>
                 </details>
               )}
+              {v.transcript && (
+                <details class="mt-2">
+                  <summary class="cursor-pointer text-sm text-muted-theme">Zaman kodlu döküm ({v.transcript.length})</summary>
+                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto">
+                    {v.transcript.map((line) => (
+                      <li>
+                        <a href={v.url + "?t=" + Math.floor(line.sec)} target="_blank" rel="noopener" data-dis-baglanti class="flex gap-2 text-sm text-theme hover:underline">
+                          <span class="shrink-0 tabular-nums text-muted-theme">{clock(Math.floor(line.sec))}</span>
+                          <span>{line.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeMedia, youtubeId } from "./ders-medyasi";
+import { courseMedia, mergeMedia, ownedTranscript, youtubeId } from "./ders-medyasi";
 
 const summaries = [
   {
@@ -44,5 +44,28 @@ describe("mergeMedia", () => {
   });
   it("reads the id from a timestamped YouTube link", () => {
     expect(youtubeId("https://youtu.be/vPk6-7HQDkY?t=30")).toBe("vPk6-7HQDkY");
+  });
+});
+
+
+describe("ATA first-party final captions", () => {
+  it.each([
+    ["sosyal-hizmet-bilimine-giris", "JTEzQ7ke1cI", "cfO0B0mXRno", 168],
+    ["kamu-yonetimi", "sTfYZ1QXpbg", "RgDXGzN5VMM", 172],
+  ] as const)("shows only owned final captions and preserves the vize for %s", (slug, finalId, vizeId, count) => {
+    const { videos } = courseMedia("ataturk-aof", slug);
+    const final = videos.find((v) => v.id === finalId);
+    const vize = videos.find((v) => v.id === vizeId);
+    expect(videos.filter((v) => v.id === finalId)).toHaveLength(1);
+    expect(final?.chapters).toHaveLength(29);
+    expect(final?.transcript).toHaveLength(count);
+    expect(vize).toBeDefined();
+    expect(vize?.transcript).toBeUndefined();
+  });
+  it("rejects mismatched or clipped captions", () => {
+    const valid = {ders: "ataturk-aof/test", videoId: "JTEzQ7ke1cI", medya:"youtube-JTEzQ7ke1cI", sure:100, sahiplik:"birinci-taraf", yayinaUygun:true, konuEslemesi:"acik", satirlar:[{bas:0,bit:100,metin:"Tam kayıt"}]};
+    expect(ownedTranscript(valid, valid.ders, valid.videoId)).toEqual([{sec:0,title:"Tam kayıt"}]);
+    expect(ownedTranscript(valid, valid.ders, "sTfYZ1QXpbg")).toBeUndefined();
+    expect(ownedTranscript({...valid,satirlar:[{bas:0,bit:5,metin:"Eksik kayıt"}]}, valid.ders, valid.videoId)).toBeUndefined();
   });
 });
