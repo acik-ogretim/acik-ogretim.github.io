@@ -99,6 +99,20 @@ const transcriptSources = import.meta.glob([
   "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-JTEzQ7ke1cI.json",
   "../../data/calisma-odasi-medya/kamu-yonetimi/youtube-sTfYZ1QXpbg.json",
   "../../data/calisma-odasi-medya/iletisime-giris/youtube-tSGjfpnvTTk.json",
+  "../../data/calisma-odasi-medya/temel-sanat-ve-tasarim-egitimi/youtube-d25gCGnQd0I.json",
+  "../../data/calisma-odasi-medya/mitoloji-ve-din/youtube-vk6I1Xd4lxs.json",
+  "../../data/calisma-odasi-medya/gorsel-iletisim-ve-kuramlari/youtube-VCQMWEdCknI.json",
+  "../../data/calisma-odasi-medya/hareketli-grafik-tasarimi/youtube-LjSBAb2F5XU.json",
+  "../../data/calisma-odasi-medya/posthumanist-tasarim-yaklasimlari/youtube-of2H64q3g3I.json",
+  "../../data/calisma-odasi-medya/genel-sanat-tarihi/youtube-CLJDPFRhhIE.json",
+  "../../data/calisma-odasi-medya/temel-tasarim-i/youtube-adzTeuwwMjo.json",
+  "../../data/calisma-odasi-medya/grafik-tasarim-i/youtube-IQxqtHS9ApY.json",
+  "../../data/calisma-odasi-medya/reklam-analizleri/youtube-KA6oX9h2kCA.json",
+  "../../data/calisma-odasi-medya/sayisal-fotograf/youtube-aTzJ1UCMvdI.json",
+  "../../data/calisma-odasi-medya/tipografi/youtube-8Ct4IGM6iYQ.json",
+  "../../data/calisma-odasi-medya/web-tasariminin-temelleri/youtube-qYlf-SDc4uU.json",
+  "../../data/calisma-odasi-medya/gorsel-kimlik-ve-marka-tasarimi/youtube-kvDyJKKdd1M.json",
+  "../../data/calisma-odasi-medya/illustrasyon/youtube-1TQfwfZVxAE.json",
 ], { eager: true, import: "default" });
 const transcriptSchema = z.object({
   ders: z.string(), medya: z.string(), videoId: z.string(), sure: z.number().positive(),
@@ -145,7 +159,7 @@ export function courseMedia(uni: string, course: string, route?: { department: s
     : [];
   const merged = mergeMedia([...summaries, ...aliasSummaries], contracts[`../../data/calisma-odasi-medya/${key}.json`]);
   const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id)).map((v) => {
-    if (uni !== "ataturk-aof" || !v.id) return v;
+    if (!v.id) return v;
     const key = "../../data/calisma-odasi-medya/" + course + "/youtube-" + v.id + ".json";
     const transcript = ownedTranscript(transcriptSources[key], scope, v.id);
     return transcript ? { ...v, transcript } : v;
