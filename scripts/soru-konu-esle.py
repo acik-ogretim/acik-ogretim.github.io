@@ -243,7 +243,8 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
             or int(no.split(".")[0]) != unit or str(unit) not in source_canon):
             raise ValueError(f"{qid}: soru kimliği ya da konu/ünite geçersiz.")
         topic = current.get((unit, no))
-        if not topic or norm(topic["baslik"]) != norm(entry["baslik"]):
+        heading = entry.get("baslik")
+        if not topic or not isinstance(heading, str) or norm(topic["baslik"]) != norm(heading):
             raise ValueError(f"{qid}: konu güncel katalogda yok.")
         evidence = norm(entry.get("kitapAlintisi") or "")
         if (type(page) is not int or not 1 <= page <= len(doc)
@@ -253,22 +254,42 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
         pages = {sort: [norm(doc[j].get_text(sort=sort)) for j in range(page-1, min(page+1, len(doc)))] for sort in (False, True)}
         if not any(evidence in " ".join(seq) for seq in pages.values()):
             raise ValueError(f"{qid}: alıntı birebir kaynak PDF'de bulunamadı.")
+        explanation = entry.get("aciklama")
+        only_explanation = entry.get("yalnizAciklama", False)
+        if type(only_explanation) is not bool or (only_explanation and explanation is None):
+            raise ValueError(f"{qid}: açıklama modu geçersiz.")
+        if explanation is not None:
+            if not isinstance(explanation, str) or not 8 <= len(explanation.split()) <= 180:
+                raise ValueError(f"{qid}: açıklama 8–180 sözcük olmalı.")
+            if evidence in norm(explanation):
+                raise ValueError(f"{qid}: özel kitap alıntısı açıklamaya kopyalanamaz.")
         requested[qid] = entry
 
+    explanation_count = 0
     for q in rows:
         qid = str(q["id"])
         entry = requested.get(qid)
         if not entry:
             continue
         prior = q.get("oncekiMufredat")
-        if q.get("mufredatDurumu") != "belirsiz" or prior != entry["oncekiMufredat"]:
-            raise ValueError(f"{qid}: yalnız kaynak provenansı değişmemiş belirsiz soru güncellenebilir.")
-        if duz(q.get("text")) != entry["soru"]:
-            raise ValueError(f"{qid}: soru gövdesi incelemeden sonra değişmiş.")
+        if prior != entry["oncekiMufredat"] or duz(q.get("text")) != entry["soru"]:
+            raise ValueError(f"{qid}: soru veya kaynak provenansı incelemeden sonra değişmiş.")
         no, unit = str(entry["konu"]), entry["unite"]
-        old_no = prior.get("konu") if prior else None
-        q["section"], q["unitNumber"] = no, unit
-        q["mufredatDurumu"] = "ayni-konu" if no == str(old_no) else "konu-tasindi" if old_no else "guncel-konu"
+        if entry.get("yalnizAciklama"):
+            if (q.get("mufredatDurumu") not in {"guncel-konu", "ayni-konu", "konu-tasindi"}
+                or str(q.get("section")) != no or q.get("unitNumber") != unit):
+                raise ValueError(f"{qid}: yalnız güncel ve aynı konuya bağlı soruya açıklama yazılabilir.")
+        else:
+            if q.get("mufredatDurumu") != "belirsiz":
+                raise ValueError(f"{qid}: yalnız belirsiz soru yeniden eşlenebilir.")
+            old_no = prior.get("konu") if prior else None
+            q["section"], q["unitNumber"] = no, unit
+            q["mufredatDurumu"] = "ayni-konu" if no == str(old_no) else "konu-tasindi" if old_no else "guncel-konu"
+        if "aciklama" in entry:
+            if str(q.get("explanation") or "").strip():
+                raise ValueError(f"{qid}: mevcut açıklama üzerine otomatik yazılamaz.")
+            q["explanation"] = entry["aciklama"].strip()
+            explanation_count += 1
     if apply:
         if qpath.read_bytes() != bank_bytes:
             raise ValueError("Soru bankası eşzamanlı değişti; yazılmadı.")
@@ -282,7 +303,7 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
             staged.replace(qpath)
         finally:
             staged.unlink(missing_ok=True)
-    print(json.dumps({"ders":slug,"onayli":len(requested),"yazildi":apply}, ensure_ascii=False))
+    print(json.dumps({"ders":slug,"onayli":len(requested),"aciklama":explanation_count,"yazildi":apply}, ensure_ascii=False))
     return rows
 
 def main() -> None:
@@ -327,6 +348,10 @@ def main() -> None:
         gruplar.setdefault(u_key, []).append(q)
     isler = [(u, g[i : i + PARTI]) for u, g in sorted(gruplar.items()) for i in range(0, len(g), PARTI)]
     print(f"{a.ders}: {len(hedef)}/{len(sorular)} soru, {len(isler)} çağrı", flush=True)
+    already_tagged = sum(bool(q.get("mufredatDurumu")) for q in sorular)
+    if already_tagged:
+        print(f"{already_tagged} müfredat etiketli kayıt normal modda atlandı. "
+              "Yeniden denetim için --mufredat-kanitli-dosya --inceleme DOSYA --kitap PDF kullanın.", flush=True)
     if a.kuru:
         return
 
