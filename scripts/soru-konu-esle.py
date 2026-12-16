@@ -43,7 +43,7 @@ def duz(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
 
 
-def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None) -> str:
+def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None, response_fields=None) -> str:
     son = ""
     models = models or MODELLER
     for deneme in range(attempts):
@@ -51,13 +51,26 @@ def gemini(istem: str, *, attempts: int = 8, timeout: int = 900, models=None) ->
             time.sleep(30 * deneme)  # every model busy: back off before the next round
         model = models[deneme % len(models)]
         try:
-            r = subprocess.run(["gapi", "generate", "--stdin", "--model", model], input=istem, capture_output=True, text=True, timeout=timeout)
+            command = ["gapi", "generate", "--stdin", "--model", model]
+            if response_fields is not None:
+                schema = {"type":"object","properties":{"results":{"type":"array","items":{
+                    "type":"object","properties":response_fields,"required":list(response_fields)}}},"required":["results"]}
+                command += ["--stream=false", "--body", json.dumps({"response_format":{
+                    "type":"text","mime_type":"application/json","schema":schema}})]
+            r = subprocess.run(command, input=istem, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             son = "sağlayıcı zaman aşımı"
             continue
         metin = "\n".join(s for s in r.stdout.splitlines() if not s.startswith("Interaction ID"))
+        if response_fields is not None and r.returncode == 0:
+            try:
+                body = json.loads(metin)
+                if isinstance(body, dict) and isinstance(body.get("results"), list):
+                    return json.dumps(body["results"], ensure_ascii=False)
+            except json.JSONDecodeError:
+                pass
         m = re.search(r"\[[\s\S]*\]", metin)
-        if r.returncode == 0 and m:
+        if response_fields is None and r.returncode == 0 and m:
             return m.group(0)
         son = (r.stderr or r.stdout)[-300:]
     raise RuntimeError(f"yanıt alınamadı: {son}")
@@ -316,7 +329,10 @@ def unit_evidence_candidates(root, args, provider=None):
     import hashlib
     import os
     import pymupdf
-    provider = provider or (lambda prompt: json.loads(gemini(prompt, attempts=2, timeout=90, models=("gemini-flash-latest","gemini-pro-latest"))))
+    routing_fields = {"id":{"type":"string"}, "unite":{"type":["integer","null"]}, "guven":{"type":"number"}}
+    evidence_fields = {"id":{"type":"string"}, "karar":{"type":"string","enum":["aday","bekle","cevap-celisiyor"]},
+                       "konu":{"type":["string","null"]},"sayfa":{"type":["integer","null"]},
+                       "alinti":{"type":["string","null"]},"aciklama":{"type":["string","null"]}}
     slug = args.ders
     if not re.fullmatch(r"[a-z0-9-]+", slug):
         raise ValueError("Ders kodu geçersiz.")
@@ -363,9 +379,12 @@ def unit_evidence_candidates(root, args, provider=None):
         output.flush()
         def summary(q):
             return {"id":str(q["id"]),"soru":duz(q.get("text")),"secenekler":q.get("options"),"anahtar":q.get("correctAnswer")}
-        def request(prompt, rows, source):
+        def request(prompt, rows, source, fields):
             expected = {str(q["id"]) for q in rows}
-            results = provider(prompt + "\n" + json.dumps({"kaynak":source,"sorular":[summary(q) for q in rows]},ensure_ascii=False))
+            payload = prompt + "\n" + json.dumps({"kaynak":source,"sorular":[summary(q) for q in rows]},ensure_ascii=False)
+            results = provider(payload) if provider is not None else json.loads(gemini(
+                payload + "\nSonucu results alanı altında döndür.", attempts=2, timeout=90,
+                models=("gemini-flash-latest","gemini-pro-latest"), response_fields=fields))
             if not isinstance(results,list):
                 raise ValueError("Sağlayıcı dizi döndürmedi.")
             ids = [str(item.get("id")) for item in results if isinstance(item,dict)]
@@ -389,7 +408,7 @@ def unit_evidence_candidates(root, args, provider=None):
                 yield result
         with ThreadPoolExecutor(max_workers=args.paralel) as ex:
             def classify(rows):
-                return request("Yalnız ünite ve konu başlıklarından hareketle her sorunun en olası güncel ünitesini seç. Belirsiz, eski ya da kanıt bulunamazsa unite null. Eski etiketi varsayma. Yalnız JSON dizi [{id,unite,guven}], her ID bir kere.",rows,outlines)
+                return request("Yalnız ünite ve konu başlıklarından hareketle her sorunun en olası güncel ünitesini seç. Belirsiz, eski ya da kanıt bulunamazsa unite null. Eski etiketi varsayma. Yalnız JSON dizi [{id,unite,guven}], her ID bir kere.",rows,outlines,routing_fields)
             for result in parallel(ex, task_batches, classify,"unite"):
                 for item in result:
                     n = item.get("unite"); score = item.get("guven")
@@ -402,7 +421,7 @@ def unit_evidence_candidates(root, args, provider=None):
                         "pages":{i:pages[i] for i in range(first,last+1)}}
                 if sum(map(len,source["pages"].values())) > 48000:
                     raise ValueError("Ünite tek kaynak paketi için fazla uzun; sayfa aralıklarına bölünmeli.")
-                out=request("Sadece verilen güncel üniteyi kullan. Her ID için en dar konu kodu, fiziksel sayfa, 6–18 sözcük harfi harfine kaynak, özgün 8–180 sözcük açıklama. Cevap anahtarı kaynakla çelişirse karar=cevap-celisiyor; konu veya kanıt yoksa karar=bekle. JSON dizi [{id,karar,konu,sayfa,alinti,aciklama}]. Hiçbir seçeneği zorla eşleme.",rows,source)
+                out=request("Sadece verilen güncel üniteyi kullan. Her ID için en dar konu kodu, fiziksel sayfa, 6–18 sözcük harfi harfine kaynak, özgün 8–180 sözcük açıklama. Konu, birebir kitap alıntısı ve özgün açıklama mevcutsa karar=aday. Cevap anahtarı kaynakla çelişirse karar=cevap-celisiyor; konu veya kanıt yoksa karar=bekle ve kanıt alanlarına null yaz. JSON dizi [{id,karar,konu,sayfa,alinti,aciklama}]. Hiçbir seçeneği zorla eşleme.",rows,source,evidence_fields)
                 for result in out:
                     no,page=result.get("konu"),result.get("sayfa")
                     quote,explanation=result.get("alinti"),result.get("aciklama")

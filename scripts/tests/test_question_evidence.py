@@ -17,6 +17,27 @@ QUOTE = "A shared classroom supports learning with suitable adaptations."
 EXPLANATION = "Students remain with their peers and receive adjustments suited to their individual needs."
 
 
+class StructuredProviderTest(unittest.TestCase):
+    def test_schema_body_and_exact_enum(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        fields = {"karar":{"type":"string","enum":["aday","bekle","cevap-celisiyor"]}}
+        with patch.object(MATCHER.subprocess, "run", return_value=SimpleNamespace(
+            stdout='{"results":[{"karar":"aday"}]}',stderr="",returncode=0)) as run:
+            self.assertEqual(json.loads(MATCHER.gemini("input", response_fields=fields)), [{"karar":"aday"}])
+        command=run.call_args.args[0]
+        schema=json.loads(command[command.index("--body")+1])["response_format"]["schema"]
+        self.assertEqual(schema["properties"]["results"]["items"]["properties"], fields)
+        self.assertIn("--stream=false",command)
+
+    def test_structured_mode_rejects_unwrapped_array(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        with patch.object(MATCHER.subprocess,"run",return_value=SimpleNamespace(stdout='[{"karar":"aday"}]',stderr="",returncode=0)):
+            with self.assertRaises(RuntimeError):
+                MATCHER.gemini("input",attempts=1,response_fields={"karar":{"type":"string"}})
+
+
 class EvidenceQuestionsTest(unittest.TestCase):
     def setUp(self):
         fixture = tempfile.TemporaryDirectory()
