@@ -324,6 +324,33 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
     print(json.dumps({"ders":slug,"onayli":len(requested),"aciklama":explanation_count,"yazildi":apply}, ensure_ascii=False))
     return rows
 
+def checkpoint_unit_routing(path, expected_meta, by_id):
+    """Require a complete, successful phase-one checkpoint from these exact inputs."""
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not rows or rows[0] != {"asama":"meta", **expected_meta}:
+        raise ValueError("Aday dosyasının banka, kitap veya indeks SHA değeri farklı.")
+    seen = set()
+    groups = []
+    for row in rows[1:]:
+        if row.get("asama") == "kanit":
+            continue
+        ids = row.get("ids")
+        results = row.get("sonuc")
+        if (row.get("asama") != "unite" or row.get("hata") is not None
+            or not isinstance(ids, list) or not ids or not isinstance(results, list)
+            or any(not isinstance(i,str) or i not in by_id or i in seen for i in ids)
+            or len(set(ids)) != len(ids)):
+            raise ValueError("Ünite yönlendirme dosyasında eksik ya da yinelenen paket var.")
+        output_ids = [str(item.get("id")) for item in results if isinstance(item,dict)]
+        if len(output_ids) != len(results) or len(output_ids) != len(ids) or set(output_ids) != set(ids):
+            raise ValueError("Ünite yönlendirme kimlikleri paketle farklı.")
+        seen.update(ids)
+        groups.append(row)
+    if seen != set(by_id):
+        raise ValueError("Ünite yönlendirme dosyası bankanın tamamına ulaşmamış.")
+    return groups
+
+
 def unit_evidence_candidates(root, args, provider=None):
     """Build review artifacts only: bank -> unit router -> one physical book unit per evidence request."""
     import hashlib
@@ -374,6 +401,16 @@ def unit_evidence_candidates(root, args, provider=None):
         raise ValueError("Paralellik 1–4, paket boyutu 1–24 olmalı.")
     if args.cikti is None:
         raise ValueError("Aday dosyası gerekli.")
+    checkpoint = getattr(args, "unite_adaylarindan", None)
+    resumed = checkpoint_unit_routing(checkpoint, meta, by_id) if checkpoint else None
+    selected_unit = getattr(args, "yalniz_unite", None)
+    max_questions = getattr(args, "en_cok_soru", None)
+    if (selected_unit is not None or max_questions is not None) and resumed is None:
+        raise ValueError("Sınırlı kanıt çalışması için tamamlanmış ünite aday dosyası gerekir.")
+    if selected_unit is not None and selected_unit not in units:
+        raise ValueError("Seçilen ünite kitapta yok.")
+    if max_questions is not None and not 1 <= max_questions <= 24:
+        raise ValueError("Sınırlı kanıt çalışması 1–24 soruyu kapsayabilir.")
     with os.fdopen(os.open(args.cikti,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as output:
         output.write(json.dumps({"asama":"meta",**meta},ensure_ascii=False)+"\n")
         output.flush()
@@ -409,7 +446,12 @@ def unit_evidence_candidates(root, args, provider=None):
         with ThreadPoolExecutor(max_workers=args.paralel) as ex:
             def classify(rows):
                 return request("Yalnız ünite ve konu başlıklarından hareketle her sorunun en olası güncel ünitesini seç. Belirsiz, eski ya da kanıt bulunamazsa unite null. Eski etiketi varsayma. Yalnız JSON dizi [{id,unite,guven}], her ID bir kere.",rows,outlines,routing_fields)
-            for result in parallel(ex, task_batches, classify,"unite"):
+            if resumed is not None:
+                for row in resumed:
+                    output.write(json.dumps(row, ensure_ascii=False)+"\n")
+                output.flush()
+            routing_results = (row["sonuc"] for row in resumed) if resumed is not None else parallel(ex, task_batches, classify,"unite")
+            for result in routing_results:
                 for item in result:
                     n = item.get("unite"); score = item.get("guven")
                     if type(n) is int and n in grouped and type(score) in (float,int) and .7 <= score <= 1:
@@ -432,7 +474,15 @@ def unit_evidence_candidates(root, args, provider=None):
                     result["unit"]=n
                     result["kanit_dogrulandi"]=bool(ok)
                 return out
-            evidence_batches=[(n,b) for n,rows in sorted(grouped.items()) for b in chunks(rows)]
+            evidence_batches=[]
+            remaining=max_questions
+            for n, rows in sorted(grouped.items()):
+                if selected_unit is not None and n != selected_unit:
+                    continue
+                if remaining is not None:
+                    rows=rows[:remaining]
+                    remaining-=len(rows)
+                evidence_batches.extend((n,b) for b in chunks(rows))
             for _ in parallel(ex,evidence_batches,evidence,"kanit"):
                 pass
         if bank_path.read_bytes()!=bank_bytes:
@@ -448,6 +498,9 @@ def main() -> None:
         p.add_argument("--kitap", type=Path, required=True)
         p.add_argument("--kitap-sha256", required=True)
         p.add_argument("--cikti", type=Path)
+        p.add_argument("--unite-adaylarindan", type=Path, help="Tam ve aynı banka/kitap/indeks SHA taşıyan yönlendirme JSONL dosyasını yeniden kullan.")
+        p.add_argument("--yalniz-unite", type=int)
+        p.add_argument("--en-cok-soru", type=int)
         p.add_argument("--paralel", type=int, default=3, choices=range(1,5))
         p.add_argument("--paket", type=int, default=20, choices=range(1,25))
         p.add_argument("--kuru", action="store_true")

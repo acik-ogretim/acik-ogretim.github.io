@@ -134,6 +134,38 @@ class EvidenceQuestionsTest(unittest.TestCase):
         self.assertTrue(records[2]["sonuc"][0]["kanit_dogrulandi"])
         self.assertEqual(self.bank.read_bytes(),raw)
 
+        from unittest.mock import patch
+        args.unite_adaylarindan = output
+        args.cikti = self.root / "resumed.jsonl"
+        args.yalniz_unite = 6
+        args.en_cok_soru = 1
+        phase.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root,args,provider)
+        self.assertEqual(len(phase), 1)
+        self.assertEqual(set(phase[0]["pages"]), {"1"})
+        replay = [json.loads(line) for line in args.cikti.read_text().splitlines()]
+        self.assertEqual(replay[1], records[1])
+        self.assertTrue(replay[2]["sonuc"][0]["kanit_dogrulandi"])
+        self.assertEqual(self.bank.read_bytes(),raw)
+
+        incomplete = self.root / "incomplete.jsonl"
+        incomplete.write_text(output.read_text().splitlines()[0] + "\n")
+        args.unite_adaylarindan = incomplete
+        args.cikti = self.root / "must-not-create.jsonl"
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "tamamına"):
+            MATCHER.unit_evidence_candidates(self.root,args,provider)
+        self.assertFalse(args.cikti.exists())
+
+        bad = self.root / "bad-meta.jsonl"
+        contents = [dict(x) for x in records]
+        contents[0]["bankSha"] = "bad"
+        bad.write_text("\n".join(json.dumps(x) for x in contents))
+        args.unite_adaylarindan = bad
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "SHA"):
+            MATCHER.unit_evidence_candidates(self.root,args,provider)
+        self.assertFalse(args.cikti.exists())
+
     def test_rejects_private_quote_in_explanation(self):
         self.entry["aciklama"] = QUOTE + " See also the specific context."
         original = self.prepare()
