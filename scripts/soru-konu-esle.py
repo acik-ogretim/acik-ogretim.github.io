@@ -347,6 +347,33 @@ def revizyon_dosyadan(root, review_path, pdf_path, apply=False):
     print(json.dumps({"ders":slug,"onayli":len(requested),"aciklama":explanation_count,"yazildi":apply}, ensure_ascii=False))
     return rows
 
+def evidence_question_batches(rows, source, row_payload, *, max_questions=40,
+                              context_bytes=116000, output_bytes_per_question=1800):
+    """Pack evidence only using exact UTF-8 input bytes and pessimistic output reserve."""
+    if not 1 <= max_questions <= 40:
+        raise ValueError("Kanıt paketi üst sınırı 1–40 olmalı.")
+    # JSON prompt wrapper, instruction text and CLI response schema reserve.
+    fixed_bytes = len(json.dumps({"kaynak":source,"sorular":[]}, ensure_ascii=False).encode("utf-8")) + 4096
+    result = []
+    current = []
+    used = fixed_bytes
+    for row in rows:
+        item_bytes = len(json.dumps(row_payload(row),ensure_ascii=False).encode("utf-8")) + (2 if current else 0)
+        reserve = output_bytes_per_question + item_bytes
+        if fixed_bytes + reserve > context_bytes:
+            raise ValueError("Tek soru, kaynak ve ayrılan yanıt bütçesine sığmıyor.")
+        if current and (len(current) == max_questions or used + reserve > context_bytes):
+            result.append(current)
+            current = []
+            used = fixed_bytes
+            reserve -= 2
+        current.append(row)
+        used += reserve
+    if current:
+        result.append(current)
+    return result
+
+
 def evidence_page_windows(pages, first, last, max_chars=48000):
     """Cover every page in bounded contiguous windows; no clipped evidence."""
     windows = []
@@ -574,7 +601,17 @@ def unit_evidence_candidates(root, args, provider=None):
                 if remaining is not None:
                     rows=rows[:remaining]
                     remaining-=len(rows)
-                evidence_batches.extend((n,b) for b in chunks(rows))
+                if not rows:
+                    continue
+                first,last=ranges[n]
+                windows=evidence_page_windows(pages, first, last)
+                topics={code:title for (u,code),title in canonical.items() if u==n}
+                unit_source={"unit":n,"topics":topics}
+                largest=max(windows,key=lambda window: len(json.dumps(window,ensure_ascii=False).encode("utf-8")))
+                max_evidence_questions=getattr(args,"kanit_paket_ust",None) or args.paket
+                batches=evidence_question_batches(rows, {**unit_source,"pages":largest}, summary,
+                                                  max_questions=max_evidence_questions)
+                evidence_batches.extend((n,b) for b in batches)
             for _ in parallel(ex,evidence_batches,evidence,"kanit"):
                 pass
         if bank_path.read_bytes()!=bank_bytes:
@@ -595,6 +632,8 @@ def main() -> None:
         p.add_argument("--kanit-adaylarindan", type=Path, action="append", help="Aynı kaynaklara bağlı, tekrar doğrulanan eski kanıt adaylarını yeniden kullan.")
         p.add_argument("--en-cok-soru", type=int)
         p.add_argument("--paralel", type=int, default=3, choices=range(1,5))
+        p.add_argument("--kanit-paket-ust", type=int, choices=range(1,41),
+                       help="Yalnız kanıt aşaması. Gerçek UTF-8 bağlam + yanıt payı sığarsa en çok 40; yoksa küçülür.")
         p.add_argument("--paket", type=int, default=20, choices=range(1,25))
         p.add_argument("--kuru", action="store_true")
         unit_evidence_candidates(KOK, p.parse_args(sys.argv[2:]))

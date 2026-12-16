@@ -17,6 +17,19 @@ QUOTE = "A shared classroom supports learning with suitable adaptations."
 EXPLANATION = "Students remain with their peers and receive adjustments suited to their individual needs."
 
 
+class AdaptiveEvidenceTest(unittest.TestCase):
+    def test_short_questions_reach_forty_and_long_source_shrinks(self):
+        m = MATCHER.evidence_question_batches
+        a = [{"id":str(i),"text":"kısa soru"} for i in range(53)]
+        self.assertEqual([len(x) for x in m(a,{"1":"kaynak"},lambda x:x)],[40,13])
+        b=[{"id":str(i),"text":"ş"*3000} for i in range(29)]
+        chunks=m(b,{"pages":{"1":"ç"*22000}},lambda x:x)
+        self.assertEqual(sum(chunks,[]),b)
+        self.assertLess(max(map(len,chunks)),20)
+        with self.assertRaisesRegex(ValueError,"Tek soru"):
+            m([{"text":"ş"*200}],{"1":"source"},lambda x:x,context_bytes=4200)
+
+
 class PageWindowTest(unittest.TestCase):
     def test_oversized_units_are_partitioned_without_clipping_pages(self):
         pages = {3:"a"*24,4:"b"*18,5:"c"*17,6:"d"*32,7:"e"*31}
@@ -180,6 +193,18 @@ class EvidenceQuestionsTest(unittest.TestCase):
         previously = [json.loads(line) for line in args.cikti.read_text().splitlines()]
         self.assertTrue(previously[2]["yenidenKullanildi"])
         self.assertTrue(previously[2]["sonuc"][0]["kanit_dogrulandi"])
+        self.assertEqual(self.bank.read_bytes(),raw)
+
+        def lost_provider(prompt):
+            qid="final"
+            return [{"id":qid},{"id":qid}]
+        args.kanit_adaylarindan=[]
+        args.cikti=self.root / "duplicated-provider.jsonl"
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root,args,lost_provider)
+        invalid=[json.loads(line) for line in args.cikti.read_text().splitlines()]
+        self.assertEqual(invalid[2]["hata"],"ValueError")
+        self.assertEqual(invalid[2]["sonuc"],[])
         self.assertEqual(self.bank.read_bytes(),raw)
 
         incomplete = self.root / "incomplete.jsonl"
