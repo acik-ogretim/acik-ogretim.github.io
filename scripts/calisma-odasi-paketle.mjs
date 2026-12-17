@@ -718,7 +718,7 @@ function guncelKitapSorusu(q, konuUnite) {
 
 // ODYD0001 refreshed units must not inherit an unreviewed legacy answer-page
 // number as a parent-topic link. Keep the question in the unit quiz itself.
-const ODYD0001_REFRESHED_UNITS = new Set([8, 11, 12, 13, 14]);
+const ODYD0001_REFRESHED_UNITS = new Set([1, 2, 8, 11, 12, 13, 14]);
 export function paketSoruKonusu(q, uni, ders, konuUnite, takma) {
   const no = String(q.section ?? "");
   if (!no) return undefined;

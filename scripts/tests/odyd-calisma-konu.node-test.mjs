@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { paketSoruKonusu } from "../calisma-odasi-paketle.mjs";
 
-const map = new Map([["11.1", 11], ["11.2", 11], ["9.4", 9], ["14.1", 14]]);
+const map = new Map([["11.1", 11], ["11.2", 11], ["9.4", 9], ["14.1", 14], ["2.1", 2]]);
 const aliases = new Map([["11.1.1", "11.1"]]);
 const link = (q, uni = "auzef", ders = "yabanci-dil-i") =>
   paketSoruKonusu(q, uni, ders, map, aliases);
@@ -15,6 +15,8 @@ test("refreshed English topics do not inherit old question aliases or unverified
   assert.equal(link({ unitNumber: 11, section: "11.2", mufredatDurumu: "konu-tasindi" }), "11.2");
   assert.equal(link({ unitNumber: 14, section: "14.1.2" }), undefined);
   assert.equal(link({ unitNumber: 14, section: "14.1", mufredatDurumu: "ayni-konu" }), "14.1");
+  assert.equal(link({ unitNumber: 2, section: "2.1.2", mufredatDurumu: "konu-tasindi" }), undefined);
+  assert.equal(link({ unitNumber: 2, section: "2.1", mufredatDurumu: "konu-tasindi" }), "2.1");
 });
 
 test("other courses, institutions, and untouched units preserve the legacy mapping fallback", () => {
