@@ -4,6 +4,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # Agent workflow notes are not part of the site and must not cancel a pending content deploy.
+    paths-ignore:
+      - AGENTS.md
   workflow_dispatch:
 
 permissions:
