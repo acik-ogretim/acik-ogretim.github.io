@@ -50,17 +50,23 @@ describe("mergeMedia", () => {
 
 describe("ATA first-party final captions", () => {
   it.each([
-    ["sosyal-hizmet-bilimine-giris", "JTEzQ7ke1cI", "cfO0B0mXRno", 168],
-    ["kamu-yonetimi", "sTfYZ1QXpbg", "RgDXGzN5VMM", 172],
-  ] as const)("shows only owned final captions and preserves the vize for %s", (slug, finalId, vizeId, count) => {
+    ["sosyal-hizmet-bilimine-giris", "JTEzQ7ke1cI", "cfO0B0mXRno", 168, 258],
+    ["kamu-yonetimi", "sTfYZ1QXpbg", "RgDXGzN5VMM", 172, null],
+  ] as const)("shows only owned captions and keeps both exam videos for %s", (slug, finalId, vizeId, count, vizeCount) => {
     const { videos } = courseMedia("ataturk-aof", slug);
     const final = videos.find((v) => v.id === finalId);
     const vize = videos.find((v) => v.id === vizeId);
     expect(videos.filter((v) => v.id === finalId)).toHaveLength(1);
     expect(final?.chapters).toHaveLength(29);
     expect(final?.transcript).toHaveLength(count);
-    expect(vize).toBeDefined();
-    expect(vize?.transcript).toBeUndefined();
+    expect(videos.filter((v) => v.id === vizeId)).toHaveLength(1);
+    if (vizeCount === null) {
+      expect(vize?.transcript).toBeUndefined();
+    } else {
+      expect(vize?.chapters).toHaveLength(17);
+      expect(vize?.transcript).toHaveLength(vizeCount);
+      expect(vize?.transcript?.[0]).toMatchObject({sec:0, title:expect.stringContaining("vize kısa tekrar")});
+    }
   });
   it("rejects mismatched or clipped captions", () => {
     const valid = {ders: "ataturk-aof/test", videoId: "JTEzQ7ke1cI", medya:"youtube-JTEzQ7ke1cI", sure:100, sahiplik:"birinci-taraf", yayinaUygun:true, konuEslemesi:"acik", satirlar:[{bas:0,bit:100,metin:"Tam kayıt"}]};
