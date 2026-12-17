@@ -106,3 +106,17 @@ describe("ATA İletişime Giriş exact Final", () => {
     expect(courseMedia("anadolu-aof", "iletisime-giris").videos.some((v) => v.id === "tSGjfpnvTTk")).toBe(false);
   });
 });
+
+
+describe("AUZEF Oyun ve Oyun Terapisi verified final delivery", () => {
+  it("keeps the vize, serves the exact first-party final transcript and excludes the retired video", () => {
+    const videos = courseMedia("auzef", "oyun-ve-oyun-terapisi").videos;
+    expect(videos.map(v => v.id)).toEqual(["QVJ8xLTjJ88", "eqnURHyGRWo"]);
+    const final = videos.find(v => v.id === "eqnURHyGRWo");
+    expect(final?.chapters).toHaveLength(36);
+    expect(final?.chapters).toContainEqual({sec:1115, title:"Altıncı Ünite: Filial Terapinin Temelleri"});
+    expect(final?.transcript).toHaveLength(297);
+    expect(final?.transcript?.[0]).toMatchObject({sec:0.05, title:expect.stringContaining("final özetine hoş geldiniz")});
+    expect(final?.transcript?.at(-1)?.sec).toBe(5326.05);
+  });
+});

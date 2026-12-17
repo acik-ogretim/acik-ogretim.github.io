@@ -98,6 +98,7 @@ const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { ea
 const transcriptSources = import.meta.glob([
   "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-JTEzQ7ke1cI.json",
   "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-cfO0B0mXRno.json",
+  "../../data/calisma-odasi-medya/oyun-ve-oyun-terapisi/youtube-eqnURHyGRWo.json",
   "../../data/calisma-odasi-medya/kamu-yonetimi/youtube-sTfYZ1QXpbg.json",
   "../../data/calisma-odasi-medya/iletisime-giris/youtube-tSGjfpnvTTk.json",
   "../../data/calisma-odasi-medya/temel-sanat-ve-tasarim-egitimi/youtube-d25gCGnQd0I.json",
