@@ -716,6 +716,18 @@ function guncelKitapSorusu(q, konuUnite) {
     konuUnite.get(String(q.section ?? "")) === q.unitNumber;
 }
 
+// ODYD0001 refreshed units must not inherit an unreviewed legacy answer-page
+// number as a parent-topic link. Keep the question in the unit quiz itself.
+const ODYD0001_REFRESHED_UNITS = new Set([8, 11, 12, 13, 14]);
+export function paketSoruKonusu(q, uni, ders, konuUnite, takma) {
+  const no = String(q.section ?? "");
+  if (!no) return undefined;
+  if (uni === "auzef" && ders === "yabanci-dil-i" && ODYD0001_REFRESHED_UNITS.has(q.unitNumber)) {
+    return guncelKitapSorusu(q, konuUnite) ? no : undefined;
+  }
+  return takma.get(no) ?? no;
+}
+
 async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
   const veri = eskiPaketiNormallestir(hamVeri);
   calismaMedyasiniAyikla(veri, veri.uni, veri.ders);
@@ -796,6 +808,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
           ? Object.fromEntries(q.options.map((o) => [o.key, toPlainText(o.text)]))
           : Object.fromEntries(Object.entries(q.options ?? {}).map(([k, v]) => [k, toPlainText(String(v))]));
         const sl = sinavSatiri(q);
+        const konu = paketSoruKonusu(q, veri.uni, veri.ders, konuUnite, takma);
         const hamAciklama = toPlainText(q.explanation ?? "");
         const aciklama = hamAciklama.length > 240 ? `${hamAciklama.slice(0, 237).replace(/\s+\S*$/, "")}...` : hamAciklama;
         return {
@@ -807,7 +820,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
           explanation: aciklama,
           sinav: soruKunyeOzeti(q),
           ...(sl ? { sinavlar: sl } : {}),
-          ...(q.section ? { konu: takma.get(String(q.section)) ?? String(q.section) } : {}),
+          ...(konu ? { konu } : {}),
         };
       });
 
