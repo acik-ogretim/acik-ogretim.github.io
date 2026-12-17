@@ -72,7 +72,7 @@ export const KONTROL: Record<string, string> = {
   "kaynak-celiskili": "Kaynak bu soruya farklı yerlerde farklı cevap vermiş.",
 };
 
-const MUFREDAT = {"guncel-konu": "Güncel kitaptaki konu", "ayni-konu": "Güncel konu, aynı konum", "konu-tasindi": "Güncel müfredatta yeri değişti", "eski-mufredat": "Eski müfredat", "belirsiz": "Güncel konu doğrulanmadı"} as const;
+const MUFREDAT = {"guncel-konu": "Güncel kitaptaki konu", "ayni-konu": "Güncel konu, aynı konum", "konu-tasindi": "", "eski-mufredat": "Eski müfredat", "belirsiz": "Güncel konu doğrulanmadı"} as const;
 
 /** Id the discussion and explanation scripts share: content-<unit>-<index>. */
 export const icerikKimligi = (unit: number, idx: number): string => `content-${unit}-${idx}`;
@@ -130,6 +130,7 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
   const no = idx + 1;
   const section = q.mufredatDurumu === "belirsiz" ? undefined : q.section;
   const konuAdi = section ? k.konular[section] : undefined;
+  const mufredatNotu = q.mufredatDurumu ? MUFREDAT[q.mufredatDurumu] : "";
   const secenekler = q.options
     .map(
       (o) =>
@@ -156,7 +157,7 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
     `<div ${attrs.join(" ")}>` +
     `<header class="q-ust"><details class="soru-kunye"><summary><h3 class="soru-kunye-ozet"><span class="q-no">Soru ${no}</span><span class="soru-kunye-parca">${esc(kunyeOzeti(q))}</span>` +
     (section && konuAdi ? `<span class="soru-kunye-parca">${esc(section)} ${esc(konuAdi)}</span>` : "") +
-    (q.mufredatDurumu ? `<span class="soru-kunye-parca">${MUFREDAT[q.mufredatDurumu]}</span>` : "") +
+    (mufredatNotu ? `<span class="soru-kunye-parca">${mufredatNotu}</span>` : "") +
     (q.kontrol ? `<span class="soru-kunye-parca text-warn">kontrol edin</span>` : "") +
     `</h3><i class="soru-kunye-ok" aria-hidden="true"></i></summary></details>` +
     `<button type="button" class="q-ikon print:hidden" data-ikon="tartis" data-q-tartis aria-label="Soru ${no}: tartış ya da hata bildir"></button></header>` +

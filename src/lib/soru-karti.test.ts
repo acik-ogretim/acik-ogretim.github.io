@@ -114,7 +114,12 @@ it("doğrulanmamış eski konuya bağlamaz, soruyu ve durumu korur", () => {
 
 it("kanıtlı güncel konuyu aynı kart ve anlatım bağlantısında gösterir", () => {
   const verified: SoruKaydi = { ...q, mufredatDurumu: "konu-tasindi" };
-  expect(soruKartiHtml(verified, 0, baglam)).toContain('data-konu="1.2.5"');
-  expect(soruKartiHtml(verified, 0, baglam)).not.toContain("Güncel konu doğrulanmadı");
+  const html = soruKartiHtml(verified, 0, baglam);
+  expect(html).toContain('data-konu="1.2.5"');
+  expect(html).toContain('data-mufredat="konu-tasindi"');
+  expect(html).toContain("1.2.5 ALT KONU");
+  expect(html).not.toContain("Güncel müfredatta yeri değişti");
+  expect(html).not.toContain("Güncel konu doğrulanmadı");
+  expect(html).not.toContain('<span class="soru-kunye-parca"></span>');
   expect(kunyeAyrintiHtml(verified, baglam)).toContain('href="/calisma/hukuk/?konu=1.2.5"');
 });
