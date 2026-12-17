@@ -15,6 +15,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from itertools import chain
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -395,29 +396,49 @@ def evidence_page_windows(pages, first, last, max_chars=48000):
     return windows
 
 
-def checkpoint_unit_routing(path, expected_meta, by_id):
-    """Require a complete, successful phase-one checkpoint from these exact inputs."""
-    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+def checkpoint_unit_routing(path, expected_meta, by_id, *, retry_failed=False):
+    """Validate the same inputs; explicit retry may recover only successful packets."""
+    lines = path.read_bytes().splitlines(keepends=True)
+    rows = []
+    for n, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            # The writer appends complete newline-terminated records. A crash may tear
+            # off the last one; only explicit retry can treat it as never recorded.
+            if retry_failed and n == len(lines) - 1 and not line.endswith((b"\n", b"\r")):
+                break
+            raise ValueError("Ünite yönlendirme dosyası geçerli JSONL değil.") from exc
     if not rows or rows[0] != {"asama":"meta", **expected_meta}:
         raise ValueError("Aday dosyasının banka, kitap veya indeks SHA değeri farklı.")
     seen = set()
     groups = []
     for row in rows[1:]:
+        if not isinstance(row, dict):
+            raise ValueError("Ünite yönlendirme dosyasında geçersiz kayıt var.")
         if row.get("asama") == "kanit":
             continue
         ids = row.get("ids")
         results = row.get("sonuc")
-        if (row.get("asama") != "unite" or row.get("hata") is not None
+        if (row.get("asama") != "unite"
             or not isinstance(ids, list) or not ids or not isinstance(results, list)
             or any(not isinstance(i,str) or i not in by_id or i in seen for i in ids)
             or len(set(ids)) != len(ids)):
             raise ValueError("Ünite yönlendirme dosyasında eksik ya da yinelenen paket var.")
+        error = row.get("hata")
+        if error is not None:
+            if not retry_failed or not isinstance(error, str) or not error.strip() or results:
+                raise ValueError("Ünite yönlendirme paketi hata içeriyor.")
+            seen.update(ids)
+            continue
         output_ids = [str(item.get("id")) for item in results if isinstance(item,dict)]
         if len(output_ids) != len(results) or len(output_ids) != len(ids) or set(output_ids) != set(ids):
             raise ValueError("Ünite yönlendirme kimlikleri paketle farklı.")
         seen.update(ids)
         groups.append(row)
-    if seen != set(by_id):
+    if not retry_failed and seen != set(by_id):
         raise ValueError("Ünite yönlendirme dosyası bankanın tamamına ulaşmamış.")
     return groups
 
@@ -473,7 +494,16 @@ def unit_evidence_candidates(root, args, provider=None):
     if args.cikti is None:
         raise ValueError("Aday dosyası gerekli.")
     checkpoint = getattr(args, "unite_adaylarindan", None)
-    resumed = checkpoint_unit_routing(checkpoint, meta, by_id) if checkpoint else None
+    retry_failed = getattr(args, "basarisiz_unite_paketlerini_yinele", False)
+    routing_only = getattr(args, "yalniz_yonlendir", False)
+    if retry_failed and not checkpoint:
+        raise ValueError("Başarısız paketleri yinelemek için ünite aday dosyası gerekir.")
+    resumed = checkpoint_unit_routing(checkpoint, meta, by_id, retry_failed=retry_failed) if checkpoint else None
+    if retry_failed:
+        # Bank order remains authoritative. Failed and never-recorded IDs are
+        # retried identically; IDs from valid successful records are not charged twice.
+        reused_ids = {qid for row in resumed for qid in row["ids"]}
+        task_batches = chunks([q for q in bank if str(q["id"]) not in reused_ids])
     selected_unit = getattr(args, "yalniz_unite", None)
     selected_units = set(selected_unit if isinstance(selected_unit,list) else [selected_unit]) if selected_unit is not None else None
     evidence_checkpoints = getattr(args, "kanit_adaylarindan", None) or []
@@ -526,12 +556,24 @@ def unit_evidence_candidates(root, args, provider=None):
                 for row in resumed:
                     output.write(json.dumps(row, ensure_ascii=False)+"\n")
                 output.flush()
-            routing_results = (row["sonuc"] for row in resumed) if resumed is not None else parallel(ex, task_batches, classify,"unite")
+            routing_results = chain(
+                (row["sonuc"] for row in (resumed or [])),
+                parallel(ex, task_batches, classify, "unite") if resumed is None or retry_failed else (),
+            )
             for result in routing_results:
                 for item in result:
                     n = item.get("unite"); score = item.get("guven")
                     if type(n) is int and n in grouped and type(score) in (float,int) and .7 <= score <= 1:
                         grouped[n].append(by_id[str(item["id"])])
+            if retry_failed or routing_only:
+                # Preserve the output journal on failure, but do not commission
+                # evidence on a resumed file until every ID has a valid outcome.
+                output.flush()
+                checkpoint_unit_routing(args.cikti, meta, by_id)
+            if routing_only:
+                print("Ünite yönlendirmesi tam; kaynak açıklaması başlatılmadı.", flush=True)
+                return
+
             def evidence(item):
                 n, rows = item
                 first,last=ranges[n]
@@ -627,7 +669,10 @@ def main() -> None:
         p.add_argument("--kitap", type=Path, required=True)
         p.add_argument("--kitap-sha256", required=True)
         p.add_argument("--cikti", type=Path)
-        p.add_argument("--unite-adaylarindan", type=Path, help="Tam ve aynı banka/kitap/indeks SHA taşıyan yönlendirme JSONL dosyasını yeniden kullan.")
+        p.add_argument("--unite-adaylarindan", type=Path, help="Aynı banka/kitap/indeks SHA taşıyan yönlendirme JSONL dosyasını yeniden kullan; varsayılan olarak tam olmalı.")
+        p.add_argument("--basarisiz-unite-paketlerini-yinele", action="store_true",
+                       help="Açıkça istenirse yarım veya hatalı yönlendirmeyi sürdür, yalnız başarısız ya da kaydedilmemiş kimlikleri yeniden iste.")
+        p.add_argument("--yalniz-yonlendir", action="store_true", help="Tam ünite yönlendirmesini doğrula ve kanıt isteği başlatmadan dur.")
         p.add_argument("--yalniz-unite", type=int, action="append", help="Birden çok ünite için tekrarlanabilir.")
         p.add_argument("--kanit-adaylarindan", type=Path, action="append", help="Aynı kaynaklara bağlı, tekrar doğrulanan eski kanıt adaylarını yeniden kullan.")
         p.add_argument("--en-cok-soru", type=int)

@@ -224,6 +224,140 @@ class EvidenceQuestionsTest(unittest.TestCase):
             MATCHER.unit_evidence_candidates(self.root,args,provider)
         self.assertFalse(args.cikti.exists())
 
+    def routing_retry_fixture(self):
+        from types import SimpleNamespace
+        ids = ("good", "failed", "unrecorded")
+        bank = {qid: dict(self.row, id=qid) for qid in ids}
+        self.bank.write_text(json.dumps(list(bank.values())))
+        index = self.root / "routing-index.json"
+        index.write_text(json.dumps({"uniteler": [{"no": 6, "baslik": "Unit",
+            "basliklar": [{"no": "6.1", "metin": "Scope"}], "kaynak_sayfalari": [1, 1]}]}))
+        sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        meta = {"slug": "fixture", "bankSha": sha(self.bank), "books": {"sha256": sha(self.pdf)},
+                "indexSha": sha(index)}
+        good = {"asama": "unite", "ids": ["good"],
+                "sonuc": [{"id": "good", "unite": 6, "guven": .95}], "hata": None}
+        failed = {"asama": "unite", "ids": ["failed"], "sonuc": [], "hata": "test-provider-timeout"}
+        checkpoint = self.root / "interrupted-routing.jsonl"
+        args = SimpleNamespace(ders="fixture", kitap=self.pdf, indeks=index, kitap_sha256=sha(self.pdf),
+                               cikti=self.root / "continued-routing.jsonl", paralel=1, paket=2, kuru=False,
+                               unite_adaylarindan=checkpoint, kanit_paket_ust=3)
+        return args, meta, bank, good, failed
+
+    @staticmethod
+    def write_routing_checkpoint(path, meta, *rows, tail=b""):
+        path.write_bytes(("\n".join(json.dumps(x) for x in [{"asama": "meta", **meta}, *rows])
+                          + "\n").encode() + tail)
+
+    def test_explicit_retry_reuses_good_and_retries_failed_and_never_recorded(self):
+        args, meta, bank, good, failed = self.routing_retry_fixture()
+        raw = self.bank.read_bytes()
+        self.write_routing_checkpoint(args.unite_adaylarindan, meta, good, failed)
+        original_checkpoint = args.unite_adaylarindan.read_bytes()
+        phase = []
+
+        def provider(prompt):
+            payload = json.loads(prompt.split("\n", 1)[1])
+            ids = [q["id"] for q in payload["sorular"]]
+            if isinstance(payload["kaynak"], list):
+                phase.append(("route", ids))
+                return [{"id": qid, "unite": 6, "guven": .95} for qid in ids]
+            phase.append(("evidence", ids))
+            # Evidence may only start once the newly written journal is complete.
+            verified = MATCHER.checkpoint_unit_routing(args.cikti, meta, bank)
+            self.assertEqual([r["ids"] for r in verified], [["good"], ["failed", "unrecorded"]])
+            return [{"id": qid, "karar": "aday", "konu": "6.1", "sayfa": 1,
+                     "alinti": QUOTE, "aciklama": EXPLANATION} for qid in ids]
+
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "hata içeriyor"):
+            MATCHER.unit_evidence_candidates(self.root, args, provider)
+        self.assertFalse(args.cikti.exists())
+        self.assertEqual(phase, [])
+
+        args.basarisiz_unite_paketlerini_yinele = True
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root, args, provider)
+        self.assertEqual(phase, [("route", ["failed", "unrecorded"]),
+                                 ("evidence", ["good", "failed", "unrecorded"])])
+        recorded = [json.loads(line) for line in args.cikti.read_text().splitlines()]
+        self.assertEqual(recorded[1], good)
+        self.assertNotIn(failed, recorded)
+        self.assertTrue(all(x["kanit_dogrulandi"] for x in recorded[-1]["sonuc"]))
+        self.assertEqual(args.unite_adaylarindan.read_bytes(), original_checkpoint)
+        self.assertEqual(self.bank.read_bytes(), raw)
+
+    def test_interrupted_final_record_is_only_ignored_in_explicit_retry(self):
+        args, meta, bank, good, _ = self.routing_retry_fixture()
+        # Simulate interruption between bytes of a UTF-8 character in the last row.
+        self.write_routing_checkpoint(args.unite_adaylarindan, meta, good,
+                                      tail=b'{"asama":"unite","ids":["failed"],"hata":"\xc3')
+        with self.assertRaisesRegex(ValueError, "JSONL"):
+            MATCHER.checkpoint_unit_routing(args.unite_adaylarindan, meta, bank)
+        self.assertEqual(MATCHER.checkpoint_unit_routing(args.unite_adaylarindan, meta, bank,
+                                                         retry_failed=True), [good])
+        # A malformed full record is corruption, not a torn append.
+        self.write_routing_checkpoint(args.unite_adaylarindan, meta, good, tail=b'{invalid}\n')
+        with self.assertRaisesRegex(ValueError, "JSONL"):
+            MATCHER.checkpoint_unit_routing(args.unite_adaylarindan, meta, bank, retry_failed=True)
+
+    def test_retry_does_not_waive_input_fingerprints_or_package_integrity(self):
+        args, meta, bank, good, failed = self.routing_retry_fixture()
+        cases = [
+            (dict(meta, bankSha="stale"), (good, failed), "SHA"),
+            (meta, (good, dict(failed, ids=["good"])), "yinelenen"),
+            (meta, (good, dict(failed, ids=["foreign"])), "paket"),
+            (meta, (good, dict(failed, sonuc=[{"id": "failed"}])), "hata içeriyor"),
+            (meta, (dict(good, sonuc=[{"id": "failed"}]),), "kimlikleri"),
+        ]
+        for recorded_meta, rows, error in cases:
+            with self.subTest(error=error):
+                self.write_routing_checkpoint(args.unite_adaylarindan, recorded_meta, *rows)
+                with self.assertRaisesRegex(ValueError, error):
+                    MATCHER.checkpoint_unit_routing(args.unite_adaylarindan, meta, bank, retry_failed=True)
+
+    def test_unsuccessful_retry_keeps_journal_and_never_starts_evidence(self):
+        args, meta, bank, good, failed = self.routing_retry_fixture()
+        self.write_routing_checkpoint(args.unite_adaylarindan, meta, good, failed)
+        args.basarisiz_unite_paketlerini_yinele = True
+        calls = []
+
+        def provider(prompt):
+            payload = json.loads(prompt.split("\n", 1)[1])
+            calls.append(payload["kaynak"])
+            return [{"id": "foreign", "unite": 6, "guven": .95}]
+
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "hata içeriyor"):
+            MATCHER.unit_evidence_candidates(self.root, args, provider)
+        self.assertEqual(len(calls), 1)
+        self.assertIsInstance(calls[0], list)
+        self.assertEqual(MATCHER.checkpoint_unit_routing(args.cikti, meta, bank, retry_failed=True), [good])
+        persisted = [json.loads(line) for line in args.cikti.read_text().splitlines()]
+        self.assertEqual(persisted[-1]["ids"], ["failed", "unrecorded"])
+        self.assertEqual(persisted[-1]["sonuc"], [])
+        self.assertIsNotNone(persisted[-1]["hata"])
+        self.assertTrue(all(row["asama"] != "kanit" for row in persisted))
+
+    def test_routing_only_finishes_checkpoint_without_evidence(self):
+        args, meta, bank, good, _ = self.routing_retry_fixture()
+        self.write_routing_checkpoint(args.unite_adaylarindan, meta, good)
+        args.basarisiz_unite_paketlerini_yinele = True
+        args.yalniz_yonlendir = True
+        calls = []
+
+        def provider(prompt):
+            payload = json.loads(prompt.split("\n", 1)[1])
+            self.assertIsInstance(payload["kaynak"], list)
+            ids = [q["id"] for q in payload["sorular"]]
+            calls.append(ids)
+            return [{"id": qid, "unite": 6, "guven": .95} for qid in ids]
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            MATCHER.unit_evidence_candidates(self.root, args, provider)
+        self.assertEqual(calls, [["failed", "unrecorded"]])
+        self.assertEqual([r["ids"] for r in MATCHER.checkpoint_unit_routing(args.cikti, meta, bank)],
+                         [["good"], ["failed", "unrecorded"]])
+        self.assertTrue(all(json.loads(line)["asama"] != "kanit" for line in args.cikti.read_text().splitlines()))
+
     def test_rejects_private_quote_in_explanation(self):
         self.entry["aciklama"] = QUOTE + " See also the specific context."
         original = self.prepare()
