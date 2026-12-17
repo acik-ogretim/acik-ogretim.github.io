@@ -27,3 +27,7 @@ Free, open-source study platform for Open Education Faculty (AÖF) students in T
 - Kod deposunun şişmemesi için bu depoda yalnız sitenin doğrudan sunduğu medyayı (`.medya-izinli` içindeki yollar) tut ve commit öncesinde `sh scripts/medya-kapisi.sh` kapısından geçir.
 - Yeniden üretilebilen medyayı (render video, birleşik ses, pafta, ekran görüntüsü, resmî kaynaktan inen PDF) Google Drive'da (`Açık Öğretim ve Podcast İçerikleri/<kurum>/<ders>/`) sakla; Git'e üretim komutunu ve Drive kimliğini yaz.
 - Ücretli veya geri üretilemeyen ders görsellerini `WildGenie/ders-gorsel`, ses parçalarını `WildGenie/ders-ses` deposuna koy; var olan dosyaların geçmişten ayıklanmasını yalnız Zeki onayıyla yap ([tam kural ve alıntı](docs/kurallar-ayrinti.md#medya-nerede-durur-zeki-23-kasim-2026)).
+
+## Ana Dal Çalışma Kuralı
+
+- Ajanlar ayrı dal ya da worktree açmaz; ana klasörde main dalında çalışır. İş bitince değişen dosyalar git_commit ile commitlenip push edilir, ortada commitlenmemiş dosya bırakılmaz. Eskiden açılmış bir slot ya da worktree varsa içindeki iş main'e alınır, push edilir ve slot kaldırılır.
