@@ -97,3 +97,24 @@ it("müfredat durumunu kart metnine ve filtre alanına yazar", () => {
   expect(html).toContain('data-mufredat="eski-mufredat"');
   expect(html).toContain("Eski müfredat");
 });
+
+it("doğrulanmamış eski konuya bağlamaz, soruyu ve durumu korur", () => {
+  const unresolved: SoruKaydi = { ...q, mufredatDurumu: "belirsiz" };
+  const html = soruKartiHtml(unresolved, 0, baglam);
+  const ayrinti = kunyeAyrintiHtml(unresolved, baglam);
+  expect(html).toContain('data-mufredat="belirsiz"');
+  expect(html).toContain("Güncel konu doğrulanmadı");
+  expect(html).toContain(q.text);
+  expect(html).not.toContain('data-konu="1.2.5"');
+  expect(html).not.toContain("ALT KONU");
+  expect(ayrinti).not.toContain("?konu=");
+  expect(ayrinti).not.toContain("Önizle");
+  expect(ayrinti).toContain("Çıkmış soru");
+});
+
+it("kanıtlı güncel konuyu aynı kart ve anlatım bağlantısında gösterir", () => {
+  const verified: SoruKaydi = { ...q, mufredatDurumu: "konu-tasindi" };
+  expect(soruKartiHtml(verified, 0, baglam)).toContain('data-konu="1.2.5"');
+  expect(soruKartiHtml(verified, 0, baglam)).not.toContain("Güncel konu doğrulanmadı");
+  expect(kunyeAyrintiHtml(verified, baglam)).toContain('href="/calisma/hukuk/?konu=1.2.5"');
+});

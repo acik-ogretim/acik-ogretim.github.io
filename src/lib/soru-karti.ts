@@ -72,7 +72,7 @@ export const KONTROL: Record<string, string> = {
   "kaynak-celiskili": "Kaynak bu soruya farklı yerlerde farklı cevap vermiş.",
 };
 
-const MUFREDAT = {"guncel-konu": "Güncel kitaptaki konu", "ayni-konu": "Güncel konu, aynı konum", "konu-tasindi": "Güncel müfredatta yeri değişti", "eski-mufredat": "Eski müfredat", "belirsiz": "Müfredat eşleşmesi inceleniyor"} as const;
+const MUFREDAT = {"guncel-konu": "Güncel kitaptaki konu", "ayni-konu": "Güncel konu, aynı konum", "konu-tasindi": "Güncel müfredatta yeri değişti", "eski-mufredat": "Eski müfredat", "belirsiz": "Güncel konu doğrulanmadı"} as const;
 
 /** Id the discussion and explanation scripts share: content-<unit>-<index>. */
 export const icerikKimligi = (unit: number, idx: number): string => `content-${unit}-${idx}`;
@@ -80,18 +80,20 @@ export const icerikKimligi = (unit: number, idx: number): string => `content-${u
 /** Details of the record, built when the reader opens it (the card carries only the summary line). */
 export function kunyeAyrintiHtml(q: SoruKaydi, k: KartBaglam): string {
   const gruplar = sinavGruplari(q);
-  const yol = q.section && k.konular[q.section] ? konuYolu(q.section, k.konular) : [];
+  // An unresolved legacy section is not a verified current lesson or a valid jump target.
+  const section = q.mufredatDurumu === "belirsiz" ? undefined : q.section;
+  const yol = section && k.konular[section] ? konuYolu(section, k.konular) : [];
   const satirlar: string[] = [];
   if (gruplar.length > 0) {
     satirlar.push(`<div class="soru-kunye-satir"><dt>${gruplar.length > 1 ? `${gruplar.length} sınavda çıktı` : "Sınav"}</dt><dd>${esc(gruplar.join(" · "))}</dd></div>`);
   }
-  if (yol.length > 0 && q.section) {
+  if (yol.length > 0 && section) {
     // Çalışma odası olan derslerde konu bağlantısı doğrudan anlatıma gider; çekmece küçük "Önizle" düğmesinde kalır
-    const hedef = k.calismaYolu ? `${k.calismaYolu}?konu=${encodeURIComponent(q.section)}` : "";
+    const hedef = k.calismaYolu ? `${k.calismaYolu}?konu=${encodeURIComponent(section)}` : "";
     const rozet = `<span>${esc(yol.join(" › "))}</span><svg aria-hidden="true"><use href="#i-ileri"/></svg>`;
-    const onizle = hedef ? ` <button type="button" class="q-anlatim q-onizle print:hidden" data-konu="${esc(q.section)}" aria-label="Konuyu önizle">Önizle</button>` : "";
+    const onizle = hedef ? ` <button type="button" class="q-anlatim q-onizle print:hidden" data-konu="${esc(section)}" aria-label="Konuyu önizle">Önizle</button>` : "";
     satirlar.push(
-      `<div class="soru-kunye-satir"><dt>Konu</dt><dd>${hedef ? `<a class="q-konu" href="${esc(hedef)}">${rozet}</a>` : `<button type="button" class="q-konu" data-konu="${esc(q.section)}">${rozet}</button>`}${onizle}</dd></div>`,
+      `<div class="soru-kunye-satir"><dt>Konu</dt><dd>${hedef ? `<a class="q-konu" href="${esc(hedef)}">${rozet}</a>` : `<button type="button" class="q-konu" data-konu="${esc(section)}">${rozet}</button>`}${onizle}</dd></div>`,
     );
   }
   const unite = k.unit === 0 ? "Ünitesi belirlenmemiş" : `Ünite ${k.unit}${k.uniteBaslik ? ` ${esc(k.uniteBaslik)}` : ""}`;
@@ -126,7 +128,8 @@ export function aciklamaBasligiEkle(
 export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string {
   const u = k.unit;
   const no = idx + 1;
-  const konuVar = !!(q.section && k.konular[q.section]);
+  const section = q.mufredatDurumu === "belirsiz" ? undefined : q.section;
+  const konuAdi = section ? k.konular[section] : undefined;
   const secenekler = q.options
     .map(
       (o) =>
@@ -142,7 +145,7 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
     `id="question-${u}-${idx}"`,
     `data-unit="${u}"`,
     `data-id="${esc(q.id)}"`,
-    q.section ? `data-konu="${esc(q.section)}"` : "",
+    section ? `data-konu="${esc(section)}"` : "",
     q.eski !== undefined ? `data-eski="${q.eski}"` : "",
     `data-source="${q.source}"`,
     q.mufredatDurumu ? `data-mufredat="${q.mufredatDurumu}"` : "",
@@ -152,7 +155,7 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
   return (
     `<div ${attrs.join(" ")}>` +
     `<header class="q-ust"><details class="soru-kunye"><summary><h3 class="soru-kunye-ozet"><span class="q-no">Soru ${no}</span><span class="soru-kunye-parca">${esc(kunyeOzeti(q))}</span>` +
-    (konuVar ? `<span class="soru-kunye-parca">${esc(q.section as string)} ${esc(k.konular[q.section as string] as string)}</span>` : "") +
+    (section && konuAdi ? `<span class="soru-kunye-parca">${esc(section)} ${esc(konuAdi)}</span>` : "") +
     (q.mufredatDurumu ? `<span class="soru-kunye-parca">${MUFREDAT[q.mufredatDurumu]}</span>` : "") +
     (q.kontrol ? `<span class="soru-kunye-parca text-warn">kontrol edin</span>` : "") +
     `</h3><i class="soru-kunye-ok" aria-hidden="true"></i></summary></details>` +
