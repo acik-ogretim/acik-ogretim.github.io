@@ -125,6 +125,12 @@ const yilMetni = sinavYillari.length === 0 ? "" : sinavYillari.length === 1
   : `${sinavYillari[0]}-${sinavYillari[sinavYillari.length - 1]} · ${sinavYillari.length} yıl`;
 const media = courseMedia(university.id, course.id, { department: department.id, code: course.code });
 const videoVar = media.videos.length > 0;
+const auzefFinalBagi = university.id === "auzef" && media.videos.some(({ id }) => id === "Vh9VPG72yfo" || id === "Ag75qxUYCJg")
+  ? media.videos.find(({ id }) => id === "zI43d-u-b_4")?.url
+    ?? (course.code === "ACCG4009" && calismaOdasiVar
+      ? `${coursePath(university.id, department.id, course.id)}/calisma/?konu=1.1`
+      : undefined)
+  : undefined;
 // Search and agent metadata: description from the real counts, breadcrumb, learning resource, Markdown summary
 const cikmisSayisi = questions.filter((q) => q.source === "cikmis-soru").length;
 const dersYolu = `/${university.id}/${department.id}/${course.id}/`;
@@ -266,6 +272,13 @@ const dersJsonLd = graf(
       </section>
       {!media.empty && (
         <div id="video-ozet" hidden>
+          {auzefFinalBagi && (
+            <p class="mt-4 text-sm leading-relaxed text-theme">
+              <a href="https://auzef.istanbul.edu.tr/tr/content/olcme-degerlendirme/sinav-duyurulari" class="underline">AUZEF bitirme sınavı</a> tüm üniteleri kapsar.
+              Bu final videosu 7–12. üniteleri anlatır.
+              {" "}<a href={auzefFinalBagi} class="underline">1–6. üniteleri {course.code === "ACCG4009" ? "yazılı konulardan" : "vize videosundan"} çalış</a>.
+            </p>
+          )}
           <CourseMedia media={media} />
         </div>
       )}
