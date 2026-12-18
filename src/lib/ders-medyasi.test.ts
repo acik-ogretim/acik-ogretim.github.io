@@ -120,3 +120,12 @@ describe("AUZEF Oyun ve Oyun Terapisi verified final delivery", () => {
     expect(final?.transcript?.at(-1)?.sec).toBe(5326.05);
   });
 });
+
+describe("AUZEF Türk Dili I video versions", () => {
+  it("lists only the playable exam summaries with their own chapter lists", () => {
+    const { videos } = courseMedia("auzef", "turk-dili-i");
+    expect(videos.map((v) => v.id)).toEqual(["TFtskl5QzXI", "B8aLT7OHYyg"]);
+    expect(videos.map((v) => v.chapters?.length)).toEqual([23, 23]);
+    expect(videos[0]?.transcript).toBeUndefined();
+  });
+});
