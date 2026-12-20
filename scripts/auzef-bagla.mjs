@@ -116,8 +116,17 @@ export function mergeAuzefExplanations(root, incomingByCourse = null) {
   }
   return updated;
 }
+export const hasPackagedStudyTopics = (room) =>
+  Array.isArray(room?.konular) &&
+  room.konular.some(
+    (k) =>
+      (k?.sayfa ?? 0) > 0 ||
+      Boolean(k?.calisma && Object.keys(k.calisma).length > 0) ||
+      /^\d+\.\d+\.\d+/.test(String(k?.no ?? "")),
+  );
 export async function importAuzef(root, source, upload = false) {
   mergeAuzefExplanations(root);
+  const exclusions = read(join(root, "src/data/youtube-yayin-disi.json"), {});
   const project = join(source, "data/projects/auzeff_child_development");
   const catalog = read(
     join(root, "data/courses/auzef/cocuk-gelisimi.json"),
@@ -206,9 +215,17 @@ export async function importAuzef(root, source, upload = false) {
         .filter((q) => q.unitNumber === n)
         .map((q) => String(q.id));
     }
-    if (!topics.length) continue;
-    room.uniteler = units;
-    room.konular = topics;
+    if (!topics.length && !hasPackagedStudyTopics(room)) continue;
+    if (!hasPackagedStudyTopics(room)) {
+      room.uniteler = units;
+      room.konular = topics;
+    }
+    const excludedSet = new Set(exclusions[`auzef/${slug}`] ?? []);
+    if (excludedSet.size > 0 && Array.isArray(room.medyalar)) {
+      room.medyalar = room.medyalar.filter(
+        (m) => m.tur !== "youtube" || !excludedSet.has(m.kaynak),
+      );
+    }
     const contractPath = join(root, "data/calisma-odasi-medya", `${key}.json`);
     const contract = read(contractPath, {
       v: 1,
@@ -217,6 +234,11 @@ export async function importAuzef(root, source, upload = false) {
       medyalar: [],
       dosyalar: [],
     });
+    if (excludedSet.size > 0 && Array.isArray(contract.medyalar)) {
+      contract.medyalar = contract.medyalar.filter(
+        (m) => m.tur !== "youtube" || !excludedSet.has(m.kaynak),
+      );
+    }
     for (const [dir, extension] of [
       ["07_podcast_audios", ".mp3"],
       ["08_podcast_videos", ".mp4"],
