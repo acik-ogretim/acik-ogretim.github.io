@@ -13,37 +13,64 @@ export const videoId = (url) =>
 const isValidId = (id) => typeof id === "string" && /^[\w-]{11}$/.test(id);
 export function videoExamSlot(title) {
   const t = String(title ?? "");
-  if (/uzun/i.test(t)) return "uzun-anlatim";
+  if (/uzun|konu\s+anlat[ıi]m[ıi]/i.test(t)) return "uzun-anlatim";
   if (/soru/i.test(t)) return "soru-cozum";
   if (/\bfinal\b/i.test(t)) return "final";
   if (/\bvize\b/i.test(t)) return "vize";
   return null;
 }
+function hasConflictingExamHalf(currentTitle, verifiedTitle) {
+  const nextSlot = videoExamSlot(verifiedTitle);
+  const prevSlot = videoExamSlot(currentTitle);
+  return (
+    Boolean(verifiedTitle) &&
+    (nextSlot === "vize" || nextSlot === "final") &&
+    Boolean(prevSlot) &&
+    prevSlot !== nextSlot
+  );
+}
 export function mergeVideo(media, video) {
   const id = videoId(video.url);
   if (!id) throw new Error(`Geçersiz YouTube bağlantısı: ${video.url}`);
   const existing = media.find((x) => x.tur === "youtube" && x.kaynak === id);
-  return existing
-    ? media
-    : [
-        ...media,
-        {
-          id: `youtube-${id}`,
-          tur: "youtube",
-          cesit: /uzun/i.test(video.baslik)
-            ? "uzun-anlatim"
-            : /soru/i.test(video.baslik)
-              ? "soru-cozum"
-              : "kisa-ozet",
-          baslik: video.baslik,
-          kaynak: id,
-        },
-      ];
+  if (existing) {
+    if (hasConflictingExamHalf(existing.baslik, video.baslik)) {
+      return media.map((x) =>
+        x === existing ? { ...x, baslik: video.baslik } : x,
+      );
+    }
+    return media;
+  }
+  return [
+    ...media,
+    {
+      id: `youtube-${id}`,
+      tur: "youtube",
+      cesit: /uzun|konu\s+anlat[ıi]m[ıi]/i.test(video.baslik)
+        ? "uzun-anlatim"
+        : /soru/i.test(video.baslik)
+          ? "soru-cozum"
+          : "kisa-ozet",
+      baslik: video.baslik,
+      kaynak: id,
+    },
+  ];
 }
 export function connect(root, production, content) {
   const path = join(root, "src/data/youtube-videolar.json");
-  const source = JSON.parse(readFileSync(path, "utf8"));
+  const rawCatalog = readFileSync(path, "utf8");
+  const catalogSpace = /^\{\r?\n "(?! )/u.test(rawCatalog) ? 1 : 2;
+  const source = JSON.parse(rawCatalog);
   source.dersler ??= {};
+  const newlyLinkedIds = new Map();
+  const rememberNewLink = (key, id) => {
+    let set = newlyLinkedIds.get(key);
+    if (!set) {
+      set = new Set();
+      newlyLinkedIds.set(key, set);
+    }
+    set.add(id);
+  };
   const policyPath = join(root, "src/data/youtube-yayin-disi.json");
   const policy = existsSync(policyPath) ? JSON.parse(readFileSync(policyPath, "utf8")) : {};
   const excluded = (key, id) =>
@@ -115,11 +142,13 @@ export function connect(root, production, content) {
     if (!isAllowedCourse("ataturk-aof", slug) || excluded(key, id)) continue;
     const list = source.dersler[key] ?? [];
     const title = `${[...names.values()].find((c) => c.id === slug)?.name ?? slug} Vize Özeti`;
-    if (canAppendLegacyVideo(list, id, title))
+    if (canAppendLegacyVideo(list, id, title)) {
       list.push({
         baslik: title,
         url: `https://youtu.be/${id}`,
       });
+      rememberNewLink(key, id);
+    }
     if (list.length > 0) source.dersler[key] = list;
   }
   if (content && existsSync(join(content, "dersler")))
@@ -134,11 +163,13 @@ export function connect(root, production, content) {
         continue;
       const list = source.dersler[key] ?? [];
       const title = pkg.title || `${pkg.slug} Vize Özeti`;
-      if (canAppendLegacyVideo(list, pkg.video_id, title))
+      if (canAppendLegacyVideo(list, pkg.video_id, title)) {
         list.push({
           baslik: title,
           url: `https://youtu.be/${pkg.video_id}`,
         });
+        rememberNewLink(key, pkg.video_id);
+      }
       if (list.length > 0) source.dersler[key] = list;
     }
   const writeJsonIfChanged = (targetPath, nextValue, space) => {
@@ -163,7 +194,7 @@ export function connect(root, production, content) {
     if (filtered.length > 0) source.dersler[key] = filtered;
     else delete source.dersler[key];
   }
-  writeJsonIfChanged(path, source, 2);
+  writeJsonIfChanged(path, source, catalogSpace);
   let count = 0;
   const targetKeys = new Set([
     ...Object.keys(source.dersler),
@@ -172,6 +203,7 @@ export function connect(root, production, content) {
   ]);
   for (const key of targetKeys) {
     const videos = source.dersler[key] ?? [];
+    const addedIds = newlyLinkedIds.get(key) ?? new Set();
     const [uni, ders] = key.split("/");
     if (!uni || !ders) continue;
     const fileKey = uni === "ataturk-aof" ? ders : `${uni}--${ders}`;
@@ -181,15 +213,22 @@ export function connect(root, production, content) {
       `${fileKey}.json`,
     );
     let contract = null;
-    if (existsSync(contractPath) || videos.length > 0) {
+    if (existsSync(contractPath) || addedIds.size > 0) {
       contract = existsSync(contractPath)
         ? JSON.parse(readFileSync(contractPath, "utf8"))
         : { v: 1, uni, ders, medyalar: [] };
       contract.medyalar = (contract.medyalar ?? []).filter(
         (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
       );
-      for (const video of videos)
-        contract.medyalar = mergeVideo(contract.medyalar, video);
+      for (const video of videos) {
+        const id = videoId(video.url);
+        const alreadyInContract = contract.medyalar.some(
+          (m) => m.tur === "youtube" && m.kaynak === id,
+        );
+        if (alreadyInContract || addedIds.has(id)) {
+          contract.medyalar = mergeVideo(contract.medyalar, video);
+        }
+      }
       mkdirSync(join(root, "data/calisma-odasi-medya"), { recursive: true });
       writeJsonIfChanged(contractPath, contract, 1);
     }
@@ -201,22 +240,20 @@ export function connect(root, production, content) {
       );
       for (const video of videos) {
         const id = videoId(video.url);
+        const existingRoomMedia = room.medyalar.find(
+          (m) => m.tur === "youtube" && m.kaynak === id,
+        );
         if (
-          !room.medyalar.some((m) => m.tur === "youtube" && m.kaynak === id)
+          existingRoomMedia &&
+          hasConflictingExamHalf(existingRoomMedia.baslik, video.baslik)
         ) {
-          const media = contract?.medyalar.find((m) => m.kaynak === id);
-          if (media)
-            room.medyalar.push({
-              ...media,
-              sure: null,
-              satirlar: [],
-              konuAraliklari: {},
-            });
+          existingRoomMedia.baslik = video.baslik;
         }
       }
       writeJsonIfChanged(roomPath, room, 0);
     }
-    const manifestPath = join(root, "public/calisma", uni, ders, "manifest.json");
+    const calismaDir = join(root, "public/calisma", uni, ders);
+    const manifestPath = join(calismaDir, "manifest.json");
     if (existsSync(manifestPath)) {
       const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
       if (Array.isArray(manifest.medyalar)) {
@@ -224,22 +261,51 @@ export function connect(root, production, content) {
           (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
         );
       }
+      if (Array.isArray(manifest.uniteler)) {
+        for (const u of manifest.uniteler) {
+          if (u?.videoId && excluded(key, u.videoId)) u.videoId = null;
+        }
+      }
       for (const video of videos) {
         const id = videoId(video.url);
+        if (!Array.isArray(manifest.medyalar)) continue;
+        const existingManifestMedia = manifest.medyalar.find(
+          (m) => m.tur === "youtube" && m.kaynak === id,
+        );
         if (
-          Array.isArray(manifest.medyalar) &&
-          !manifest.medyalar.some((m) => m.tur === "youtube" && m.kaynak === id)
+          existingManifestMedia &&
+          hasConflictingExamHalf(existingManifestMedia.baslik, video.baslik)
         ) {
-          const media = contract?.medyalar.find((m) => m.kaynak === id);
-          if (media)
-            manifest.medyalar.push({
-              ...media,
-              sure: null,
-              konuAraliklari: {},
-            });
+          existingManifestMedia.baslik = video.baslik;
         }
       }
       writeJsonIfChanged(manifestPath, manifest, 0);
+    }
+    if (existsSync(calismaDir)) {
+      for (const f of readdirSync(calismaDir).filter(
+        (x) => x.startsWith("unite-") && x.endsWith(".json"),
+      )) {
+        const uPath = join(calismaDir, f);
+        const uDoc = JSON.parse(readFileSync(uPath, "utf8"));
+        if (Array.isArray(uDoc.medyalar)) {
+          uDoc.medyalar = uDoc.medyalar.filter(
+            (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
+          );
+          writeJsonIfChanged(uPath, uDoc, 0);
+        }
+      }
+    }
+    const icerikPath = join(root, "data/ders-icerik", uni, `${ders}.json`);
+    if (existsSync(icerikPath)) {
+      const icerik = JSON.parse(readFileSync(icerikPath, "utf8"));
+      if (Array.isArray(icerik.videolar)) {
+        const filtered = icerik.videolar.filter(
+          (v) => !excluded(key, v?.id ?? videoId(v?.url)),
+        );
+        if (filtered.length > 0) icerik.videolar = filtered;
+        else delete icerik.videolar;
+        writeJsonIfChanged(icerikPath, icerik, 1);
+      }
     }
     if (videos.length > 0) count++;
   }

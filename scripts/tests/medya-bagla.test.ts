@@ -142,6 +142,7 @@ describe("published media connections", () => {
     expect(videoExamSlot("Tipografi Vize Özeti (1-4. Ünite)")).toBe("vize");
     expect(videoExamSlot("Tipografi Final Özeti (5-8. Ünite)")).toBe("final");
     expect(videoExamSlot("Sosyolojiye Giriş Uzun Konu Anlatımı")).toBe("uzun-anlatim");
+    expect(videoExamSlot("Sosyolojiye Giriş Konu Anlatımı (1-7. Ünite)")).toBe("uzun-anlatim");
     expect(videoExamSlot("Soru Çözümü")).toBe("soru-cozum");
 
     const dir = mkdtempSync(join(tmpdir(), "medya-bagla-guard-"));
@@ -420,6 +421,39 @@ describe("published media connections", () => {
           }
         }
       }
+      const calismaDir = join(repoRoot, "public/calisma", uni, ders);
+      if (existsSync(calismaDir)) {
+        for (const f of readdirSync(calismaDir).filter(
+          (x) => x.startsWith("unite-") && x.endsWith(".json"),
+        )) {
+          const uDoc = JSON.parse(readFileSync(join(calismaDir, f), "utf8"));
+          for (const m of uDoc.medyalar ?? []) {
+            if (m.tur === "youtube") {
+              expect(banned.has(m.kaynak)).toBe(false);
+            }
+          }
+        }
+      }
+      const icerikFull = join(repoRoot, "data/ders-icerik", uni, `${ders}.json`);
+      if (existsSync(icerikFull)) {
+        const icerikDoc = JSON.parse(readFileSync(icerikFull, "utf8"));
+        for (const v of icerikDoc.videolar ?? []) {
+          expect(banned.has(v?.id ?? videoId(v?.url) ?? "")).toBe(false);
+        }
+      }
+    }
+    for (const [courseKey, list] of Object.entries(catalog.dersler ?? {})) {
+      const slots = (list as Array<{ baslik?: string }>).map((v) =>
+        videoExamSlot(v.baslik ?? ""),
+      );
+      expect(
+        slots.filter((s) => s === "vize").length,
+        `duplicate vize slot on ${courseKey}`,
+      ).toBeLessThanOrEqual(1);
+      expect(
+        slots.filter((s) => s === "final").length,
+        `duplicate final slot on ${courseKey}`,
+      ).toBeLessThanOrEqual(1);
     }
     expect(readdirSync(join(repoRoot, "data/calisma-odasi-medya")).length).toBeGreaterThan(50);
   });
