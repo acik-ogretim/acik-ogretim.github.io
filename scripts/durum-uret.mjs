@@ -95,10 +95,43 @@ function videoFields(records, contract, excluded = []) {
 }
 
 export function refreshInventoryVideos(root, inventory, courseIds) {
-  const { dersler: records, calismaDisi = {} } = read(join(root, "src/data/youtube-videolar.json"));
+  const { dersler: records = {}, calismaDisi = {} } = read(
+    join(root, "src/data/youtube-videolar.json"),
+    {},
+  );
+  const policy = read(join(root, "src/data/youtube-yayin-disi.json"), {});
+  const rowHasExcludedVideo = (row, excludedIds) => {
+    if (!excludedIds.length || !Array.isArray(row.videos) || !row.videos.length)
+      return false;
+    const removed = new Set(excludedIds);
+    return row.videos.some((v) => {
+      try {
+        const url = new URL(v.url);
+        if (url.hostname === "youtu.be")
+          return removed.has(url.pathname.slice(1));
+        if (
+          ["www.youtube.com", "youtube.com", "m.youtube.com"].includes(
+            url.hostname,
+          )
+        )
+          return removed.has(
+            url.searchParams.get("v") ??
+              url.pathname.split("/").filter(Boolean).at(-1),
+          );
+      } catch {
+        /* Non-URL sources are not YouTube IDs. */
+      }
+      return false;
+    });
+  };
   const pending = new Set(courseIds);
   const rows = inventory.rows.map((row) => {
-    if (!pending.delete(row.id)) return row;
+    const excludedIds = [
+      ...(policy[row.id] ?? []),
+      ...(calismaDisi[row.id] ?? []),
+    ];
+    const requested = pending.delete(row.id);
+    if (!requested && !rowHasExcludedVideo(row, excludedIds)) return row;
     const contract = read(
       join(root, "data/calisma-odasi-medya", `${contractKey(row)}.json`),
       {},
@@ -106,7 +139,7 @@ export function refreshInventoryVideos(root, inventory, courseIds) {
     const { videos, shortVideo, longVideo } = videoFields(
       records[row.id] ?? [],
       contract,
-      [...(read(join(root, "src/data/youtube-yayin-disi.json"), {})[row.id] ?? []), ...(calismaDisi[row.id] ?? [])],
+      excludedIds,
     );
     return {
       ...row,
