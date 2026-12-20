@@ -5,6 +5,8 @@ import { join } from "node:path";
 import {
   audioUnit,
   assetTitle,
+  hasPackagedStudyTopics,
+  importAuzef,
   normalizeQuestionText,
   isRichExplanation,
   mergeAuzefExplanations,
@@ -101,6 +103,111 @@ it("merges only rich non-template explanations into empty questions after stripp
       "Mevcut zengin açıklama kesinlikle ezilmemeli ve olduğu gibi korunmalıdır.",
     );
     expect(saved[2].explanation).toBeUndefined();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+it("preserves packaged textbook units/topics and prunes excluded YouTube entries during AUZEF import", async () => {
+  expect(
+    hasPackagedStudyTopics({
+      konular: [{ no: "1.1", sayfa: 4, baslik: "Giriş" }],
+    }),
+  ).toBe(true);
+  expect(
+    hasPackagedStudyTopics({
+      konular: [{ no: "1.1", sayfa: 0, baslik: "Ünite 1" }],
+    }),
+  ).toBe(false);
+
+  const dir = mkdtempSync(join(tmpdir(), "auzef-guard-"));
+  try {
+    const root = join(dir, "portal");
+    const source = join(dir, "source");
+    mkdirSync(join(root, "data/courses/auzef"), { recursive: true });
+    mkdirSync(join(root, "data/questions/auzef"), { recursive: true });
+    mkdirSync(join(root, "src/data/calisma-odasi"), { recursive: true });
+    mkdirSync(join(root, "data/calisma-odasi-medya"), { recursive: true });
+    mkdirSync(
+      join(
+        source,
+        "data/projects/auzeff_child_development/oyun_ve_oyun_terapisi/01_raw_textbooks",
+      ),
+      { recursive: true },
+    );
+
+    writeFileSync(
+      join(root, "data/courses/auzef/cocuk-gelisimi.json"),
+      JSON.stringify([{ id: "oyun-ve-oyun-terapisi", name: "Oyun ve Oyun Terapisi" }]),
+    );
+    writeFileSync(
+      join(root, "data/questions/auzef/oyun-ve-oyun-terapisi.json"),
+      JSON.stringify([]),
+    );
+    writeFileSync(
+      join(root, "src/data/youtube-yayin-disi.json"),
+      JSON.stringify({ "auzef/oyun-ve-oyun-terapisi": ["xrLFcqNEWsI"] }),
+    );
+    writeFileSync(
+      join(
+        source,
+        "data/projects/auzeff_child_development/oyun_ve_oyun_terapisi/01_raw_textbooks/Unite_01_Ders_Notu.txt",
+      ),
+      "Ham ders notu doğrulanmış kitabı ezmemeli.",
+    );
+
+    const verifiedUnits = [{ no: 1, baslik: "1. Oyunun Tanımı", konular: ["1.1", "1.2"] }];
+    const verifiedTopics = [
+      { no: "1.1", unite: 1, sayfa: 12, baslik: "Oyunun Tarihçesi", metin: "Doğrulanmış kitap", html: "<p>Doğrulanmış kitap</p>" },
+    ];
+    writeFileSync(
+      join(root, "src/data/calisma-odasi/auzef--oyun-ve-oyun-terapisi.json"),
+      JSON.stringify({
+        uni: "auzef",
+        ders: "oyun-ve-oyun-terapisi",
+        uretim: "2026-12-18",
+        uniteler: verifiedUnits,
+        konular: verifiedTopics,
+        kavramlar: [],
+        sorular: {},
+        medyalar: [
+          { id: "youtube-xrLFcqNEWsI", tur: "youtube", kaynak: "xrLFcqNEWsI", satirlar: [] },
+          { id: "youtube-ValidFin001", tur: "youtube", kaynak: "ValidFin001", satirlar: [{ m: "Döküm" }] },
+        ],
+      }),
+    );
+    writeFileSync(
+      join(root, "data/calisma-odasi-medya/auzef--oyun-ve-oyun-terapisi.json"),
+      JSON.stringify({
+        v: 1,
+        uni: "auzef",
+        ders: "oyun-ve-oyun-terapisi",
+        medyalar: [
+          { id: "youtube-xrLFcqNEWsI", tur: "youtube", kaynak: "xrLFcqNEWsI" },
+          { id: "youtube-ValidFin001", tur: "youtube", kaynak: "ValidFin001", dokum: "medya/ValidFin001.json" },
+        ],
+        dosyalar: [],
+      }),
+    );
+
+    await importAuzef(root, source, false);
+
+    const savedRoom = JSON.parse(
+      readFileSync(
+        join(root, "src/data/calisma-odasi/auzef--oyun-ve-oyun-terapisi.json"),
+        "utf8",
+      ),
+    );
+    expect(savedRoom.uniteler).toEqual(verifiedUnits);
+    expect(savedRoom.konular).toEqual(verifiedTopics);
+    expect(savedRoom.medyalar.map((m: { kaynak: string }) => m.kaynak)).toEqual(["ValidFin001"]);
+
+    const savedContract = JSON.parse(
+      readFileSync(
+        join(root, "data/calisma-odasi-medya/auzef--oyun-ve-oyun-terapisi.json"),
+        "utf8",
+      ),
+    );
+    expect(savedContract.medyalar.map((m: { kaynak: string }) => m.kaynak)).toEqual(["ValidFin001"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
