@@ -162,6 +162,13 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     const calismaHtml = await calismaSayfa.clone().text();
     await kaydet(calismaYolu, calismaSayfa);
     calismaMetni.push(calismaHtml);
+    // Only same-course static HTML marked by the generated study page is downloadable.
+    const ekOnek = `/calisma/${h.uni}/${h.ders}/`;
+    for (const [, ekYol] of calismaHtml.matchAll(/data-calisma-ek="([^"]+)"/g)) {
+      if (!ekYol.startsWith(ekOnek) || !/^[a-z0-9-]+\.html$/.test(ekYol.slice(ekOnek.length))) continue;
+      if (devam.has(ekYol) && (await c.match(ekYol))) continue;
+      await kaydet(ekYol, await getir(ekYol, s, say));
+    }
     const manifestYolu = /id="co-veri"[^>]*data-src="([^"]+)"/.exec(calismaHtml)?.[1];
     if (manifestYolu) {
       const m = await getir(manifestYolu, s, say);

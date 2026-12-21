@@ -150,6 +150,27 @@ describe("dersIndir", () => {
     expect((await metaOku("auzef", "anatomi"))?.durum).toBe("yarim");
   });
 
+  it("downloads only the course's own marked interactive HTML", async () => {
+    const own = "/calisma/auzef/anatomi/teslim-provasi.html";
+    const other = "/calisma/auzef/fizyoloji/teslim-provasi.html";
+    const traversal = "/calisma/auzef/anatomi/../teslim-provasi.html";
+    ag.set("/auzef/b/anatomi/calisma/", [
+      `<a data-calisma-ek="${own}">Own</a>`,
+      `<a data-calisma-ek="${other}">Other course</a>`,
+      `<a data-calisma-ek="${traversal}">Traversal</a>`,
+      '<a data-calisma-ek="https://example.test/teslim-provasi.html">External</a>',
+    ].join(""));
+    ag.set(own, "<!doctype html><title>Practice</title>");
+    const m = await dersIndir(hedef());
+    expect(m.durum).toBe("tamam");
+    expect(m.dosyalar).toContain(own);
+    expect(m.dosyalar).not.toContain(other);
+    expect(m.dosyalar).not.toContain(traversal);
+    expect(m.dosyalar).not.toContain("https://example.test/teslim-provasi.html");
+    await dersSil("auzef", "anatomi");
+    expect(await depolar.get(ONBELLEK.ders)?.match(own)).toBeUndefined();
+  });
+
   it("a course without a materials page is still complete", async () => {
     ag.delete("/auzef/b/anatomi/materyaller/");
     const m = await dersIndir(hedef());
