@@ -2,6 +2,7 @@
 import Simge from "../../../../components/Simge.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import KurumsalKimlikAtolyesi from "../../../../components/KurumsalKimlikAtolyesi.astro";
+import { git411uLateRecordings } from "../../../../lib/git411u-live";
 import { getCourses, getUniversities } from "../../../../lib/api";
 import { ORTAK_BOLUM_ID, coursePath, ortakHedefler } from "../../../../lib/kanonik";
 import type {
@@ -115,6 +116,18 @@ if (isAtaAof) {
             });
         }
     });
+
+    if (course.id === "tasarim-uygulamasi-i") {
+        for (const record of git411uLateRecordings) {
+            if (materials.some((item) => item.url === record.url)) continue;
+            materials.push({
+                id: `ext-git411u-live-2026-fall-${record.week}`,
+                title: `Canlı Ders Kaydı · 2026-2027 Güz · Hafta ${record.week}: ${record.label}`,
+                url: record.url,
+                type: "link",
+            });
+        }
+    }
 
     // Guessed html_books links (code + unit number) were dropped: the eKampüs lists now carry every real
     // interactive book, and guessed paths 404 for most courses (27 Nov 2026).
