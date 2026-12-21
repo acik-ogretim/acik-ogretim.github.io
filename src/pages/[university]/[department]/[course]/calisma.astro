@@ -153,6 +153,10 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
       </details>
     ) : null}
 
+    {manifest.uni === "anadolu-aof" && manifest.ders === "tasarim-uygulamasi-i" && (
+      <p class="co-ders-bilgisi-govde"><a class="text-accent-ink underline underline-offset-2" href={`${dersYolu.replace(/\/$/, "")}/materyaller/#kurumsal-kimlik-atolyesi`}>Kurumsal kimlik atölyesi ve PDF teslim rehberi</a></p>
+    )}
+
     <div class="co-ana">
       <!-- Üstte video ve ses sahnesi: BÖPEP LessonReader IntersectionObserver + sağ alt dock uyarlaması -->
       <div class="co-video-capa" id="co-video-capa" data-test="lesson-video-anchor" hidden={!manifest.medyalar.length}>

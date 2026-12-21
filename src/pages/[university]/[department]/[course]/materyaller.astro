@@ -1,6 +1,7 @@
 ---
 import Simge from "../../../../components/Simge.astro";
 import Layout from "../../../../layouts/Layout.astro";
+import KurumsalKimlikAtolyesi from "../../../../components/KurumsalKimlikAtolyesi.astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
 import { ORTAK_BOLUM_ID, coursePath, ortakHedefler } from "../../../../lib/kanonik";
 import type {
@@ -233,6 +234,8 @@ const getViewerUrl = (item: any) => {
                     Teslere Dön
                 </a>
             </div>
+
+            {isAnadolu && course.id === "tasarim-uygulamasi-i" && <KurumsalKimlikAtolyesi />}
 
             <div class="flex flex-col lg:flex-row gap-6 h-[800px]">
                 <!-- Sidebar: Smart Group List -->
