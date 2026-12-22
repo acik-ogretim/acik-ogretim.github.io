@@ -8,8 +8,8 @@ const KonuTemel = z.object({
   baslik: z.string(),
   unite: z.number(),
   sayfa: z.number(),
-  html: z.string(),
-  metin: z.string(),
+  html: z.string().default(""), // rooms of private textbooks carry notes and exercises only
+  metin: z.string().default(""),
   calisma: CalismaSemasi.optional(),
   anlatim: z.string().optional(), // written topic explanation (Markdown) from scripts/konu-anlatimi-uret.py
   gorsel: z.string().optional(), // topic drawing URL (public/calisma/<ders>/gorsel/), shown above the explanation
@@ -168,10 +168,6 @@ export const UniteSorusuSemasi = z.object({
 });
 export type CalismaUniteSorusu = z.infer<typeof UniteSorusuSemasi>;
 
-const UniteKonuTemel = KonuTemel.extend({
-  html: z.string().default(""),
-  metin: z.string().default(""),
-});
 
 const KAVRAM_ATLA = new Set([
   "not",
@@ -280,7 +276,7 @@ export const UnitePaketiSemasi = z
     baslik: z.string(),
     medyalar: z.array(MedyaSemasi),
     dokum: z.array(SatirSemasi).default([]),
-    konular: z.array(UniteKonuTemel),
+    konular: z.array(KonuTemel),
     kavramlar: z.array(KavramSemasi),
     sorular: z.array(UniteSorusuSemasi).default([]),
   })

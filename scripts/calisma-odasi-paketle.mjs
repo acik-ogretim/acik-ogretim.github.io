@@ -1,10 +1,11 @@
 // Çalışma odası paketi (docs/konu-anlatimi.md, "Çalışma odası prototipi").
-// Ders kitabı (ATA üniteler 1-7, öteki üniversiteler bütün kitap), kendi vize özet videomuzun zaman kodlu dökümü, konu başına çalışma malzemesi
+// Ders kitabının bütün üniteleri, kendi vize ve final özet videolarımızın zaman kodlu dökümü, konu başına çalışma malzemesi
 // (kitap/etkinlik) ve çıkmış soru kimliklerini tek dosyada toplar: src/data/calisma-odasi/<ders>.json.
 // CI bağımlılığı değildir: dosyalar commit'lenir, sayfa yalnız bunları okur. Yeniden üretmek için:
 //   node scripts/calisma-odasi-paketle.mjs [ders ...]
 // Ortam: KITAP_DIZINI (varsayılan ../ders-kitaplari), DOKUM_DIZINI (varsayılan ../auzeff-tui/data/ata-aof/yayin/dokum).
 // Node 22.18 ve üstü gerekir (TypeScript modüllerini doğrudan çalıştırır).
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -73,13 +74,12 @@ function calismaMedyasiniAyikla(veri, uni, ders) {
 let DERSLER = [];
 const TUR_ADLARI = { "kisa-ozet": "Kısa özet", "uzun-anlatim": "Uzun anlatım", "soru-cozum": "Soru çözümü", diger: "Video" };
 const turBul = (baslik, ad = "") => (/soru/i.test(baslik + ad) ? "soru-cozum" : /uzun/i.test(baslik + ad) ? "uzun-anlatim" : /özet|ozet|vize|kisa/i.test(baslik + ad) ? "kisa-ozet" : "diger");
-// Last unit packed. ATA study rooms keep the vize range (1-7) they were built with; other universities pack the whole
-// book: Zeki (22 Nov 2026): "8 ünitelik dersin 7 ünitesi hazırlanmışsa çöpe atılır". Override with CALISMA_SON_UNITE.
-let SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? 7);
+// Last unit packed: the whole book for every university. ATA rooms stopped at the vize range (1-7) until 22 Dec 2026, so
+// units 8-14 and the transcripts of the finals never showed. Override with CALISMA_SON_UNITE.
+const SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? 99);
 function uniAyarla(uni) {
   UNI = uni;
   dokumKok = varsayilanDokumKoku(uni);
-  SON_UNITE = Number(process.env.CALISMA_SON_UNITE ?? (uni === "ataturk-aof" ? 7 : 99));
   const videolu = Object.keys(videoKaydi).filter((k) => k.startsWith(`${uni}/`)).map((k) => k.split("/")[1]);
   const mevcutOdalar = existsSync(cikti)
     ? readdirSync(cikti)
@@ -98,6 +98,12 @@ uniAyarla(process.env.CALISMA_UNI && !["all", "tumu"].includes(process.env.CALIS
 import { acikSahipliVideoDokumu } from "./lib/acik-video-dokumu.mjs";
 import { medyaUniteyiKapsar as kapsar } from "../src/lib/calisma-odasi/sema.ts";
 export { kapsar };
+// Transcript lines are matched only with topics of the units the media covers: lines of a final (8-14) must not land on
+// vize topics, where the unit filter would then hide them.
+export function adayKonular(medya, konular) {
+  const kapsanan = konular.filter((k) => kapsar(medya, k.unite));
+  return kapsanan.length ? kapsanan : konular;
+}
 
 const parcala = await import("../src/lib/konu/parcala.ts");
 const { calismaCoz } = await import("../src/lib/konu/calisma.ts");
@@ -250,7 +256,7 @@ async function mevcutOdayiDokumleVeBol(ders, mevcutYol) {
       if ((m.satirlar?.length ?? 0) > 0 || m.tur !== "youtube" || !dokumHarita.has(m.kaynak)) continue;
       const d = dokumHarita.get(m.kaynak);
       const satirlar = d.bolumler.map((b, i) => ({ i, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: null, g: 0 }));
-      hizalaKonu(satirlar, veri.konular, {});
+      hizalaKonu(satirlar, adayKonular(m, veri.konular), {});
       if (m.cesit === "soru-cozum") soruyaBagla(satirlar, soruVektorleri);
       const konuAraliklari = {};
       for (const k of veri.konular) {
@@ -307,11 +313,23 @@ export function guvenliOdaCiktisi(veri) {
   };
 }
 
+// Fingerprint of the book files a room was packed from. The site freshness tour (suru packages/ders, bookDigest in
+// site-baglama.ts) computes the same value and repacks the room when a unit or an activity file is added or changed.
+export function kitapOzeti(kitap) {
+  const ozet = createHash("sha1");
+  for (const [dizin, desen] of [[kitap, /^unite-\d{2}\.mdx$/], [join(kitap, "etkinlik"), /^unite-\d{2}\.json$/]]) {
+    if (!existsSync(dizin)) continue;
+    for (const f of readdirSync(dizin).filter((x) => desen.test(x)).sort()) ozet.update(f).update(readFileSync(join(dizin, f)));
+  }
+  return ozet.digest("hex");
+}
+
 async function paketle(ders) {
   const kitap = join(kitapKok, UNI, ders, "kitap");
   const mevcutYol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
   if (!existsSync(kitap)) {
-    if (protectedRoom(UNI, ders)) throw new Error("Korumalı oda için doğrulanmış kitap girdisi yok: " + ders);
+    // A protected room is never rebuilt without its book; the published room stays as it is.
+    if (protectedRoom(UNI, ders)) return console.warn(`[calisma-odasi] ${UNI}/${ders}: korumalı odanın kitap girdisi yok, oda olduğu gibi kaldı`);
     if (existsSync(mevcutYol)) {
       await mevcutOdayiDokumleVeBol(ders, mevcutYol);
       return;
@@ -437,7 +455,7 @@ async function paketle(ders) {
     kullanilan.add(kod);
     v.kod = kod;
     v.satirlar = (v.dokum?.bolumler ?? []).map((b, i) => ({ i, bas: b.bas, bit: b.bit, k: b.konusmaci, m: b.metin, konu: null, g: 0 }));
-    hizalaKonu(v.satirlar, konuListesi, { onbellekYolu: join(kok, "data", "calisma-odasi", "etiket", `${ders}-${v.kod}.json`) });
+    hizalaKonu(v.satirlar, adayKonular(v, konuListesi), { onbellekYolu: join(kok, "data", "calisma-odasi", "etiket", `${ders}-${v.kod}.json`) });
     if (v.tur === "soru-cozum") soruyaBagla(v.satirlar, soruVektorleri);
   }
   // Sesler: medya ajanının sözleşmesi (data/calisma-odasi-medya/<ders>.json, dökümler <ders>/ klasöründe)
@@ -460,7 +478,7 @@ async function paketle(ders) {
       }));
       // Açık eşlemede boş bırakılan konuyu tahminle doldurmayız.
       if (d?.konuEslemesi !== "acik" && satirlar.some((s) => !s.konu)) {
-        hizalaKonu(satirlar, x.unite ? konuListesi.filter((k) => k.unite === x.unite) : konuListesi, {});
+        hizalaKonu(satirlar, adayKonular(x, konuListesi), {});
       }
       sesSatirlari.set(x.id, { sure: x.sure ?? 0, satirlar });
       if (videoParcasi.has(x.id)) continue;
@@ -498,7 +516,7 @@ async function paketle(ders) {
           for (const b of d?.satirlar ?? []) {
             satirlar.push({ i: satirlar.length, bas: b.bas, bit: b.bit, k: b.konusmaci ?? "", m: b.metin, konu: b.konu ?? null, g: b.guven ?? 0 });
           }
-          if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, konuListesi, {});
+          if (satirlar.some((s) => !s.konu)) hizalaKonu(satirlar, adayKonular(x, konuListesi), {});
         }
         kayma = satirlar.at(-1)?.bit ?? 0;
       }
@@ -682,6 +700,7 @@ async function paketle(ders) {
     ders,
     uni: UNI,
     uretim: new Date().toISOString().slice(0, 10),
+    kitapOzeti: kitapOzeti(kitap),
     ...(dersBilgisi ? { dersBilgisi } : {}),
     ...(kitapYayini ? { kitapYayini } : {}),
     medyalar,
@@ -701,6 +720,9 @@ async function paketle(ders) {
   // aynı ders kimliği başka üniversitelerde de var: ATA dışındaki paketler üniversite önekli adlanır
   const yol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
   const publicRoom = guvenliOdaCiktisi(veri);
+  // An unchanged room keeps its date, so packing again on another day changes no file.
+  const oncekiOda = existsSync(yol) ? oku(yol) : null;
+  if (oncekiOda && JSON.stringify({ ...publicRoom, uretim: oncekiOda.uretim }) === JSON.stringify(oncekiOda)) publicRoom.uretim = oncekiOda.uretim;
   writeFileSync(yol, JSON.stringify(publicRoom));
   const kb = Math.round(statSync(yol).size / 1024);
   const satirSayisi = videolar.reduce((t, v) => t + v.satirlar.length, 0);

@@ -9,6 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { adayKonular } from "../calisma-odasi-paketle.mjs";
 
 it("preserves short transcripts and keeps similarly named courses apart", () => {
   const tmp = mkdtempSync(join(tmpdir(), "paket-medya-"));
@@ -25,6 +26,13 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
           "\n</Konu>",
       );
     }
+    // Units after the vize range are packed for ATA courses too.
+    writeFileSync(
+      join(tmp, "books", "ataturk-aof", "hukukun-temel-kavramlari", "kitap", "unite-08.mdx"),
+      '---\nunite: 8\nbaslik: "Final"\n---\n<Konu id="k-8.1" no="8.1" baslik={"Final"} sayfa={1}>\n' +
+        "Borçlar hukuku final ünitesinde açıklanır. ".repeat(20) +
+        "\n</Konu>",
+    );
     const transcripts = join(tmp, "transcripts");
     mkdirSync(transcripts);
     const lines = [
@@ -75,6 +83,8 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
       law.medyalar.find((m: { kaynak: string }) => m.kaynak === "EmxtszdvBbU")
         .satirlar,
     ).toHaveLength(1);
+    expect(law.uniteler.map((u: { no: number }) => u.no)).toEqual([1, 8]);
+    expect(law.kitapOzeti).toMatch(/^[0-9a-f]{40}$/);
     const design = JSON.parse(
       readFileSync(join(tmp, "output/temel-tasarim.json"), "utf8"),
     );
@@ -86,6 +96,14 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+it("matches a final's lines only with the units its title names", () => {
+  const topics = [1, 7, 8, 14].map((unite) => ({ no: `${unite}.1`, unite }));
+  const units = (baslik: string) => adayKonular({ baslik }, topics).map((k: { unite: number }) => k.unite);
+  expect(units("Hukuk Final Özeti (8-14. Ünite)")).toEqual([8, 14]);
+  expect(units("Hukuk Özeti")).toEqual([1, 7, 8, 14]);
+  expect(units("Hukuk Final Özeti (20-24. Ünite)")).toEqual([1, 7, 8, 14]);
 });
 
 it("drops empty leaf stubs and merges multi-line headings while keeping parent heading nodes", () => {
