@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   mkdtempSync,
   mkdirSync,
@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { adayKonular } from "../calisma-odasi-paketle.mjs";
+import { adayKonular, roomLosses } from "../calisma-odasi-paketle.mjs";
 
 it("preserves short transcripts and keeps similarly named courses apart", () => {
   const tmp = mkdtempSync(join(tmpdir(), "paket-medya-"));
@@ -197,4 +197,17 @@ it("keeps the Risk final recap and its exact timed lines inside units 7–12", (
   }
   expect(starts).toEqual([0.3, 178.2, 296.9, 374.5, 433.7, 496.3]);
   expect(lines).toBe(115);
+});
+
+describe("roomLosses", () => {
+  const video = (kaynak: string, lines: number) => ({ kaynak, satirlar: Array.from({ length: lines }, (_, i) => ({ i })) });
+  const room = (units: number[], medyalar: ReturnType<typeof video>[]) => ({ uniteler: units.map((no) => ({ no })), medyalar });
+
+  it("names a unit and a transcript the new package drops", () => {
+    expect(roomLosses(room([1, 2], [video("A", 5)]), room([1], [video("A", 0)]))).toEqual(["ünite 2", "döküm A"]);
+  });
+
+  it("accepts growth, a removed video and a shorter new transcript", () => {
+    expect(roomLosses(room([1], [video("A", 5), video("B", 3)]), room([1, 2], [video("A", 4), video("C", 9)]))).toEqual([]);
+  });
 });

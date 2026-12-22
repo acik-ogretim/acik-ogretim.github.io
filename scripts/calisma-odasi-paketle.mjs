@@ -324,6 +324,16 @@ export function kitapOzeti(kitap) {
   return ozet.digest("hex");
 }
 
+/** What a repacked room would take away from the published one: whole units, or the transcript of a video it still shows. */
+export function roomLosses(published, next) {
+  const units = new Set(next.uniteler.map((u) => u.no));
+  const media = new Map(next.medyalar.map((m) => [m.kaynak, m.satirlar.length]));
+  return [
+    ...published.uniteler.filter((u) => !units.has(u.no)).map((u) => `ünite ${u.no}`),
+    ...published.medyalar.filter((m) => m.satirlar?.length && media.get(m.kaynak) === 0).map((m) => `döküm ${m.kaynak}`),
+  ];
+}
+
 async function paketle(ders) {
   const kitap = join(kitapKok, UNI, ders, "kitap");
   const mevcutYol = join(cikti, UNI === "ataturk-aof" ? `${ders}.json` : `${UNI}--${ders}.json`);
@@ -722,6 +732,10 @@ async function paketle(ders) {
   const publicRoom = guvenliOdaCiktisi(veri);
   // An unchanged room keeps its date, so packing again on another day changes no file.
   const oncekiOda = existsSync(yol) ? oku(yol) : null;
+  const losses = oncekiOda?.medyalar && oncekiOda.uniteler ? roomLosses(oncekiOda, publicRoom) : [];
+  if (losses.length) {
+    return console.warn(`[calisma-odasi] ${UNI}/${ders}: yayındaki oda korundu, yeni paket şunları düşürüyordu: ${losses.join(", ")}`);
+  }
   if (oncekiOda && JSON.stringify({ ...publicRoom, uretim: oncekiOda.uretim }) === JSON.stringify(oncekiOda)) publicRoom.uretim = oncekiOda.uretim;
   writeFileSync(yol, JSON.stringify(publicRoom));
   const kb = Math.round(statSync(yol).size / 1024);
