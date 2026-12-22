@@ -1,5 +1,7 @@
 # Açık Öğretim Çalışma Portalı: Agent Instructions
 
+> **Genel kurallar:** Oturum başında bütün projelerin ortak kurallarını oku: `../ajan-durum/hafiza/ajan-standartlari.md` (klon yoksa [GitHub'da](https://github.com/WildGenie/ajan-durum/blob/main/hafiza/ajan-standartlari.md)). Git, iş akışı, kod, içerik, yapay zekâ ve yayın kuralları oradadır; bu dosya yalnız bu projeye özel kuralları taşır.
+
 Free, open-source study platform for Open Education Faculty (AÖF) students in Turkey (`Astro v5`, TypeScript, Tailwind CSS v4, Zod v4, Vitest, Playwright, npm): static JSON course/question packages, `QuizPlayer` interactive tests, Web Speech TTS, BYOK TanStack AI chat assistant, opt-in browser record sync, giscus discussions, and Cloudflare Web Analytics + D1 anonymous visit counter (`workers/sayac/`). Communicate in **Turkish** with the user and write code/comments in **English**. Keep this file concise (< 24 KB); full file-level details and command recipes live in [docs/kurallar-ayrinti.md](docs/kurallar-ayrinti.md).
 
 ## Where things live and key architecture rules
@@ -27,7 +29,3 @@ Free, open-source study platform for Open Education Faculty (AÖF) students in T
 - Kod deposunun şişmemesi için bu depoda yalnız sitenin doğrudan sunduğu medyayı (`.medya-izinli` içindeki yollar) tut ve commit öncesinde `sh scripts/medya-kapisi.sh` kapısından geçir.
 - Yeniden üretilebilen medyayı (render video, birleşik ses, pafta, ekran görüntüsü, resmî kaynaktan inen PDF) Google Drive'da (`Açık Öğretim ve Podcast İçerikleri/<kurum>/<ders>/`) sakla; Git'e üretim komutunu ve Drive kimliğini yaz.
 - Ücretli veya geri üretilemeyen ders görsellerini `WildGenie/ders-gorsel`, ses parçalarını `WildGenie/ders-ses` deposuna koy; var olan dosyaların geçmişten ayıklanmasını yalnız Zeki onayıyla yap ([tam kural ve alıntı](docs/kurallar-ayrinti.md#medya-nerede-durur-zeki-23-kasim-2026)).
-
-## Ana Dal Çalışma Kuralı
-
-- Ajanlar ayrı dal ya da worktree açmaz; ana klasörde main dalında çalışır. İş bitince değişen dosyalar git_commit ile commitlenip push edilir, ortada commitlenmemiş dosya bırakılmaz. Eskiden açılmış bir slot ya da worktree varsa içindeki iş main'e alınır, push edilir ve slot kaldırılır.
