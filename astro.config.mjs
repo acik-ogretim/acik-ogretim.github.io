@@ -11,6 +11,8 @@ import cevrimdisi from './src/integrations/cevrimdisi.ts';
 export default defineConfig({
   site: 'https://acik-ogretim.github.io',
   output: 'static',
+  // Preserve the HTML-aware whitespace behavior of Astro 5/6.
+  compressHTML: true,
   // 22k prerendered files, most of them JSON endpoints that wait on disk reads: render four at a time (default 1).
   // Measured on the 23 Nov 2026 build: 458 s total, of which 194 s was the duplicated /veri/ route (fixed separately).
   build: { concurrency: 4 },

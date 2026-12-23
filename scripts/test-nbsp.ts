@@ -1,4 +1,4 @@
-import he from 'he';
+import * as he from 'he';
 const text = "A&nbsp;B";
 const decoded = he.decode(text);
 console.log('Decoded:', JSON.stringify(decoded));

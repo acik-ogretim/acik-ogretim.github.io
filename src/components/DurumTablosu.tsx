@@ -1,15 +1,22 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  getPaginationRowModel,
-  useReactTable,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowExpandingFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  createFilteredRowModel,
+  createSortedRowModel,
+  createPaginatedRowModel,
+  filterFns,
+  sortFns,
+  tableFeatures,
+  useTable,
   type ColumnDef,
   type ColumnFiltersState,
   type SortingState,
-  type VisibilityState,
+  type ColumnVisibilityState,
   type ExpandedState,
 } from "@tanstack/react-table";
 import { ChevronDown, ChevronRight, Download } from "lucide-react";
@@ -23,14 +30,27 @@ import {
 } from "../lib/durum";
 import "../styles/durum.css";
 
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowExpandingFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  filteredRowModel: createFilteredRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  filterFns,
+  sortFns,
+});
+
 const keys = Object.keys(metricLabels) as MetricKey[];
-const columns: ColumnDef<InventoryRow>[] = [
+const columns: ColumnDef<typeof features, InventoryRow>[] = [
   {
     id: "name",
     accessorKey: "name",
     header: "Ders",
     enableHiding: false,
-    sortingFn: (a, b) => a.original.name.localeCompare(b.original.name, "tr"),
+    sortFn: (a, b) => a.original.name.localeCompare(b.original.name, "tr"),
     cell: ({ row }) => (
       <>
         <button
@@ -54,7 +74,7 @@ const columns: ColumnDef<InventoryRow>[] = [
     ),
   },
   ...keys.map(
-    (key): ColumnDef<InventoryRow> => ({
+    (key): ColumnDef<typeof features, InventoryRow> => ({
       id: key,
       accessorFn: (r) => r.metrics[key].count ?? -1,
       header: metricLabels[key],
@@ -168,7 +188,7 @@ export default function DurumTablosu() {
       { id: "name", desc: false },
     ]);
   const [columnVisibility, setColumnVisibility] =
-      useState<VisibilityState>(initialVisibility),
+      useState<ColumnVisibilityState>(initialVisibility),
     [expanded, setExpanded] = useState<ExpandedState>({}),
     [closed, setClosed] = useState<string[]>([]),
     [ready, setReady] = useState(false);
@@ -261,7 +281,8 @@ export default function DurumTablosu() {
       ),
     [inventory, university, department, missing, query],
   );
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     state: { columnFilters, sorting, columnVisibility, expanded },
@@ -269,13 +290,9 @@ export default function DurumTablosu() {
     onSortingChange: setSorting,
     onColumnVisibilityChange: setColumnVisibility,
     onExpandedChange: setExpanded,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     getRowCanExpand: () => true,
     getRowId: (r) => r.id,
-    initialState: { pagination: { pageSize: 40 } },
+    initialState: { pagination: { pageIndex: 0, pageSize: 40 } },
   });
   if (error)
     return (
@@ -612,7 +629,7 @@ export default function DurumTablosu() {
           Önceki
         </button>
         <span>
-          {table.getState().pagination.pageIndex + 1} /{" "}
+          {table.state.pagination.pageIndex + 1} /{" "}
           {Math.max(1, table.getPageCount())}
         </span>
         <button

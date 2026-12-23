@@ -1,4 +1,4 @@
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 import {
     courseSchema,
     DegreeEnum,
@@ -102,7 +102,7 @@ export interface Material {
     id: string;
     title: string;
     url: string;
-    type: 'pdf' | 'html' | 'external';
+    type: 'pdf' | 'html' | 'external' | 'link';
 }
 
 export interface GroupedMaterials {

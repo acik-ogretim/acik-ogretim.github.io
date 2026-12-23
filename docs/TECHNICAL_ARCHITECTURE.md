@@ -7,7 +7,7 @@ Bu doküman, **Açık Öğretim Çalışma Portalı** projesinin teknik yapısı
 
 | Kategori | Teknoloji | Açıklama |
 |---|---|---|
-| **Framework** | [Astro v5](https://astro.build) | Statik Site Üretimi (SSG) ve bileşen tabanlı mimari. |
+| **Framework** | [Astro v7](https://astro.build) | Statik Site Üretimi (SSG) ve bileşen tabanlı mimari. |
 | **Dil** | [TypeScript](https://www.typescriptlang.org/) | Tip güvenliği ve geliştirme kolaylığı. |
 | **Stil** | [Tailwind CSS](https://tailwindcss.com) | Utility-first CSS framework. |
 | **Veri Doğrulama** | [Zod](https://zod.dev) | Şema tanımlama ve veri doğrulama. |

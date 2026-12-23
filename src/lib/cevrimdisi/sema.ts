@@ -7,7 +7,7 @@ import { z } from "zod";
 export const kokSurumSemasi = z.object({
   kabuk: z.string().min(1),
   olusturma: z.string(),
-  uniler: z.record(z.object({ ad: z.string(), h: z.string() })),
+  uniler: z.record(z.string(), z.object({ ad: z.string(), h: z.string() })),
 });
 export type KokSurum = z.infer<typeof kokSurumSemasi>;
 
@@ -15,7 +15,7 @@ export type KokSurum = z.infer<typeof kokSurumSemasi>;
 export const dersSurumSemasi = z.tuple([z.string(), z.string(), z.number().nonnegative()]);
 export const uniSurumSemasi = z.object({
   uni: z.string(),
-  dersler: z.record(dersSurumSemasi),
+  dersler: z.record(z.string(), dersSurumSemasi),
 });
 export type UniSurum = z.infer<typeof uniSurumSemasi>;
 

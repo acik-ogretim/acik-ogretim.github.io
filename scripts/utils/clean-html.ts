@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import he from 'he';
+import * as he from 'he';
 
 const OCR_FIX_MAP: Record<string, string> = {
     'düşnür': 'düşünür',

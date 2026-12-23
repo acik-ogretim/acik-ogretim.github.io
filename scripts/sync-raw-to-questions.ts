@@ -33,7 +33,7 @@ interface AppQuestion {
     source?: string;
 }
 
-import he from "he";
+import * as he from "he";
 
 import { cleanHtml, repairText } from './utils/clean-html.ts';
 

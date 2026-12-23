@@ -39,7 +39,7 @@ Bu proje, öğrencilerin ders kaynaklarına ve geçmiş yıl sorularına kolayca
 
 Bu proje aşağıdaki modern web teknolojileri kullanılarak geliştirilmiştir:
 
-- **Framework:** [Astro v5](https://astro.build)
+- **Framework:** [Astro v7](https://astro.build)
 - **Stil:** [Tailwind CSS](https://tailwindcss.com)
 - **Dil:** TypeScript
 - **İkonlar:** [Lucide](https://lucide.dev)

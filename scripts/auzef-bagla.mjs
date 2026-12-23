@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { slugify } from "./utils/sync-core.ts";
-import he from "he";
+import * as he from "he";
 export const audioUnit = (name) =>
   /^Unite_(\d+)_(?:Ozet_Podcast|Podcast_(?:Gemini_)?Audio)\.mp3$/.exec(
     name,
@@ -54,6 +54,8 @@ const hasQuestionExplanation = (question) =>
       .replace(/<[^>]*>|&nbsp;/g, "")
       .trim(),
   );
+/** @param {string} root
+ * @param {Record<string, Array<{text: string, explanation: string}>> | Map<string, Array<{text: string, explanation: string}>> | null} incomingByCourse */
 export function mergeAuzefExplanations(root, incomingByCourse = null) {
   const questionRoot = join(root, "data/questions/auzef");
   const updated = [];

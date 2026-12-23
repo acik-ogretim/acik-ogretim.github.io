@@ -1,4 +1,4 @@
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 
 /**
  * Shared Enums
@@ -97,13 +97,13 @@ export const courseSchema = z.object({
  * Question Schema - High compatibility with smart transformation
  */
 export const questionSchema = z.object({
-    id: z.any().transform(v => String(v)),
+    id: z.any().optional().transform(v => String(v)),
     courseId: z.string().optional(),
-    unitNumber: z.any().transform(v => Number(v) || 0),
+    unitNumber: z.any().optional().transform(v => Number(v) || 0),
     text: z.string(), // Can be empty for cancelled questions
     options: z.union([
         z.array(z.object({ key: z.string(), text: z.string() })),
-        z.record(z.string()),
+        z.record(z.string(), z.string()),
         z.array(z.string())
     ]).transform((val) => {
         const optionKeys = ['A', 'B', 'C', 'D', 'E'];
@@ -119,7 +119,7 @@ export const questionSchema = z.object({
             .slice(0, 5)
             .map(([key, text]) => ({ key, text }));
     }),
-    correctAnswer: z.any().transform(v => String(v || '').toUpperCase()).pipe(OptionKeyEnum).catch('' as any),
+    correctAnswer: z.any().optional().transform(v => String(v || '').toUpperCase()).pipe(OptionKeyEnum).catch('' as any),
     explanation: z.string().default(''),
     aiExplanation: z.string().optional(),
     // Section inside the unit, e.g. "1.2.5"; orders questions within a unit when present

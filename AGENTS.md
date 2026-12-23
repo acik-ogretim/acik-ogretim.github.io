@@ -2,7 +2,7 @@
 
 > **Genel kurallar:** Oturum başında bütün projelerin ortak kurallarını oku: `../ajan-durum/hafiza/ajan-standartlari.md` (klon yoksa [GitHub'da](https://github.com/WildGenie/ajan-durum/blob/main/hafiza/ajan-standartlari.md)). Git, iş akışı, kod, içerik, yapay zekâ ve yayın kuralları oradadır; bu dosya yalnız bu projeye özel kuralları taşır.
 
-Free, open-source study platform for Open Education Faculty (AÖF) students in Turkey (`Astro v5`, TypeScript, Tailwind CSS v4, Zod v4, Vitest, Playwright, npm): static JSON course/question packages, `QuizPlayer` interactive tests, Web Speech TTS, BYOK TanStack AI chat assistant, opt-in browser record sync, giscus discussions, and Cloudflare Web Analytics + D1 anonymous visit counter (`workers/sayac/`). Communicate in **Turkish** with the user and write code/comments in **English**. Keep this file concise (< 24 KB); full file-level details and command recipes live in [docs/kurallar-ayrinti.md](docs/kurallar-ayrinti.md).
+Free, open-source study platform for Open Education Faculty (AÖF) students in Turkey (`Astro v7`, TypeScript, Tailwind CSS v4, Zod v4, Vitest, Playwright, npm): static JSON course/question packages, `QuizPlayer` interactive tests, Web Speech TTS, BYOK TanStack AI chat assistant, opt-in browser record sync, giscus discussions, and Cloudflare Web Analytics + D1 anonymous visit counter (`workers/sayac/`). Communicate in **Turkish** with the user and write code/comments in **English**. Keep this file concise (< 24 KB); full file-level details and command recipes live in [docs/kurallar-ayrinti.md](docs/kurallar-ayrinti.md).
 
 ## Where things live and key architecture rules
 

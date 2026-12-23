@@ -65,15 +65,25 @@ async function indir(page: Page, yol: string) {
 test('1. kabuk: ana sayfa, üniversite, bölüm ve sekme sayfaları çevrimdışı açılır', async ({ page, context }, info) => {
   await page.goto('/');
   await calisanHazir(page);
-  // Department pages arrive in the background after the first visit
-  await expect.poll(() => onbellekSayisi(page, 'ao-bolum-v1'), { timeout: 30000 }).toBeGreaterThan(0);
+  // The full build may select a different department than the small preview. Read its actual online heading.
+  const bolumBasligi = await page.evaluate(async (yol) => {
+    const r = await fetch(yol);
+    if (!r.ok) throw new Error(`Bölüm açılmadı: ${r.status}`);
+    return new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('h1')?.textContent?.trim() ?? '';
+  }, BOLUM);
+  expect(bolumBasligi).not.toBe('');
+  // Wait for this exact department, not merely the first warmed page.
+  await expect.poll(() => page.evaluate(async (yol) => {
+    const cache = await caches.open('ao-bolum-v1');
+    return !!(await cache.match(yol));
+  }, BOLUM), { timeout: 30000 }).toBe(true);
   await cevrimdisi(context, true);
   for (const [yol, metin] of [
     ['/', 'Bugün'],
     ['/auzef', 'İstanbul'],
     ['/auzef/', 'İstanbul'],
-    [BOLUM, 'Çocuk'],
-    [BOLUM.slice(0, -1), 'Çocuk'],
+    [BOLUM, bolumBasligi],
+    [BOLUM.slice(0, -1), bolumBasligi],
     ['/derslerim/', 'Derslerim'],
     ['/ara/', 'Ara'],
     ['/ilerleme/', 'İlerleme'],
@@ -158,8 +168,7 @@ test('4. silinen ders çevrimdışı açılmaz, cevaplar silinmez', async ({ pag
 test('5. içerik değişince "Güncelleme var", güncelleyince kalkar', async ({ page }, info) => {
   await indir(page, A.yol);
   await test_(`surum?ders=auzef/${A.ders}`);
-  await page.reload();
-  await expect(page.locator('#cevrimdisi-indir')).toHaveAttribute('data-durum', 'guncelleme');
+  // Open the manual update list directly; re-opening the course starts its automatic update.
   await page.goto('/cevrimdisi/');
   const satir = page.locator('#cd-liste .liste-satir');
   await expect(satir).toContainText('Güncelleme var');
@@ -168,6 +177,17 @@ test('5. içerik değişince "Güncelleme var", güncelleyince kalkar', async ({
   await expect(satir).not.toContainText('Güncelleme var', { timeout: 60000 });
   await expect(satir).toHaveAttribute('data-durum', 'hazir');
   await ekran(page, info, '5-guncellendi');
+});
+
+test('5b. eski ders açıldığında kendiliğinden güncellenir', async ({ page }, info) => {
+  await indir(page, A.yol);
+  await test_(`surum?ders=auzef/${A.ders}`);
+  await page.reload();
+  await expect(page.locator('#cevrimdisi-indir')).toHaveAttribute('data-durum', 'guncelleme');
+  await expect(page.locator('#cevrimdisi-indir')).toHaveAttribute('data-durum', 'hazir', { timeout: 60000 });
+  await page.goto('/cevrimdisi/');
+  await expect(page.locator('#cd-liste .liste-satir')).toHaveAttribute('data-durum', 'hazir');
+  await ekran(page, info, '5b-otomatik-guncellendi');
 });
 
 test('6. yeni sürüm: "Yeni sürüm hazır" ve Yenile', async ({ page }, info) => {

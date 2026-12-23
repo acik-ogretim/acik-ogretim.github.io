@@ -251,7 +251,7 @@ export async function processCourse(slug: string) {
     // Append-only by default: the portal file holds later fixes (units, topics, explanations, past-exam
     // labels) that a rebuild from raw would erase. Existing questions are never touched; a raw question is
     // added only if neither its id nor its normalized text is already there. --rebuild restores the old overwrite.
-    let output = validQuestions.map(q => ({ ...q, source: (q as any).source ?? 'deneme' }));
+    let output: AppQuestion[] = validQuestions.map(q => ({ ...q, source: (q as any).source ?? 'deneme' }));
     if (!REBUILD && fs.existsSync(destFilePath)) {
         const existing: AppQuestion[] = JSON.parse(fs.readFileSync(destFilePath, 'utf-8'));
         const norm = (s: string) => toPlainText(s || "").toLocaleLowerCase('tr').replace(/\s+/g, " ").trim();
