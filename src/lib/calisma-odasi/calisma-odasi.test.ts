@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { yildizAnahtari, yildizAyristir, yildizlariBirlestir } from "./yildiz";
 import { describe, expect, it } from "vitest";
 import { kavramMotoru, htmlKavramlariniSar, metinKavramlariniSar } from "./kavram";
@@ -76,6 +77,51 @@ describe("kavramMotoru", () => {
     expect(duzMetin).toHaveLength(1);
     expect(duzMetin[0].terim).toBe("Anne-baba eğitimi");
   });
+  it("projects the real ACCG4001 Unit 1 fallback from complete source sentences", () => {
+    const raw = JSON.parse(readFileSync(
+      new URL("../../../public/calisma/auzef/oyun-ve-oyun-terapisi/unite-01.json", import.meta.url),
+      "utf8",
+    ));
+    expect(raw.kavramlar).toEqual([]);
+    const prepared = unitePaketiHazirla(raw);
+    const terms = ["Kendini İfade Etme", "Bilinç Dışına Erişim", "Doğrudan Öğretim", "Dolaylı Öğretim"];
+    expect(prepared.kavramlar.map((k) => k.terim)).toEqual(terms);
+    expect(UnitePaketiSemasi.parse(raw).kavramlar).toEqual(prepared.kavramlar);
+    const source = raw.konular.find((k: { no: string }) => k.no === "1.3.1").metin as string;
+    const lengths = [206, 143, 57, 127];
+    prepared.kavramlar.forEach((k, i) => {
+      expect(k.konu).toBe("1.3.1");
+      expect(k.kaynak).toBe("kitap");
+      expect(k.tanim).toHaveLength(lengths[i]);
+      expect(k.tanim).toMatch(/\.$/);
+      expect(source).toContain(`${k.terim}: ${k.tanim}`);
+    });
+    expect(prepared.sorular).toEqual(raw.sorular);
+    expect(prepared.medyalar).toEqual(raw.medyalar);
+  });
+
+  it("does not invent definitions for labels, unfinished text or oversized sentences", () => {
+    const terms = eksikKavramlariTamamla([{
+      no: "1.1",
+      metin: [
+        "Örneğin; bu yalnızca bir açıklama örneği olarak verilmiştir.",
+        "Kitap Önerisi:",
+        "Bu satır bir kitap adı ve açıklamasıdır.",
+        "Eksik Terim: " + "tamamlanmamış tanım ".repeat(15),
+        "Uzun Terim: " + "tam bir cümle içinde duran sözcükler ".repeat(20) + "biter.",
+        "Geçerli Terim: Bu terimin açıklaması eksiksiz bir cümleyle verilir. İkinci cümle ek bilgidir.",
+      ].join("\n"),
+    }], []);
+    expect(terms).toEqual([{
+      terim: "Geçerli Terim",
+      tanim: "Bu terimin açıklaması eksiksiz bir cümleyle verilir.",
+      konu: "1.1",
+      kaynak: "kitap",
+    }]);
+    const authored = [{ terim: "Özel Terim", tanim: "Yazarın kendi tanımı", konu: "1.1", kaynak: "etkinlik" as const }];
+    expect(eksikKavramlariTamamla([{ no: "1.1", metin: "Başka içerik" }], authored)).toBe(authored);
+  });
+
 });
 
 describe("vurgu", () => {

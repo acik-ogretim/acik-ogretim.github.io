@@ -172,6 +172,8 @@ export type CalismaUniteSorusu = z.infer<typeof UniteSorusuSemasi>;
 const KAVRAM_ATLA = new Set([
   "not",
   "örnek",
+  "örneğin",
+  "kitap önerisi",
   "dikkat",
   "tanım",
   "özet",
@@ -190,21 +192,26 @@ const KAVRAM_ATLA = new Set([
   "sonuç",
 ]);
 
+// Extract an actual, complete source sentence rather than a fixed-width character slice.
+// The bound rejects oversized or incomplete sentences; it never manufactures punctuation or an ellipsis.
+function tamCumle(metin: string, terim?: string): string | null {
+  const bolucu = new Intl.Segmenter("tr", { granularity: "sentence" });
+  const anahtar = terim?.toLocaleLowerCase("tr");
+  for (const { segment } of bolucu.segment(metin)) {
+    const cumle = segment.trim();
+    if (anahtar && !cumle.toLocaleLowerCase("tr").includes(anahtar)) continue;
+    if (cumle.length < 25 || cumle.length > 500 || !/[.!?]["'”’»)]*$/u.test(cumle) || /(?:\.{2,}|…)["'”’»)]*$/u.test(cumle)) continue;
+    return cumle;
+  }
+  return null;
+}
+
 function cumleCikar(kaynakMetin: string, terim: string): string | null {
   const temiz = kaynakMetin.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^#{1,6}\s+.*$/gm, "");
-  const kucukTerim = terim.toLocaleLowerCase("tr");
   for (const satir of temiz.split(/\n+/)) {
     const par = satir.replace(/^[-*•\d.)+\s]+/, "").trim();
-    if (par.length < 25) continue;
-    const i = par.toLocaleLowerCase("tr").indexOf(kucukTerim);
-    if (i < 0) continue;
-    const bas = Math.max(par.lastIndexOf(". ", i) + 2, 0);
-    let son = par.indexOf(". ", i + terim.length);
-    son = son < 0 ? par.length : son + 1;
-    const cumle = par.slice(bas, son).trim();
-    if (cumle.length >= 25) {
-      return cumle.length > 220 ? `${cumle.slice(0, 217).replace(/\s+\S*$/, "")}...` : cumle;
-    }
+    const cumle = tamCumle(par, terim);
+    if (cumle) return cumle;
   }
   return null;
 }
@@ -245,11 +252,13 @@ export function eksikKavramlariTamamla(
       }
     }
     if (bulunan.size === 0 && k.metin) {
-      for (const m of k.metin.matchAll(/(?:^|\n)([A-ZÇĞİÖŞÜ][\p{L}\s-]{3,42})\s*[:;]\s*([^\n]{25,240})/gu)) {
+      for (const m of k.metin.matchAll(/^([A-ZÇĞİÖŞÜ][\p{L} \t-]{3,42})[ \t]*[:;][ \t]*([^\r\n]*)$/gmu)) {
         const terim = m[1].trim();
         const anahtar = terim.toLocaleLowerCase("tr");
         const kelimeSayisi = terim.split(/\s+/).length;
+        const tanim = tamCumle(m[2]);
         if (
+          tanim &&
           kelimeSayisi <= 4 &&
           !/\b(?:bir|bu|şu|başka|göre|olarak|ancak|fakat|ayrıca|örneğin|kısaca|özetle)\b/iu.test(anahtar) &&
           !KAVRAM_ATLA.has(anahtar) &&
@@ -257,7 +266,7 @@ export function eksikKavramlariTamamla(
         ) {
           bulunan.set(anahtar, {
             terim,
-            tanim: m[2].trim(),
+            tanim,
             konu: k.no,
             kaynak: "kitap",
           });
