@@ -76,10 +76,9 @@ export function llmsTamMetni(site: Site, unis: KatalogUniversitesi[]): string {
   ];
   for (const k of unis) {
     satirlar.push(`## ${k.uni.name} ${k.uni.faculty}`, "");
-    const bolumDersleri = new Map<string, typeof k.dersler>();
-    for (const d of k.dersler) bolumDersleri.set(d.bolum.id, [...(bolumDersleri.get(d.bolum.id) ?? []), d]);
+    const coursesByDepartment = Map.groupBy(k.dersler, (course) => course.bolum.id);
     for (const b of k.bolumler) {
-      const dersler = (bolumDersleri.get(b.bolum.id) ?? []).sort(
+      const dersler = (coursesByDepartment.get(b.bolum.id) ?? []).sort(
         (x, y) => x.ders.semester - y.ders.semester || x.ders.name.localeCompare(y.ders.name, "tr"),
       );
       if (dersler.length === 0) continue;
