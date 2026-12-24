@@ -28,3 +28,20 @@ it("validates every published study room against the player schema and unit mani
     }
   }
 });
+
+it("keeps the withdrawn Anne Baba Eğitimi video out of the source room and every published unit", () => {
+  const courseDir = join(publicRoot, "auzef", "anne-baba-egitimi");
+  const room = PaketSemasi.parse(JSON.parse(readFileSync(join(root, "auzef--anne-baba-egitimi.json"), "utf8")));
+  const manifest = ManifestSemasi.parse(JSON.parse(readFileSync(join(courseDir, "manifest.json"), "utf8")));
+  const remainingIds = room.medyalar.map((m) => m.kaynak);
+  expect(remainingIds).not.toContain("dNzbBi79gQg");
+  expect(remainingIds).toEqual(expect.arrayContaining(["0xcH9m9GsTY", "dbAnXpA7MP0"]));
+  expect(manifest.medyalar.map((m) => m.kaynak)).toEqual(remainingIds);
+  expect(manifest.uniteler).toHaveLength(10);
+  for (const unit of manifest.uniteler) {
+    expect(unit.videoId).not.toBe("dNzbBi79gQg");
+    const data = UnitePaketiSemasi.parse(JSON.parse(readFileSync(join(courseDir, `unite-${unit.kod}.json`), "utf8")));
+    expect(data.medyalar.map((m) => m.kaynak)).not.toContain("dNzbBi79gQg");
+    expect(data.sorular).toHaveLength(unit.soruSayisi);
+  }
+});

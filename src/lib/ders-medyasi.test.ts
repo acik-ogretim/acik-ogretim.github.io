@@ -129,3 +129,10 @@ describe("AUZEF Türk Dili I video versions", () => {
     expect(videos[0]?.transcript).toBeUndefined();
   });
 });
+
+it("excludes the withdrawn Anne Baba Eğitimi video without losing the current summaries", () => {
+  const ids = courseMedia("auzef", "anne-baba-egitimi").videos.map((v) => v.id);
+  expect(ids).not.toContain("dNzbBi79gQg");
+  expect(ids).toContain("0xcH9m9GsTY");
+  expect(ids).toContain("dbAnXpA7MP0");
+});
