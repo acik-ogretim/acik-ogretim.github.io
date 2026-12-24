@@ -1,4 +1,4 @@
-import { unparse } from "papaparse";
+import Papa from "papaparse";
 
 export const metricLabels = {
   book: "Kitap ayıklandı",
@@ -88,5 +88,5 @@ export function inventoryCsv(rows: InventoryRow[]) {
     row.studyUrl ?? "",
     row.examUrl ?? "",
   ]);
-  return "\uFEFF" + unparse([headers, ...records], { quotes: true, escapeFormulae: true });
+  return "\uFEFF" + Papa.unparse([headers, ...records], { quotes: true, escapeFormulae: true });
 }

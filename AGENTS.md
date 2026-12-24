@@ -19,6 +19,7 @@ Free, open-source study platform for Open Education Faculty (AÖF) students in T
 
 ## Study room, delivery, testing and code standards
 
+- **Aynı hatayı ikinci kez gören ajan durur, tarayıcı konsolunun ve sunucunun hata kaydını karta yazar, başka adıma geçer.**
 - **Video controls in dedicated bars (`docs/dersler/2026-12-04-gece.md`):** Place player controls (such as speed) in the bar above the video (`#co-medya-ust`) or the mini-player bar (`#co-kucuk-cubuk .co-kucuk-eylemler`) rather than drawing buttons over the video frame, and verify UI changes at 375, 768 and 1280 px across large, small and fullscreen player states (`tests/e2e/calisma-odasi-mobil.spec.ts`), because overlaid controls covered YouTube titles on desktop.
 - **Verify delivered artifacts at destination:** After copying a PDF or artifact into `public/`, compare its SHA-256 against both the source file and the live URL before closing the card, because cached or stale builds previously served outdated PDFs.
 - **Commands & testing:** `npm run dev` (`:4321`), `npm run build` (`dist/`), `npm test` (Vitest unit tests in `src/lib/*.test.ts`), `npm run preview`, `npm run test:e2e` and `npm run test:e2e:calisma` (`E2E_PORT=4331` when `:4321` is busy; `PW_CHROMIUM_PATH` when bundled Chromium is absent; inspect screenshots in `E2E_EKRAN` visually rather than relying on exit code alone; full E2E flags in [docs/kurallar-ayrinti.md](docs/kurallar-ayrinti.md#testing-instructions)).
