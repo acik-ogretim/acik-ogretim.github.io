@@ -33,7 +33,7 @@ function cevir(s, blokOlur = false) {
   let h = renderHtml(s.trim()).trim();
   const tekParagraf = /^<p>([\s\S]*)<\/p>$/.exec(h);
   if (tekParagraf && !tekParagraf[1].includes("<p>")) h = tekParagraf[1];
-  return h.replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  return h;
 }
 
 function dosyalar(d) {

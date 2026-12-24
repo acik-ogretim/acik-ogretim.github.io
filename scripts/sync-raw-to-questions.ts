@@ -53,11 +53,7 @@ function cleanText(text: string, options: { encode?: boolean, markdown?: boolean
         // 3. Normalize whitespace
         cleaned = cleaned.replace(/\s+/g, ' ').trim();
 
-        // 4. Escape EVERYTHING back to ensure it displays as literal code
         cleaned = he.escape(cleaned);
-
-        // RESTORE punctuation that he.escape over-encodes for Turkish
-        cleaned = cleaned.replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
     } else {
         // Standard Mode: Clean and format HTML
         cleaned = cleanHtml(text, { isTechnical: options.isTechnical });
@@ -84,8 +80,7 @@ function cleanText(text: string, options: { encode?: boolean, markdown?: boolean
     // 7. Fallback: If cleaning resulted in empty string but input had content, use full escape
     if (result === "" && text.trim() !== "") {
         // Fallback to fully escaped version of the repaired text
-        const fallback = he.escape(he.decode(repairText(text)));
-        return fallback.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').trim();
+        return he.escape(he.decode(repairText(text))).trim();
     }
 
     // 7. Escape '<' that are NOT part of known HTML tags for STANDARD mode

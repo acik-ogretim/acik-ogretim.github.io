@@ -1,3 +1,5 @@
+import { unparse } from "papaparse";
+
 export const metricLabels = {
   book: "Kitap ayıklandı",
   summary: "Özet",
@@ -61,42 +63,30 @@ export const metricText = (m: Metric) =>
   m.count === null
     ? "veri yok"
     : `${m.status} · ${m.count}${m.total === null ? "" : `/${m.total}`}`;
-export function csvCell(value: string) {
-  // Spreadsheet formulas must stay text when a downloaded CSV is opened.
-  return `"${(/^[=+@\-\t\r]/.test(value) ? "'" : "") + value.replaceAll('"', '""')}"`;
-}
 export function inventoryCsv(rows: InventoryRow[]) {
-  return (
-    "\uFEFF" +
-    [
-      [
-        "Üniversite",
-        "Bölüm",
-        "Ders",
-        ...Object.values(metricLabels),
-        "Vize",
-        "Final",
-        "Yıllar",
-        "Son güncelleme",
-        "Çalışma odası",
-        "Sınav sayfası",
-      ],
-      ...rows.map((r) => [
-        r.universityName,
-        r.departments.map((d) => d.name).join("; "),
-        r.name,
-        ...Object.keys(metricLabels).map((k) =>
-          metricText(r.metrics[k as MetricKey]),
-        ),
-        String(r.exams.midterm),
-        String(r.exams.final),
-        r.exams.years.join("; "),
-        r.updated ?? "veri yok",
-        r.studyUrl ?? "",
-        r.examUrl ?? "",
-      ]),
-    ]
-      .map((row) => row.map(csvCell).join(","))
-      .join("\r\n")
-  );
+  const headers = [
+    "Üniversite",
+    "Bölüm",
+    "Ders",
+    ...Object.values(metricLabels),
+    "Vize",
+    "Final",
+    "Yıllar",
+    "Son güncelleme",
+    "Çalışma odası",
+    "Sınav sayfası",
+  ];
+  const records = rows.map((row) => [
+    row.universityName,
+    row.departments.map((department) => department.name).join("; "),
+    row.name,
+    ...Object.keys(metricLabels).map((key) => metricText(row.metrics[key as MetricKey])),
+    String(row.exams.midterm),
+    String(row.exams.final),
+    row.exams.years.join("; "),
+    row.updated ?? "veri yok",
+    row.studyUrl ?? "",
+    row.examUrl ?? "",
+  ]);
+  return "\uFEFF" + unparse([headers, ...records], { quotes: true, escapeFormulae: true });
 }

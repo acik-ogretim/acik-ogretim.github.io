@@ -1,6 +1,7 @@
 // Checks the built site for search and agent metadata. Runs only when SEO_DIST points at a build:
 //   ONIZLEME_BOLUMLERI="auzef/hemsirelik-lisans-tamamlama" npx astro build --outDir dist-seo
 //   SEO_DIST=dist-seo npx vitest run scripts/tests/seo-dist.test.ts
+import { decode } from "he";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -50,7 +51,7 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
     for (const h of haritalar) {
       const xml = oku(urldenDosya(h));
       expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset /);
-      const urller = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+      const urller = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]));
       expect(urller.length).toBeLessThanOrEqual(50000);
       expect(new Set(urller).size).toBe(urller.length);
       for (const u of urller) {
@@ -171,7 +172,7 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
   it("site haritasındaki ana sayfa, üniversite, bölüm ve ders sayfalarının hepsinin kendi paylaşım görseli var", () => {
     const dizin = oku(path.join(KOK, "sitemap-index.xml"));
     for (const h of [...dizin.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])) {
-      for (const u of [...oku(urldenDosya(h)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"))) {
+      for (const u of [...oku(urldenDosya(h)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]))) {
         const html = oku(urldenDosya(u));
         const gorsel = ozellik(html, /<meta property="og:image" content="([^"]+)"/)!;
         expect(gorsel, `${u} sayfaya özel görsel`).toContain("/og/");

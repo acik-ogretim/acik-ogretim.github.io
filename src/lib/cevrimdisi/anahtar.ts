@@ -3,6 +3,8 @@
 // integration (src/integrations/cevrimdisi.ts), so the three always agree on keys. No DOM, no Cache API here.
 // Strategy and names: docs/cevrimdisi.md.
 
+import { decode } from "he";
+
 /** Every cache this site creates starts with this; anything else under the origin is left alone. */
 export const ONEK = "ao-";
 
@@ -138,14 +140,7 @@ export function icerikIcinNormalle(html: string): string {
 export function sayfadanDersAdi(html: string): string | null {
   const m = /<h1[^>]*id="ders-adi"[^>]*>([\s\S]*?)<\/h1>/.exec(html);
   if (!m) return null;
-  const metin = (m[1] as string)
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .trim();
+  const metin = decode(m[1].replace(/<[^>]+>/g, "")).trim();
   return metin || null;
 }
 

@@ -100,6 +100,7 @@ describe("icerikIcinNormalle", () => {
 describe("sayfadanDersAdi and boyutMetni", () => {
   it("reads the course heading", () => {
     expect(sayfadanDersAdi(`<h1 id="ders-adi" class="x">Anne &amp; Çocuk Sağlığı</h1>`)).toBe("Anne & Çocuk Sağlığı");
+    expect(sayfadanDersAdi('<h1 id="ders-adi">&amp;lt; <span>&#x1F600;</span></h1>')).toBe("&lt; 😀");
     expect(sayfadanDersAdi("<h1>Başka</h1>")).toBeNull();
   });
   it("writes sizes with a Turkish comma", () => {

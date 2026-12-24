@@ -1,30 +1,22 @@
 // Wiki links: finds concept terms in plain text and wraps them in .co-kavram buttons inside HTML or plain text.
 // Matching is on Turkish-lowercased text (same length as the original, so offsets map back) and tolerates suffixes:
 // the last two letters of long words are optional, and the match may continue with more letters ("hukuk kuralının" finds "hukuk kuralı").
+import { decode, escape } from "he";
+import { regex } from "regex";
 import type { CalismaKavrami } from "./sema";
 
 export type KavramEslesme = { bas: number; son: number; kavram: number };
 
 const tr = (s: string): string => s.toLocaleLowerCase("tr");
-const kacis = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const htmlEsc = (s: string): string =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const htmlUnesc = (s: string): string =>
-  s
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-
+const escapePattern = RegExp.escape ?? ((value: string) => regex`${value}`.source);
 function kalip(terim: string): string {
   const kelimeler = tr(terim).split(/\s+/).filter(Boolean);
   // One-word terms match the whole word (plus a plural suffix): "hukuk" must not underline "hukukun" or "hukuki".
   // Phrases tolerate Turkish suffixes on their last word ("hukuk kuralının" finds "hukuk kuralı").
-  if (kelimeler.length === 1) return `${kacis(kelimeler[0])}(?:lar|ler)?(?![\\p{L}\\p{N}])`;
+  if (kelimeler.length === 1) return `${escapePattern(kelimeler[0])}(?:lar|ler)?(?![\\p{L}\\p{N}])`;
   return (
     kelimeler
-      .map((w, i) => kacis(i === kelimeler.length - 1 && w.length > 5 ? w.slice(0, w.length - 2) : w))
+      .map((w, i) => escapePattern(i === kelimeler.length - 1 && w.length > 5 ? w.slice(0, w.length - 2) : w))
       .join("\\s+") + "\\p{L}{0,8}(?![\\p{L}\\p{N}])"
   );
 }
@@ -71,16 +63,16 @@ export function metinKavramlariniSar(metin: string, motor: KavramMotoru): string
   const eslesmeler = motor
     .eslestir(metin)
     .filter((m) => !goruldu.has(m.kavram) && (goruldu.add(m.kavram), true));
-  if (!eslesmeler.length) return htmlEsc(metin);
+  if (!eslesmeler.length) return escape(metin);
   let out = "";
   let imlec = 0;
   for (const m of eslesmeler) {
     if (m.bas < imlec) continue;
-    out += htmlEsc(metin.slice(imlec, m.bas));
-    out += `<button type="button" class="co-kavram" data-k="${m.kavram}">${htmlEsc(metin.slice(m.bas, m.son))}</button>`;
+    out += escape(metin.slice(imlec, m.bas));
+    out += `<button type="button" class="co-kavram" data-k="${m.kavram}">${escape(metin.slice(m.bas, m.son))}</button>`;
     imlec = m.son;
   }
-  out += htmlEsc(metin.slice(imlec));
+  out += escape(metin.slice(imlec));
   return out;
 }
 
@@ -121,7 +113,7 @@ export function htmlKavramlariniSar(html: string, motor: KavramMotoru): string {
       continue;
     }
 
-    const cozulmus = htmlUnesc(parca);
+    const cozulmus = decode(parca);
     const eslesmeler = motor
       .eslestir(cozulmus)
       .filter((m) => !goruldu.has(m.kavram) && (goruldu.add(m.kavram), true));
@@ -133,11 +125,11 @@ export function htmlKavramlariniSar(html: string, motor: KavramMotoru): string {
     let imlec = 0;
     for (const m of eslesmeler) {
       if (m.bas < imlec) continue;
-      sonuc += htmlEsc(cozulmus.slice(imlec, m.bas));
-      sonuc += `<button type="button" class="co-kavram" data-k="${m.kavram}">${htmlEsc(cozulmus.slice(m.bas, m.son))}</button>`;
+      sonuc += escape(cozulmus.slice(imlec, m.bas));
+      sonuc += `<button type="button" class="co-kavram" data-k="${m.kavram}">${escape(cozulmus.slice(m.bas, m.son))}</button>`;
       imlec = m.son;
     }
-    sonuc += htmlEsc(cozulmus.slice(imlec));
+    sonuc += escape(cozulmus.slice(imlec));
   }
 
   return sonuc;

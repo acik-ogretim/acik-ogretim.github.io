@@ -1,5 +1,6 @@
 // "Konu konu" akışı için saf mantık: anlatım HTML'i, kitaptan dayanak paragrafı, zayıf konular, arama, yazdırma.
 // DOM bağlama: src/scripts/calisma-odasi.ts. Testler: calisma-odasi.test.ts.
+import { escape } from "he";
 import { Marked } from "marked";
 import type { CalismaKavrami, CalismaKonu } from "./sema";
 
@@ -16,7 +17,6 @@ export type AkisSoru = {
 };
 export type CevapKaydi = Record<string, { secim: string | null; dogru: boolean }>;
 
-export const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tr = (s: string): string => s.toLocaleLowerCase("tr");
 const govdeler = (s: string): Set<string> => new Set((tr(s).match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((w) => w.slice(0, 5)));
 
@@ -37,7 +37,7 @@ const anlatimMarked = new Marked({
   gfm: true,
   renderer: {
     html({ text }) {
-      return esc(text);
+      return escape(text);
     },
     heading({ tokens }) {
       return `<h4 class="co-ak-h">${this.parser.parseInline(tokens)}</h4>`;
@@ -54,16 +54,16 @@ const anlatimMarked = new Marked({
         try {
           const parsed = new URL(url);
           if (!parsed.hostname || parsed.username || parsed.password) return label;
-          return `<a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          return `<a href="${escape(parsed.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
         } catch { return label; }
       }
       if (/^(?:#[\w.-]+|\/(?!\/)[^\\]*)$/u.test(url)) {
-        return `<a href="${esc(url)}">${label}</a>`;
+        return `<a href="${escape(url)}">${label}</a>`;
       }
       return label;
     },
     image({ text }) {
-      return esc(text);
+      return escape(text);
     },
   },
 });
@@ -93,7 +93,7 @@ function checklistHtml(question: string, items: string): string {
       const text = ref ? line.slice(0, ref.index).trim() : line;
       const no = ref && TOPIC_NO.test(ref[1]) ? ref[1] : "";
       const key = `${id}-${i}`;
-      const go = no ? ` <button type="button" class="co-kontrol-git" data-konu-git="${no}" aria-label="${esc(no)} numaralı konuya dön">Konuya dön (${no})</button>` : "";
+      const go = no ? ` <button type="button" class="co-kontrol-git" data-konu-git="${no}" aria-label="${escape(no)} numaralı konuya dön">Konuya dön (${no})</button>` : "";
       return `<li class="co-kontrol-madde"><label><input type="checkbox" data-kontrol="${key}"><span>${inline(text)}</span></label>${go}</li>`;
     })
     .join("");
@@ -216,16 +216,16 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
       const sor = sorular.get(k.no) ?? [];
       const icerik = bolum === "anlatim" ? dersAnlatimiHtml(k) : konuOzetiHtml(k);
       return (
-        `<section class="co-baski-konu"><h2><span>${esc(k.goster ?? k.no)}</span> ${esc(k.baslik)}</h2>` +
+        `<section class="co-baski-konu"><h2><span>${escape(k.goster ?? k.no)}</span> ${escape(k.baslik)}</h2>` +
         icerik +
-        (kav.length ? `<h4 class="co-alt-baslik">Kavramlar</h4><dl class="co-tanimlar">${kav.map((v) => `<div><dt>${esc(v.terim)}</dt><dd>${esc(v.tanim)}</dd></div>`).join("")}</dl>` : "") +
+        (kav.length ? `<h4 class="co-alt-baslik">Kavramlar</h4><dl class="co-tanimlar">${kav.map((v) => `<div><dt>${escape(v.terim)}</dt><dd>${escape(v.tanim)}</dd></div>`).join("")}</dl>` : "") +
         (sor.length
           ? `<h4 class="co-alt-baslik">Çıkmış sorular</h4>` +
             sor
               .map((q) => {
                 const n = ++sayac;
                 anahtar.push({ n, cevap: q.answer, aciklama: q.explanation });
-                return `<div class="co-baski-soru"><p><b>${n}.</b> ${esc(q.text)}</p><ol type="A">${Object.values(q.options).map((o) => `<li>${esc(o)}</li>`).join("")}</ol></div>`;
+                return `<div class="co-baski-soru"><p><b>${n}.</b> ${escape(q.text)}</p><ol type="A">${Object.values(q.options).map((o) => `<li>${escape(o)}</li>`).join("")}</ol></div>`;
               })
               .join("")
           : "") +
@@ -234,7 +234,7 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
     })
     .join("");
   const anahtarHtml = anahtar.length
-    ? `<section class="co-baski-anahtar"><h2>Cevap anahtarı</h2><ol>${anahtar.map((a) => `<li value="${a.n}"><b>${esc(a.cevap)}</b>${a.aciklama ? ` ${esc(a.aciklama)}` : ""}</li>`).join("")}</ol></section>`
+    ? `<section class="co-baski-anahtar"><h2>Cevap anahtarı</h2><ol>${anahtar.map((a) => `<li value="${a.n}"><b>${escape(a.cevap)}</b>${a.aciklama ? ` ${escape(a.aciklama)}` : ""}</li>`).join("")}</ol></section>`
     : "";
-  return `<h1>Ünite ${unite}${baslik ? `: ${esc(baslik)}` : ""}</h1>${govde}${anahtarHtml}`;
+  return `<h1>Ünite ${unite}${baslik ? `: ${escape(baslik)}` : ""}</h1>${govde}${anahtarHtml}`;
 }

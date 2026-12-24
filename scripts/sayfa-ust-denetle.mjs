@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { load } from "cheerio";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** Files in the build output that are not pages of the site. */
@@ -19,31 +20,21 @@ export function fallbackDescription(source = readFileSync(join(ROOT, "src/lib/se
   return m ? m[1] : "";
 }
 
-const decode = (s) =>
-  s
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .trim();
-
 /** Reads the tags the check looks at from the head of a page. */
 export function readHead(html) {
-  const end = html.search(/<\/head>/i);
-  const head = html.slice(0, end > 0 ? end : 30000);
-  const meta = (attribute, value) => {
-    const m = new RegExp(`<meta[^>]+${attribute}=["']${value}["'][^>]*>`, "i").exec(head);
-    if (!m) return null;
-    const c = /content=("([^"]*)"|'([^']*)')/i.exec(m[0]);
-    return c ? decode(c[2] ?? c[3] ?? "") : "";
+  const headEnd = html.indexOf("</head>");
+  const $ = load(headEnd < 0 ? html : html.slice(0, headEnd + "</head>".length));
+  const head = $("head");
+  const title = head.find("title").first();
+  const meta = (selector) => {
+    const tag = head.find(selector).first();
+    return tag.length ? (tag.attr("content") ?? "").trim() : null;
   };
-  const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(head);
   return {
-    title: t ? decode(t[1]) : null,
-    description: meta("name", "description"),
-    ogTitle: meta("property", "og:title"),
-    ogDescription: meta("property", "og:description"),
+    title: title.length ? title.text().trim() : null,
+    description: meta('meta[name="description" i]'),
+    ogTitle: meta('meta[property="og:title" i]'),
+    ogDescription: meta('meta[property="og:description" i]'),
   };
 }
 

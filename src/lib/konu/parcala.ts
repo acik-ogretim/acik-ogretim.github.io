@@ -2,6 +2,7 @@
 // plain text for read-aloud, concepts and the links between topics (wiki-style graph data).
 // Pure functions only; scripts/konu-parcala.mjs does the file work. Plain type syntax so Node can run it
 // directly (type stripping) and Vitest can import it.
+import { decode, escape } from "he";
 import { Marked } from "marked";
 import { soruTanitiminiTemizle } from "../soru-tanitimi.ts";
 import type { Calisma } from "./calisma";
@@ -69,9 +70,6 @@ export function uniteOku(mdx: string): HamUnite {
 
 // ---- Markdown -> sanitized HTML ----
 
-const esc = (s: string): string =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 const md = new Marked({ gfm: true, breaks: false });
 md.use({
   renderer: {
@@ -93,20 +91,13 @@ function mdHtml(kaynak: string): string {
   return h.replace(/<table>/g, '<div class="konu-tablo"><table>').replace(/<\/table>/g, "</table></div>");
 }
 
-const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 export function htmlMetne(html: string): string {
-  return html
+  const text = html
     .replace(/<\/(p|li|h[1-6]|tr|blockquote|div|aside|table)>/g, "\n")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<\/(td|th)>/g, ". ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k: string) => {
-      if (k[0] === "#") {
-        const n = k[1].toLowerCase() === "x" ? Number.parseInt(k.slice(2), 16) : Number.parseInt(k.slice(1), 10);
-        return Number.isFinite(n) ? String.fromCodePoint(n) : m;
-      }
-      return ENT[k.toLowerCase()] ?? m;
-    })
+    .replace(/<[^>]+>/g, "");
+  return decode(text)
     .split("\n")
     .map((s) => s.replace(/\s+/g, " ").trim())
     .filter(Boolean)
@@ -166,7 +157,7 @@ export function konuGovdesi(govde: string, baslik: string, no: string, ilkSayfa:
     kutu = null;
     icerikVar = true;
     ekle(k.tur);
-    html.push(`<aside class="konu-kutu" data-tur="${esc(k.tur)}"><p class="konu-kutu-ad">${esc(k.tur)}</p>${k.html.join("")}</aside>`);
+    html.push(`<aside class="konu-kutu" data-tur="${escape(k.tur)}"><p class="konu-kutu-ad">${escape(k.tur)}</p>${k.html.join("")}</aside>`);
     metin.push([k.tur + ".", ...k.metin].join("\n"));
   };
 

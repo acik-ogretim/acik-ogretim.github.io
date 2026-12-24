@@ -35,7 +35,7 @@ import {
   type CSSProperties,
   type Ref,
 } from "react";
-import { anlatimHtml, dersAnlatimiHtml, dusunHtml, esc, kitaptaParagraf, konuOzetiHtml, mdHtml } from "../lib/calisma-odasi/akis";
+import { anlatimHtml, dersAnlatimiHtml, dusunHtml, kitaptaParagraf, konuOzetiHtml, mdHtml } from "../lib/calisma-odasi/akis";
 import {
   htmlKavramlariniSar,
   kavramMotoru,

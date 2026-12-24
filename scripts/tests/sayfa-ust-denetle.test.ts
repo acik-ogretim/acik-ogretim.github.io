@@ -20,6 +20,14 @@ describe("readHead", () => {
     expect(h.ogDescription).toBe(h.description);
   });
 
+  it("reads quoted markup and decodes one layer in each context", () => {
+    const head = readHead(page(`<title>&amp;lt; &#x1F600;</title>
+      <meta content="a > b &amp;quot; &copy=1" name=description>
+      <meta property=og:title content='a &quot;b&quot;'>`));
+    expect(head.title).toBe("&lt; 😀");
+    expect(head.description).toBe("a > b &quot; &copy=1");
+    expect(head.ogTitle).toBe('a "b"');
+  });
   it("decodes entities and treats a missing tag as null", () => {
     const h = readHead(page(`<title>Tom &amp; Jerry</title>`));
     expect(h.title).toBe("Tom & Jerry");

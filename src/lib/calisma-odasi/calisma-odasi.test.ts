@@ -35,6 +35,13 @@ describe("kavramMotoru", () => {
     expect(k.eslestir("Hukukun Temel Kavramları, hukuki işlem")).toHaveLength(0);
     expect(k.eslestir("Hukuk ve hukuklar")).toHaveLength(2);
   });
+  it("matches regex punctuation literally and decodes one layer before wrapping", () => {
+    const motor = kavramMotoru([{ terim: "C++ & F.", tanim: "x", konu: "1.1", kaynak: "kitap" }]);
+    expect(motor.eslestir("C++ & Fa")).toHaveLength(0);
+    expect(htmlKavramlariniSar("<p>C++ &amp; F. &amp;lt;</p>", motor)).toBe(
+      '<p><button type="button" class="co-kavram" data-k="0">C++ &amp; F.</button> &amp;lt;</p>',
+    );
+  });
   it("wraps terms deterministically in HTML and plain text without touching headings or buttons", () => {
     const html = '<h4 class="co-ak-h">Devlet başlığı</h4><p>Devlet içinde hukuk kurallarının yeri vardır ve devlet korur.</p>';
     const sarili = htmlKavramlariniSar(html, m);

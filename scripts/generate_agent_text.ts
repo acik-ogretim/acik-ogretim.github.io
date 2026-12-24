@@ -1,6 +1,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { decode } from 'he';
 
 const QUESTIONS_DIR = 'data/questions/anadolu-aof';
 const OUTPUT_DIR = 'agent_texts';
@@ -20,12 +21,9 @@ function cleanHtml(text: string): string {
     // Basic cleaning, the user asked for summary but we can only clean HTML here.
     // The "summary" part is actually instructions for the Agent reading this text.
     // We will provide the full text cleaned of HTML, and the Agent prompts will tell it to summarize.
-    let cleaned = text
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/p>/gi, '\n')
-        .replace(/<[^>]+>/g, '') // Strip other tags
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&quot;/g, '"')
+    let cleaned = decode(
+        text.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '')
+    )
         .replace(/\s+/g, ' ')
         .trim();
 

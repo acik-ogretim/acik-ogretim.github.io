@@ -16,8 +16,7 @@ export function repairText(html: string, options: { isTechnical?: boolean } = {}
     if (!html) return "";
     let cl = html.normalize('NFC');
 
-    cl = cl.replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
-           .replace(/&#([0-9]+);/g, (_, d) => String.fromCharCode(parseInt(d, 10)));
+    cl = cl.replace(/&#(?:x[0-9a-f]+|\d+);/gi, (entity) => he.decode(entity));
 
     cl = cl.replace(/\x16/g, 'ü').replace(/\x12/g, 'ş').replace(/\x14/g, 'ğ').replace(/\x1e/g, 'i').replace(/\x1d/g, 'i')
            .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00AD\uFEFF]/g, '')
@@ -43,7 +42,7 @@ export function repairText(html: string, options: { isTechnical?: boolean } = {}
             const ln = t.toLowerCase();
             if (s) return !['font','p','div','article','section','label'].includes(ln) ? `</${t}>` : "";
             if (ln === 'font') return "";
-            return `<${t}${a.replace(/&quot;/g, '"')}>`;
+            return `<${t}${a.replace(/&quot;/g, (entity: string) => he.decode(entity))}>`;
         });
     }
 
@@ -57,7 +56,7 @@ export function repairText(html: string, options: { isTechnical?: boolean } = {}
  */
 export function toPlainText(html: string): string {
     if (!html) return "";
-    let spaced = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
+    let spaced = html.replace(/<[^>]+>/g, ' ');
     spaced = spaced.replace(/(?:<|&lt;)[^>]*$/, '');
     return he.decode(spaced).replace(/\s+/g, ' ').trim();
 }

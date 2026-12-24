@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { decode } from "he";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
 import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
 
@@ -189,7 +190,7 @@ function cumleBul(metin, terim) {
 
 
 // ---- Soru çözüm videoları: döküm satırını çıkmış soruyla eşleştirir ----
-const htmlMetin = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const htmlMetin = (h) => decode(String(h ?? "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 function soruHazirla(yol) {
   if (!existsSync(yol)) return [];
   return JSON.parse(readFileSync(yol, "utf8"))

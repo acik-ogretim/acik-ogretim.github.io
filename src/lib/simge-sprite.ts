@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { escape } from "he";
 import { icons } from "lucide";
 
 type Dugum = [string, Record<string, string | number>];
@@ -27,7 +28,7 @@ export const kebab = (ad: string): string => ad.replace(/([a-z0-9])([A-Z])/g, "$
 export function ikonIci(ad: string): string {
   const node = (icons as Record<string, Dugum[] | undefined>)[ad];
   return (node ?? [])
-    .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${String(v).replace(/"/g, "&quot;")}"`).join(" ")}/>`)
+    .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${escape(String(v))}"`).join(" ")}/>`)
     .join("");
 }
 

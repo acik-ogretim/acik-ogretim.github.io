@@ -1,3 +1,4 @@
+import { decode, escape } from "he";
 import fs from "fs";
 import path from "path";
 
@@ -34,7 +35,7 @@ function fixHtml(text: string) {
     // If it looks like a tag inside backticks, it should be encoded
     result = result.replace(/`(.*?)`/g, (match, p1) => {
         if (p1.includes('<') || p1.includes('>')) {
-            const clean = p1.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const clean = escape(decode(p1));
             return `<code>${clean}</code>`;
         }
         return `<code>${p1}</code>`;

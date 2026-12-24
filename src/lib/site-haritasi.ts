@@ -1,6 +1,7 @@
 // Indexable page list shared by the sitemaps, robots.txt and llms(-full).txt.
 // One sitemap per university keeps every university's data in its own file; course pages appear
 // once, under their canonical department (src/lib/kanonik.ts), and only when they have questions.
+import { escape } from "he";
 import { getCourses, getUniversities, sorusuOlanDersler } from "./api";
 import { canonicalDepartments } from "./kanonik";
 import { mutlakUrl } from "./seo";
@@ -60,17 +61,14 @@ async function katalogKur(): Promise<KatalogUniversitesi[]> {
   return sonuc;
 }
 
-const xmlKacis = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-
 /** A urlset sitemap. lastmod is left out on purpose: the CI checkout has no per-file dates to trust. */
 export function sitemapXml(site: Site, yollar: readonly string[]): string {
-  const satirlar = yollar.map((y) => `  <url><loc>${xmlKacis(mutlakUrl(site, y))}</loc></url>`);
+  const satirlar = yollar.map((y) => `  <url><loc>${escape(mutlakUrl(site, y))}</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${satirlar.join("\n")}\n</urlset>\n`;
 }
 
 export function sitemapDiziniXml(site: Site, dosyalar: readonly string[]): string {
-  const satirlar = dosyalar.map((y) => `  <sitemap><loc>${xmlKacis(mutlakUrl(site, y))}</loc></sitemap>`);
+  const satirlar = dosyalar.map((y) => `  <sitemap><loc>${escape(mutlakUrl(site, y))}</loc></sitemap>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${satirlar.join("\n")}\n</sitemapindex>\n`;
 }
 

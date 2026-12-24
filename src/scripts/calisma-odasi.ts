@@ -2,6 +2,7 @@
 // on demand, keeps at most 2 units in memory (UnitLruCache), prefetches the next unit in requestIdleCallback only on
 // Wi-Fi with saveData off, mounts the single-unit Base UI Tabs interface (CalismaOdasiUnite), and adapts BÖPEP
 // LessonReader's IntersectionObserver + floating bottom-right mini-video dock.
+import { escape } from "he";
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import CalismaOdasiUnite, {
@@ -74,8 +75,6 @@ declare global {
   }
 }
 
-const esc = (s: string): string =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tr = (s: string): string => s.toLocaleLowerCase("tr");
 const azaltilmis = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SES_HIZLARI = [1, 1.25, 1.5, 1.75, 2, 0.85];
@@ -1140,7 +1139,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       .map((v) => {
         const etkin = v.id === video?.id;
         const ad = v.baslik.trim() || medyaAdi(v);
-        return `<button type="button" data-video-sec="${esc(v.id)}" aria-pressed="${etkin}" title="${esc(v.baslik)}">${ikon(v.tur === "ses" ? "Headphones" : "Play")}${esc(ad)}</button>`;
+        return `<button type="button" data-video-sec="${escape(v.id)}" aria-pressed="${etkin}" title="${escape(v.baslik)}">${ikon(v.tur === "ses" ? "Headphones" : "Play")}${escape(ad)}</button>`;
       })
       .join("");
   }
@@ -1253,7 +1252,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
     if (!k) return;
     const konu = konuHaritasi.get(k.konu)?.k;
     const yildizli = yildizlar.some((y) => yildizKimligi(y) === yildizKimligi(k));
-    balon.innerHTML = `<div class="co-balon-ust"><strong>${esc(k.terim)}</strong><button type="button" class="co-yildiz" data-yildiz="${esc(b.dataset.k ?? "")}" aria-pressed="${yildizli}" aria-label="${yildizli ? "Yıldızı kaldır" : "Yıldızla"}" title="${yildizli ? "Yıldızı kaldır" : "Yıldızla"}">${ikon("Star")}</button></div><p>${esc(k.tanim)}</p><button type="button" data-git-konu="${esc(k.konu)}" data-balon-kapat>${ikon("ArrowRight")}${STUDY_ROOM_STRINGS.goToTopic}${konu ? `: ${esc(konu.goster ?? konu.no)}` : ""}</button>`;
+    balon.innerHTML = `<div class="co-balon-ust"><strong>${escape(k.terim)}</strong><button type="button" class="co-yildiz" data-yildiz="${escape(b.dataset.k ?? "")}" aria-pressed="${yildizli}" aria-label="${yildizli ? "Yıldızı kaldır" : "Yıldızla"}" title="${yildizli ? "Yıldızı kaldır" : "Yıldızla"}">${ikon("Star")}</button></div><p>${escape(k.tanim)}</p><button type="button" data-git-konu="${escape(k.konu)}" data-balon-kapat>${ikon("ArrowRight")}${STUDY_ROOM_STRINGS.goToTopic}${konu ? `: ${escape(konu.goster ?? konu.no)}` : ""}</button>`;
     balon.hidden = false;
     yerlestir(balon, b.getBoundingClientRect(), Math.min(320, innerWidth - 24));
   }
@@ -1292,10 +1291,10 @@ export async function calismaOdasiBaslat(): Promise<void> {
               : secenekler
                   .map(
                     (o) =>
-                      `<button type="button" class="co-secenek" data-cevap="${i}" data-deger="${esc(o)}"><span>${esc(o)}</span></button>`,
+                      `<button type="button" class="co-secenek" data-cevap="${i}" data-deger="${escape(o)}"><span>${escape(o)}</span></button>`,
                   )
                   .join("");
-          return `<section class="co-soru" data-soru="${i}"><p class="co-soru-metin">${esc(s.soru)}</p>${girdi}<div class="co-cikti" aria-live="polite"></div></section>`;
+          return `<section class="co-soru" data-soru="${i}"><p class="co-soru-metin">${escape(s.soru)}</p>${girdi}<div class="co-cikti" aria-live="polite"></div></section>`;
         })
         .join("") +
       `</div>`;
@@ -1325,8 +1324,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
       .forEach((x) => ((x as HTMLInputElement | HTMLButtonElement).disabled = true));
     const cikti = kart.querySelector<HTMLElement>(".co-cikti")!;
     cikti.innerHTML =
-      `<p class="co-sonuc" ${dogru ? "data-dogru" : "data-yanlis"}>${dogru ? STUDY_ROOM_STRINGS.correctAnswer : `${STUDY_ROOM_STRINGS.wrongAnswerPrefix} ${esc(String(soru.cevap))}`}</p>` +
-      (soru.dayanak ? `<p class="co-dayanak">${esc(soru.dayanak.replace(/\s*\[\d+\]/g, ""))}</p>` : "");
+      `<p class="co-sonuc" ${dogru ? "data-dogru" : "data-yanlis"}>${dogru ? STUDY_ROOM_STRINGS.correctAnswer : `${STUDY_ROOM_STRINGS.wrongAnswerPrefix} ${escape(String(soru.cevap))}`}</p>` +
+      (soru.dayanak ? `<p class="co-dayanak">${escape(soru.dayanak.replace(/\s*\[\d+\]/g, ""))}</p>` : "");
   }
 
   async function uniteyiYazdir(u: number, bolum: "anlatim" | "ozet"): Promise<void> {
@@ -1475,7 +1474,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
       e.stopPropagation();
       if (!balon.hidden && balon.dataset.kaynak === `v:${isaretVurgu.id}`) katmanSifirla(balon);
       else {
-        balon.innerHTML = `<div class="co-balon-ust"><strong>Not</strong></div><p>${esc(isaretVurgu.not)}</p><button type="button" data-vurgu-sil="${esc(isaretVurgu.id)}" data-balon-kapat>${ikon("Trash2")}Notu sil</button>`;
+        balon.innerHTML = `<div class="co-balon-ust"><strong>Not</strong></div><p>${escape(isaretVurgu.not)}</p><button type="button" data-vurgu-sil="${escape(isaretVurgu.id)}" data-balon-kapat>${ikon("Trash2")}Notu sil</button>`;
         balon.hidden = false;
         balon.dataset.kaynak = `v:${isaretVurgu.id}`;
         yerlestir(balon, isaret.getBoundingClientRect(), Math.min(320, innerWidth - 24));

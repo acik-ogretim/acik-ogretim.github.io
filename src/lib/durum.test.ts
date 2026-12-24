@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { csvCell } from "./durum";
+import { inventoryCsv } from "./durum";
 import { metric, examStats, inventory } from "../../scripts/durum-uret.mjs";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -76,12 +76,11 @@ describe("inventory evidence", () => {
       expect(output.rows[0].examUrl).toBeNull();
       expect(output.rows[0].metrics.shortVideo.count).toBe(0);
       expect(output.rows[0].videos).toHaveLength(1);
+      const csv = inventoryCsv([{ ...output.rows[0], universityName: "=1+1", name: 'Ders, "bir"' }]);
+      expect(csv).toMatch(/^\uFEFF"Üniversite"/);
+      expect(csv).toContain('\r\n"\'=1+1","Bölüm","Ders, ""bir"""');
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
-  });
-  it("quotes CSV and prevents spreadsheet formula execution", () => {
-    expect(csvCell("=1+1")).toBe('"\'=1+1"');
-    expect(csvCell('Ders, "bir"')).toBe('"Ders, ""bir"""');
   });
 });
