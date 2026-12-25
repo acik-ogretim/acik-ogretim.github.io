@@ -270,6 +270,12 @@ const dersJsonLd = graf(
         <div id="cevrimdisi-serit" class="indir-serit" role="progressbar" aria-label="İndirme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
         <p id="cevrimdisi-bilgi" class="mt-2 text-[13px] text-ink-muted line-clamp-2" aria-live="polite" hidden></p>
       </section>
+      {university.id === "auzef" && course.code === "ODYD0001" && media.videos.some(({ id }) => id === "gzI-95DCN-U") && (
+        <aside class="mt-4 rounded-3xl border border-line bg-card p-4 text-sm leading-relaxed text-ink" aria-label="10. ünite kaynak notu">
+          <p><strong>10. ünite notu:</strong> Final videosunun 12:59–17:20 arasındaki konusu kitapla uyuşmuyor.</p>
+          <p>Kitaptaki kibar istekler ve would kullanımını <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?konu=10.1`} class="underline text-theme">10. ünite ders anlatımından çalışın</a>.</p>
+        </aside>
+      )}
       {!media.empty && (
         <div id="video-ozet" hidden>
           {auzefFinalBagi && (
