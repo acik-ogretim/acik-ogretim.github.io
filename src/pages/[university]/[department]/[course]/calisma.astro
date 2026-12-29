@@ -1,0 +1,291 @@
+---
+// Çalışma odası: /<üniversite>/<bölüm>/<ders>/calisma/. Aynı ders kimliği başka üniversitelerde ve bölümlerde de geçtiği için
+// oda dersin kendi sayfasının altındadır; ortak derslerde ders sayfası gibi asıl (kanonik) bölümde tek sayfa üretilir.
+// Veri: public/calisma/<uni>/<ders>/manifest.json + unite-NN.json (scripts/calisma-odasi-paketle.mjs).
+// Davranış: src/scripts/calisma-odasi.ts ve src/components/CalismaOdasiUnite.tsx.
+import Layout from "../../../../layouts/Layout.astro";
+import Simge from "../../../../components/Simge.astro";
+import { git411uLateRecordings } from "../../../../lib/git411u-live";
+import { eskiCalismaOdasi, getCourses, getUniversities } from "../../../../lib/api";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../../lib/kanonik";
+import { ManifestSemasi } from "../../../../lib/calisma-odasi/sema";
+import anadoluMaterialsData from "../../../../data/anadolu-materials.json";
+import type { SimgeAdi } from "../../../../lib/simge";
+import "../../../../styles/calisma-odasi.css";
+import { Marked } from "marked";
+
+export async function getStaticPaths() {
+  const manifestler = import.meta.glob("../../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
+  const kanonik = await canonicalDepartments();
+  const ortak = await ortakHedefler();
+  const dersBolumleri = await courseDepartments();
+  const universiteler = await getUniversities();
+  const yollar = [];
+  for (const ham of Object.values(manifestler)) {
+    const manifest = ManifestSemasi.parse(ham);
+    const anahtar = `${manifest.uni}/${manifest.ders}`;
+    const birincilBolum = kanonik.get(anahtar);
+    if (!birincilBolum) continue; // ders katalogda yoksa oda üretilmez: üniversitesi ve bölümü belirsiz bir sayfa yayımlanmaz
+    const uni = universiteler.find((u) => u.id === manifest.uni);
+    const bolumler = dersBolumleri.get(anahtar) ?? [];
+    const ortakMi = ortak.has(anahtar);
+
+    if (ortakMi) {
+      const ders = (await getCourses(manifest.uni, ORTAK_BOLUM_ID)).find((c) => c.id === manifest.ders);
+      const bolumAdi = (uni?.departments ?? []).find((d) => d.id === ORTAK_BOLUM_ID)?.name ?? "Ortak Dersler";
+      yollar.push({
+        params: { university: manifest.uni, department: ORTAK_BOLUM_ID, course: manifest.ders },
+        props: {
+          manifest,
+          dersAdi: ders?.name ?? manifest.ders,
+          dersKodu: ders?.code ?? "",
+          uniAdi: uni?.name ?? manifest.uni,
+          bolumId: ORTAK_BOLUM_ID,
+          bolumAdi,
+          bolumSayisi: bolumler.length,
+          dersYolu: coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders),
+        },
+      });
+      // Keep redirects from each listing program's old study-room path so YouTube/book links never 404.
+      for (const b of bolumler) {
+        yollar.push({
+          params: { university: manifest.uni, department: b.id, course: manifest.ders },
+          props: {
+            manifest,
+            dersAdi: ders?.name ?? manifest.ders,
+            dersKodu: ders?.code ?? "",
+            uniAdi: uni?.name ?? manifest.uni,
+            bolumId: b.id,
+            bolumAdi: b.ad,
+            bolumSayisi: bolumler.length,
+            dersYolu: coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders),
+            yonlendirHedef: `${coursePath(manifest.uni, ORTAK_BOLUM_ID, manifest.ders)}/calisma/?bolum=${encodeURIComponent(b.id)}`,
+          },
+        });
+      }
+    } else {
+      const hedefler = bolumler.length > 0 ? bolumler : [{ id: birincilBolum, ad: (uni?.departments ?? []).find((d) => d.id === birincilBolum)?.name ?? birincilBolum }];
+      for (const b of hedefler) {
+        const ders = (await getCourses(manifest.uni, b.id)).find((c) => c.id === manifest.ders);
+        yollar.push({
+          params: { university: manifest.uni, department: b.id, course: manifest.ders },
+          props: {
+            manifest,
+            dersAdi: ders?.name ?? manifest.ders,
+            dersKodu: ders?.code ?? "",
+            uniAdi: uni?.name ?? manifest.uni,
+            bolumId: b.id,
+            bolumAdi: b.ad,
+            bolumSayisi: bolumler.length,
+            dersYolu: coursePath(manifest.uni, b.id, manifest.ders),
+          },
+        });
+      }
+    }
+  }
+  return yollar;
+}
+
+const { dersKodu, uniAdi, bolumId, bolumAdi, bolumSayisi, yonlendirHedef } = Astro.props;
+const { manifest, dersAdi, dersYolu } = Astro.props;
+if (eskiCalismaOdasi(manifest.uni, manifest.ders)) return Astro.redirect(`${dersYolu}/materyaller/`);
+if (yonlendirHedef) return Astro.redirect(yonlendirHedef);
+const calismaKitabi = manifest.uni === "anadolu-aof"
+  ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[manifest.ders] ?? []).find(
+      (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
+    )
+  : undefined;
+const veriAdresi = `/calisma/${manifest.uni}/${manifest.ders}/manifest.json`;
+// Ders bilgisi (ders-kitaplari canli/ders-bilgisi.md): GİT411U'da kitabın "Bu Dersin Değerlendirmesi" bölümüyle aynı metin.
+// İlk başlık özet satırına çıkar, gövde açılır kutuda; dış bağlantılar yeni sekmede açılır.
+const dersBilgisiMd = (manifest.dersBilgisi ?? "").trim();
+const dersBilgisiBaslik = dersBilgisiMd.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? "Ders bilgisi";
+// Dar ekranda tablo satırı kart olur: her hücreye sütun başlığı data-label olarak yazılır, CSS onu hücrenin önünde gösterir.
+const tabloKart = (html: string): string =>
+  html.replace(/<table>([\s\S]*?)<\/table>/g, (tablo) => {
+    const basliklar = [...(tablo.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    return tablo.replace(/<tbody>[\s\S]*?<\/tbody>/, (govde) =>
+      govde.replace(/<tr>([\s\S]*?)<\/tr>/g, (_, satir: string) => {
+        let i = 0;
+        return `<tr>${satir.replace(/<td>/g, () => `<td data-label="${(basliklar[i++] ?? "").replace(/"/g, "&quot;")}">`)}</tr>`;
+      }),
+    );
+  });
+// Links show their full address: a link whose text is not the address itself gets "text: address".
+const tamAdres = (html: string): string =>
+  html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>([^<]*)<\/a>/g, (_, before: string, url: string, after: string, text: string) => {
+    const link = `<a ${before}href="${url}"${after}>${url}</a>`;
+    return text.trim() === url || text.trim() === "" ? link : `${text.trim()}: ${link}`;
+  });
+// Study links every evaluation page carries: topic explanations, question bank and the summary video. Shown only when the Markdown does not list them already.
+const siteOrigin = "https://acik-ogretim.github.io";
+const ozetVideo = manifest.medyalar.find((m) => m.tur === "youtube" && m.cesit === "kisa-ozet");
+const calismaBaglantilari = [
+  { ad: "Konu anlatımı", url: `${siteOrigin}${dersYolu.replace(/\/$/, "")}/calisma/` },
+  { ad: "Soru bankası", url: `${siteOrigin}${dersYolu.replace(/\/$/, "")}/calisma/#unite-01/sorular` },
+  ...(ozetVideo ? [{ ad: "Vize özeti videosu", url: `https://www.youtube.com/watch?v=${ozetVideo.kaynak}` }] : []),
+].filter((b) => !dersBilgisiMd.includes(b.url));
+const calismaBaglantiHtml = calismaBaglantilari.length
+  ? `<h2>Çalışma bağlantıları</h2><ul>${calismaBaglantilari.map((b) => `<li>${b.ad}: <a href="${b.url}">${b.url}</a></li>`).join("")}</ul>`
+  : "";
+const dersBilgisiHtml = dersBilgisiMd
+  ? tamAdres(tabloKart(new Marked({ gfm: true }).parse(dersBilgisiMd.replace(/^#\s+.+\n+/, "")) as string).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')) + calismaBaglantiHtml.replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
+  : "";
+const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
+---
+
+<Layout noindex sekmeler={false} title={`${dersAdi} (${dersKodu}) çalışma odası · ${uniAdi}`} description={`${uniAdi} ${bolumAdi} ${dersAdi} (${dersKodu}) dersi için özet video, zaman kodlu döküm ve konu anlatımı.`}>
+  <div class={`co${manifest.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={manifest.ders} data-ders-adi={dersAdi} data-uni={manifest.uni} data-ders-yolu={dersYolu} data-kitap-indir={calismaKitabi?.url} data-kitap-baslik={calismaKitabi?.title}>
+    <header class="co-ust">
+      <a href={dersYolu} class="co-geri" aria-label="Ders sayfasına dön"><Simge ad="ChevronLeft" size={22} /></a>
+      <div class="co-baslik">
+        <h1>{dersAdi}</h1>
+        <p class="co-kimlik">{uniAdi} · {bolumId === ORTAK_BOLUM_ID && bolumSayisi > 0 ? `${bolumSayisi} bölümde ortak ders` : bolumSayisi > 1 ? `${bolumAdi} ve ${bolumSayisi - 1} bölümde daha ortak ders` : bolumAdi}{dersKodu ? ` · ${dersKodu}` : ""}</p>
+      </div>
+      {manifest.medyalar.length ? <button type="button" class="co-ust-ikon" id="co-medya-gizle" data-test="lesson-read-only-toggle" aria-pressed="false" aria-label="Videoyu ve sesi kapat, yalnız metni oku"><span class="co-medya-acik"><Simge ad="PanelTopClose" size={20} /></span><span class="co-medya-kapali"><Simge ad="PanelTopOpen" size={20} /></span></button> : null}
+      {calismaKitabi ? <a href={calismaKitabi.url} download class="co-ust-dugme" data-calisma-kitabi-indir title={calismaKitabi.title}><Simge ad="BookOpen" size={20} /><span>Çalışma kitabı (PDF)</span></a> : null}
+      <button type="button" class="co-ust-dugme" id="co-konular-ac" aria-label="Üniteler"><Simge ad="ListTree" size={22} /><span>Üniteler</span></button>
+    </header>
+
+    {dersBilgisiHtml ? (
+      <details class="co-ders-bilgisi" id="co-ders-bilgisi" open data-test="course-evaluation">
+        <summary>{dersBilgisiBaslik}</summary>
+        <div class="co-ders-bilgisi-govde" set:html={dersBilgisiHtml} />
+      </details>
+    ) : null}
+
+    {manifest.uni === "anadolu-aof" && manifest.ders === "tasarim-uygulamasi-i" && (
+      <p class="co-ders-bilgisi-govde"><a class="text-accent-ink underline underline-offset-2" href={`${dersYolu.replace(/\/$/, "")}/materyaller/#kurumsal-kimlik-atolyesi`}>Kurumsal kimlik atölyesi ve PDF teslim rehberi</a> · <a class="text-accent-ink underline underline-offset-2" href="/calisma/anadolu-aof/tasarim-uygulamasi-i/teslim-provasi.html" data-calisma-ek="/calisma/anadolu-aof/tasarim-uygulamasi-i/teslim-provasi.html">Etkileşimli teslim provası</a></p>
+    )}
+
+    {manifest.uni === "anadolu-aof" && manifest.ders === "tasarim-uygulamasi-i" && (
+      <details class="co-ders-bilgisi" id="git411u-canli-ek" open>
+        <summary>Canlı dersler · 7. ve 8. hafta çalışma notları</summary>
+        <div class="co-ders-bilgisi-govde">
+          {git411uLateRecordings.map((record) => "note" in record && (
+            <section aria-labelledby={`git411u-canli-${record.week}`} data-canli-hafta={record.week}>
+              <h3 id={`git411u-canli-${record.week}`}>{record.week}. hafta: {record.label}</h3>
+              <p><time datetime={record.date}>{record.date.split("-").reverse().join(".")}</time> · <a href={record.url} target="_blank" rel="noopener noreferrer">Üniversitenin resmî ders kaydını aç</a></p>
+              <p>{record.note}</p>
+            </section>
+          ))}
+          <p><a href="/indir/anadolu-aof/tasarim-uygulamasi-i/GIT411U-Calisma-Kitabi.pdf#page=197">Kitapta 7. üniteyi aç (s. 197)</a> · <a href="/indir/anadolu-aof/tasarim-uygulamasi-i/GIT411U-Calisma-Kitabi.pdf#page=200">8. hafta çalışma ekini aç (s. 200)</a> · <a href="/indir/anadolu-aof/tasarim-uygulamasi-i/GIT411U-Calisma-Kitabi.pdf#page=8">Dersin değerlendirmesini aç (s. 8)</a></p>
+          <p>Yukarıdaki kısa notlar öğrenciye yardımcı olmak için özgün hazırlanmıştır. Ham ders dökümü veya resmî ödev duyurusu değildir.</p>
+        </div>
+      </details>
+    )}
+
+    <div class="co-ana">
+      <!-- Üstte video ve ses sahnesi: BÖPEP LessonReader IntersectionObserver + sağ alt dock uyarlaması -->
+      <div class="co-video-capa" id="co-video-capa" data-test="lesson-video-anchor" hidden={!manifest.medyalar.length}>
+        <div class="co-video-yer-tutucu" id="co-video-yer-tutucu" aria-hidden="true" hidden></div>
+        <div class="co-video-kab" id="co-video-kab" data-floating="false" data-test="lesson-video-dock">
+          <div class="co-kucuk-cubuk" id="co-kucuk-cubuk" data-test="floating-video-bar" hidden>
+            <span class="co-kucuk-baslik" id="co-kucuk-baslik">{dersAdi}</span>
+            <div class="co-kucuk-eylemler">
+              <button type="button" class="co-kucuk-dugme" id="co-kucuk-buyut" data-test="floating-video-expand" aria-label="Videoyu büyüt" title="Videoyu büyüt"><Simge ad="Maximize2" size={15} /></button>
+              <button type="button" class="co-kucuk-dugme" id="co-kucuk-kapat" data-test="floating-video-close" aria-label="Küçük videoyu kapat" title="Küçük videoyu kapat"><Simge ad="X" size={15} /></button>
+            </div>
+          </div>
+          <div class="co-medya-ust" id="co-medya-ust">
+            <div class="co-video-sec" id="co-video-sec" role="group" aria-label="Video ya da ses seç" hidden></div>
+            {manifest.medyalar.length ? (
+              <button type="button" class="co-cip co-mini-tetik" id="co-mini-video-dugme" data-test="lesson-floating-video-toggle" aria-pressed="false" aria-label="Küçük oynatıcı" title="Küçük oynatıcı">
+                <Simge ad="PictureInPicture2" size={16} />
+              </button>
+            ) : null}
+          </div>
+          <p class="co-medya-bilgi" id="co-medya-bilgi" role="status" hidden></p>
+          <div class="co-video">
+            {manifest.medyalar.length ? (
+              <>
+                <div id="co-oynatici-kap">
+                  <div id="co-oynatici" data-test="lesson-video-player"></div>
+                  <button type="button" class="co-yt-hiz" id="co-yt-hiz" data-test="lesson-speed-controls" aria-label="Oynatma hızı 1, değiştir">1×</button>
+                  <button type="button" class="co-kucult" id="co-kucult" aria-pressed="false" aria-label="Videoyu küçült">
+                    <span class="co-kucult-kucuk"><Simge ad="Minimize2" size={18} /></span>
+                    <span class="co-kucult-buyuk"><Simge ad="Maximize2" size={18} /></span>
+                  </button>
+                </div>
+                <div class="co-ses" id="co-ses" data-test="lesson-audio-player" hidden></div>
+              </>
+            ) : (
+              <p class="co-video-yok">Bu ders için video yok.</p>
+            )}
+          </div>
+          <p class="co-bildirim" id="co-bildirim" role="status" hidden>
+            <Simge ad="WifiOff" size={16} /><span>Video için internet gerekir. Döküm, konular, testler ve vurgular çalışır.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="co-sag">
+        <div id="co-unite-kok" class="co-unite-kok"></div>
+      </div>
+    </div>
+
+    <!-- Kavram baloncuğu -->
+    <div class="co-balon" id="co-balon" role="dialog" aria-label="Kavram tanımı" hidden></div>
+    <div class="co-arac" id="co-arac" role="toolbar" aria-label="Seçili metin" hidden>
+      <div class="co-arac-dugmeler">
+        <button type="button" data-arac="vurgula" aria-keyshortcuts="Alt+V" title="Alt+V"><Simge ad="Highlighter" size={18} /><span>Vurgula</span></button>
+        <button type="button" data-arac="not" aria-keyshortcuts="Alt+N" title="Alt+N"><Simge ad="StickyNote" size={18} /><span>Not ekle</span></button>
+        <button type="button" data-arac="kopyala" aria-keyshortcuts="Alt+K" title="Alt+K"><Simge ad="Copy" size={18} /><span>Kopyala</span></button>
+      </div>
+      <form class="co-arac-not" id="co-arac-not" hidden>
+        <input type="text" id="co-arac-girdi" maxlength="500" autocomplete="off" aria-label="Not" placeholder="Notunu yaz" />
+        <button type="submit">Kaydet</button>
+      </form>
+    </div>
+
+    <!-- Konu anlatımı -->
+    <dialog id="co-konu-katman" class="katman-yuzey co-katman" data-yer="sag" aria-labelledby="co-konu-ad" closedby="any">
+      <div class="katman-tutamac" aria-hidden="true"></div>
+      <header class="katman-baslik">
+        <div class="katman-baslik-metin">
+          <h2 id="co-konu-ad" class="katman-ad"></h2>
+          <p id="co-konu-bilgi" class="katman-bilgi"></p>
+        </div>
+        <button type="button" class="katman-kapat" data-kapat aria-label="Kapat"><Simge ad="X" size={20} /></button>
+      </header>
+      <div class="katman-govde co-konu-govde" id="co-konu-govde" tabindex="-1"></div>
+      <footer class="katman-alt">
+        <button type="button" class="katman-dugme" id="co-onceki" aria-label="Önceki konu"><Simge ad="ChevronLeft" size={20} /></button>
+        <button type="button" class="katman-dugme katman-dugme-birincil" id="co-konu-dene">Kendini dene</button>
+        <button type="button" class="katman-dugme" id="co-sonraki" aria-label="Sonraki konu"><Simge ad="ChevronRight" size={20} /></button>
+      </footer>
+    </dialog>
+
+    <!-- Kendini dene -->
+    <dialog id="co-test-katman" class="katman-yuzey co-katman" data-yer="sag" aria-labelledby="co-test-ad" closedby="any">
+      <div class="katman-tutamac" aria-hidden="true"></div>
+      <header class="katman-baslik">
+        <div class="katman-baslik-metin">
+          <h2 id="co-test-ad" class="katman-ad">Kendini dene</h2>
+          <p id="co-test-bilgi" class="katman-bilgi"></p>
+        </div>
+        <button type="button" class="katman-kapat" data-kapat aria-label="Kapat"><Simge ad="X" size={20} /></button>
+      </header>
+      <div class="katman-govde" id="co-test-govde" tabindex="-1"></div>
+    </dialog>
+
+    <div hidden id="co-simgeler">
+      {simgeler.map((ad) => <span data-simge={ad}><Simge ad={ad} size={18} /></span>)}
+    </div>
+    <script is:inline type="application/json" id="co-veri" data-src={veriAdresi}></script>
+  </div>
+</Layout>
+
+<script>
+  import { calismaOdasiBaslat } from "../../../../scripts/calisma-odasi";
+  const bolumParam = new URLSearchParams(location.search).get("bolum");
+  if (bolumParam && /^[\w-]+$/.test(bolumParam)) {
+    const geri = document.querySelector<HTMLAnchorElement>("a.co-geri");
+    if (geri) {
+      const u = new URL(geri.href, location.origin);
+      u.searchParams.set("bolum", bolumParam);
+      geri.href = u.pathname + u.search;
+    }
+  }
+  void calismaOdasiBaslat();
+</script>

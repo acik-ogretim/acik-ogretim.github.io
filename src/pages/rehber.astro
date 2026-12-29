@@ -1,0 +1,1330 @@
+---
+import Simge from "../components/Simge.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Kullanım Rehberi" description="Açık Öğretim Portal kullanım rehberi: ders bulma, soru çözme, sesli okuma, süzgeç, kaldığın yerden devam, sohbet asistanı ve kayıtları cihazlar arasında taşıma.">
+    <div class="page-header-wrapper">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-line"
+            >
+            </div>
+        </div>
+
+        <div class="container-narrow relative">
+            <h1 class="page-title text-theme">
+                <span class="text-4xl"><Simge ad="BookOpenText" /></span>
+                Kullanım Rehberi
+            </h1>
+
+            <div class="space-y-12">
+                <section class="content-card p-8">
+                    <h2 class="text-2xl font-bold">İçerik durumu</h2>
+                    <p><a href="/durum/">Durum sayfasında</a> üniversite ve bölüme göre kitap, özet, çalışma kitabı, anlatım, ses, video ve çıkmış soruları karşılaştırabilirsiniz. Sütunları açıp kapatabilir, yalnız eksikleri görebilir ve süzdüğünüz sonuçları CSV olarak indirebilirsiniz. Ders adına dokununca ünite ayrıntıları açılır. Süzgeçli adres paylaşılabilir. Sayılar bulunan dosyaları gösterir; bir ünitenin bulunması, o ünitenin içerik kalitesinin onaylandığı anlamına gelmez. Beklenen toplam bilinmiyorsa tamamlanma oranı verilmez.</p>
+                    <p class="mt-4">Bir üniversitede altı ya da daha çok programda okutulan ortak dersler (Atatürk İlkeleri ve İnkılap Tarihi, Türk Dili, Yabancı Dil ve ortak havuz dersleri) üniversite sayfasındaki <strong>Ortak Dersler</strong> bölümünde toplanır; kendi program sayfanızdan açtığınızda geri bağlantısı yine geldiğiniz programa döner.</p>
+                </section>
+                <!-- Sınav Ayarları Bölümü -->
+                <section
+                    class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl"
+                >
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                        >
+                            <Simge ad="Settings" />
+                        </div>
+                        <h2 class="text-2xl font-bold text-ink">
+                            Sınav ve Arayüz Ayarları
+                        </h2>
+                    </div>
+
+                    <p
+                        class="text-ink-muted mb-6 font-medium text-lg leading-relaxed"
+                    >
+                        Üstteki menüden <strong class="text-ink">Ayarlar</strong
+                        >'a ya da ders sayfasındaki alt çubukta bulunan dişli
+                        simgesine dokunarak deneyiminizi kişiselleştirebilirsiniz.
+                        Değişiklikleriniz tarayıcınıza otomatik olarak kaydedilir.
+                        Soru türü (çıkmış sınav soruları ya da alıştırma ve deneme)
+                        ve sınav seçimi de aynı panelde yer alır.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Kart 1: Filtreleme -->
+                        <div
+                            class="bg-card rounded-xl border border-line p-6"
+                        >
+                            <h3
+                                class="font-bold text-ink mb-6 flex items-center gap-2 border-b border-line pb-4"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-accent-ink"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    ><path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                                    ></path></svg
+                                >
+                                Filtreleme ve Soru Seçimi
+                            </h3>
+                            <div class="space-y-4">
+                                <!-- Yanlışları Çöz -->
+                                <div
+                                    class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div>
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Yanlışları Çöz
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Aktif edildiğinde sadece daha önce
+                                            yanlış yaptığınız sorular karşınıza
+                                            gelir.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-10 h-6 bg-raised rounded-full relative shrink-0"
+                                    >
+                                        <div
+                                            class="absolute left-1 top-1 w-4 h-4 bg-ink-muted rounded-full shadow-sm"
+                                        >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Cevaplanmamışları Çöz -->
+                                <div
+                                    class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div>
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Cevaplanmamışları Çöz
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Hiç çözmediğiniz soruları
+                                            önceliklendirir.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-10 h-6 bg-raised rounded-full relative shrink-0"
+                                    >
+                                        <div
+                                            class="absolute left-1 top-1 w-4 h-4 bg-ink-muted rounded-full shadow-sm"
+                                        >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ünite Filtreleme -->
+                                <div
+                                    class="p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div class="mb-2">
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Ünite Filtreleme
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Sadece belirli bir ünitenin
+                                            sorularını çözer.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-full bg-card border border-line rounded-lg px-3 py-2 text-sm text-ink"
+                                    >
+                                        Tüm Üniteler
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kart 2: Görünüm -->
+                        <div
+                            class="bg-card rounded-xl border border-line p-6"
+                        >
+                            <h3
+                                class="font-bold text-ink mb-6 flex items-center gap-2 border-b border-line pb-4"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-accent-ink"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    ><path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                                    ></path><path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                                    ></path></svg
+                                >
+                                Görünüm ve Kontroller
+                            </h3>
+                            <div class="space-y-4">
+                                <!-- Cevapları Göster -->
+                                <div
+                                    class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div>
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Cevapları Göster
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Aktif edildiğinde, soruyu çözmenize
+                                            gerek kalmadan doğru cevabı işaretli
+                                            olarak gösterir.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-10 h-6 bg-accent rounded-full relative shrink-0"
+                                    >
+                                        <div
+                                            class="absolute right-1 top-1 w-4 h-4 bg-card rounded-full shadow-sm"
+                                        >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Açıklamaları Göster -->
+                                <div
+                                    class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div>
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Açıklamaları Göster
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Aktif edildiğinde, cevap vermenize
+                                            gerek kalmadan soru açıklamasını
+                                            doğrudan gösterir.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-10 h-6 bg-accent rounded-full relative shrink-0"
+                                    >
+                                        <div
+                                            class="absolute right-1 top-1 w-4 h-4 bg-card rounded-full shadow-sm"
+                                        >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sadece Doğru Şıkkı Göster -->
+                                <div
+                                    class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                                >
+                                    <div>
+                                        <h4
+                                            class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                        >
+                                            Sadece Doğru Şıkkı Göster
+                                        </h4>
+                                        <p
+                                            class="text-[11px] text-ink-muted leading-tight mt-1"
+                                        >
+                                            Aktif edildiğinde yanlış şıklar
+                                            tamamen gizlenir, sadece doğru cevap
+                                            görünür.
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="w-10 h-6 bg-raised rounded-full relative shrink-0"
+                                    >
+                                        <div
+                                            class="absolute left-1 top-1 w-4 h-4 bg-ink-muted rounded-full shadow-sm"
+                                        >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Otomatik İlerle -->
+                            <div
+                                class="flex items-center justify-between group p-3 rounded-lg bg-page/50 border border-line hover:border-accent/40 transition-all"
+                            >
+                                <div>
+                                    <h4
+                                        class="text-sm font-bold text-ink group-hover:text-accent-ink"
+                                    >
+                                        Otomatik İlerle
+                                    </h4>
+                                    <p
+                                        class="text-[11px] text-ink-muted leading-tight mt-1"
+                                    >
+                                        Sesli okuma modunda, okuma bitince
+                                        otomatik olarak sonraki soruya
+                                        geçilmesini sağlar.
+                                    </p>
+                                </div>
+                                <div
+                                    class="w-10 h-6 bg-accent rounded-full relative shrink-0"
+                                >
+                                    <div
+                                        class="absolute right-1 top-1 w-4 h-4 bg-card rounded-full shadow-sm"
+                                    >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Özellikler: İnteraktif Mod & Favoriler -->
+            <section
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                    >
+                        <Simge ad="Zap" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Çalışma Modları
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- İnteraktif Mod -->
+                    <div id="interaktif-cozum" class="scroll-mt-24">
+                        <h3 class="font-bold text-lg text-ink mb-2">
+                            İnteraktif Çözüm Modu
+                        </h3>
+                        <p class="text-sm text-ink-muted mb-3 leading-relaxed">
+                            Ders sayfasının başındaki <strong>Okuma / Çözme</strong> seçicisi
+                            (ya da alt bardaki <strong>"Çöz"</strong> düğmesi) Çözme kipine geçirir:
+                            cevaplar gizlenir, şıkka dokununca doğru ya da yanlış olduğunu görürsünüz.
+                            Yanındaki <strong>Süzgeç</strong> düğmesi yanlışlarınızı, cevaplamadıklarınızı,
+                            bir sınavı ya da üniteyi seçmenizi sağlar.
+                        </p>
+                        <p class="text-sm text-ink-muted mb-3 leading-relaxed">
+                            Verdiğiniz cevaplar, renkleri, açılan açıklamalar ve sayaç bu cihazda ders
+                            başına saklanır; sayfayı yenileyince ya da sonra dönünce aynı görünüm gelir.
+                            Yeniden çözmek için menüden <strong>Üniteyi temizle</strong> ya da
+                            <strong>Dersi temizle</strong>; yanlışlıkla bastıysanız alttaki
+                            <strong>Geri al</strong> düğmesi silineni geri getirir. Temizlemek
+                            Yanlışlarım listesini silmez. Cevabı seçmeden görmek için menüdeki
+                            <strong>Cevabı göster</strong>.
+                        </p>
+                        <div
+                            class="p-3 bg-card rounded-xl border border-line text-xs text-ink-muted"
+                        >
+                            <span class="text-accent-ink font-bold">İpucu:</span> Bu
+                            mod, sınav simülasyonu yapmak yerine konuyu öğrenerek
+                            ilerlemek istediğinizde önerilir.
+                        </div>
+                    </div>
+
+                    <div id="kaldigin-yer" class="scroll-mt-24">
+                        <h3 class="font-bold text-lg text-ink mb-2">
+                            Kaldığın Yer
+                        </h3>
+                        <p class="text-sm text-ink-muted mb-3 leading-relaxed">
+                            Ders sayfasında ilerledikçe her dersin kaldığınız sorusu ayrı ayrı kaydedilir.
+                            Ana sayfadaki <strong>Kaldığın yer</strong> kartı en son çalıştığınız dersi,
+                            <strong>Derslerim</strong> sekmesi her dersin yerini gösterir; dokununca
+                            aynı soruya, aynı kiple (Okuma ya da Çözme) dönersiniz. Soru süzgeç yüzünden
+                            gizliyse sayfa bunu söyler ve süzgeci kaldırmayı önerir. Menüdeki
+                            <strong>Kaldığın yeri sıfırla</strong> kaydı siler.
+                        </p>
+                    </div>
+
+                    <div id="siralama" class="scroll-mt-24">
+                        <h3 class="font-bold text-lg text-ink mb-2">
+                            Soruları Sıralama
+                        </h3>
+                        <p class="text-sm text-ink-muted mb-3 leading-relaxed">
+                            Sorular kitaptaki konu sırasıyla gelir (1.2, 1.7.4, 1.10). Süzgeç sayfasının
+                            başındaki <strong>Sırala</strong> ile en çok sorulanları, en yeni ya da en eski
+                            sınavı, yanlışlarınızı ya da çözmediklerinizi öne alabilirsiniz. Sıralama
+                            her ünitenin içinde uygulanır, soru numaraları değişmez ve seçim her ders için
+                            hatırlanır.
+                        </p>
+                    </div>
+
+                    <!-- Favoriler -->
+                    <div id="favoriler" class="scroll-mt-24">
+                        <h3 class="font-bold text-lg text-ink mb-2">
+                            Favori Dersler
+                        </h3>
+                        <p class="text-sm text-ink-muted mb-3 leading-relaxed">
+                            Sık çalıştığınız dersleri kaybetmemek için, ders
+                            sayfasının sağ üst köşesindeki <strong
+                                class="text-ink">Yıldız</strong
+                            > ikonuna tıklayarak favorilerinize ekleyebilirsiniz.
+                            Telefonda alttaki <strong class="text-ink">Derslerim</strong> sekmesi
+                            bu dersleri çözüm ilerlemesiyle listeler; <strong class="text-ink">İlerleme</strong>
+                            sekmesi bu cihazdaki çözümlerinizin özetini gösterir.
+                        </p>
+                        <ul
+                            class="space-y-1 text-xs text-ink-muted list-disc list-inside"
+                        >
+                            <li>
+                                Favori dersleriniz ana sayfada veya menüde daha
+                                hızlı erişim için listelenir.
+                            </li>
+                            <li>
+                                Bu veriler yalnız tarayıcınızda saklanır, sunucuya
+                                gönderilmez. Başka cihazda da kullanmak için
+                                <a href="#yedek" class="underline text-accent-ink">kayıtlarınızı taşıyabilirsiniz</a>.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menü ve alt çubuk -->
+            <section
+                id="alt-cubuk"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                    >
+                        <Simge ad="LayoutGrid" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Menü ve Alt Çubuk
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Ders sayfasında alt çubuktaki Menü düğmesi (klavyede
+                    <kbd class="rounded border border-line px-1.5 text-sm">M</kbd>)
+                    her işlevi tek yerde toplar: arama, başa dön, üniteye ve
+                    soruya git, sohbet asistanı, tema, ayarlar ve kayıtlarını
+                    taşıma.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Çubuğu düzenle:</strong> Menüde
+                        "Düzenle"ye bas. "−" bir işlevi çubuktan menüye alır, "+"
+                        çubuğa ekler. Sırayı tutup sürükleyerek ya da yukarı ve
+                        aşağı oklarıyla değiştir. "Bitti" ile kapat.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Varsayılana sıfırla:</strong>
+                        Düzenleme ekranının altındaki bağlantı çubuğu ilk hâline
+                        döndürür. Düzenin "Kayıtlarını taşı" ile başka cihaza da
+                        gelir.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Dar ekran:</strong> Düğmeler
+                        sığmazsa çubuğun sonundakiler menüye iner; hepsi menüde
+                        durur.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Klavye kısayolları:</strong>
+                        M menüyü açar, Home sayfanın başına, End sonuna götürür,
+                        Ctrl K aramayı açar.
+                    </li>
+                    <li>
+                        <strong class="text-ink">İçindekiler:</strong> Ders
+                        başlığının altındaki "İçindekiler" düğmesi (klavyede
+                        <kbd class="rounded border border-line px-1.5 text-sm">I</kbd>)
+                        ünite ve alt konuları listeler; birine dokununca o üniteye
+                        ya da konunun ilk sorusuna gidersin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Konu anlatımı:</strong> Sorunun
+                        altındaki konu bağlantısına dokununca kitaptaki o konunun
+                        metni bir çekmecede açılır. Üstteki hoparlör düğmesi metni
+                        cümle cümle sesli okur (okuma hızı oynatıcıdaki ayarla aynıdır),
+                        oklar önceki ve sonraki konuya geçirir, "Bu konudan sorular"
+                        seni o konunun ilk sorusuna götürür. Metni henüz hazır olmayan
+                        konularda içindekiler listesi açılır.
+                    </li>
+                    <li>
+                        <strong class="text-ink">İpucu turu:</strong> İlk
+                        girişte dört adımlık kısa bir tur görürsün; "Atla" ile
+                        geçebilirsin. Menüdeki "Turu yeniden göster" onu yeniden
+                        açar.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Sesli Okuma Bölümü -->
+            <section
+                id="sesli-okuma"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-ok-soft text-ok p-3 rounded-xl"
+                    >
+                        <Simge ad="AudioLines" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Sesli Okuma (TTS)
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Soruları okumaktan yorulduğunuzda tarayıcının seslendirmesini
+                    kullanabilirsiniz. Alt bardaki "Hoparlör" simgesine
+                    tıklamanız yeterlidir.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Soru & Şıklar:</strong> Soruyu
+                        ve tüm şıkları sırasıyla okur.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Analiz:</strong> Cevap verdikten
+                        sonra doğru şıkkın açıklamasını okur.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Hız Ayarı:</strong> Varsayılan
+                        hız 1.2x'tir (hızlı). Ayarlardan bunu yavaşlatabilir veya
+                        hızlandırabilirsiniz.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Ses Seçimi:</strong> Ayarlardaki
+                        ses listesinde en üstteki “Cihazın varsayılan sesi” seçeneğiyle cihazının sesini kullanabilir, ardından gelen Türkçe ve çok dilli seslerden birini seçebilirsin; seçimin soru, konu ve sohbet okumalarında geçerlidir.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Sohbet Asistanı Bölümü -->
+            <section
+                id="ders-asistani"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                    >
+                        <Simge ad="MessageCircle" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Sohbet asistanı ve sesli mod
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Ders sayfasındaki "Derse sor" düğmesi, o dersin sorularını,
+                    açıklamalarını, ünite özetlerini ve kitap konu başlıklarını
+                    kullanarak cevap veren bir sohbet açar. Sohbet kendi yapay
+                    zekâ anahtarınla çalışır; anahtarın yalnız tarayıcında kalır,
+                    site onu görmez.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Anahtar (BYOK):</strong> Ayarlar
+                        panelinde Google Gemini, OpenAI, Anthropic ya da OpenRouter
+                        seç, anahtarını gir ve "Anahtarı dene" ile kontrol et.
+                        Sohbetteki model düğmesinden de aynı ayara ulaşırsın.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Konu anlatımı:</strong> "3.
+                        üniteyi anlat" ya da "4.2.2 konusunu anlat" dersen kitabın
+                        konu ağacından, ünite özetinden ve o konudan çıkmış
+                        sorulardan yararlanır, dayandığı sorulara bağlantı verir.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Mini sınav:</strong> "Bana 5
+                        soruluk mini sınav yap" dersen sohbetin içinde çözülen bir
+                        sınav kartı açar; cevapların ders sayfandaki kayda da işlenir.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Yanlış yaptığım konular:</strong>
+                        "Neye çalışmalıyım?" dersen yanlış yaptığın sorulara bakıp
+                        zayıf konularını bulur ve bir çalışma planı önerir.
+                        "Yanlışlarımdan mini sınav yap" demen de yeter.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Belge oluşturma:</strong>
+                        "Bu ünitenin özetini belge yap" gibi isteklerde sohbet
+                        bir belge kartı açar. Karttaki düğmelerle belgeyi
+                        kopyalar, Markdown (.md) dosyası olarak indirir ya da
+                        yazdırıp PDF olarak kaydedersin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Sohbet geçmişi:</strong> Her
+                        dersin sohbetleri tarayıcında listelenir. Geçmiş
+                        düğmesinden eski bir sohbeti açabilir, yeni sohbet
+                        başlatabilir ya da bir sohbeti silebilirsin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Açıklama menüsü:</strong> Ayarlar
+                        panelinde "Açıklama menüsü"nü açarsan her açıklamanın
+                        yanında üç nokta menüsü görünür. Açıklamayı kısaltabilir,
+                        genişletebilir, şıkları tek tek açıklatabilir ya da soruyu
+                        sohbete taşıyabilirsin.
+                    </li>
+                </ul>
+
+                <h3 class="font-bold text-lg text-ink mt-8 mb-3">
+                    Sesli yazma, canlı konuşma ve seslendirme
+                </h3>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Sesli yazma (dikte):</strong>
+                        Mesaj kutusundaki mikrofon düğmesine basıp Türkçe konuş;
+                        söylediklerin kutuya yazılır, göndermeden önce
+                        düzeltebilirsin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Canlı konuşma:</strong>
+                        "Canlı konuş" düğmesi sohbeti sesli bir görüşmeye çevirir:
+                        konuşursun, asistan düşünür ve cevabı sesli okur. Okurken
+                        mikrofon düğmesiyle sözünü kesip yeniden konuşabilir,
+                        çarpı düğmesiyle görüşmeyi bitirebilirsin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Yanıtı seslendirme:</strong>
+                        Her yanıtın altındaki hoparlör düğmesi o yanıtı sesli
+                        okur; yeniden basınca durdurur. Ses ve hız, soru okumadaki
+                        ses ayarlarını kullanır.
+                    </li>
+                </ul>
+                <div
+                    class="mt-4 p-3 bg-card rounded-xl border border-line text-xs text-ink-muted"
+                >
+                    <span class="text-accent-ink font-bold">Not:</span> Sesli yazma
+                    ve canlı konuşma tarayıcının ses tanıma özelliğini kullanır;
+                    Chrome, Edge ve Safari'de çalışır. Tarayıcın desteklemiyorsa
+                    mikrofon düğmesi görünmez.
+                </div>
+            </section>
+
+            <!-- Kayıtlarını Taşı -->
+            <section
+                id="yedek"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                    >
+                        <Simge ad="RefreshCw" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Kayıtlarını taşı
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Çözdüğün sorular, yanlışların, favori derslerin, ayarların ve
+                    sohbet geçmişin tarayıcında durur. Telefondan bilgisayara
+                    geçerken ya da tarayıcını temizlemeden önce
+                    <a href="/yedek" class="underline text-accent-ink">Kayıtlarını taşı</a>
+                    sayfasını kullan. Site hiçbir kaydını almaz; her yolda veri
+                    doğrudan senin seçtiğin yerle tarayıcın arasında akar.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Kendi deponuz (remoteStorage):</strong>
+                        Kişisel depo adresini yazarsın (ör. kullanici@5apps.com).
+                        Site açıksa aynı kutudan Google Drive ya da Dropbox da
+                        seçilir. Bağladığın her cihazda kayıtlar kendiliğinden
+                        eşitlenir.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Google hesabı:</strong> Kayıtlar
+                        Drive'ında yalnız bu sitenin görebildiği gizli bir
+                        uygulama klasörüne yazılır. Her cihazda aynı hesapla
+                        "Eşitle"ye basarsın. Google "uygulama doğrulanmadı"
+                        uyarısı gösterirse Advanced, ardından "Go to
+                        acik-ogretim.github.io (unsafe)" ve Continue'ya dokun;
+                        adımların ekran görüntüleri Kayıtları taşı sayfasında.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Cihazdan cihaza:</strong> İki
+                        cihazda sayfayı açıp aynı parolayı yazarsın; cihazlar
+                        birbirini bulur ve kayıtları doğrudan birbirine gönderir.
+                        İki cihaz aynı anda açık olmalıdır.
+                    </li>
+                    <li>
+                        <strong class="text-ink">GitHub gist (şifreli):</strong>
+                        Kayıtlar tarayıcında parolanla şifrelenir ve kendi
+                        GitHub hesabındaki gizli bir gist'e yazılır. Parolayı
+                        unutursan kayıt açılamaz.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Dosya ve yakındaki cihaz:</strong>
+                        "Yedek dosyasını indir" kayıtlarını tek dosyaya kaydeder.
+                        "Yakındaki cihaza gönder" dosyayı AirDrop ya da Quick Share
+                        ile yollar; öteki cihazda dosyayı seçince kayıtlar
+                        oradakilerle birleşir.
+                    </li>
+                </ul>
+                <div
+                    class="mt-4 p-3 bg-card rounded-xl border border-line text-xs text-ink-muted"
+                >
+                    <span class="text-accent-ink font-bold">İpucu:</span> Yapay
+                    zekâ anahtarın yedeğe girmez. Yeni cihazda anahtarını
+                    yeniden girmen gerekir.
+                </div>
+            </section>
+
+            <!-- Hata Bildir ve Tartış -->
+            <section
+                id="hata-bildir"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-warn-soft text-warn p-3 rounded-xl"
+                    >
+                        <Simge ad="MessageCircle" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Hata bildir ve tartış
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Yanlış bir soru ya da eksik bir ders gördüysen bildirmek tek
+                    dokunuş. Bildirimler ve tartışmalar GitHub'da herkese açık
+                    durur; yazmak için GitHub hesabıyla giriş yaparsın.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Soru kartında:</strong>
+                        Açıklama satırındaki konuşma simgesi bir pencere açar.
+                        "Soru hatalı" ve "Açıklama hatalı" düğmeleri, soruyu ve
+                        sitedeki açıklamayı önceden doldurulmuş bir GitHub formuna
+                        taşır. "Açıklamamı paylaş" kendi açıklama önerini
+                        yazmanı sağlar. Aynı pencerede o sorunun tartışması
+                        (GitHub Discussions, giscus) açılır.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Ders sayfasında:</strong>
+                        Sayfanın üstündeki bayrak simgesi "Ders hatalı", "Ders
+                        eksik", "Bölüm hatalı" ve "Bölüm eksik" seçeneklerini
+                        verir. Eksik ünite, sınav yılı ya da ders adını bu yolla
+                        bildirebilirsin.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Gizlilik:</strong> Form
+                        sen "gönder"e basmadan hiçbir şey paylaşılmaz. Tartışma
+                        alanı da yalnız pencereyi açtığında yüklenir.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Yapay zekâ ajanlarıyla kullanım (WebMCP, deneysel) -->
+            <section
+                id="yapay-zeka-ajanlari"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl">
+                        <Simge ad="Bot" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Yapay zekâ ajanlarıyla kullanım
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Tarayıcındaki yapay zekâ ajanına "Genel Psikoloji dersini aç,
+                    3. ünitedeki yanlışlarımı göster" diyebilirsin. Tarayıcı
+                    WebMCP destekliyorsa site ajana kendi araçlarını sunar; ajan
+                    ekrandaki düğmeleri tahmin etmek yerine bu araçları kullanır.
+                    Bu özellik deneyseldir: şimdilik Chrome'un deneme sürümlerinde
+                    çalışır, destek olmayan tarayıcıda hiçbir şey yüklenmez.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li>
+                        <strong class="text-ink">Ders bulma:</strong> ders adı,
+                        kodu ya da bölümle arar ve dersi açar. Her üniversitenin
+                        dersi kendi sayfasında kalır.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Ders sayfasında:</strong> üniteye
+                        ya da soruya gider, Süzgeç'i değiştirir (ünite, çıkmış soru,
+                        sınav, yanlışlarım), sesli okuma ve çözme kipi gibi menü
+                        eylemlerini çalıştırır.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Kaldığın yer:</strong> bu cihazda
+                        kayıtlı son soruna döner.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Gizlilik:</strong> araçlar yalnız
+                        tarayıcında çalışır, siteye veri göndermez ve cevaplarını
+                        silemez. Ayrıntı <a href="/gizlilik#yapay-zeka" class="text-accent-ink underline">gizlilik sayfasında</a>.
+                    </li>
+                    <li>
+                        <strong class="text-ink">Çalışma odası:</strong> ajan dersin konularını listeler, bir konuya
+                        ya da videonun istediği saniyesine gider, dökümde sözcük arar ve videoda o an anlatılanı okur.
+                    </li>
+                </ul>
+                <p class="text-ink-muted mt-4">
+                    <strong class="text-ink">Videoyu ayrı pencerede izle:</strong> çalışma odasında videonun sol
+                    üstündeki pencere düğmesi videoyu öteki uygulamaların üstünde duran küçük bir pencereye taşır;
+                    döküm ve konu anlatımı sayfanın tamamını kullanır. Pencereyi kapatınca video kaldığı saniyeden
+                    sayfaya döner. Chrome ve Edge'in bilgisayar sürümlerinde çalışır.
+                </p>
+                <p class="text-ink-muted mt-4">
+                    Yapay zekâ arama motorları için de her dersin kısa bir Markdown
+                    özeti vardır (ders sayfası adresinin sonuna <code>ozet.md</code>);
+                    sitenin genel tanıtımı <a href="/llms.txt" class="text-accent-ink underline">llms.txt</a> dosyasındadır.
+                </p>
+            </section>
+
+            <!-- Oyuncu Kontrolleri -->
+            <section
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-bad-soft text-bad p-3 rounded-xl"
+                    >
+                        <Simge ad="Gamepad2" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Oyuncu Kontrolleri
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-6 text-lg leading-relaxed">
+                    Ekranın altında yer alan <strong>Player Bar</strong> üzerindeki
+                    butonların işlevleri şöyledir:
+                </p>
+
+                <div
+                    class="mb-8 p-4 bg-card rounded-xl border border-line overflow-x-auto"
+                >
+                    <div
+                        class="min-w-[600px] pointer-events-none select-none opacity-90"
+                    >
+                        <!-- Static Player Bar Replica -->
+                        <div
+                            class="flex items-center justify-between gap-4 px-4 h-16 bg-page rounded-xl border-t border-line shadow-xl"
+                        >
+                            <div class="flex items-center gap-2">
+                                <div class="flex flex-col p-1 rounded-lg">
+                                    <span
+                                        class="text-xs text-ink-muted font-bold"
+                                        >Ünite 1 - Giriş</span
+                                    >
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-control border border-line rounded-xl px-3 py-1 shadow-inner"
+                            >
+                                <div
+                                    class="flex flex-col items-center border-r border-line pr-3"
+                                >
+                                    <div
+                                        class="text-lg font-black text-ink leading-none"
+                                    >
+                                        75%
+                                    </div>
+                                    <div
+                                        class="text-[9px] text-ink-muted font-bold"
+                                    >
+                                        3/4
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-0.5 min-w-[3rem]">
+                                    <div
+                                        class="flex items-center justify-between gap-1"
+                                    >
+                                        <span
+                                            class="text-[9px] font-bold text-ink-muted"
+                                            >D:</span
+                                        >
+                                        <span
+                                            class="text-xs font-black text-ok"
+                                            >3</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between gap-1"
+                                    >
+                                        <span
+                                            class="text-[9px] font-bold text-ink-muted"
+                                            >Y:</span
+                                        >
+                                        <span
+                                            class="text-xs font-black text-bad"
+                                            >1</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 ml-auto">
+                                <div
+                                    class="flex items-center bg-card p-0.5 rounded-xl border border-line gap-1"
+                                >
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center rounded-lg text-ink-muted bg-raised"
+                                    >
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                            ><path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                                            ></path></svg
+                                        >
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-center h-8 px-3 text-[10px] font-black text-ink-muted border-l border-r border-line"
+                                    >
+                                        1.2x
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-1.5 h-8 px-1.5 pr-3 rounded-lg bg-accent text-on-accent text-xs font-black"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            ><polygon
+                                                points="6 3 20 12 6 21 6 3"
+                                            ></polygon></svg
+                                        >
+                                        <span>Çöz</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center rounded-lg text-ink-muted"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            ><polygon
+                                                points="11 19 2 12 11 5 11 19"
+                                            ></polygon><polygon
+                                                points="22 19 13 12 22 5 22 19"
+                                            ></polygon></svg
+                                        >
+                                    </div>
+                                    <div
+                                        class="flex items-center bg-card rounded-lg border border-line overflow-hidden opacity-50"
+                                    >
+                                        <div
+                                            class="h-9 px-3 flex items-center gap-1.5 text-ink-muted border-r border-line"
+                                        >
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                ><path
+                                                    d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"
+                                                ></path><path
+                                                    d="M19 10v1a7 7 0 0 1-14 0v-1"
+                                                ></path><line
+                                                    x1="12"
+                                                    y1="19"
+                                                    x2="12"
+                                                    y2="23"></line><line
+                                                    x1="8"
+                                                    y1="23"
+                                                    x2="16"
+                                                    y2="23"></line></svg
+                                            >
+                                        </div>
+                                        <div
+                                            class="h-9 px-3 flex items-center gap-1.5 text-ink-muted border-r border-line"
+                                        >
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                ><path d="M12 7v14"></path><path
+                                                    d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                                                ></path></svg
+                                            >
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center rounded-lg text-ink-muted"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            ><polygon
+                                                points="13 19 22 12 13 5 13 19"
+                                            ></polygon><polygon
+                                                points="2 19 11 12 2 5 2 19"
+                                            ></polygon></svg
+                                        >
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-8 h-8 flex items-center justify-center rounded-lg text-ink-muted border border-line"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        ><path
+                                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                                        ></path><circle cx="12" cy="12" r="3"
+                                        ></circle></svg
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    ><path
+                                        d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                                    ></path></svg
+                                >
+                            </div>
+                            <h4 class="font-bold text-ink">Okuma Modu</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Sesli okumayı açıp kapatır. Aktif olduğunda sorular
+                            otomatik okunur.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    ><polygon points="6 3 20 12 6 21 6 3"
+                                    ></polygon></svg
+                                >
+                            </div>
+                            <h4 class="font-bold text-ink">İnteraktif Mod</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Şıklara tıkladığınızda anında doğru/yanlış cevabı
+                            gösterir.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <span class="text-xs font-black">1.2x</span>
+                            </div>
+                            <h4 class="font-bold text-ink">Hız Kontrolü</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Okuma hızını ayarlar. Varsayılan 1.2x (Hızlı)
+                            seviyesindedir.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    ><path d="M12 7v14"></path><path
+                                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                                    ></path></svg
+                                >
+                            </div>
+                            <h4 class="font-bold text-ink">Analiz</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Sadece sorunun açıklamasını okutmak için kullanılır.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    ><path
+                                        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                                    ></path><circle cx="12" cy="12" r="3"
+                                    ></circle></svg
+                                >
+                            </div>
+                            <h4 class="font-bold text-ink">Ayarlar</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Filtreleme ve görünüm seçeneklerinin olduğu menüyü
+                            açar.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line hover:border-accent/40"
+                    >
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-8 h-8 rounded bg-raised flex items-center justify-center text-ink-muted"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    ><polygon points="13 19 22 12 13 5 13 19"
+                                    ></polygon><polygon
+                                        points="2 19 11 12 2 5 2 19"
+                                    ></polygon></svg
+                                >
+                            </div>
+                            <h4 class="font-bold text-ink">Navigasyon</h4>
+                        </div>
+                        <p class="text-xs text-ink-muted">
+                            Önceki ve Sonraki sorular arasında geçiş yapar.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="mt-6 p-3 bg-card rounded-xl border border-line text-xs text-ink-muted"
+                >
+                    <span class="text-accent-ink font-bold">Arama:</span> Alt
+                    çubuk açıkken soru arama düğmesi çubuğun içinde durur;
+                    çubuk kapalıyken sağ alttaki yuvarlak düğme aynı işi görür.
+                </div>
+            </section>
+            <!-- Çevrimdışı -->
+            <section
+                id="cevrimdisi"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl">
+                        <Simge ad="WifiOff" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">İnternet olmadan çalış</h2>
+                </div>
+                <p class="text-ink-muted mb-4 text-lg leading-relaxed">
+                    Siteyi bir kez açtığında ana sayfa, üniversite ve bölüm listeleri, Derslerim, Ara, İlerleme ve
+                    Ayarlar cihazına kaydedilir; bağlantı gidince de açılır. Bir dersi çalışmak için o dersin
+                    sayfasında <strong>Çevrimdışı için indir</strong> düğmesine dokun. Ders, soruları, görselleri ve sohbetin
+                    okuduğu verisiyle iner; ilerleme yüzdesi ve boyutu görünür. İndirme yarıda kalırsa bir sonraki
+                    dokunuşta kaldığı yerden sürer.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-ink-muted">
+                    <li><strong>Derslerim</strong>'de <strong>Yıldızlı dersleri çevrimdışı tut</strong> açıksa yıldızladığın dersler bağlantı varken kendiliğinden iner ve güncel kalır.</li>
+                    <li><a href="/cevrimdisi/" class="underline text-accent-ink">Çevrimdışı</a> sayfası indirdiğin dersleri, boyutlarını ve indirme tarihlerini listeler. Buradan tek tek ya da hepsini silebilir, kullanılan alanı görebilir ve tarayıcıdan kalıcı depolama izni isteyebilirsin.</li>
+                    <li>Sitede bir dersin soruları değişince satırda ve dersin sayfasında <strong>Güncelleme var</strong> yazar; <strong>Güncelle</strong> ile tek dokunuşta yenilenir.</li>
+                    <li>Sitenin yeni sürümü gelince üstte <strong>Yeni sürüm hazır</strong> çıkar. Sayfa sen <strong>Yenile</strong> düğmesine dokunana kadar değişmez.</li>
+                    <li>Çevrimdışıyken üst çubukta küçük bir bağlantı yok simgesi görünür; cihazında olmayan sayfaların bağlantıları soluklaşır. Sohbet ve Google eşitlemesi bağlantı gelince sürer; cevapların ve kaldığın yer çevrimdışında da kaydedilir.</li>
+                    <li><strong>iPhone ve iPad</strong>: Safari, ana ekrana eklenmemiş sitelerin kaydettiği dosyaları yedi gün açılmazsa silebilir. Siteyi Paylaş menüsünden <strong>Ana Ekrana Ekle</strong> ile ekle ve oradan aç; ana ekrandaki uygulamanın verisi bu kurala girmez.</li>
+                </ul>
+            </section>
+
+            <!-- PWA / Kurulum Bölümü -->
+            <section
+                id="kurulum"
+                class="content-card bg-page border border-line p-8 rounded-2xl shadow-xl mt-12 scroll-mt-24"
+            >
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="icon-box bg-accent-soft text-accent-ink p-3 rounded-xl"
+                    >
+                        <Simge ad="Smartphone" />
+                    </div>
+                    <h2 class="text-2xl font-bold text-ink">
+                        Uygulama Olarak Yükle
+                    </h2>
+                </div>
+                <p class="text-ink-muted mb-6 text-lg leading-relaxed">
+                    Bu portal bir <strong>PWA (Progressive Web App)</strong> uygulamasıdır.
+                    Telefonunuza veya bilgisayarınıza indirerek bir uygulama gibi
+                    kullanabilirsiniz.
+                </p>
+
+                <div class="flex flex-col gap-4">
+                    <div
+                        class="p-4 bg-card rounded-lg border border-line"
+                    >
+                        <h4 class="font-bold text-ink mb-2">Hemen Yükle</h4>
+                        <p class="text-sm text-ink-muted mb-4">
+                            Tarayıcınız destekliyorsa aşağıdaki butona
+                            tıklayarak uygulamayı cihazınıza yükleyebilirsiniz.
+                        </p>
+                        <button
+                            id="guide-install-btn"
+                            class="btn-primary w-full sm:w-auto bg-ok text-on-accent border-none py-3 px-6 rounded-lg font-bold shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                        >
+                            Uygulamayı Yükle
+                        </button>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div
+                            class="p-4 bg-card rounded-lg border border-line"
+                        >
+                            <h4 class="font-bold text-ink mb-2">
+                                Android / Chrome
+                            </h4>
+                            <p class="text-xs text-ink-muted">
+                                Sayfa yüklendiğinde beliren "Uygulamayı Yükle"
+                                butonuna tıklayın veya tarayıcı menüsünden "Ana
+                                Ekrana Ekle"yi seçin.
+                            </p>
+                        </div>
+                        <div
+                            class="p-4 bg-card rounded-lg border border-line"
+                        >
+                            <h4 class="font-bold text-ink mb-2">
+                                iOS (iPhone/iPad)
+                            </h4>
+                            <p class="text-xs text-ink-muted">
+                                Safari'de "Paylaş" butonuna basın ve açılan
+                                menüden "Ana Ekrana Ekle" seçeneğini seçin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</Layout>
+
+<script>
+    // Guide Page PWA Install Logic
+    let guideDeferredPrompt: any;
+    const guideInstallBtn = document.getElementById("guide-install-btn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        guideDeferredPrompt = e;
+        // Button is always visible, but now functional
+    });
+
+    guideInstallBtn?.addEventListener("click", async () => {
+        if (guideDeferredPrompt) {
+            guideDeferredPrompt.prompt();
+            const { outcome } = await guideDeferredPrompt.userChoice;
+            console.log(`User response to the install prompt: ${outcome}`);
+            guideDeferredPrompt = null;
+        } else {
+            alert(
+                "Tarayıcınız otomatik kurulumu desteklemiyor veya uygulama zaten yüklü. Lütfen aşağıdaki manuel kurulum adımlarını takip edin.",
+            );
+        }
+    });
+</script>

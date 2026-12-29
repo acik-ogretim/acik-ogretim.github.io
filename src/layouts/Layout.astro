@@ -1,0 +1,695 @@
+---
+import videos from "../data/youtube-videolar.json";
+import "../styles/global.css";
+import "../styles/print.css";
+import "../styles/cevrimdisi.css";
+import AyarlarIcerik from "../components/AyarlarIcerik.astro";
+import SekmeCubugu from "../components/SekmeCubugu.astro";
+import Simge from "../components/Simge.astro";
+import SeoHead from "../components/SeoHead.astro";
+import { VARSAYILAN_ACIKLAMA } from "../lib/seo";
+import type { JsonLdGraf } from "../lib/yapisal-veri";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Phone tab bar; the course page turns it off (its player bar is the only fixed bottom element). */
+  sekmeler?: boolean;
+  /** /ayarlar renders the settings inline, so the settings dialog is left out (ids stay unique). */
+  ayarSayfasi?: boolean;
+  /** Search and agent metadata (SeoHead.astro). */
+  noindex?: boolean;
+  jsonLd?: JsonLdGraf;
+  markdown?: string;
+}
+
+const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi = false, noindex = false, jsonLd, markdown } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="tr" class="overflow-x-hidden">
+  <head>
+    <script is:inline>
+      // Theme Initialization
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      const themeColors = { light: "#FCFCFB", dark: "#151515", sepia: "#fbf0e4" };
+      const paintThemeColor = (t) => {
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", themeColors[t] || themeColors.dark));
+      };
+      paintThemeColor(savedTheme);
+      document.addEventListener("DOMContentLoaded", () => paintThemeColor(document.documentElement.getAttribute("data-theme")));
+
+      // Vurgu rengi: html[data-vurgu]; mavi varsayılandır ve öznitelik taşımaz
+      const markVurgu = (v) => document.querySelectorAll("[data-vurgu-sec]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-vurgu-sec") === v)));
+      window.setVurgu = function (v) {
+        if (v === "mavi") document.documentElement.removeAttribute("data-vurgu");
+        else document.documentElement.setAttribute("data-vurgu", v);
+        try { localStorage.setItem("vurgu", v); } catch (e) {}
+        markVurgu(v);
+      };
+      let savedVurgu = "mavi";
+      try { savedVurgu = localStorage.getItem("vurgu") || "mavi"; } catch (e) {}
+      if (savedVurgu !== "mavi") document.documentElement.setAttribute("data-vurgu", savedVurgu);
+      document.addEventListener("DOMContentLoaded", () => markVurgu(savedVurgu));
+
+      try { if (localStorage.getItem("uyari-kapali")) document.documentElement.setAttribute("data-uyari-kapali", ""); } catch (e) {}
+      // Reading size: stored as a word, applied through html[data-yazi]
+      const savedSize = localStorage.getItem("yazi-boyutu") || "normal";
+      document.documentElement.setAttribute("data-yazi", savedSize);
+      const markSize = (v) =>
+        document.querySelectorAll("[data-yazi]").forEach((b) => {
+          if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.getAttribute("data-yazi") === v));
+        });
+      window.setFontSize = function (size) {
+        document.documentElement.setAttribute("data-yazi", size);
+        try { localStorage.setItem("yazi-boyutu", size); } catch (e) {}
+        markSize(size);
+      };
+      document.addEventListener("DOMContentLoaded", () => markSize(savedSize));
+
+      // Global UI Functions
+      window.setTheme = function (theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+        paintThemeColor(theme);
+        markTheme(theme);
+      };
+      // Marks the active theme on every theme button (aria-pressed drives the filled look).
+      const TEMA_SIRASI = ["light", "dark", "sepia"];
+      const TEMA_ADI = { light: "Aydınlık", dark: "Koyu", sepia: "Sepya" };
+      const markTheme = (theme) => {
+        document.querySelectorAll("[onclick^='setTheme(']").forEach((b) => {
+          const m = /setTheme\('(\w+)'\)/.exec(b.getAttribute("onclick") || "");
+          if (m) b.setAttribute("aria-pressed", String(m[1] === theme));
+        });
+        // Single header button: shows the current theme's icon, click moves to the next one
+        document.querySelectorAll("[data-tema-dongu]").forEach((b) => {
+          const t = TEMA_SIRASI.includes(theme) ? theme : "dark";
+          const sonraki = TEMA_SIRASI[(TEMA_SIRASI.indexOf(t) + 1) % TEMA_SIRASI.length];
+          b.setAttribute("data-tema-dongu", t);
+          const etiket = "Tema: " + TEMA_ADI[t] + ". " + TEMA_ADI[sonraki] + " temaya geç";
+          b.setAttribute("aria-label", etiket);
+          b.setAttribute("title", etiket);
+        });
+      };
+      window.cycleTheme = function () {
+        const simdiki = document.documentElement.getAttribute("data-theme") || "dark";
+        const i = TEMA_SIRASI.indexOf(simdiki);
+        window.setTheme(TEMA_SIRASI[(i + 1) % TEMA_SIRASI.length]);
+      };
+      document.addEventListener("DOMContentLoaded", () => markTheme(document.documentElement.getAttribute("data-theme")));
+
+      // Settings window: a native <dialog> (src/styles/katman.css); showModal gives focus, Esc and inert page
+      window.openQuizSettings = function () {
+        const modal = document.getElementById("global-settings-modal");
+        if (modal && !modal.open) modal.showModal();
+      };
+
+      window.closeGlobalSettings = function () {
+        const modal = document.getElementById("global-settings-modal");
+        if (modal && modal.open) modal.close();
+      };
+
+      window.resetGlobalSettings = function () {
+        if (
+          confirm(
+            "Tüm ayarlarını başlangıç değerlerine döndürmek istiyor musun?",
+          )
+        ) {
+          localStorage.setItem("quiz-settings", JSON.stringify({ voiceURI: "" }));
+          window.location.reload();
+        }
+      };
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <SeoHead baslik={`${title} | Açık Öğretim Portal`} aciklama={description} noindex={noindex} jsonLd={jsonLd} markdown={markdown} />
+    <slot name="head" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Açık Öğretim" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | Açık Öğretim Portal</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX for Math Rendering -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+      integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+      integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8"
+      crossorigin="anonymous"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+      integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05"
+      crossorigin="anonymous"
+      onload="document.addEventListener('DOMContentLoaded', function() {
+        var mathElements = document.getElementsByClassName('math-tex');
+        for (var i = 0; i < mathElements.length; i++) {
+          renderMathInElement(mathElements[i], {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+            ],
+            throwOnError : false
+          });
+        }
+    });"
+    ></script>
+
+    <script>
+      import { startViewport } from "../lib/viewport";
+      import { katmanlariBagla } from "../lib/katman";
+      startViewport();
+      katmanlariBagla();
+      // Google Drive sync of the learner's records runs in the background once they signed in on /yedek
+      if (localStorage.getItem("google-esitleme-acik")) {
+        import("../lib/google-esitle").then((m) => m.otomatikEsitlemeKur());
+      }
+      // remoteStorage (the learner's own storage) reconnects by itself; sync in the background once it is connected
+      if (localStorage.getItem("rs-esitleme-acik") && location.pathname !== "/yedek") {
+        import("../lib/rs-esitle").then((m) => m.rsOtomatik());
+      }
+      // Offline support (docs/cevrimdisi.md): the worker is built with the site, so the dev server registers none
+      import("../lib/cevrimdisi/kayit").then((m) => m.cevrimdisiBaslat({ kaydet: import.meta.env.PROD })).catch(() => undefined);
+    </script>
+  </head>
+  <body
+    class="min-h-screen font-sans antialiased flex flex-col overflow-x-clip"
+  >
+    <!-- Disclaimer Banner -->
+    <div class="disclaimer-banner no-print flex items-center justify-center gap-2" id="uyari-seridi">
+      <p class="min-w-0 flex-1 line-clamp-2">
+        Bu portal eğitim amaçlıdır. Kaynak belirterek paylaşılabilir; başka yerde yayımlanamaz.
+        <a href="/telif" class="underline hover:text-warn">Detaylı bilgi</a>
+      </p>
+      <button
+        type="button"
+        id="uyari-kapat"
+        aria-label="Uyarıyı kapat"
+        class="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-scrim"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="layout-header no-print">
+      <nav class="container-base h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2 sm:gap-3 group">
+          <img src="/favicon.svg" alt="" class="w-7 h-7 sm:w-8 sm:h-8" width="32" height="32" />
+          <span
+            class="font-bold text-lg sm:text-xl text-ink transition-all whitespace-nowrap"
+          >
+            AÖF Portal
+          </span>
+        </a>
+        <span class="cevrimdisi-simge" role="img" aria-label="Çevrimdışı" title="Çevrimdışısın: indirdiğin dersler açılır">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg>
+        </span>
+
+        <div class="hidden md:flex items-center gap-3 xl:gap-5 whitespace-nowrap">
+          <!-- Same destinations as the phone tab bar; labels from 1280 px, icons with titles below; university links from 1024 px -->
+          <div class="flex items-center gap-1 lg:border-r lg:border-line lg:pr-3 xl:pr-4" aria-label="Kısayollar">
+            <a href="/derslerim" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Derslerim"><Simge ad="BookOpen" size={18} /><span class="hidden xl:inline">Derslerim</span></a>
+            <a href="/takvim" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Takvim"><Simge ad="CalendarDays" size={18} /><span class="hidden xl:inline">Takvim</span></a>
+            <a href="/calisma" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Çalışma odası"><Simge ad="MonitorPlay" size={18} /><span class="hidden xl:inline">Çalışma odası</span></a>
+            <a href="/ara" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Ara (Ctrl+K)"><Simge ad="Search" size={18} /></a>
+            <a href="/ilerleme" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="İlerleme"><Simge ad="ChartNoAxesColumn" size={18} /></a>
+            <a href="/durum/" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Durum"><Simge ad="ListTree" size={18} /><span class="hidden xl:inline">Durum</span></a>
+            <a href="/cevrimdisi" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Çevrimdışı dersler"><Simge ad="CloudDownload" size={18} /></a>
+          </div>
+          <a href="/anadolu-aof" class="nav-link hidden lg:inline">Anadolu AÖF</a>
+          <a href="/ataturk-aof" class="nav-link hidden lg:inline">ATA-AÖF</a>
+          <a href="/auzef" class="nav-link hidden lg:inline">AUZEF</a>
+          <a href="/ankuzef" class="nav-link hidden lg:inline">Ankara AÖF</a>
+
+          <!-- Theme (one button that cycles light, dark, sepia) and settings -->
+          <div class="flex items-center gap-1 border-l border-line pl-3 xl:pl-4">
+            <button type="button" onclick="cycleTheme()" data-tema-dongu="dark" class="theme-toggle-btn tema-dongu" aria-label="Temayı değiştir" title="Temayı değiştir" data-testid="theme-toggle">
+              <Simge ad="Sun" size={20} class="tema-ikon tema-ikon-light" />
+              <Simge ad="Moon" size={20} class="tema-ikon tema-ikon-dark" />
+              <Simge ad="BookOpenText" size={20} class="tema-ikon tema-ikon-sepia" />
+            </button>
+            <button type="button" onclick="openQuizSettings()" class="theme-toggle-btn" aria-label="Ayarlar" title="Ayarlar">
+              <Simge ad="Settings" size={20} />
+            </button>
+          </div>
+        </div>
+
+        <!-- Phones hide the menu button (the tab bar replaces it), so calendar and study room get header icons -->
+        <div class="ml-auto flex items-center md:hidden">
+          <a href="/takvim" class="q-ikon" aria-label="Akademik takvim" title="Takvim"><Simge ad="CalendarDays" size={20} /></a>
+          <a href="/calisma" class="q-ikon" aria-label="Çalışma odası" title="Çalışma odası"><Simge ad="MonitorPlay" size={20} /></a>
+        </div>
+
+        <!-- Mobile menu button: opens the popover below (no script; icon follows :popover-open in katman.css) -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          popovertarget="mobileMenu"
+          class="lg:hidden grid size-11 place-items-center rounded-full text-ink-muted hover:bg-raised"
+          aria-label="Menü"
+        >
+          <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-ac-ikon" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path class="menu-kapat-ikon" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Menu below 1024 px (narrower than 600 px the tab bar covers the shortcuts): a native popover, light dismiss and Esc for free -->
+      <div id="mobileMenu" popover class="katman-acilir lg:hidden">
+        <nav class="katman-liste" aria-label="Kısayollar">
+          <a href="/derslerim" class="katman-satir"><Simge ad="BookOpen" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Derslerim</span></a>
+          <a href="/takvim" class="katman-satir"><Simge ad="CalendarDays" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Takvim</span></a>
+          <a href="/calisma" class="katman-satir"><Simge ad="MonitorPlay" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Çalışma odası</span></a>
+          <a href="/ara" class="katman-satir"><Simge ad="Search" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Ara</span></a>
+          <a href="/ilerleme" class="katman-satir"><Simge ad="ChartNoAxesColumn" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">İlerleme</span></a>
+          <a href="/durum/" class="katman-satir"><Simge ad="ListTree" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Durum</span></a>
+          <a href="/cevrimdisi" class="katman-satir"><Simge ad="CloudDownload" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Çevrimdışı dersler</span></a>
+        </nav>
+        <nav class="katman-liste" aria-label="Üniversiteler">
+          <a href="/anadolu-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Anadolu AÖF</span></a>
+          <a href="/ataturk-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">ATA-AÖF</span></a>
+          <a href="/auzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">AUZEF</span></a>
+          <a href="/ankuzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Ankara AÖF</span></a>
+        </nav>
+        <div class="grid grid-cols-4 gap-2" role="group" aria-label="Tema ve ayarlar">
+          <button type="button" onclick="setTheme('light')" data-tema="light" class="tema-secim"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Aydınlık</span></button>
+          <button type="button" onclick="setTheme('dark')" data-tema="dark" class="tema-secim"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Koyu</span></button>
+          <button type="button" onclick="setTheme('sepia')" data-tema="sepia" class="tema-secim"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>Sepya</span></button>
+          <button type="button" onclick="openQuizSettings()" class="tema-secim"><Simge ad="Settings" size={24} class="size-6" /><span>Ayarlar</span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Copyright Notice -->
+    <section class="bg-page/80 border-t border-line no-print">
+      <div class="max-w-4xl mx-auto px-4 py-6">
+        <div class="notice-box">
+          <p class="text-ink">
+            <strong>Telif Hakkı Bildirimi:</strong> Sorular ilgili üniversitelere ve hak sahiplerine aittir. Bu site ders çalışmak içindir; kaynak belirterek paylaşabilirsiniz. İçeriğin izinsiz kopyalanıp başka yerde yayımlanması veya satılması yasal sorumluluk doğurabilir.
+          </p>
+          <p class="mt-2 text-ink-muted">
+            Telif hakkı bildirimleri için
+            <a
+              href="https://github.com/acik-ogretim/acik-ogretim.github.io/issues/new?template=copyright.yml&title=[DMCA]:+"
+              target="_blank"
+              rel="noopener"
+            >
+              GitHub Issues
+            </a>
+            bölümünü kullanabilirsiniz. Bildirim üzerine ilgili içerik <strong
+              >7 iş günü</strong
+            > içerisinde kaldırılacaktır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings window: shared overlay contract (DESIGN.md §5), bottom sheet on phones, centered from 768 px -->
+    {!ayarSayfasi && (
+    <dialog id="global-settings-modal" class="katman-yuzey" data-yer="orta" aria-labelledby="ayar-pencere-baslik" closedby="any">
+      <div class="katman-tutamac" aria-hidden="true"></div>
+      <header class="katman-baslik">
+        <div class="katman-baslik-metin">
+          <h2 id="ayar-pencere-baslik" class="katman-ad">Ayarlar</h2>
+          <p class="katman-bilgi">Bu cihazda saklanır</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="katman-kapat" aria-label="Kapat" onclick="closeGlobalSettings()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </header>
+      <div class="katman-govde" tabindex="-1" autofocus>
+        <AyarlarIcerik />
+      </div>
+      <footer class="katman-alt">
+        <button id="btn-reset-settings" type="button" class="katman-dugme" onclick="resetGlobalSettings()">Sıfırla</button>
+        <button id="btn-apply-filters" type="button" class="katman-dugme katman-dugme-birincil" onclick="closeGlobalSettings()">Tamam</button>
+      </footer>
+    </dialog>
+    )}
+
+    <!-- Footer -->
+    <footer class="border-t border-theme bg-theme">
+      <div class="container-base py-8">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <!-- About -->
+          <div>
+            <h3 class="font-semibold text-accent-ink mb-3">
+              Açık Öğretim Portal
+            </h3>
+            <p class="text-ink-muted text-sm">
+              Türkiye'deki açık öğretim fakülteleri öğrencileri için hazırlanmış
+              kapsamlı çalışma materyalleri ve soru bankaları.
+            </p>
+          </div>
+
+          <!-- Universities -->
+          <div>
+            <h3 class="font-semibold text-ink mb-3">Üniversiteler</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="/anadolu-aof" class="footer-link">Anadolu AÖF</a>
+              </li>
+              <li>
+                <a href="/ataturk-aof" class="footer-link">Atatürk AÖF</a>
+              </li>
+              <li>
+                <a href="/auzef" class="footer-link">AUZEF</a>
+              </li>
+              <li>
+                <a href="/ankuzef" class="footer-link">Ankara AÖF</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Corporate & Legal -->
+          <div>
+            <h3 class="font-semibold text-ink mb-3">Kurumsal</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a
+                  href="/rehber"
+                  class="footer-link font-medium text-primary-primary/80"
+                  >Kullanım Rehberi</a
+                >
+              </li>
+              <li>
+                <a href={videos.kanal} target="_blank" rel="noopener" class="footer-link">YouTube kanalı</a>
+              </li>
+              <li>
+                <a href="/hakkimizda" class="footer-link">Hakkımızda</a>
+              </li>
+              <li>
+                <a href="/takvim" class="footer-link">Akademik Takvim</a>
+              </li>
+              <li>
+                <a href="/iletisim" class="footer-link">İletişim</a>
+              </li>
+              <li>
+                <a href="/gizlilik" class="footer-link">Gizlilik Politikası</a>
+              </li>
+              <li>
+                <a href="/yedek" class="footer-link">Kayıtlarını taşı</a>
+              </li>
+              <li>
+                <a href="/telif" class="footer-link">Telif Hakkı</a>
+              </li>
+              <li>
+                <a href="/kullanim-kosullari" class="footer-link">Kullanım Koşulları</a>
+              </li>
+              <li>
+                <a href="/istatistik" class="footer-link">Ziyaret sayıları</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-line"
+        >
+          <p class="text-muted-theme text-sm">
+            © 2026 Açık Öğretim Portal. Eğitim amaçlıdır, ticari değildir.
+          </p>
+          <div class="flex items-center gap-4">
+            <a
+              href="https://github.com/acik-ogretim"
+              class="text-muted-theme hover:text-accent-ink "
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                ></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    {sekmeler && <SekmeCubugu />}
+
+    <!-- Bundled (not inline): 8 KB of settings code shared by every page is cached once as a module (23 Nov 2026). -->
+    <script>
+      import { sesSec } from "../lib/ses-sec";
+
+      document.getElementById("uyari-kapat")?.addEventListener("click", () => {
+        try { localStorage.setItem("uyari-kapali", "1"); } catch (e) {}
+        document.documentElement.setAttribute("data-uyari-kapali", "");
+      });
+      // Global Settings Persistance (Lightweight version of QuizPlayer logic)
+      (function initGlobalSettings() {
+        const defaultSettings = {
+          shuffleQuestions: false,
+          playbackRate: 1.2,
+          showAnswers: true,
+          showExplanations: true,
+          hideIncorrectOptions: false,
+          filterUnite: "all",
+          filterSource: "all",
+          filterIncorrect: false,
+          filterUnanswered: false,
+          voiceURI: "",
+          autoAdvance: true,
+        };
+
+        function loadStoredSettings() {
+          const saved = localStorage.getItem("quiz-settings");
+          return saved
+            ? { ...defaultSettings, ...JSON.parse(saved) }
+            : defaultSettings;
+        }
+
+        function saveStoredSettings(newSettings: Partial<typeof defaultSettings>) {
+          const current = loadStoredSettings(); // merge to avoid overwriting unhandled keys
+          const merged = { ...current, ...newSettings };
+          localStorage.setItem("quiz-settings", JSON.stringify(merged));
+        }
+
+        // Initialize inputs if they exist
+        const settings = loadStoredSettings();
+
+        // AI Settings Logic (Migrated from AISettings.astro)
+        const aiToggle = document.getElementById("ai-enrichment-toggle");
+
+        if (aiToggle instanceof HTMLInputElement) {
+          aiToggle.checked =
+            localStorage.getItem("ai-enrichment-enabled") === "true";
+          aiToggle.addEventListener("change", () => {
+            const checked = aiToggle.checked;
+            localStorage.setItem("ai-enrichment-enabled", String(checked));
+            // Trigger UI update globally if needed
+            document
+              .querySelectorAll(".ai-enrichment-controls")
+              .forEach((btn) => {
+                if (checked) btn.classList.remove("hidden");
+                else btn.classList.add("hidden");
+              });
+          });
+        }
+
+        // Initial UI state for AI buttons
+        const aiEnabled =
+          localStorage.getItem("ai-enrichment-enabled") === "true";
+        document.querySelectorAll(".ai-enrichment-controls").forEach((btn) => {
+          if (aiEnabled) btn.classList.remove("hidden");
+          else btn.classList.add("hidden");
+        });
+
+        function populateDefaultUnits() {
+          const unitSelect = document.getElementById("setting-unit");
+          if (unitSelect instanceof HTMLSelectElement && unitSelect.options.length <= 3) {
+            // If only 'all', 'first_half', 'second_half' exist, add 1-14
+            for (let i = 1; i <= 14; i++) {
+              const opt = document.createElement("option");
+              opt.value = i.toString();
+              opt.text = `Ünite ${i}`;
+              unitSelect.add(opt);
+            }
+          }
+        }
+
+        const bindCheckbox = (id: string, key: keyof typeof defaultSettings) => {
+          const el = document.getElementById(id);
+          if (el instanceof HTMLInputElement) {
+            el.checked = Boolean(settings[key]);
+            el.addEventListener("change", () => {
+              saveStoredSettings({ [key]: el.checked });
+            });
+          }
+        };
+
+        const bindSelect = (id: string, key: keyof typeof defaultSettings) => {
+          const el = document.getElementById(id);
+          if (el instanceof HTMLSelectElement || el instanceof HTMLInputElement) {
+            // Special case for rate which is number
+            if (key === "playbackRate") {
+              el.value = settings[key].toFixed(1);
+              el.addEventListener("change", () => {
+                const val = parseFloat(el.value);
+                saveStoredSettings({ [key]: val });
+              });
+            } else {
+              el.value = settings[key] || "";
+              el.addEventListener("change", () => {
+                saveStoredSettings({ [key]: el.value });
+              });
+            }
+          }
+        };
+
+        // We only bind the 'Programmatic/Global' settings here.
+        // Filters are context dependent so we might not want to save them globally from the index page
+        // BUT the user asked for it. However, QuizPlayer resets them.
+        // So binding them here just means they are 'saved' but will be reset on next quiz load.
+        // That's acceptable behavior for now.
+
+        document.addEventListener("DOMContentLoaded", () => {
+          bindCheckbox("setting-shuffle", "shuffleQuestions");
+          bindCheckbox("setting-show-answers", "showAnswers");
+          bindCheckbox("setting-show-explanations", "showExplanations");
+          bindCheckbox(
+            "setting-hide-incorrect-options",
+            "hideIncorrectOptions",
+          );
+          bindCheckbox("setting-auto-advance", "autoAdvance");
+
+          // Filter Settings
+          bindCheckbox("setting-incorrect", "filterIncorrect");
+          bindCheckbox("setting-unanswered", "filterUnanswered");
+
+          populateDefaultUnits();
+          bindSelect("setting-unit", "filterUnite");
+          bindSelect("setting-source", "filterSource");
+
+          bindSelect("setting-playback-rate", "playbackRate");
+          bindSelect("setting-voice", "voiceURI");
+
+          // Sound Test Button Listener
+          const testBtn = document.getElementById("btn-test-voice-settings");
+          if (testBtn) {
+            testBtn.addEventListener("click", () => {
+              const currentSettings = loadStoredSettings();
+              const synth = window.speechSynthesis;
+
+              // Cancel any current speech and wait a bit
+              synth.cancel();
+
+              setTimeout(() => {
+                const text =
+                  "Bu bir ses denemesidir. Ses ayarları başarıyla uygulandı.";
+                const utter = new SpeechSynthesisUtterance(text);
+
+                // Critical: Explicitly set language/rate
+                utter.rate = currentSettings.playbackRate || 1.2;
+
+                sesSec(utter, currentSettings.voiceURI);
+
+                synth.speak(utter);
+              }, 50);
+            });
+          }
+
+          // Populate voices globally
+          const voiceSelect = document.getElementById("setting-voice");
+          if (voiceSelect) {
+            const populateVoices = () => {
+              const voices = window.speechSynthesis.getVoices();
+
+              const trVoices = voices.filter((v) =>
+                v.lang.toLowerCase().replace("_", "-").includes("tr-tr"),
+              );
+              // Multilingual voices (e.g. Edge "...Multilingual") read Turkish text too
+              const multiVoices = voices.filter(
+                (v) => /multilingual/i.test(v.name) && !trVoices.includes(v),
+              );
+              const addGroup = (label: string, list: SpeechSynthesisVoice[]) => {
+                if (list.length === 0) return;
+                const group = document.createElement("optgroup");
+                group.label = label;
+                list.forEach((voice) => {
+                  const opt = document.createElement("option");
+                  opt.value = voice.voiceURI;
+                  opt.text = `${voice.name} (${voice.lang})`;
+                  if (voice.voiceURI === settings.voiceURI) opt.selected = true;
+                  group.appendChild(opt);
+                });
+                voiceSelect.appendChild(group);
+              };
+
+              voiceSelect.innerHTML =
+                '<option value="">Cihazın varsayılan sesi</option>';
+              if (trVoices.length === 0 && multiVoices.length === 0) {
+                addGroup("Tüm sesler", voices);
+              } else {
+                addGroup("Türkçe", trVoices);
+                addGroup("Çok dilli", multiVoices);
+              }
+            };
+
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+              speechSynthesis.onvoiceschanged = populateVoices;
+            }
+          }
+        });
+      })();
+    </script>
+      <!-- Cookieless page counts (Cloudflare Web Analytics): no cookies, no personal identifiers -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b60faeb68e3041289612ba4d93c0e2ef"}'></script>
+    <!-- Anonymous unique-visitor counter (workers/sayac): no cookies, daily-rotating hash, aggregate counts only -->
+    <script is:inline>
+      (function () {
+        try {
+          if (location.hostname !== "acik-ogretim.github.io") return;
+          var u = "https://acik-ogretim-sayac.wildgenie.workers.dev/hit";
+          var v = JSON.stringify({ p: location.pathname });
+          if (!(navigator.sendBeacon && navigator.sendBeacon(u, new Blob([v], { type: "text/plain" })))) {
+            fetch(u, { method: "POST", body: v, keepalive: true, mode: "cors" }).catch(function () {});
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style is:global>
+      /* Header theme button: only the current theme's icon is shown */
+      .tema-dongu .tema-ikon { display: none; }
+      .tema-dongu[data-tema-dongu="light"] .tema-ikon-light,
+      .tema-dongu[data-tema-dongu="dark"] .tema-ikon-dark,
+      .tema-dongu[data-tema-dongu="sepia"] .tema-ikon-sepia { display: block; }
+    </style>
+  </body>
+</html>

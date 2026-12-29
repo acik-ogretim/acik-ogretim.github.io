@@ -1,0 +1,293 @@
+---
+import Simge from "../components/Simge.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Gizlilik Politikası" description="Açık Öğretim Portal gizlilik politikası: çerez ve kişiyi izleyen araç yok; çözüm kayıtların yalnız senin tarayıcında durur.">
+    <div class="page-header-wrapper">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-line"
+            >
+            </div>
+        </div>
+
+        <div class="container-narrow relative">
+            <h1 class="page-title text-theme">
+                <span class="text-4xl"><Simge ad="ShieldCheck" /></span>
+                Gizlilik Politikası
+            </h1>
+
+            <div class="space-y-8 text-muted-theme">
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Veri Toplama ve Kullanım
+                    </h2>
+                    <p>
+                        Açık Öğretim Portal, kullanıcılarından <strong
+                            >herhangi bir kişisel veri (ad, e-posta, telefon
+                            vb.) toplamaz ve saklamaz.</strong
+                        >
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 ml-4 mt-4">
+                        <li>İçerik durumu tablosunda seçtiğiniz sütunlar yalnız bu tarayıcıda saklanır. Arama ve süzgeçler paylaşılabilir sayfa adresine yazılır; kişisel bilgi yazmayın. İndirilen CSV dosyası cihazınızda kalır.</li>
+                        <li>Sistemde üyelik veya kayıt zorunluluğu yoktur.</li>
+                        <li>
+                            Çözdüğünüz soruların istatistikleri ve favori
+                            dersleriniz yalnızca kendi tarayıcınızın <strong
+                                >Local Storage (Yerel Depolama)</strong
+                            > alanında saklanır.
+                        </li>
+                        <li>
+                            Her ders için kaldığınız soru, Çözme kipinde verdiğiniz
+                            cevaplar ve seçtiğiniz soru sıralaması da yalnız bu
+                            alanda durur. Ders menüsündeki <strong>Üniteyi temizle</strong>,
+                            <strong>Dersi temizle</strong> ve <strong>Kaldığın yeri sıfırla</strong>
+                            eylemleri bunları bu cihazdan siler; birkaç saniye içinde
+                            "Geri al" ile geri getirebilirsiniz.
+                        </li>
+                        <li>
+                            Bu veriler sunucularımıza gönderilmez ve bizim
+                            tarafımızdan erişilemez.
+                        </li>
+                        <li>
+                            Tarayıcı geçmişinizi temizlediğinizde bu veriler
+                            silinir. Silinmesini istemiyorsanız aşağıdaki
+                            yollardan biriyle yedekleyebilirsiniz.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Kayıtları Cihazlar Arasında Taşıma
+                    </h2>
+                    <p>
+                        <a href="/yedek" class="text-accent-ink hover:underline">Kayıtlarını taşı</a>
+                        sayfasındaki yolların hepsi isteğe bağlıdır. Hiçbirinde kayıtlarınız bize gelmez;
+                        tarayıcınız doğrudan sizin seçtiğiniz yerle konuşur. Taşınan kayıtlar: çözdüğünüz
+                        sorular, yanlışlarınız, favorileriniz, ayarlarınız ve sohbet geçmişiniz. Yapay zekâ
+                        anahtarlarınız hiçbir yolda taşınmaz. Her dersteki kaldığınız yer, Çözme kipindeki
+                        cevaplarınız ve soru sıralama tercihiniz de taşınır. Google eşitlemesinin açık olup
+                        olmadığı ve son eşitleme zamanı yalnız o cihazda kalır.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 ml-4 mt-4">
+                        <li>
+                            <strong>Kendi deponuz (remoteStorage):</strong> Kayıtlar sizin bağladığınız kişisel
+                            depoda tutulur ve o deponun sağlayıcısının koşullarına tabidir. Bağlantıyı depo
+                            kutusundan istediğiniz an kesebilirsiniz.
+                        </li>
+                        <li>
+                            <strong>Google hesabı:</strong> Kayıtlar kendi Google Drive'ınızda, yalnız bu sitenin
+                            görebildiği gizli uygulama klasöründe tutulur. Site Drive'ınızdaki başka hiçbir dosyayı
+                            göremez. Erişimi "Çıkış yap" düğmesiyle ya da Google hesap ayarlarınızdan kaldırabilirsiniz.
+                        </li>
+                        <li>
+                            <strong>GitHub:</strong> Kayıtlar tarayıcınızda sizin parolanızla şifrelenir ve kendi
+                            GitHub hesabınızdaki gizli bir gist'e yazılır. GitHub yalnız şifreli metni görür;
+                            parolanızı unutursanız kayıt açılamaz.
+                        </li>
+                        <li>
+                            <strong>Cihazdan cihaza:</strong> Aynı parolayı giren iki cihaz, herkese açık Nostr
+                            aktarıcıları üzerinden birbirini bulur ve kayıtlarını doğrudan, parolayla şifreli
+                            olarak birbirine gönderir. Aktarıcılar yalnız parolanın özetinden üretilen oda adını görür.
+                        </li>
+                        <li>
+                            <strong>Dosya:</strong> Kayıtlar bir dosyaya yazılır; dosyayı nereye koyacağınıza siz
+                            karar verirsiniz. Bu yol internet gerektirmez.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Çevrimdışı kullanım
+                    </h2>
+                    <p>
+                        Siteyi internetsiz de açabilmen için tarayıcın sitenin sayfalarını, betiklerini ve
+                        indirmeyi seçtiğin dersleri kendi <strong>önbelleğinde</strong> (Cache Storage, service worker)
+                        tutar. Bu kopyalar herkese açık sayfaların aynısıdır; içlerinde senin hakkında bilgi yoktur
+                        ve hiçbir yere gönderilmez. Sürüm denetimi için site yalnız herkese açık sürüm dosyalarını
+                        indirir; hangi dersleri indirdiğin cihazından çıkmaz. İndirilen dersleri
+                        <a href="/cevrimdisi/" class="underline">Çevrimdışı</a> sayfasından silebilirsin; bu,
+                        cevaplarına ve kaldığın yere dokunmaz. "Kalıcı depolama" iznini istersen tarayıcıdan bu
+                        kopyaları yer daralınca silmemesini istemiş olursun; izin kimseyle paylaşılmaz.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Çerezler (Cookies)
+                    </h2>
+                    <p>
+                        Sitemiz, kullanıcı deneyimini iyileştirmek için sadece
+                        zorunlu yerel depolama özelliklerini kullanır (örneğin:
+                        tema tercihi, son kalınan yer). Reklam veya izleme
+                        amaçlı üçüncü taraf çerezleri kullanılmamaktadır.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Yapay Zeka (AI) Asistanı ve Veri Gizliliği
+                    </h2>
+                    <div class="space-y-3">
+                        <p>
+                            Ders asistanı ve açıklama menüsü isteğe bağlıdır ve kendi
+                            API anahtarınızla çalışır. Desteklenen sağlayıcılar:
+                            Google Gemini, OpenAI, Anthropic ve OpenRouter.
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 ml-4">
+                            <li>
+                                <strong>API Anahtarı Saklama:</strong> Girdiğiniz
+                                anahtar yalnızca tarayıcınızın <strong>Local Storage</strong>
+                                alanında şifrelenmeden saklanır. Bu sitenin sunucusu
+                                yoktur; anahtar bize gönderilmez ve kaydedilmez.
+                            </li>
+                            <li>
+                                <strong>Veri İşleme:</strong> Sohbete yazdıklarınız,
+                                ilgili soru, şık, açıklama ve ünite özetleri, istek
+                                sırasında tarayıcınızdan doğrudan seçtiğiniz sağlayıcıya
+                                gönderilir. Sohbet geçmişiniz yalnızca tarayıcınızda tutulur.
+                            </li>
+                            <li>
+                                <strong>Çözüm Kaydı:</strong> Asistan, zayıf konuları
+                                bulmak için tarayıcınızda tutulan çözüm kaydınızı okuyabilir;
+                                bu kayıt da yalnızca seçtiğiniz sağlayıcıya iletilir.
+                            </li>
+                            <li>
+                                <strong>Üçüncü Taraf Politikaları:</strong> Gönderilen
+                                veriler seçtiğiniz sağlayıcının gizlilik politikası ve
+                                hizmet şartlarına tabidir.
+                            </li>
+                            <li>
+                                <strong>Sesle Yazma ve Canlı Konuşma:</strong> Mikrofonla
+                                yazdığınızda konuşmanız tarayıcınızın kendi ses tanıma
+                                hizmetiyle yazıya çevrilir; bazı tarayıcılar bunun için sesi
+                                kendi sunucularına gönderir (Chrome'da Google). Cevapların
+                                sesli okunması cihazınızdaki seslerle yapılır. Ses seçmezsen cihazının varsayılan sesi kullanılır.
+                            </li>
+                            <li>
+                                <strong>İstediğiniz An Silme:</strong> Anahtarınızı
+                                Ayarlar menüsünden silebilir, sohbetleri "Sohbet geçmişi"
+                                penceresinden tek tek silebilir ya da tarayıcı verilerini
+                                silebilirsiniz.
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Ziyaret Sayıları
+                    </h2>
+                    <p>
+                        Hangi sayfaların ve derslerin ne kadar kullanıldığını
+                        görmek için Cloudflare Web Analytics kullanılır. Bu
+                        araç çerez kullanmaz, sizi siteler arasında izlemez ve
+                        kimliğinizi belirleyecek bir bilgi saklamaz; yalnız
+                        sayfa adresi, ülke, tarayıcı türü ve yükleme süresi gibi
+                        toplu sayılar tutulur. Soru cevaplarınız, notlarınız ve
+                        sohbetleriniz bu sayılara dahil değildir.
+                    </p>
+                    <p class="mt-3">
+                        Tekil ziyaretçi sayısı için ayrıca kendi anonim sayacımız
+                        çalışır. Sayaç çerez kullanmaz, IP adresinizi ya da tarayıcı
+                        bilginizi saklamaz; her gün değişen, geri çevrilemez bir özet
+                        değerle aynı kişiyi bir sayfada günde bir kez sayar. Bu değer
+                        günler arasında eşleştirilemez ve yalnız toplam sayılar
+                        tutulur.
+                    </p>
+                    <p class="mt-4">
+                        Tekil ziyaretçi sayısı için sitenin kendi sayacı da
+                        çalışır. Ziyaretçi, IP adresi ve tarayıcı bilgisinden o
+                        güne özel, geri çözülemeyen bir özetle tanınır; IP adresi
+                        ve tarayıcı bilgisi saklanmaz, özet ertesi gün değişir.
+                        Böylece aynı kişi bir sayfayı gün içinde birden çok kez
+                        açsa da bir kez sayılır. Toplu sayılar herkese açık
+                        Ziyaret sayıları sayfasında görünür.
+                    </p>
+                </section>
+
+                <section class="content-card" id="yapay-zeka">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Arama Motorları ve Yapay Zekâ Ajanları
+                    </h2>
+                    <p>
+                        Site haritası, robots.txt ve llms.txt dosyaları yalnız
+                        herkese açık ders sayfalarını tanıtır; senin kayıtların
+                        bu dosyalara hiçbir zaman girmez. Ders sayfalarındaki
+                        yapılandırılmış veri de yalnız dersin adını, üniversitesini
+                        ve soru sayısını anlatır.
+                    </p>
+                    <p class="mt-3">
+                        Tarayıcın yapay zekâ ajanlarına sayfa araçları sunuyorsa
+                        (WebMCP, deneysel), site ders arama, üniteye gitme ve
+                        süzgeç gibi birkaç araç kaydeder. Bu araçlar yalnız senin
+                        tarayıcında çalışır: sayfayı kaydırır, süzgeci değiştirir
+                        ve kaldığın yeri bu cihazdaki kayıttan okur. Siteye ya da
+                        üçüncü bir tarafa veri göndermez, cevaplarını silemez.
+                        Ajanın gördüğü bilgiyi ajanın kendi hizmeti işler; o
+                        hizmetin gizlilik koşullarına bak.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Tartışma ve Hata Bildirimi
+                    </h2>
+                    <p>
+                        Soru kartlarındaki konuşma simgesi ve ders başlığındaki
+                        bayrak simgesi, soruyu ya da dersi GitHub üzerinde
+                        tartışmanızı ve hata bildirmenizi sağlar. Tartışma
+                        alanı giscus aracıyla, yalnız siz açtığınızda yüklenir.
+                        Yorum yazmak ya da bildirim göndermek için GitHub
+                        hesabınızla giriş yaparsınız; yazdıklarınız herkese
+                        açık olarak GitHub'da durur ve GitHub'ın gizlilik
+                        koşullarına tabidir. Bildirim düğmeleri, ekrandaki soru
+                        bilgisini ve açıklamayı önceden doldurulmuş bir GitHub
+                        formuna taşır; formu siz göndermeden hiçbir şey
+                        paylaşılmaz.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Kaynağı Açık
+                    </h2>
+                    <p>
+                        Bu projenin tüm kaynak kodları GitHub üzerinde şeffaf
+                        bir şekilde yayınlanmaktadır. Dilerseniz kodları
+                        inceleyerek veri güvenliği konusunda kendi denetiminizi
+                        yapabilirsiniz.
+                    </p>
+                    <a
+                        href="https://github.com/acik-ogretim/acik-ogretim.github.io"
+                        target="_blank"
+                        class="text-accent-ink hover:underline mt-2 inline-block"
+                    >
+                        GitHub Deposunu İncele
+                    </a>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Politika Güncellemeleri
+                    </h2>
+                    <p>
+                        Bu gizlilik politikası zaman zaman güncellenebilir.
+                        Gelecekte siteye çerez (cookie) kullanımı, takip
+                        araçları veya benzeri özelliklerin eklenmesi durumunda,
+                        yapılacak tüm değişiklikler ve kullanım detayları şeffaf
+                        bir şekilde <strong>bu sayfada ilan edilecektir.</strong
+                        >
+                    </p>
+                    <p class="mt-2 text-sm text-ink-muted">
+                        Son Güncelleme: {new Date().toLocaleDateString("tr-TR")}
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+</Layout>

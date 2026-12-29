@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "s-a3fcfa7e3f24",
+    "unitNumber": 0,
+    "text": "Arazi kullanımı rasterinde orman, tarla ve yerleşim farklı tam sayı kodlarıyla tutuluyor. Yeni ızgarada her hücreye en yakın kaynak hücrenin kodu doğrudan aktarılacak. Hangi yeniden örnekleme yöntemi kullanılmalıdır?",
+    "options": {
+      "A": "Aritmetik ortalama",
+      "B": "Bilineer enterpolasyon",
+      "C": "En yakın komşu yöntemi",
+      "D": "Kübik evrişim",
+      "E": "Çoğunluk yöntemi"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-76762048ae3d",
+    "unitNumber": 0,
+    "text": "Bir yağış rasterinde ölçüm yapılan bir istasyonun çevresinde yağış kaydedilmemiş, başka bir bölgede ise sensör arızası nedeniyle değer alınamamıştır. Bu iki durum nasıl kodlanmalıdır?",
+    "options": {
+      "A": "İlkinde sıfır, ikincisinde NoData",
+      "B": "İlkinde sıfır, ikincisinde bölge ortalaması",
+      "C": "Her iki bölgede sıfır",
+      "D": "İlkinde NoData, ikincisinde sıfır",
+      "E": "Her iki bölgede NoData"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b3f23ea53766",
+    "unitNumber": 0,
+    "text": "Enlem ve boylam olarak kaydedilmiş okul noktaları, aynı datuma dayanan yerel bir projeksiyonda metre cinsinden yeni bir vektör dosyası olarak teslim edilecek. ArcGIS&#8217;te hangi işlem bu çıktıyı üretir?",
+    "options": {
+      "A": "Project aracında hedef sistemi seçmek",
+      "B": "Koordinat etiketlerini yuvarlamak",
+      "C": "Öznitelik tablosunu dışa aktarmak",
+      "D": "Veri çerçevesinin birimini değiştirmek",
+      "E": "Define Projection ile hedef sistemi atamak"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-51b17c7134e8",
+    "unitNumber": 0,
+    "text": "Bir okul noktaları dosyasının koordinat sistemi bilgisi kaybolmuştur. Üretim kaydında sistemin adı ve parametreleri doğrulanmış, mevcut koordinatların bu sisteme uygun olduğu görülmüştür. ArcGIS&#8217;te sayıları değiştirmeden hangi işlem yapılmalıdır?",
+    "options": {
+      "A": "Project ile yeni koordinatlar üretmek",
+      "B": "Project Raster ile hücreleri dönüştürmek",
+      "C": "Shift ile noktaları ötelemek",
+      "D": "Rotate ile geometrileri döndürmek",
+      "E": "Define Projection ile sistemi tanımlamak"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c5524e827099",
+    "unitNumber": 0,
+    "text": "Kare hücreli bir arazi örtüsü rasterinde her hücrenin kenarı 20 metredir. Okul çevresinde 15 tam hücre çayır sınıfındadır. Bu hücrelerin temsil ettiği toplam alan kaç metrekaredir?",
+    "options": {
+      "A": "6.000 metrekare",
+      "B": "400 metrekare",
+      "C": "1.200 metrekare",
+      "D": "300 metrekare",
+      "E": "3.000 metrekare"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-537cb1c1d506",
+    "unitNumber": 0,
+    "text": "ArcMap&#8217;te okul katmanında öğrenci sayısı 500&#8217;ü aşan okulların kayıtları geçici olarak işaretlenecek. Öğrenci sayısı sayısal bir alanda tutuluyor. Hangi işlem uygundur?",
+    "options": {
+      "A": "Konuma göre seçim yapmak",
+      "B": "Tabloyu okul adına göre sıralamak",
+      "C": "Özniteliğe göre seçim yapmak",
+      "D": "Katmanın saydamlığını ayarlamak",
+      "E": "Veri çerçevesinin ölçeğini değiştirmek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fb534edac468",
+    "unitNumber": 0,
+    "text": "Bir okul bahçesinin sınırı değişmeden bahçe içine ayrı bir spor alanı ayrılıyor. Spor alanı ile kalan bahçeye farklı kullanım kodları verilecek. Mevcut çokgen üzerinde hangi işlem yapılmalıdır?",
+    "options": {
+      "A": "Çokgenin merkez noktasını üretmek",
+      "B": "Dış sınırdaki köşeleri seyrekleştirmek",
+      "C": "Çokgeni yeni sınır boyunca bölmek",
+      "D": "Komşu çokgenleri tek kayıtta birleştirmek",
+      "E": "Çokgenin çevresine tampon oluşturmak"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1ab17478ed7b",
+    "unitNumber": 0,
+    "text": "Okul bahçesindeki ağaçların türleri çınar, meşe ve ıhlamur olarak kaydedilmiş. Türler arasında büyüklük sırası çağrıştırmadan ayrım yapmak için hangi gösterim uygundur?",
+    "options": {
+      "A": "Gövde simgelerini giderek büyütmek",
+      "B": "Tek rengin açıklığını kademeli değiştirmek",
+      "C": "Tür kodlarının ortalamasına göre boyut vermek",
+      "D": "Her türe farklı renk tonu vermek",
+      "E": "Simgelerin çizgi kalınlığını artırmak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-423be02a8d39",
+    "unitNumber": 0,
+    "text": "Sayısallaştırılan iki patikanın uçları ekranda birleşmiş görünse de yakından bakıldığında arada ince bir boşluk kalıyor. Yeni çizginin ucunu mevcut çizginin bitiş noktasına tam olarak yerleştirmek için hangi düzenleme özelliği kullanılmalıdır?",
+    "options": {
+      "A": "Çizgi yumuşatma",
+      "B": "Ölçeğe bağlı görünürlük",
+      "C": "Öznitelik birleştirme",
+      "D": "Uç nokta yakalama",
+      "E": "Etiket konumlandırma"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-844cd43b5630",
+    "unitNumber": 0,
+    "text": "Bir öğrenci shapefile biçimindeki okul katmanını taşırken aynı adlı bileşenlerden birini unutuyor. Okul adları ve öğrenci sayıları gibi özniteliklerin bulunduğu dosyanın uzantısı hangisidir?",
+    "options": {
+      "A": ".sbn",
+      "B": ".prj",
+      "C": ".shp",
+      "D": ".shx",
+      "E": ".dbf"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d19cb754deff",
+    "unitNumber": 0,
+    "text": "Bir öğrencinin elindeki veri her biri 10 metreye 10 metrelik bitişik karelerden oluşuyor. Her karede o konum için tahmin edilen sıcaklık var. Bu veri hangi biçimde modellenmiştir?",
+    "options": {
+      "A": "Nokta detay sınıfı",
+      "B": "Tek bantlı raster yüzeyi",
+      "C": "Çizgi tabanlı ulaşım ağı",
+      "D": "Bağımsız adres tablosu",
+      "E": "Düzensiz üçgen ağı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4e973c6a8446",
+    "unitNumber": 0,
+    "text": "Bir coğrafya öğretmeni dünya haritasında farklı enlemlerdeki orman bölgelerinin kapladığı yüzeyleri görsel olarak karşılaştıracak. Projeksiyon seçiminde hangi özellik önceliklidir?",
+    "options": {
+      "A": "Merkezden uzaklıkların korunması",
+      "B": "Alan oranlarının korunması",
+      "C": "Yerel açıların korunması",
+      "D": "Ekvator uzunluğunun korunması",
+      "E": "Merkezden yönlerin korunması"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3fdd5fab49d7",
+    "unitNumber": 0,
+    "text": "Kampüs planında öğrencilerin bisiklet sürebileceği yolların izlediği güzergâh ve birbirine bağlandığı kavşaklar gösterilecek. Yol genişliği incelenmeyecek. Yollar için hangi temsil uygundur?",
+    "options": {
+      "A": "Yol adlarını taşıyan tekil noktalar",
+      "B": "Yol türünü taşıyan kare hücreler",
+      "C": "Merkez hatlarını izleyen çizgiler",
+      "D": "Yol kaplamasını çevreleyen çokgenler",
+      "E": "Kavşak sayısını veren mahalle alanları"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-73773f44d56f",
+    "unitNumber": 0,
+    "text": "Bir okulun gezi haritası fotokopide her iki yönde aynı oranda küçültülüyor. Yeniden hesaplama yapmadan hangi ögeyle çıktı üzerinden mesafe ölçülebilir?",
+    "options": {
+      "A": "Kuzey oku",
+      "B": "Kesir ölçek",
+      "C": "Sembol anahtarı",
+      "D": "Pafta numarası",
+      "E": "Çizgi ölçek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-16d23c6e6839",
+    "unitNumber": 0,
+    "text": "Bir öğrenci iki mahallenin kütüphane üye sayılarını karşılaştırıyor. Nüfusları çok farklı olan mahallelerde yaşayanların ne kadarının üye olduğunu göstermek için hangi değer hesaplanmalıdır?",
+    "options": {
+      "A": "Üye sayısının kitap sayısına oranı",
+      "B": "Üye sayısının mahalle nüfusuna oranı",
+      "C": "Üye sayısının mahalle alanına oranı",
+      "D": "Mahalle nüfusunun yüzölçümüne oranı",
+      "E": "Mahalle nüfusunun bina sayısına oranı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a58ef9acd5e3",
+    "unitNumber": 0,
+    "text": "Bir haritada 40 mahallenin birbirinden farklı okuryazarlık oranları dört sınıfa ayrılacak. Her sınıfta on mahalle bulunması istendiğine göre hangi sınıflandırma seçilmelidir?",
+    "options": {
+      "A": "Elle belirlenen sabit yüzde aralıkları",
+      "B": "Eşit aralıklı sınıflama",
+      "C": "Doğal kırılmalar",
+      "D": "Standart sapma sınıflaması",
+      "E": "Eşit sayılı sınıflama"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-cc72cf1a94cc",
+    "unitNumber": 0,
+    "text": "Öğrenciler bir ilçedeki kitap değişim dolaplarını işaretliyor. Dolapların çoğu üç okulun çevresinde birbirine çok yakınken ilçenin kalanında geniş boşluklar var. Bu gözlem hangi dağılış biçimini destekler?",
+    "options": {
+      "A": "Tek eksenli çizgisel dağılış",
+      "B": "Eş merkezli halkasal dağılış",
+      "C": "Kare ızgara biçiminde dağılış",
+      "D": "Kümelenmiş dağılış",
+      "E": "Düzenli aralıklı dağılış"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-40536410d04d",
+    "unitNumber": 0,
+    "text": "Ölçeği 1/25.000 olan basılı bir gezi haritasında iki durak arasındaki düz çizgi 6 santimetredir. Arazideki yatay karşılığı kaç metredir?",
+    "options": {
+      "A": "2.500 metre",
+      "B": "1.500 metre",
+      "C": "600 metre",
+      "D": "15.000 metre",
+      "E": "150 metre"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bb35f6968cf9",
+    "unitNumber": 0,
+    "text": "Bir servis durağı kuş uçuşu 200 metre uzaktadır. Aradaki dereyi geçmek için köprüden yürüyen öğrenci durağa 750 metrede ulaşır. İki ölçüm arasındaki farkı hangi kavram çifti açıklar?",
+    "options": {
+      "A": "Doğrusal uzaklık ve ağ mesafesi",
+      "B": "Yatay uzaklık ve düşey yükseklik",
+      "C": "Göreli yön ve coğrafi kuzey",
+      "D": "Alan büyüklüğü ve sınır uzunluğu",
+      "E": "Yerel ölçek ve bölgesel ölçek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-22d9b18c6cd4",
+    "unitNumber": 0,
+    "text": "Bir öğrenci yeni kayıt yaptıran arkadaşına kütüphanenin yerini “Spor salonunun kuzeyinde, göletin batısında” diye tarif ediyor. Öğrenci hangi bilgiyi kullanmıştır?",
+    "options": {
+      "A": "Mutlak yükseltiyi",
+      "B": "Coğrafi koordinatları",
+      "C": "Yüzey eğimini",
+      "D": "Göreli konumu",
+      "E": "İzdüşüm alanını"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5e84b2ad091b",
+    "unitNumber": 0,
+    "text": "ArcMap içinde derece cinsinden kayıtlı şubeler, metre kullanan veri çerçevesinde yollarla örtüşüyor. İşletme başka bir yazılım için metre koordinatları saklayan yeni bir vektör veri kümesi istiyor. Hangi işlem uygundur?",
+    "options": {
+      "A": "Project aracıyla hedef sistemde yeni çıktı üretmek",
+      "B": "Veri çerçevesinin gösterim birimini metre seçmek",
+      "C": "Define Projection ile kaynak sistemin adını değiştirmek",
+      "D": "Harita görünümünü yeni belge olarak kaydetmek",
+      "E": "Katman özelliklerini ayrı katman dosyasına yazmak"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8e7c96195e4c",
+    "unitNumber": 0,
+    "text": "Bir ekip, konumları 27°30′ doğu biçiminde verilen işaretleri ondalık derece bekleyen bir sisteme 27,30° olarak aktarıyor. Doğru boylam değeri hangisidir?",
+    "options": {
+      "A": "27,03° doğu",
+      "B": "27,18° doğu",
+      "C": "27,50° doğu",
+      "D": "27,75° doğu",
+      "E": "27,60° doğu"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-399326bd1455",
+    "unitNumber": 0,
+    "text": "Hücre boyutları ve koordinat sistemleri aynı olan iki rasterin hücre köşeleri yarım hücre kayıktır. Çıktının mevcut referans ızgarasıyla çakışması için ArcGIS ortamında hangi ayar kullanılmalıdır?",
+    "options": {
+      "A": "Görüntü piramitlerini yeniden hesaplamak",
+      "B": "Rasterin sayısal değer türünü değiştirmek",
+      "C": "İki katmanın sınıf sınırlarını eşitlemek",
+      "D": "Çıktının renk haritasını yeniden oluşturmak",
+      "E": "Referans rasteri Snap Raster olarak belirlemek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-65507e35f932",
+    "unitNumber": 0,
+    "text": "Bir yağış rasterinde ölçüm yapılamayan 10 hücreye sıfır yazılmıştır. Geri kalan hücrelerin ortalaması pozitiftir. Tüm hücrelerin ortalaması alındığında geçerli ölçümlerin ortalamasına göre ne olur?",
+    "options": {
+      "A": "Ortalama artar çünkü geçerli ölçüm sayısı azalır.",
+      "B": "Ortalama sıfırlanır çünkü boş hücreler vardır.",
+      "C": "Ortalama değişmez çünkü toplam yağış sabit kalır.",
+      "D": "Ortalama düşer çünkü payda büyürken toplam sabit kalır.",
+      "E": "Ortalama artar çünkü ölçülmeyen alan büyür."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-af63d8a6f53c",
+    "unitNumber": 0,
+    "text": "Bir ekip eğim rasterindeki her hücreyi belirlediği eşiklere göre düşük, orta veya yüksek eğim koduna dönüştürecektir. Izgara yerleşimi değişmeyecekse hangi işlem seçilmelidir?",
+    "options": {
+      "A": "Değer aralıklarını yeniden sınıflandırma",
+      "B": "Komşu hücrelerin ortalamasını hesaplama",
+      "C": "Hücrelere en yakın istasyonu belirleme",
+      "D": "Rasterin dış sınırlarını kırpma",
+      "E": "Hücre boyutunu büyüterek toplulaştırma"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a30ffc44a22d",
+    "unitNumber": 0,
+    "text": "Bir kurumda şube kodları 0042 gibi dört karakterden oluşuyor. Dışarı aktarılan kayıtlarda baştaki sıfırlar kaybolduğu için başka bir tabloyla eşleşme bozuluyor. Yeni alan nasıl tanımlanmalıdır?",
+    "options": {
+      "A": "En az dört karakterlik metin alanı",
+      "B": "Otomatik artan nesne kimliği alanı",
+      "C": "Dört basamaklı tamsayı alanı",
+      "D": "İki ondalık basamaklı sayı alanı",
+      "E": "Hesaplanmış uzunluk değeri alanı"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f41c8f1aa20",
+    "unitNumber": 0,
+    "text": "Bir teknik büro ArcMap içinde hazırladığı katman dosyasını başka bir kuruma gönderiyor. Karşı kurumda gerekli kaynak vektör verisi bulunmadığı için katman açılamıyor. Hangi işlem teslim sorununu çözer?",
+    "options": {
+      "A": "Katman dosyasını başka adla yeniden kaydetmek",
+      "B": "Harita belgesinin başlangıç ölçeğini değiştirmek",
+      "C": "Çizgi sembollerini daha sade bir biçime çevirmek",
+      "D": "Kaynak veriyi de gönderip katman bağlantısını düzeltmek",
+      "E": "Öznitelik alanlarının görünen adlarını kısaltmak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f565c8d7a33",
+    "unitNumber": 0,
+    "text": "Bir kooperatif aynı üreticiye ait bitişik tarla poligonlarının ortak iç sınırlarını kaldırıp üretici bazında alanlar oluşturacaktır. Hangi işlem uygundur?",
+    "options": {
+      "A": "Tarlaları ilçe sınırıyla kırpma",
+      "B": "Parsel çizgilerine tampon uygulama",
+      "C": "Üretici koduna göre çözündürme",
+      "D": "Poligonları ayrı çizgilere dönüştürme",
+      "E": "Her tarladan merkez noktası üretme"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1a30abdba7c5",
+    "unitNumber": 0,
+    "text": "Bir ekip her 10 metrelik kare için yüzey sıcaklığını saklayacak ve eşleşen kareler arasında sıcaklık farkı hesaplayacaktır. Hangi veri yapısı bu işlemle doğrudan uyumludur?",
+    "options": {
+      "A": "Değerleri düzenli hücrelerde tutan raster",
+      "B": "İstasyon konumlarını saklayan nokta katmanı",
+      "C": "Ölçüm güzergâhlarını saklayan çizgi katmanı",
+      "D": "Sıcaklık eğrilerini tutan çizgi katmanı",
+      "E": "Mahalle ortalamalarını tutan poligon katmanı"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b2554baf2e8e",
+    "unitNumber": 0,
+    "text": "Bir araştırmacı, toprak türlerini temsil eden 1, 2 ve 3 kodlarına açıktan koyuya tek renk uyguluyor. Okuyucular koyu bölgeleri daha verimli sanıyor. Bu yanılgıyı hangi gösterim azaltır?",
+    "options": {
+      "A": "Kod büyüdükçe koyulaşan ikinci bir renk dizisi",
+      "B": "Kod ortalamasına göre ayrılan iki ton dizisi",
+      "C": "Kod değerlerine göre sıklaşan tarama çizgileri",
+      "D": "Kodla orantılı büyüyen dairesel semboller",
+      "E": "Tür adlarıyla açıklanan ayırt edilebilir farklı renkler"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-796cc8aef2ce",
+    "unitNumber": 0,
+    "text": "Bir kooperatif her seranın sınırını saklayacak ve sera bazında kaplanan alanı hesaplayacaktır. Her serayı bağımsız bir nesne olarak hangi geometriyle kaydetmelidir?",
+    "options": {
+      "A": "Seranın orta noktasını veren noktayla",
+      "B": "Sera girişlerini gösteren çoklu noktayla",
+      "C": "Seranın uzun eksenini izleyen çizgiyle",
+      "D": "Sera çevresini kapatan poligonla",
+      "E": "Seraya giden yolu izleyen çizgiyle"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d18d2b684a6a",
+    "unitNumber": 0,
+    "text": "Aynı ilçeye ait iki yol katmanından biri planlanan yolları da içeriyor. Araştırmacı mevcut ulaşım ağını incelemeden önce verinin amacına uygunluğunu en doğrudan hangi bilgilerle denetler?",
+    "options": {
+      "A": "Dosya büyüklüğü ve katmandaki toplam çizgi sayısıyla",
+      "B": "Üretim tarihi ve yol durum kodlarının tanımlarıyla",
+      "C": "Harita başlığı ve kullanılan yazı boyutuyla",
+      "D": "Katman sırası ve kullanılan renk paletiyle",
+      "E": "Görüntü ölçeği ve yol çizgilerinin kalınlıklarıyla"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5bc7b35b38ea",
+    "unitNumber": 0,
+    "text": "İki yılın yol yoğunluğu haritalarında aynı sayısal değerin farklı renklerde gösterildiği fark ediliyor. Hesaplama birimi her iki yılda da aynıdır. Karşılaştırmayı iyileştirmek için ne yapılmalıdır?",
+    "options": {
+      "A": "Her yılın sınıfları kendi ortalamasına göre kurulmalıdır.",
+      "B": "Her iki haritada aynı sınıf sınırları ve renkler kullanılmalıdır.",
+      "C": "Her haritadaki en yüksek değere aynı renk atanmalıdır.",
+      "D": "Her yılda farklı sayıda sınıf tanımlanmalıdır.",
+      "E": "Her yıl için doğal kırılmalar ayrı hesaplanmalıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e783b5d7f7df",
+    "unitNumber": 0,
+    "text": "Bir proje ekibi aynı ilçenin iki izdüşümünde yerel kavşak açılarını karşılaştırıyor. Açıların ilk çizimde korunup ikincide bozulması hangi özellikle açıklanır?",
+    "options": {
+      "A": "İkinci çizimde koordinat ağının gizlenmesiyle",
+      "B": "İlk çizimin daha büyük kâğıda basılmasıyla",
+      "C": "İkinci haritanın kuzeyinin sağa dönmesiyle",
+      "D": "İlk çizimde farklı çizgi kalınlığı kullanılmasıyla",
+      "E": "İlk izdüşümün konformal olmasıyla"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f0d4ce90690a",
+    "unitNumber": 0,
+    "text": "Bir işletme ArcMap üzerinde kapasitesi en az 80 olan ve soğuk deposu bulunan şubeleri seçecektir. İki koşulu da karşılayan kayıtları hangi öznitelik sorgusu getirir?",
+    "options": {
+      "A": "Kapasite &lt; 80 VE soğuk depo var",
+      "B": "Kapasite ≥ 80 VEYA soğuk depo var",
+      "C": "Kapasite ≥ 80 VE soğuk depo var",
+      "D": "Kapasite &gt; 80 VEYA soğuk depo yok",
+      "E": "Kapasite &gt; 80 VE soğuk depo var"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-bd7aaa6172ef",
+    "unitNumber": 0,
+    "text": "Bir kentsel dönüşüm paftasında okullar ve sağlık merkezleri farklı simgelerle gösteriliyor. Okuyucular simgeleri ayırt ediyor ancak temsil ettikleri tesisleri karıştırıyor. Hangi harita öğesi düzeltilmelidir?",
+    "options": {
+      "A": "Haritanın basıldığı tarihi gösteren künye",
+      "B": "Simgeleri tesis adlarıyla eşleştiren lejant",
+      "C": "Bölgenin il içindeki yerini gösteren küçük harita",
+      "D": "Paftanın yönünü gösteren kuzey oku",
+      "E": "Koordinat değerlerini gösteren kenar çizelgesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d18ab6d547c1",
+    "unitNumber": 0,
+    "text": "Bir araştırmacı, başvuru sayısı yüksek mahallelerde belediye hizmetlerine talebin kişi başına daha fazla olduğunu ileri sürüyor. Bu çıkarımı sınamak için ilk olarak hangi değeri haritalamalıdır?",
+    "options": {
+      "A": "Mahalledeki günlük ortalama başvuru sayısı",
+      "B": "Mahallenin ilçe başvuruları içindeki payı",
+      "C": "Her bin mahalle sakinine düşen başvuru sayısı",
+      "D": "Her kilometrekareye düşen başvuru sayısı",
+      "E": "Her hizmet binasına düşen başvuru sayısı"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-857f1a21dacd",
+    "unitNumber": 0,
+    "text": "İlçenin tamamında kitap ödünç alma oranı yüksek bulunmuştur. Müdür, ilçedeki her mahallenin de yüksek orana sahip olduğunu varsayıyor. Mekânsal açıdan bu yorumu en çok hangi durum zayıflatır?",
+    "options": {
+      "A": "İlçe sınırının kapalı bir çizgiyle gösterilmesi",
+      "B": "Ödünç kayıtlarının aynı döneme ait olması",
+      "C": "Kütüphanelerin konumlarının noktayla gösterilmesi",
+      "D": "Mahalle adlarının haritada farklı boyutlarda yazılması",
+      "E": "İlçe ortalamasının mahalleler arasındaki farkları gizlemesi"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-048ff8856bca",
+    "unitNumber": 0,
+    "text": "Bir mimarlık bürosu aynı boyuttaki kâğıda 1/5.000 ve 1/20.000 ölçeklerinde iki harita basacaktır. Kaynak veri yeterince ayrıntılıysa ilk harita ikinciye göre hangi özelliği taşır?",
+    "options": {
+      "A": "Daha küçük bir alanı daha az ayrıntıyla gösterir.",
+      "B": "Daha geniş bir alanı daha az ayrıntıyla gösterir.",
+      "C": "Aynı alanı daha küçük sembollerle gösterir.",
+      "D": "Daha küçük bir alanı daha ayrıntılı gösterir.",
+      "E": "Daha geniş bir alanı daha ayrıntılı gösterir."
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b7d89bbdd253",
+    "unitNumber": 0,
+    "text": "Bir kurum, hizmet bölgesiyle ortak bir sınır parçası bulunan mahalleleri toplantıya çağıracaktır. Haritada hangi ilişkiyi aramalıdır?",
+    "options": {
+      "A": "Tek köşede temas",
+      "B": "Kenar boyunca komşuluk",
+      "C": "Merkezlerin yakınlığı",
+      "D": "Bir alanın diğerini içermesi",
+      "E": "Alanların iç bölgede örtüşmesi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-89793412bfaa",
+    "unitNumber": 0,
+    "text": "Kentin hâlihazır haritası ortak ölçekte bitişik paftalara ayrılacaktır. Sayfaların kapsadığı alanları ve komşuluklarını tek bakışta hangi unsur gösterir?",
+    "options": {
+      "A": "Numaralı pafta bölümleme krokisi",
+      "B": "Yapı sınıflarının renk anahtarı",
+      "C": "Çizim sembollerinin kataloğu",
+      "D": "Koordinat dönüşüm çizelgesi",
+      "E": "Yükseklik noktalarının listesi"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c9e6f56340ce",
+    "unitNumber": 0,
+    "text": "Tarihî bölge ve mahalle poligonlarının ortak parçaları üretilecek, her parçada hem mahalle adı hem bölge kodu korunacaktır. Hangi işlem doğrudan bu çıktıyı sağlar?",
+    "options": {
+      "A": "Fark alma",
+      "B": "Sınırlara göre eritme",
+      "C": "Kesişim alma",
+      "D": "Geometrileri ekleme",
+      "E": "Tek katmanı kırpma"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-08006f212198",
+    "unitNumber": 0,
+    "text": "Bir turizm haritası orantılı olarak farklı kâğıt boyutlarına küçültülecektir. Her baskıda uzunluk okumayı sürdürebilmek için haritayla birlikte hangi unsur ölçeklenmelidir?",
+    "options": {
+      "A": "Çizgi ölçek",
+      "B": "Lejant başlığı",
+      "C": "Pafta numarası",
+      "D": "Sayısal ölçek yazısı",
+      "E": "Kuzey oku"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-86a0a5fd8024",
+    "unitNumber": 0,
+    "text": "CAD çizimindeki 50 metrelik bir peron CBS ortamında 50 bin metre görünürken GPS kontrol noktaları doğru konumdadır. Çizimin tamamında aynı oran görülüyorsa ilk olarak ne incelenmelidir?",
+    "options": {
+      "A": "Çizgi türlerinin öznitelik karşılıkları",
+      "B": "Kontrol noktalarının etiket biçimi",
+      "C": "GPS izinin örnekleme zaman aralığı",
+      "D": "Çizim birimi ile aktarım biriminin eşleşmesi",
+      "E": "Paftadaki kuzey okunun dönüş açısı"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7d736b99576c",
+    "unitNumber": 0,
+    "text": "Bir ölçüm projesinde grid uzunluğu, yatay arazi uzunluğunun 0,9996 ile çarpılmasıyla bulunuyor. Arazide 500 metre ölçülen yolun grid uzunluğu kaç metredir?",
+    "options": {
+      "A": "499,98",
+      "B": "500,20",
+      "C": "499,80",
+      "D": "499,60",
+      "E": "500,40"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6f5867010518",
+    "unitNumber": 0,
+    "text": "Bir bisiklet yolunun iki yanında 50 metre genişliğindeki inceleme kuşağı, başka katman kullanılmadan üretilecektir. Hangi işlem bu alanı oluşturur?",
+    "options": {
+      "A": "Ortak sınırlara göre birleştirme",
+      "B": "Geometriyi sadeleştirme",
+      "C": "Merkez noktası üretme",
+      "D": "Tampon bölge oluşturma",
+      "E": "Çizgiyi düğümlerden bölme"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-af870bc9facf",
+    "unitNumber": 0,
+    "text": "Tablodan oluşturulan geçici XY olay katmanının kaynak tablo taşındıktan sonra da bağımsız olarak düzenlenebilmesi isteniyor. Hangi işlem uygundur?",
+    "options": {
+      "A": "Noktaları kalıcı bir detay sınıfına aktarmak",
+      "B": "Nokta sembollerini katman dosyasına kaydetmek",
+      "C": "Harita belgesini farklı adla kaydetmek",
+      "D": "Tablo bağlantısını göreli yola çevirmek",
+      "E": "Olay katmanına yeni bir görünen ad vermek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5109ab1ccdd7",
+    "unitNumber": 0,
+    "text": "Siyah beyaz çoğaltılacak bir paftada mevcut ve önerilen tramvay hatları eşit koyuluktaki iki renkle çizilmiştir. Güzergâh bilgisine dokunmadan ayrım nasıl korunur?",
+    "options": {
+      "A": "İki rengi aynı oranda koyulaştırmak",
+      "B": "Birini sürekli, diğerini kesikli çizmek",
+      "C": "İki çizginin kalınlığını birlikte artırmak",
+      "D": "Her iki hattı aynı gri tona çevirmek",
+      "E": "Katmanların çizim sırasını ters çevirmek"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-da842cbbcd0c",
+    "unitNumber": 0,
+    "text": "Çevrim içi altlıkta boş görünen bir parselde belediyenin son arazi ölçümüne göre yeni bir yapı bulunmaktadır. Görüntünün güncelliğini sınamak için önce hangi bilgi karşılaştırılmalıdır?",
+    "options": {
+      "A": "Katman sayısı ve oturum başlangıç zamanı",
+      "B": "Çıktı boyutu ve harita çerçevesi genişliği",
+      "C": "Görüntünün çekim ve arazi ölçüm tarihleri",
+      "D": "Parsel kodu ve görüntünün renk derinliği",
+      "E": "Altlığın açılış ve ekran yenileme süreleri"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1c6c7b78abb4",
+    "unitNumber": 0,
+    "text": "Sayısallaştırılan iki sokak gerçekte aynı kavşakta sonlanırken çizgilerin uçları arasında küçük boşluklar kalmaktadır. Yeni çizim sırasında hangi düzenleme ayarı sorunu doğrudan önler?",
+    "options": {
+      "A": "Verteksler arasındaki mesafeyi artırmak",
+      "B": "Çizgi kalınlığını ölçeğe göre artırmak",
+      "C": "Çizgi orta noktasına yakalamayı açmak",
+      "D": "Katmanın görünürlük aralığını daraltmak",
+      "E": "Uç noktaya yakalamayı etkinleştirmek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1cdad318e4b0",
+    "unitNumber": 0,
+    "text": "Turizm bürosunun tablosunda koordinatlar ondalık derece cinsinde boylam ve enlem sütunlarındadır. ArcMap içinde XY noktaları oluşturulurken alanlar nasıl eşleştirilmelidir?",
+    "options": {
+      "A": "X boylam, Y yükseklik",
+      "B": "X yükseklik, Y enlem",
+      "C": "X enlem, Y boylam",
+      "D": "X boylam, Y enlem",
+      "E": "X enlem, Y yükseklik"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ce469a0fa439",
+    "unitNumber": 0,
+    "text": "Belediye durak, güzergâh ve terminal sınıflarını aynı coğrafi veri tabanında tek bir Feature Dataset altında birleştirecektir. Hangi özelliği ortak tutmalıdır?",
+    "options": {
+      "A": "Koordinat sistemini",
+      "B": "Öznitelik sütunlarını",
+      "C": "Sembol kütüphanesini",
+      "D": "Geometri türünü",
+      "E": "Kayıt sayısını"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a7d26d7eb3cd",
+    "unitNumber": 0,
+    "text": "Sayısal arazi modelinden aynı yükseklik ve diklikte iki yamacın hangisinin batıya yöneldiği araştırılıyor. Hangi türetilmiş katman kullanılmalıdır?",
+    "options": {
+      "A": "Eşyükselti aralığı",
+      "B": "Bakı",
+      "C": "Gölgelendirme",
+      "D": "Yükseklik kuşağı",
+      "E": "Eğim"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-20b45af9cbdd",
+    "unitNumber": 0,
+    "text": "Kıyıdan seyir terasına çıkan yolun bir kesiminde yatay mesafe 240 metre, yükselti farkı 18 metredir. Kesimin ortalama eğimi yüzde kaçtır?",
+    "options": {
+      "A": "13,3",
+      "B": "4,3",
+      "C": "24",
+      "D": "18",
+      "E": "7,5"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-29b0e9c38730",
+    "unitNumber": 0,
+    "text": "Arazi örtüsü rasterinde 10 parkı, 20 yolu, 30 yapıyı göstermektedir. Izgara kaydırıldığında yeni hücreye en yakın kaynak hücrenin kodunu aynen hangi yöntem aktarır?",
+    "options": {
+      "A": "Çoğunluk filtresi",
+      "B": "Komşuluk ortalaması",
+      "C": "Kübik evrişim",
+      "D": "En yakın komşu",
+      "E": "İki doğrusal enterpolasyon"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0bb6b122c888",
+    "unitNumber": 0,
+    "text": "Parkların yüzölçümü korunarak her parkın içindeki çocuk oyun alanlarının sınırları ayrı ayrı gösterilecektir. İki unsur için sırasıyla hangi vektör geometrileri seçilmelidir?",
+    "options": {
+      "A": "Poligon ve nokta",
+      "B": "Çizgi ve poligon",
+      "C": "Nokta ve çizgi",
+      "D": "Çizgi ve nokta",
+      "E": "Poligon ve poligon"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-78f203aeea4f",
+    "unitNumber": 0,
+    "text": "Bir yol katmanının koordinatları doğru ve kaynak sistemi bellidir ancak dosyadaki sistem tanımı silinmiştir. ArcMap içinde sayısal koordinatları değiştirmeden bu eksik nasıl giderilir?",
+    "options": {
+      "A": "Veri çerçevesine hedef projeksiyonu atayarak",
+      "B": "Define Projection ile kaynak sistemi tanımlayarak",
+      "C": "Project ile hedef sistemde kopya oluşturarak",
+      "D": "Project Raster ile hücreleri dönüştürerek",
+      "E": "Kontrol noktalarıyla geometrileri kaydırarak"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5b907e0a284f",
+    "unitNumber": 0,
+    "text": "ArcMap üzerinde mahalleler, her renk sınıfına yaklaşık aynı sayıda mahalle düşecek biçimde durak sayısına göre gruplandırılacaktır. Değerler birbirinden farklıysa hangi sınıflandırma uygundur?",
+    "options": {
+      "A": "Standart sapma",
+      "B": "Geometrik aralık",
+      "C": "Nicelik dilimleri",
+      "D": "Doğal kırılmalar",
+      "E": "Eşit aralık"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5337ade137e0",
+    "unitNumber": 0,
+    "text": "Ölçeği 1/25.000 olan bir paftada kıvrımları izlenerek ölçülen bisiklet yolu 12 santimetredir. Yolun yatay izdüşüm uzunluğu kaç kilometredir?",
+    "options": {
+      "A": "0,3",
+      "B": "1,2",
+      "C": "30",
+      "D": "4,8",
+      "E": "3"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a9f891189dc5",
+    "unitNumber": 0,
+    "text": "Kıyıdaki iki iskele birbirine 300 metre uzaktayken aradaki kanal yüzünden yayalar köprüye kadar yürümektedir. Aktarma rehberinde hangi uzaklık kullanılmalıdır?",
+    "options": {
+      "A": "Kanalın iki kıyısı arasındaki en dar açıklık",
+      "B": "Yaya ağı üzerindeki en kısa geçilebilir yol",
+      "C": "Vapur hattının iki iskele arasındaki uzunluğu",
+      "D": "İskele merkezleri arasındaki düz mesafe",
+      "E": "İskelelerin köprüye kuş uçuşu uzaklıkları toplamı"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-71aec9a7162a",
+    "unitNumber": 0,
+    "text": "Bir görüntüdeki dört hücre yüksekliği 8, 14, 18 ve 24 metredir. Dört hücrenin merkezlerine eşit uzaklıktaki bir konum için çift doğrusal enterpolasyon hangi değeri üretir?",
+    "options": {
+      "A": "12",
+      "B": "20",
+      "C": "18",
+      "D": "14",
+      "E": "16"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-953f38d54ea1",
+    "unitNumber": 0,
+    "text": "İki vektör katmanı aynı projeksiyon ailesinde fakat farklı coğrafi datumlarda kayıtlıdır. Birlikte görüntüleme sırasında datumlar arasındaki konum farkını hesaba katmak için hangi ayar incelenmelidir?",
+    "options": {
+      "A": "Coğrafi dönüşüm seçimi",
+      "B": "Harita ölçeği aralığı",
+      "C": "Veri çerçevesi dönüş açısı",
+      "D": "Etiket yerleşim önceliği",
+      "E": "Öznitelik hassasiyeti"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a1edc5ff0509",
+    "unitNumber": 0,
+    "text": "Kare hücrelerin bir kenarı 5 metre olan bir rasterda açık sergi alanı 320 tam hücre kaplıyor. Düzlemsel alan kaç metrekaredir?",
+    "options": {
+      "A": "16 000",
+      "B": "6 400",
+      "C": "3 200",
+      "D": "1 600",
+      "E": "8 000"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-81df856551a1",
+    "unitNumber": 0,
+    "text": "Bir saha ekibi aynı isimli iki ayrı çeşmenin yıllık bakım tablolarını konum katmanına bağlayacaktır. Her çeşme için tabloda tek satır varsa hangi ortak alan en güvenilir eşleştirmeyi sağlar?",
+    "options": {
+      "A": "Çeşmenin bulunduğu sokak",
+      "B": "Son bakımın yapıldığı ay",
+      "C": "Yapımda kullanılan taş türü",
+      "D": "Çeşmenin tabeladaki kısa adı",
+      "E": "Benzersiz ve kalıcı çeşme kodu"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7939fbd3f1ed",
+    "unitNumber": 0,
+    "text": "Bir koordinat dönüşümünden sonra üç kontrol noktasında doğu yönündeki işaretli farklar +2, +3 ve +4 metredir. Kuzey yönünde fark bulunmadığına göre doğu yönündeki ortalama sapma kaç metredir?",
+    "options": {
+      "A": "+3",
+      "B": "−3",
+      "C": "+1",
+      "D": "+9",
+      "E": "+2"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-44924003fa80",
+    "unitNumber": 0,
+    "text": "Gerçek uzunluğu 750 metre olan düz bir sur, basılı haritada 6 santimetredir. Haritanın sayısal ölçeğinin paydası kaçtır?",
+    "options": {
+      "A": "45 000",
+      "B": "12 500",
+      "C": "7 500",
+      "D": "1 250",
+      "E": "125 000"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-943a1ffcfb09",
+    "unitNumber": 0,
+    "text": "Bir yükseklik rasterında dört komşu hücre 8, 12, 16 ve NoData değerlerini taşımaktadır. Eksik hücreyi dışarıda bırakan ortalama işlemi hangi sonucu verir?",
+    "options": {
+      "A": "16",
+      "B": "10",
+      "C": "14",
+      "D": "12",
+      "E": "9"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fde7b54fb90e",
+    "unitNumber": 0,
+    "text": "Bir sergi alanındaki 15 ayrı poligondan üçü, ortak sınırları kaldırılarak tek bir poligona birleştiriliyor. Başka bir düzenleme yapılmazsa katmanda kaç kayıt kalır?",
+    "options": {
+      "A": "15",
+      "B": "18",
+      "C": "14",
+      "D": "13",
+      "E": "12"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3c1cfc93d860",
+    "unitNumber": 0,
+    "text": "Bir sanat yürüyüşünün güzergâhı yanlışlıkla bitişten başlangıca doğru çizilmiş. Çizginin izini ve uzunluğunu koruyarak yön oklarını düzeltmek için geometride ne yapılmalıdır?",
+    "options": {
+      "A": "Köşe sırası ters çevrilmelidir",
+      "B": "Çizgi orta noktadan bölünmelidir",
+      "C": "Çizgi merkezinden döndürülmelidir",
+      "D": "Tüm köşeler eşit uzaklıkta ötelenmelidir",
+      "E": "Köşe sayısı yarıya düşürülmelidir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-64672ab8f61e",
+    "unitNumber": 0,
+    "text": "Bir kültür haritasında ortak bir sınır çizgisi paylaşan mahalleler komşu kabul ediliyor. A ile B ortak bir sınır çizgisini, A ile C tek bir köşe noktasını paylaşırken A ile D arasından ayrı bir mahalle geçiyor. A’nın komşu listesine hangisi girer?",
+    "options": {
+      "A": "B ve C",
+      "B": "B ve D",
+      "C": "C ve D",
+      "D": "B, C ve D",
+      "E": "B"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-2c6234d680c1",
+    "unitNumber": 0,
+    "text": "Müzelerin yıllık ziyaretçi sayıları, konumları korunarak daire alanlarıyla doğru orantılı gösterilecektir. Bir müzenin ziyaretçi sayısı diğerinin dört katıysa dairesinin yarıçapı kaç kat olmalıdır?",
+    "options": {
+      "A": "4",
+      "B": "2",
+      "C": "8",
+      "D": "1,5",
+      "E": "16"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ddc9d01cbc7c",
+    "unitNumber": 0,
+    "text": "Bir arkeolojik parkta giriş turnikelerinin konumu, gezi yollarının ekseni ve kazı alanlarının sınırları içinde kalan yüzey kaydedilecektir. Bu sırayla hangi geometri türleri uygundur?",
+    "options": {
+      "A": "Nokta, poligon, çizgi",
+      "B": "Poligon, çizgi, nokta",
+      "C": "Nokta, çizgi, poligon",
+      "D": "Çizgi, nokta, poligon",
+      "E": "Çizgi, poligon, nokta"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-86bce3e4851f",
+    "unitNumber": 0,
+    "text": "Bir mahallede 2 kilometrekareye 18, diğerinde 5 kilometrekareye 30 atölye düşmektedir. İlk mahallenin atölye yoğunluğu ikinci mahalleninkinin kaç katıdır?",
+    "options": {
+      "A": "0,6",
+      "B": "1,2",
+      "C": "3,0",
+      "D": "1,5",
+      "E": "2,5"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-67f204a9b564",
+    "unitNumber": 0,
+    "text": "Bir rasterda ton farkları küçük kaldığından bir hava fotoğrafındaki tarihî yol güçlükle seçiliyor. Özgün hücre değerlerini değiştirmeden açık ve koyu tonlar arasındaki görünür farkı artırmak için hangi işlem uygundur?",
+    "options": {
+      "A": "Ölçüm değerlerini tamsayıya yuvarlamak",
+      "B": "Satırları tek bir ortalama değere indirmek",
+      "C": "Hücre boyutunu kalıcı olarak büyütmek",
+      "D": "Görüntülemede kontrast germe uygulamak",
+      "E": "Koordinat başlangıcını yeniden tanımlamak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-31f202016967",
+    "unitNumber": 0,
+    "text": "ArcMap’te önceden seçilen 18 galeriden 7’si pazar günü açıktır. Yeni koşul pazar günü açık olmayı gerektiriyor ve mevcut seçimden alt küme seçiliyor. Kentte toplam 26 açık galeri bulunduğuna göre kaç kayıt seçili kalır?",
+    "options": {
+      "A": "37",
+      "B": "18",
+      "C": "7",
+      "D": "26",
+      "E": "11"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-52c54ef53179",
+    "unitNumber": 0,
+    "text": "Bir yöredeki ortak çömlek üretim geleneği, idari sınırları farklı üç köyü kapsıyor. Araştırmacı bu köyleri üretim geleneğine göre tek bir inceleme alanı olarak grupladığında hangi ilkeyi kullanır?",
+    "options": {
+      "A": "İdari yetki sınırlarına göre bölge belirleme",
+      "B": "Ulaşım süresine göre hizmet alanı belirleme",
+      "C": "Benzer kültürel özelliklere göre bölge belirleme",
+      "D": "Denizden yüksekliğe göre kuşak oluşturma",
+      "E": "İş gücü akışına göre etki alanı belirleme"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9b19d394f052",
+    "unitNumber": 0,
+    "text": "Ziyaretçi sayıları 40 ile 240 arasında değişen müzeler ArcMap’te eşit aralık yöntemiyle beş sınıfa ayrılıyor. Her sınıfın sayısal genişliği kaçtır?",
+    "options": {
+      "A": "48",
+      "B": "56",
+      "C": "40",
+      "D": "20",
+      "E": "50"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-da87b4db209e",
+    "unitNumber": 0,
+    "text": "ArcMap’te dört salonun kapasite ve doluluk yüzdesi çiftleri sırasıyla (120, 80), (180, 65), (150, 75) ve (90, 95) olarak kayıtlıdır. Kapasitesi en az 120 ve doluluğu yüzde 75’in üzerinde olan kaç kayıt seçilir?",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "4",
+      "D": "0",
+      "E": "2"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5293af1213f8",
+    "unitNumber": 0,
+    "text": "Dikdörtgen bir paftanın yatay ölçekte 1 santimetresi 200 metreyi temsil ediyor. Aynı ölçekte çizilmiş 3 santimetreye 4 santimetrelik dikdörtgen bir festival alanı gerçekte kaç hektardır?",
+    "options": {
+      "A": "12",
+      "B": "48",
+      "C": "96",
+      "D": "24",
+      "E": "4,8"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3572313d4fe4",
+    "unitNumber": 0,
+    "text": "Bir festival haritası kent merkezini ayrıntılı gösteriyor. Kentin ülke içindeki yerini aynı sayfada küçük bir ikinci haritayla göstermek hangi kartografik amaca hizmet eder?",
+    "options": {
+      "A": "Sembol açıklamalarını sayısal sınıflara ayırmaya",
+      "B": "Ana alanı daha geniş bir çevreye yerleştirmeye",
+      "C": "Yol uzunluklarını dengeleme hesabına sokmaya",
+      "D": "Ana haritanın yönünü manyetik kuzeye çevirmeye",
+      "E": "Öznitelik sınıflarının sınırlarını belirlemeye"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-87bb116bd3d4",
+    "unitNumber": 0,
+    "text": "Bir tarım haritası 25,4 cm genişliğinde ve 300 piksel/inç çözünürlükte raster görsel olarak dışa aktarılacaktır. Hedef görselin genişliği kaç piksel olmalıdır?",
+    "options": {
+      "A": "3000",
+      "B": "1200",
+      "C": "1500",
+      "D": "2540",
+      "E": "7620"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-875030c3a34b",
+    "unitNumber": 0,
+    "text": "İnternet için dışa aktarılacak etiketli bir haritada keskin renk sınırları, saydam arka plan ve kayıpsız piksel verisi isteniyor. Hangi çıktı uygun olur?",
+    "options": {
+      "A": "Beyaz zeminli BMP",
+      "B": "Standart RGB JPEG",
+      "C": "Alfa kanallı PNG",
+      "D": "Yüksek sıkıştırmalı JPEG",
+      "E": "Renkleri azaltılmış opak GIF"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-9db91ad01624",
+    "unitNumber": 0,
+    "text": "Bir işletme, yerel koordinatlarla çizilen CAD planını GPS ile ölçülmüş saha noktalarına oturtacaktır. Dönüşümde kullanılmayan ek ortak noktaların ayrılması hangi amaca hizmet eder?",
+    "options": {
+      "A": "GPS kayıtlarının zaman sırasını düzeltmeye",
+      "B": "Konum uyumunu bağımsız noktalarda sınamaya",
+      "C": "Çizgi tiplerini saha sınıflarına dönüştürmeye",
+      "D": "Katman adlarını otomatik biçimde eşleştirmeye",
+      "E": "Alanın yükseklik eğrilerini sıklaştırmaya"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8fdb05c59a0b",
+    "unitNumber": 0,
+    "text": "Bir arazi ekibinin GPS dosyasındaki zaman damgalı noktalar iki traktörün hareketini içeriyor. Her traktör için kendi izini doğru sırada çizebilmek amacıyla hangi alanlar kullanılmalıdır?",
+    "options": {
+      "A": "Yakıt türü ve ölçüm yüksekliği",
+      "B": "Ölçüm zamanı ve toprak türü",
+      "C": "Araç kimliği ve ölçüm zamanı",
+      "D": "Araç kimliği ve uydu sayısı",
+      "E": "Sürücü adı ve parsel alanı"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b2cfb9e65536",
+    "unitNumber": 0,
+    "text": "Bir tarım paftasında ince sulama kanalları, koyu renkli hava fotoğrafı üzerinde kayboluyor. Kanalın konumunu değiştirmeden okunurluğunu artıran en uygun tasarım kararı hangisidir?",
+    "options": {
+      "A": "Altlığın doygunluğunu artırıp kanal çizgisini inceltmek",
+      "B": "Altlığın koyu tonlarını kanal rengine yaklaştırmak",
+      "C": "Kanal çizgisini en yakın açık renkli yolun üstüne taşımak",
+      "D": "Kanalı örten dolgu katmanının opaklığını artırmak",
+      "E": "Altlığı açıp kanal çizgisine karşıt tonlu bir dış çizgi eklemek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-aede0fc6e22e",
+    "unitNumber": 0,
+    "text": "Bir tarım şirketi, her örnekleme noktasına en yakın depoyu kuş uçuşu uzaklığa göre belirlemek ve bu uzaklığı kaydetmek istiyor. ArcMap’te hangi analiz aracı doğrudan bu bilgileri üretir?",
+    "options": {
+      "A": "Merge",
+      "B": "Multipart To Singlepart",
+      "C": "Erase",
+      "D": "Dissolve",
+      "E": "Near"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-496989bd1942",
+    "unitNumber": 0,
+    "text": "Araştırmacı geniş bir toprak haritasından çiftliğin dış sınırını aşmayan bir kesit üretecek ve sınır katmanının özniteliklerini çıktıya katmayacaktır. Hangi araç bu amaç için tasarlanmıştır?",
+    "options": {
+      "A": "Merge",
+      "B": "Append",
+      "C": "Union",
+      "D": "Buffer",
+      "E": "Clip"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3e791903844f",
+    "unitNumber": 0,
+    "text": "Bir kırsal alan atlasında saha ekibi, bulunduğu paftanın doğu kenarından devam eden yolun hangi sayfaya geçtiğini hızla bulmak istiyor. Hangi kenar bilgisi bu gereksinimi doğrudan karşılar?",
+    "options": {
+      "A": "Sembol sınıflarını gösteren lejant",
+      "B": "Eş yükselti aralığını gösteren açıklama",
+      "C": "Veri üretim tarihini gösteren künye",
+      "D": "Komşu pafta numaralarını gösteren indeks",
+      "E": "Uzunluk birimlerini gösteren çizgi ölçek"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-5fb7a672c345",
+    "unitNumber": 0,
+    "text": "Bir çiftlik veri tabanında her kuyuya bağlı çok sayıda bakım kaydı saklanacaktır. Tekrarlanan bakım bilgilerini kuyu geometrisini çoğaltmadan ilişkilendirmek için hangi yapı uygundur?",
+    "options": {
+      "A": "Mekânsal dizin",
+      "B": "Bire çok ilişki sınıfı",
+      "C": "Raster öznitelik tablosu",
+      "D": "Tek değerli metin alanı",
+      "E": "Çizgi topolojisi"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-243ff04f6f6c",
+    "unitNumber": 0,
+    "text": "ArcGIS içinde parsel poligonları rastere dönüştürülürken bazı dar şeritler hiçbir hücre merkezine denk gelmiyor. Hücre merkezi kuralı korunacaksa hangi değişiklik bu kaybı azaltır?",
+    "options": {
+      "A": "Raster renk sayısını artırmak",
+      "B": "Poligon kenarını kalın göstermek",
+      "C": "Öznitelik adını kısaltmak",
+      "D": "Hücre boyutunu büyütmek",
+      "E": "Hücre boyutunu küçültmek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-73032f1f04f2",
+    "unitNumber": 0,
+    "text": "Bir parsel katmanının coğrafi referansını başka bir sisteme taşıyan ekip, hedef sistemin farklı bir datuma dayandığını saptıyor. Uygun projeksiyon parametreleri yanında hangi işlem değerlendirilmelidir?",
+    "options": {
+      "A": "Coğrafi datum dönüşümü",
+      "B": "Geometri sadeleştirmesi",
+      "C": "Öznitelik sıralaması",
+      "D": "Sınıf aralığı değişimi",
+      "E": "Ölçek bağımlı çizim"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-6f12eeb23650",
+    "unitNumber": 0,
+    "text": "Bir üretim tesisinin çevresindeki arazi, yükseklik modelinden türetilen yapay ışık etkisiyle kabartmalı gösterilecektir. Aydınlatmanın kuzeybatı yerine güneydoğudan gelmesi için hangi parametre değiştirilir?",
+    "options": {
+      "A": "Düşey büyütme katsayısı",
+      "B": "Yükseklik birimi",
+      "C": "Işık kaynağının yükselme açısı",
+      "D": "Işık kaynağının azimutu",
+      "E": "Eş yükselti aralığı"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d10db3495b38",
+    "unitNumber": 0,
+    "text": "Metre tabanlı bir rasterde kare hücrelerin bir kenarı 20 metredir. Birbirinden farklı 75 tam hücreyi kaplayan zeytinliğin harita düzlemindeki alanı kaç hektardır?",
+    "options": {
+      "A": "7,5",
+      "B": "15",
+      "C": "30",
+      "D": "3",
+      "E": "1,5"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-300b557dbd4a",
+    "unitNumber": 0,
+    "text": "Yükseklik modelinden bir tarla yolu boyunca yatay uzaklığa karşılık gelen yükselti değişimini tek bir grafik üzerinde görmek isteyen ekip hangi ürünü oluşturmalıdır?",
+    "options": {
+      "A": "Görüş alanı",
+      "B": "Gölgeli kabartma",
+      "C": "Bakı haritası",
+      "D": "Boyuna profil",
+      "E": "Yükselti histogramı"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c63ae0b31033",
+    "unitNumber": 0,
+    "text": "Bir araştırma tablosu CSV biçiminden aktarılırken 00125 kodunun 125 olarak görünmesi önlenmek isteniyor. İçe aktarma şemasında hangi veri türü kullanılmalıdır?",
+    "options": {
+      "A": "Metin",
+      "B": "Uzun tam sayı",
+      "C": "Çift duyarlıklı sayı",
+      "D": "Kısa tam sayı",
+      "E": "Tek duyarlıklı sayı"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4530c5b27be2",
+    "unitNumber": 0,
+    "text": "ArcMap’te beş yıllık verim haritalarında aynı renklerin aynı kilogram aralıklarını göstermesi gerekiyor. Kurum sınırları önceden belirlemiştir. Hangi sınıflandırma uygundur?",
+    "options": {
+      "A": "Sınıf sınırlarını elle tanımlamak",
+      "B": "Her yıl doğal kırılmaları hesaplamak",
+      "C": "Her yıl eşit sayıda gözlem gruplamak",
+      "D": "Yıllık ortalamadan sapmaları kullanmak",
+      "E": "Her yılın değer aralığını eşit bölmek"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a4387704b053",
+    "unitNumber": 0,
+    "text": "Bir arşivci shapefile biçimindeki parsel katmanının bileşenlerini inceliyor. Parsel kodu ve ürün adı gibi öznitelik değerlerini hangi dosyada bulur?",
+    "options": {
+      "A": "SHX dosyasında",
+      "B": "DBF dosyasında",
+      "C": "SBN dosyasında",
+      "D": "SHP dosyasında",
+      "E": "PRJ dosyasında"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f74e6714775e",
+    "unitNumber": 0,
+    "text": "Bir bağcılık haritasında her parselin sınırı korunacak ve hasat miktarı parselin alanına bölünerek gösterilecektir. Bu amaç için hangi gösterim uygundur?",
+    "options": {
+      "A": "Parsel köşelerini toplam salkım sayısına göre büyütmek",
+      "B": "Parsel merkezlerini toplam ürüne göre boyutlandırmak",
+      "C": "Parsel poligonlarını hektar başına verime göre tonlamak",
+      "D": "Parsel sınırlarını çevre uzunluğuna göre kalınlaştırmak",
+      "E": "Parsel poligonlarını üzüm çeşidine göre renklendirmek"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-50071a1de922",
+    "unitNumber": 0,
+    "text": "Bir tarla planında uzunluğu 8 cm olan düz kanalın arazideki yatay uzunluğu 200 metredir. Planın sayısal ölçeği nedir?",
+    "options": {
+      "A": "1/5000",
+      "B": "1/2500",
+      "C": "1/25000",
+      "D": "1/1600",
+      "E": "1/250"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4248ede21a3e",
+    "unitNumber": 0,
+    "text": "Bir saha ekibi kuyuyu “ahırın 120 metre batısında” diye kaydediyor. Bu kayıt hangi konum anlatımına örnektir?",
+    "options": {
+      "A": "Yer merkezli koordinat",
+      "B": "Coğrafi koordinat",
+      "C": "Göreli konum",
+      "D": "İzdüşüm koordinatı",
+      "E": "Mutlak yükseklik"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-8163f6ae5b87",
+    "unitNumber": 0,
+    "text": "Bir paftada parkın adı, ziyaretçi merkezi ve küçük çeşmelerin adları aynı büyüklükte yazılmıştır. Yer adları arasındaki önem sırasını göstermek için hangi düzenleme uygundur?",
+    "options": {
+      "A": "Etiketlerin rengini arka plan rengine yaklaştırmak",
+      "B": "Bütün metinleri paftanın kuzey kenarında toplamak",
+      "C": "Her yer adının başına aynı büyüklükte nokta eklemek",
+      "D": "Yazı boyutu ve ağırlığını öğe düzeyine göre kademelendirmek",
+      "E": "Bütün adların harf aralığını aynı miktarda artırmak"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7a6d2ee5c3e4",
+    "unitNumber": 0,
+    "text": "Bir kıyı atlasında aynı ölçekteki her pafta aynı boyutta dikdörtgen bir alanı kapsayacak. Komşu paftaların sınırlarını ve kimliklerini önceden hangi veriyle belirlemek uygundur?",
+    "options": {
+      "A": "Yol türüne göre ayrılmış hatlar",
+      "B": "Benzersiz kodlu düzenli pafta ağı",
+      "C": "İlçe nüfusuna göre sınıflı alanlar",
+      "D": "Kıyı boyunca sıralı gözlem noktaları",
+      "E": "Değişken aralıklı yükselti eğrileri"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-13c85703f44e",
+    "unitNumber": 0,
+    "text": "Bir kamp alanı poligonundan kuşların üreme bölgeleri çıkarılacak, geriye kalan kesimler yeni bir katmana yazılacaktır. Kamp alanı girdi olarak seçildiğinde hangi araç bu işlemi yapar?",
+    "options": {
+      "A": "Clip",
+      "B": "Intersect",
+      "C": "Union",
+      "D": "Merge",
+      "E": "Erase"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-aa5338269aa7",
+    "unitNumber": 0,
+    "text": "Bir adalar katmanında tek kayıtta tutulan birbirinden kopuk kara parçalarının her biri için ayrı öznitelik satırı gerekiyor. Hangi araç bu ayrımı yapar?",
+    "options": {
+      "A": "Dissolve",
+      "B": "Buffer",
+      "C": "Multipart To Singlepart",
+      "D": "Append",
+      "E": "Merge"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a193f0d5b292",
+    "unitNumber": 0,
+    "text": "Bir park haritasının 8 inç genişliğindeki sayfası 300 piksel/inç çözünürlükte, kırpılmadan raster görüntüye aktarılıyor. Çıktının genişliği kaç piksel olur?",
+    "options": {
+      "A": "2400",
+      "B": "3600",
+      "C": "1800",
+      "D": "3000",
+      "E": "1200"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-990f8c7b44d6",
+    "unitNumber": 0,
+    "text": "ArcMap’te bir belgeselin çekim rotası, konum krokisi, lejant ve başlık tek bir PDF sayfasında isteniyor. Dışa aktarmadan önce hangi görünümde bu bileşim düzenlenmelidir?",
+    "options": {
+      "A": "Katman özelliklerinin kaynak sekmesi",
+      "B": "Sayfa düzeni görünümü",
+      "C": "Tek veri çerçevesinin veri görünümü",
+      "D": "Katalog önizleme görünümü",
+      "E": "Öznitelik tablosu görünümü"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7446e3ade19a",
+    "unitNumber": 0,
+    "text": "Bir coğrafi veri tabanındaki GOZLEM_TARIHI ve GOZLEM_TARIFI adlı alanlar shapefile biçimine aktarılacak. Alan adlarındaki uzunluk sınırı nedeniyle hangi hazırlık uygundur?",
+    "options": {
+      "A": "Bütün kayıtları gözlem tarihine göre sıralamak",
+      "B": "Her iki alana aynı kısa görünen adı atamak",
+      "C": "Katmanın dosya adına gözlem yılını eklemek",
+      "D": "On karakteri aşmayan farklı alan adları belirlemek",
+      "E": "Alan tiplerini tarih türünden metin türüne çevirmek"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-845068eb0019",
+    "unitNumber": 0,
+    "text": "Bir ölçme projesinde grid uzunluğu, yatay zemin uzunluğunun 0,9996 ile çarpımı olarak tanımlanmıştır. Zeminde 2500 metre ölçülen hattın grid uzunluğu kaç metredir?",
+    "options": {
+      "A": "2496",
+      "B": "2490",
+      "C": "2501",
+      "D": "2500",
+      "E": "2499"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1d219868ca24",
+    "unitNumber": 0,
+    "text": "Bir ekibin teslim ettiği shapefile paketinde geometriler için SHP ve konum indeksi için SHX dosyaları bulunuyor. Gözlemci adı ve tür kodu gibi öznitelikler için hangi eşlikçi dosya istenmelidir?",
+    "options": {
+      "A": "DBF",
+      "B": "PRJ",
+      "C": "SBN",
+      "D": "SBX",
+      "E": "CPG"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-62e4d192410d",
+    "unitNumber": 0,
+    "text": "Yerel koordinatlarla çizilmiş CAD planı bilinen noktalara göre hem ötelenmiş hem dönük görünmektedir. Eşlenik kontrol noktaları elde olduğuna göre hangi yaklaşım uygundur?",
+    "options": {
+      "A": "Referans haritanın görünüm ölçeğini plana eşitlemek",
+      "B": "Çizimdeki tüm katmanları tek bir çizgi sınıfında toplamak",
+      "C": "Plan çizgilerini kapalı alan geometrilerine dönüştürmek",
+      "D": "Katman adlarını referans verinin alan adlarıyla eşleştirmek",
+      "E": "Planı ortak noktalardan yararlanarak coğrafi referanslamak"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3e73931c3f9f",
+    "unitNumber": 0,
+    "text": "Yeni çizilen bisiklet yolunun bitişi mevcut yolun bir köşesinde sonlanmalıdır. Çizim sırasında küçük bir boşluk kalmasını hangi düzenleme ayarı önler?",
+    "options": {
+      "A": "Görünürlük ölçeğini daraltmak",
+      "B": "Köşe yakalamayı etkinleştirmek",
+      "C": "Çizgi kalınlığını artırmak",
+      "D": "Yol etiketlerini kaydırmak",
+      "E": "Köşe sayısını azaltmak"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-41bd976f5186",
+    "unitNumber": 0,
+    "text": "Bir koşu parkurunun düz bir kesiminde 400 metre yatay ilerlemeye karşılık 60 metre yükselme vardır. Bu kesimin ortalama eğimi yüzde kaçtır?",
+    "options": {
+      "A": "6",
+      "B": "40",
+      "C": "15",
+      "D": "24",
+      "E": "60"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b9603d2f5dca",
+    "unitNumber": 0,
+    "text": "Bir gölün yüzey sıcaklığı her 20 metrelik kare için ölçülmüştür. Sıcaklığın mekânsal değişimini aynı düzeni koruyarak göstermek için hangi veri ve sembol birleşimi uygundur?",
+    "options": {
+      "A": "Çizgi geometrileri ve yön okları",
+      "B": "İstasyon noktaları ve pasta grafikler",
+      "C": "Nokta geometrileri ve tür simgeleri",
+      "D": "Raster hücreler ve sıralı renk tonları",
+      "E": "Kıyı poligonları ve nitel renkler"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-eda839547930",
+    "unitNumber": 0,
+    "text": "Koordinat sistemi doğru tanımlı bir kıyı çizgisi derece cinsinden saklanıyor. ArcMap’te bu çizginin seçilen metre tabanlı projeksiyonda kalıcı bir kopyası hangi araçla üretilir?",
+    "options": {
+      "A": "Dissolve",
+      "B": "Project",
+      "C": "Merge",
+      "D": "Define Projection",
+      "E": "Clip"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-f92314bf3279",
+    "unitNumber": 0,
+    "text": "Bir vadide eş yükselti eğrilerinden arazi modeli üretilecek. Eğrilerin yatay konumları doğrulandığına göre yüzeyin yüksekliğini hangi alan vermelidir?",
+    "options": {
+      "A": "Eğrinin çizgi kalınlığı",
+      "B": "Eğrinin kayıt numarası",
+      "C": "Eğrinin temsil ettiği kot",
+      "D": "Eğrinin toplam uzunluğu",
+      "E": "Paftanın ölçek paydası"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-e0744504c100",
+    "unitNumber": 0,
+    "text": "Doğa yürüyüşü paftasının ölçeği 1/25.000’dir. Haritada bir patikanın kıvrımları boyunca ölçülen 7,2 cm hangi yatay uzunluğu temsil eder?",
+    "options": {
+      "A": "3,6 km",
+      "B": "18 km",
+      "C": "1,8 km",
+      "D": "2,88 km",
+      "E": "0,72 km"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3b2ec7dc2817",
+    "unitNumber": 0,
+    "text": "Hücreleri çakışan iki raster sırasıyla ilkbahar ve yaz yüzey sıcaklıklarını gösteriyor. Bir hücrede yazın kaç derece ısınma veya soğuma olduğunu işaretiyle veren işlem hangisidir?",
+    "options": {
+      "A": "Yaz rasterinden ilkbahar rasterini çıkarmak",
+      "B": "İlkbahar rasterinden yaz rasterini çıkarmak",
+      "C": "İki rasterin hücre ortalamalarını hesaplamak",
+      "D": "İki raster arasındaki mutlak farkı almak",
+      "E": "İki rasterin hücrelerini ayrı ayrı sıralamak"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a96d7fb2d2eb",
+    "unitNumber": 0,
+    "text": "Bir park ekibi ArcGIS Online altlığı üzerinde gözlem yapıyor. Dosya coğrafi veri tabanındaki durum alanına girişler açık, kapalı ve bakımda seçenekleriyle nasıl sınırlandırılır?",
+    "options": {
+      "A": "Alana kodlanmış değerler tanım kümesi atayarak",
+      "B": "Katman için tanım sorgusu oluşturarak",
+      "C": "Durum alanını benzersiz renklerle çizerek",
+      "D": "Nokta sınıfına mekânsal indeks ekleyerek",
+      "E": "Altlığa görünürlük ölçeği tanımlayarak"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-69f04f48bded",
+    "unitNumber": 0,
+    "text": "ArcMap’te bir orman katmanında hem alanı 50 hektarı aşan hem de türü çam olan bölmeler seçilecektir. Hangi işlem doğru kümeyi verir?",
+    "options": {
+      "A": "Alan değerlerini beş eşit aralığa ayırmak",
+      "B": "Bölmeleri tür alanına göre sıralamak",
+      "C": "İki öznitelik koşulunu VEYA ile bağlamak",
+      "D": "Çam bölmelerine komşu alanları seçmek",
+      "E": "İki öznitelik koşulunu VE ile bağlamak"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-80f9a2f37f5e",
+    "unitNumber": 0,
+    "text": "Bir araştırmacı sazlıkların çevresindeki kuş yuvalarını inceliyor. Hangi soru yuvaların mekânsal dağılışında kümelenme olup olmadığını araştırır?",
+    "options": {
+      "A": "Kuluçka süresi türler arasında kaç gün değişiyor?",
+      "B": "Gözlemciler hangi saatlerde daha çok kayıt tuttu?",
+      "C": "Bir yuvada ortalama kaç yumurta bulunuyor?",
+      "D": "Yuvalar belirli kesimlerde birbirine yakın gruplar oluşturuyor mu?",
+      "E": "Üreme dönemi geçen yıla göre erken mi başladı?"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  }
+]

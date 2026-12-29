@@ -1,0 +1,579 @@
+---
+import { dereceAdi } from "../../lib/derece";
+import Simge from "../../components/Simge.astro";
+import { calismaOdalari } from "../../lib/calisma-odasi/odalar";
+import Layout from "../../layouts/Layout.astro";
+import { graf, kirintiListesi } from "../../lib/yapisal-veri";
+import { getUniversities, getDepartments, getCourses, soruluDersIdleri } from "../../lib/api";
+import { dersSimgesi, KATEGORI_ADI } from "../../lib/ders-simge";
+import { ORTAK_BOLUM_ID, ortakHedefler } from "../../lib/kanonik";
+
+export async function getStaticPaths() {
+  const universities = await getUniversities();
+  const paths = [];
+
+  for (const uni of universities) {
+    const departments = uni.departments || [];
+    for (const dept of departments) {
+      paths.push({
+        params: { university: uni.id, department: dept.id },
+        props: { university: uni, department: dept },
+      });
+    }
+  }
+  return paths;
+}
+
+const { university, department } = Astro.props;
+const ortak = await ortakHedefler();
+const allCourses = await getCourses(university.id, department.id);
+const soruluIdler = await soruluDersIdleri(university.id, allCourses, ortak);
+const ISSUE_CHOOSE_URL = "https://github.com/acik-ogretim/acik-ogretim.github.io/issues/new/choose";
+const odalar = await calismaOdalari();
+const courseHref = (id: string) => {
+  const ortakId = department.id !== ORTAK_BOLUM_ID ? ortak.get(`${university.id}/${id}`) : undefined;
+  if (ortakId) return `/${university.id}/${ORTAK_BOLUM_ID}/${ortakId}?bolum=${encodeURIComponent(department.id)}`;
+  return `/${university.id}/${department.id}/${id}`;
+};
+
+// Semester lists include compulsory and in-field elective (kategori: secmeli) courses.
+// Foreign language (yabanci-dil) and out-of-field elective (alan-disi-secmeli) pools are rendered after all semesters.
+const HAVUZ_KATEGORILERI = ["yabanci-dil", "alan-disi-secmeli"] as const;
+const isHavuzKategori = (kat?: string) =>
+  kat === "yabanci-dil" || kat === "alan-disi-secmeli";
+
+const semesters = Array.from({ length: department.duration }, (_, i) => i + 1);
+const semesterSections = semesters
+  .map((sem) => ({
+    key: `sem-${sem}`,
+    title: `${sem}. Dönem`,
+    semester: sem,
+    kategori: undefined as string | undefined,
+    courses: allCourses
+      .filter((c) => c.semester === sem && !isHavuzKategori(c.kategori))
+      .sort((a, b) => a.name.localeCompare(b.name, "tr")),
+  }))
+  .filter((s) => s.courses.length > 0);
+
+const poolSections = HAVUZ_KATEGORILERI.map((kategori) => ({
+  key: `pool-${kategori}`,
+  title: KATEGORI_ADI[kategori],
+  semester: undefined as number | undefined,
+  kategori: kategori as string | undefined,
+  courses: allCourses
+    .filter((c) => c.kategori === kategori)
+    .sort((a, b) => a.name.localeCompare(b.name, "tr")),
+})).filter((s) => s.courses.length > 0);
+
+const pageSections = [...semesterSections, ...poolSections];
+---
+
+<Layout
+  title={`${department.name} (${dereceAdi(department.degree)}) - ${university.shortName}`}
+  description={`${university.name} ${department.name} (${dereceAdi(department.degree)}) programının ${allCourses.length} dersi için dönem dönem çıkmış sorular, alıştırmalar ve açıklamalı çözümler. Ücretsiz çalışma portalı.`}
+  noindex={soruluIdler.size === 0}
+  jsonLd={graf(
+    kirintiListesi(Astro.site, [
+      { ad: "Ana Sayfa", yol: "/" },
+      { ad: university.shortName, yol: `/${university.id}/` },
+      { ad: department.name, yol: `/${university.id}/${department.id}/` },
+    ]),
+  )}
+>
+  <div class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumbs -->
+      <nav class="flex mb-8 text-sm text-muted-theme">
+        <a href="/" class="hover:text-accent-ink"
+          >Ana Sayfa</a
+        >
+        <span class="mx-2">/</span>
+        <a
+          href={`/${university.id}`}
+          class="hover:text-accent-ink"
+          >{university.shortName}</a
+        >
+        <span class="mx-2">/</span>
+        <span class="text-theme font-medium">{department.name}</span>
+      </nav>
+
+      <div
+        class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
+      >
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-theme mb-4">
+            {department.name}
+            <span class="block mt-2 text-base font-semibold text-muted-theme">{dereceAdi(department.degree)}</span>
+          </h1>
+          <p class="text-xl text-muted-theme">
+            {department.id === ORTAK_BOLUM_ID ? "Birden çok programda ortak okutulan derslerin dönemlere göre listesi." : "Dönemlere göre ayrılmış ders listesi."}
+          </p>
+          {department.active === false && (
+            <p class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-warn-soft text-warn text-sm font-semibold">
+              <Simge ad="CirclePause" size={14} /> Bu programa yeni öğrenci alınmıyor (pasif)
+            </p>
+          )}
+          {(department.programUrl || department.sourceUrl || department.curriculumUrl) && (
+            <div class="mt-3 flex flex-wrap gap-2 text-sm">
+              {department.programUrl && (
+                <a href={department.programUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme text-muted-theme hover:text-accent-ink hover:border-line">
+                  <Simge ad="ExternalLink" size={14} /> Resmî program sayfası
+                </a>
+              )}
+              {department.sourceUrl && (
+                <a href={department.sourceUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme text-muted-theme hover:text-accent-ink hover:border-line">
+                  <Simge ad={department.programUrl ? "FileText" : "ExternalLink"} size={14} /> {department.programUrl ? "Bilgi paketi" : "Resmî program sayfası"}
+                </a>
+              )}
+              {department.curriculumUrl && (
+                <a href={department.curriculumUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme text-muted-theme hover:text-accent-ink hover:border-line">
+                  <Simge ad="ListChecks" size={14} /> Resmî müfredat
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-muted-theme"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="courseSearch"
+            placeholder="Ders veya kod ara..."
+            class="block w-full pl-10 pr-3 py-3 border border-theme rounded-xl bg-card-theme text-theme placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary-theme focus:border-transparent transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Flat Search Results Container -->
+      <div
+        id="searchResultsContainer"
+        class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-12"
+      >
+        <!-- Search results will be injected here -->
+      </div>
+
+      <!-- Favorites Section -->
+      <div id="favorites-section" class="mb-12 hidden">
+        <h2 class="text-xl font-bold text-theme flex items-center gap-2 mb-6">
+          <span><Simge ad="Star" /></span> Favorilerim
+          <span
+            id="favorites-count"
+            class="text-sm font-normal text-muted-theme"></span>
+        </h2>
+        <div
+          id="favorites-grid"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+        >
+        </div>
+      </div>
+
+      <div class="space-y-16" id="semesterContainer">
+        {
+          pageSections.map((section) => (
+            <section
+              class="semester-section"
+              data-semester={section.semester}
+              data-kategori={section.kategori}
+            >
+              <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl font-bold text-theme">
+                  {section.title}
+                </h2>
+                <div class="flex-1 h-px bg-theme/50" />
+                <span class="text-xs font-medium text-muted-theme uppercase tracking-widest">
+                  {section.courses.length} Ders
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
+                {section.courses.map((course) => {
+                  const hasQuestions = soruluIdler.has(course.id);
+                  const isSecmeli = course.kategori === "secmeli";
+                  const oda = odalar.get(`${university.id}/${courseHref(course.id).split("?")[0].split("/").pop()}`);
+                  return (
+                    <div
+                      class:list={["course-card-wrapper dept-card group relative", odalar.has(`${university.id}/${courseHref(course.id).split("?")[0].split("/").pop()}`) && "[&>div]:min-h-[70px]"]}
+                      data-course-id={course.id}
+                      data-course-name={course.name}
+                      data-course-code={course.code}
+                      data-university-id={university.id}
+                      data-department-id={department.id}
+                      data-kategori={course.kategori || "zorunlu"}
+                      data-has-questions={hasQuestions ? "true" : "false"}
+                      aria-disabled={hasQuestions ? undefined : "true"}
+                      data-testid={`course-card-${course.id}`}
+                    >
+                      {hasQuestions ? (
+                        <div class="relative glass p-2.5 sm:p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all h-full">
+                          <button
+                            type="button"
+                            class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
+                            title="Favorilere ekle"
+                            aria-label="Favorilere ekle"
+                          >
+                            <Simge ad="Star" size={12} class="fav-icon" />
+                          </button>
+
+                          <a
+                            href={courseHref(course.id)}
+                            class="flex items-center gap-2 sm:gap-3 h-full"
+                          >
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-accent-soft flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:bg-accent/25">
+                              <Simge ad={dersSimgesi(course.name)} />
+                            </div>
+                            <div class="flex-1 min-w-0">
+                              <div
+                                class="flex items-center gap-1 pr-5 text-[10px] font-mono text-accent-ink opacity-80 mb-0.5 min-w-0"
+                                data-code={course.code?.toLowerCase() || ""}
+                              >
+                                <span class="truncate">{course.code}</span>
+                                {isSecmeli && (
+                                  <span
+                                    class="inline-flex items-center gap-0.5 px-1 py-px rounded bg-accent-soft text-accent-ink font-sans text-[9px] font-semibold flex-shrink-0"
+                                    title="Alan seçmeli ders"
+                                  >
+                                    <Simge ad="Bookmark" size={10} />
+                                    <span class="sr-only sm:not-sr-only">Seçmeli</span>
+                                  </span>
+                                )}
+                              </div>
+                              <h3
+                                class:list={["text-xs sm:text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-2 leading-snug", oda && "pr-6"]}
+                                data-name={course.name.toLowerCase()}
+                              >
+                                {course.name}
+                              </h3>
+                            </div>
+                          </a>
+                        </div>
+                      ) : (
+                        <div
+                          class="relative p-2.5 sm:p-4 rounded-xl border border-dashed border-theme bg-card-theme/60 h-full"
+                          aria-disabled="true"
+                        >
+                          <a
+                            href={ISSUE_CHOOSE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="kaynak-gonder-link absolute top-2 right-2 w-6 h-6 rounded-full bg-control hover:bg-accent-soft text-muted-theme hover:text-accent-ink flex items-center justify-center z-10 transition-colors"
+                            title="Kaynak gönder"
+                            aria-label="Kaynak gönder"
+                          >
+                            <Simge ad="FilePlus2" size={12} />
+                          </a>
+
+                          <div
+                            class="flex items-center gap-2 sm:gap-3 h-full opacity-65 select-none cursor-default"
+                            aria-disabled="true"
+                          >
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-control text-muted-theme flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
+                              <Simge ad={dersSimgesi(course.name)} />
+                            </div>
+                            <div class="flex-1 min-w-0">
+                              <div
+                                class="flex items-center gap-1 pr-5 text-[10px] font-mono text-muted-theme mb-0.5 min-w-0"
+                                data-code={course.code?.toLowerCase() || ""}
+                              >
+                                <span class="truncate">{course.code}</span>
+                                {isSecmeli && (
+                                  <span
+                                    class="inline-flex items-center gap-0.5 px-1 py-px rounded bg-control border border-line text-muted-theme font-sans text-[9px] font-semibold flex-shrink-0"
+                                    title="Alan seçmeli ders"
+                                  >
+                                    <Simge ad="Bookmark" size={10} />
+                                    <span class="sr-only sm:not-sr-only">Seçmeli</span>
+                                  </span>
+                                )}
+                              </div>
+                              <h3
+                                class="text-xs sm:text-sm font-medium text-muted-theme line-clamp-2 leading-snug"
+                                data-name={course.name.toLowerCase()}
+                              >
+                                {course.name}
+                              </h3>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      {oda && (
+                        <a
+                          href={oda}
+                          class="absolute bottom-1 right-1 z-10 grid size-8 place-items-center rounded-full text-accent-ink hover:bg-accent-soft"
+                          title="Çalışma odası"
+                          aria-label={`${course.name}: çalışma odası`}
+                        >
+                          <Simge ad="MonitorPlay" size={16} />
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <!-- No results message -->
+      <div id="noResults" hidden></div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const STORAGE_KEY = "favorite-courses";
+
+  function getFavorites(): any[] {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveFavorites(favs: any[]) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+  }
+
+  function toggleFavorite(courseData: any) {
+    const favs = getFavorites();
+    const index = favs.findIndex(
+      (f) => f.id === courseData.id && f.deptId === courseData.deptId,
+    );
+    if (index > -1) favs.splice(index, 1);
+    else favs.push(courseData);
+    saveFavorites(favs);
+    updateUI();
+  }
+
+  function updateUI() {
+    const favs = getFavorites();
+    const favSection = document.getElementById("favorites-section");
+    const favGrid = document.getElementById("favorites-grid");
+    const favCount = document.getElementById("favorites-count");
+
+    // Get current dept URL parts to filter relevant favorites if needed,
+    // but usually favorites section shows all or we filter by current dept.
+    // Let's filter by current department for this page.
+    const currentDeptId = document
+      .querySelector("[data-department-id]")
+      ?.getAttribute("data-department-id");
+
+    document.querySelectorAll(".course-card-wrapper").forEach((card) => {
+      const courseId = card.getAttribute("data-course-id");
+      const deptId = card.getAttribute("data-department-id");
+      const icon = card.querySelector(".fav-icon");
+      const isFav = favs.some((f) => f.id === courseId && f.deptId === deptId);
+
+      if (icon) {
+        if (isFav) {
+          icon.setAttribute("fill", "currentColor");
+          icon.classList.add("text-warn");
+        } else {
+          icon.setAttribute("fill", "none");
+          icon.classList.remove("text-warn");
+        }
+      }
+    });
+
+    if (favGrid && favSection && favCount) {
+      const deptFavs = favs.filter((f) => f.deptId === currentDeptId);
+      const isSearching = Boolean(
+        (document.getElementById("courseSearch") as HTMLInputElement | null)?.value.trim(),
+      );
+
+      if (deptFavs.length > 0) {
+        favSection.classList.toggle("hidden", isSearching);
+        favCount.textContent = `(${deptFavs.length})`;
+        favGrid.innerHTML = "";
+
+        deptFavs.forEach((fav) => {
+          // Find original card or create one
+          const original = document.querySelector(
+            `#semesterContainer [data-course-id="${fav.id}"][data-department-id="${fav.deptId}"]`,
+          );
+          if (original) {
+            const clone = original.cloneNode(true) as HTMLElement;
+            // Remove hidden class if it was hidden by search
+            clone.classList.remove("hidden");
+            clone.style.display = "";
+            clone
+              .querySelector(".favorite-btn")
+              ?.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFavorite(fav);
+              });
+            favGrid.appendChild(clone);
+          }
+        });
+      } else {
+        favSection.classList.add("hidden");
+      }
+    }
+  }
+
+  import { createFuse, normalizeTurkish } from "../../lib/search";
+  import { renderEmptyState } from "../../lib/empty-state";
+
+  const searchInput = document.getElementById(
+    "courseSearch",
+  ) as HTMLInputElement;
+  const courseCards = Array.from(
+    document.querySelectorAll("#semesterContainer .course-card-wrapper"),
+  ) as HTMLElement[];
+  const semesterContainer = document.getElementById("semesterContainer");
+  const favoritesSection = document.getElementById("favorites-section");
+  const searchResultsContainer = document.getElementById(
+    "searchResultsContainer",
+  );
+  const noResults = document.getElementById("noResults");
+
+  // Create Fuse instance with DOM elements associated
+  // We search in the dataset directly
+  const searchData = courseCards.map((card, index) => ({
+    name: card.dataset.courseName || "",
+    normalizedName: normalizeTurkish(card.dataset.courseName || ""),
+    code: card.dataset.courseCode || "",
+    normalizedCode: normalizeTurkish(card.dataset.courseCode || ""),
+    id: index, // Track original index to map back to DOM
+    element: card,
+  }));
+
+  const fuse = createFuse(
+    searchData,
+    ["name", "code", "normalizedName", "normalizedCode"],
+    0.4,
+  );
+
+  function applySearch(query: string) {
+    const q = query.trim();
+    let visibleCount = 0;
+
+    if (!q) {
+      // Reset view: Show grouped list, hide search results
+      courseCards.forEach((card) => card.classList.remove("hidden"));
+      semesterContainer?.classList.remove("hidden");
+      searchResultsContainer?.classList.add("hidden");
+      searchResultsContainer!.innerHTML = ""; // Clean up
+      visibleCount = courseCards.length;
+    } else {
+      // Perform search
+      const normQ = normalizeTurkish(q);
+      const results = fuse.search(normQ || q);
+
+      // Hide original grouped container and favorites section while searching
+      semesterContainer?.classList.add("hidden");
+      favoritesSection?.classList.add("hidden");
+
+      // Show search container and populate it
+      searchResultsContainer?.classList.remove("hidden");
+      searchResultsContainer!.innerHTML = "";
+
+      if (results.length > 0) {
+        results.forEach((result) => {
+          // Clone the original card to display in the flat list
+          // We clone to avoid moving elements around and breaking the semester groups
+          const originalCard = result.item.element;
+          const clonedCard = originalCard.cloneNode(true) as HTMLElement;
+
+          clonedCard.classList.remove("hidden");
+          clonedCard.style.order = ""; // No need for order, we append in order
+
+          // Re-bind favorite button
+          clonedCard
+            .querySelector(".favorite-btn")
+            ?.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              // Trigger click on original button to reuse logic acting on data attributes
+              originalCard
+                .querySelector(".favorite-btn")
+                ?.dispatchEvent(new Event("click"));
+
+              // Visual update is handled by global updateUI, but might need a tick or manual sync for the clone?
+              // updateUI handles ALL .course-card-wrapper, so it should update our clone too if it has the class!
+              // Yes, cloneNode copies classes.
+              // BUT matched elements in updateUI rely on document.querySelectorAll.
+              // Since clone is appended, next updateUI call will find it. Good.
+            });
+
+          searchResultsContainer!.appendChild(clonedCard);
+        });
+      }
+
+      visibleCount = results.length;
+    }
+
+    // Handle no results message
+    if (noResults) {
+      renderEmptyState(
+        noResults,
+        visibleCount > 0
+          ? null
+          : {
+              reason: `“${q}” için ders bulunamadı`,
+              icon: "search",
+              total: courseCards.length,
+              unit: "ders",
+              clearLabel: "Aramayı temizle",
+              onClear: () => {
+                searchInput.value = "";
+                applySearch("");
+                searchInput.focus();
+              },
+            },
+      );
+    }
+
+    // Refresh UI state (favorites icons) for the new clones
+    // We need to defer slightly or just call updateUI if available globally
+    // Luckily updateUI is scoped inside script but we can call it.
+    if (typeof updateUI === "function") {
+      updateUI();
+    }
+  }
+
+  searchInput?.addEventListener("input", (e) =>
+    applySearch((e.target as HTMLInputElement).value),
+  );
+
+  // Initial help text
+  applySearch("");
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".favorite-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrapper = btn.closest(".course-card-wrapper") as HTMLElement;
+        if (wrapper) {
+          toggleFavorite({
+            id: wrapper.dataset.courseId,
+            name: wrapper.dataset.courseName,
+            code: wrapper.dataset.courseCode,
+            uniId: wrapper.dataset.universityId,
+            deptId: wrapper.dataset.departmentId,
+          });
+        }
+      });
+    });
+    updateUI();
+  });
+</script>

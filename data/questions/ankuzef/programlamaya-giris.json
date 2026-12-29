@@ -1,0 +1,580 @@
+[
+  {
+    "id": "s-560b551b2a52",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod bloğu çalıştırıldığında ekrana yazılacak değer aşağıdakilerden hangisi olacaktır? int sayi_1 = 5, sayi_2 = 3; if (sayi_1 &gt;= sayi_2){ cout &lt;&lt; sayi_2 &#8211; sayi_1 &lt;&lt; endl; } else { cout &lt;&lt; sayi_1 &#8211; sayi_2 &lt;&lt; endl; }",
+    "options": {
+      "A": "-4",
+      "B": "0",
+      "C": "4",
+      "D": "2",
+      "E": "-2"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0cd0c394315d",
+    "unitNumber": 0,
+    "text": "#include&lt;iostream&gt;<br />\n using namespace std; int main ( ) { int i=2; for(int i=1;i&lt;10;i++){ if(i==5 ); break; } cout&lt;&lt;i; } Yukarıdaki C++ programının çıktısı nedir?",
+    "options": {
+      "A": "2",
+      "B": "5",
+      "C": "i değişkeni döngü etki alanı dışında olduğu için hata verir.",
+      "D": "7",
+      "E": "3"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-b5ef772d5808",
+    "unitNumber": 0,
+    "text": "Bir string nesnesinin uzunluğunu öğrenmek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "empty()",
+      "B": "clear()",
+      "C": "quantity()",
+      "D": "dimension()",
+      "E": "length()"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-fbd733bf1ca1",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? string str1 (&#8220;abcd&#8221;); string str2 (&#8220;abcd&#8221;); cout &lt;&lt; str1.compare(str2);",
+    "options": {
+      "A": "1",
+      "B": "0",
+      "C": "True",
+      "D": "-1",
+      "E": "Yes"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-3857f6928ce1",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? string str (&#8220;Hello World!&#8221;); cout &lt;&lt; str.back();",
+    "options": {
+      "A": "!",
+      "B": "H",
+      "C": "W",
+      "D": "Hello",
+      "E": "World!"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c421a0e34d41",
+    "unitNumber": 0,
+    "text": "Yarasa sınıfını Memeli ve Kanatlı sınıflarından miras alarak oluşturacak C++ kodu aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "class Memeli, class Kanatlı : class Yarasa { };",
+      "B": "class Yarasa-&gt;public Memeli, public Kanatlı{ };",
+      "C": "class Yarasa: : public Memeli, public Kanatlı(){ };",
+      "D": "class Memeli, class Kanatlı: class Yarasa() { };",
+      "E": "class Yarasa: public Memeli, public Kanatlı { };"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-4342dc34c751",
+    "unitNumber": 0,
+    "text": "typedef int (*islem)(int x, int y); int topla(int x, int y){ return x +y;} int carp(int x, int y){ return x *y;} void yaz(int x, int y, islem is){ cout&lt;&lt; is(x,y)&lt;&lt;endl; } int main(){ …. …. } main fonksiyonu içerisinden yaz fonksiyonunu çağıracak kod hangi şıkta doğru verilmiştir?",
+    "options": {
+      "A": "is = topla(3,4) yaz(is)",
+      "B": "islem is = topla; yaz(3,4,is);",
+      "C": "is = topla; yaz(3,4,is);",
+      "D": "islem is = topla(3,4); yaz(is);",
+      "E": "topla is = işlem; yaz(3,4,is);"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-a21fb5b583cf",
+    "unitNumber": 0,
+    "text": "enum yon {dogu=3, bati=5, kuzey, guney}; int main(){ enum yon dir; dir = guney; cout&lt;&lt;dir; } Yukarıda verilen kodun ekran çıktısı nedir?",
+    "options": {
+      "A": "9",
+      "B": "8",
+      "C": "4",
+      "D": "7",
+      "E": "6"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-0f5e05fc72f1",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? #include &lt;iostream&gt;<br />\n using namespace std; void fonksiyon(int *b) { int i; for(i=0; i&lt;=4; i++) b[i]=b[i]+10; } int main() { int a[5]={12,-11,-13,14,15}; fonksiyon(a); fonksiyon(a); fonksiyon(a); cout&lt;&lt;a[0]&lt;&lt;endl; return 0; }",
+    "options": {
+      "A": "32",
+      "B": "15",
+      "C": "42",
+      "D": "12",
+      "E": "-13"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-c8a494d14fd6",
+    "unitNumber": 0,
+    "text": "int dizi[2][3][2]; int toplam = 0; for (int i = 0 ; i &lt; 2; i++){ for (int j = 0; j &lt; 3; j++){ for (int k = 0; k &lt; 2; k++){ dizi[i][j][k] = i + j &#8211; k; } } } for (int i = 0 ; i &lt; 2; i++){ for (int j = 0; j &lt; 3; j++){ for (int k = 0; k &lt; 2; k++){ toplam += dizi[i][j][k]; } } } Yukarı kod bloğu çalıştırıldığında toplam tamsayı değişkeninin alacağı son değer aşağıdakilerden hangisi olacaktır?",
+    "options": {
+      "A": "16",
+      "B": "12",
+      "C": "4",
+      "D": "8",
+      "E": "0"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-1de9d115b0fe",
+    "unitNumber": 0,
+    "text": "int dizi[3][3]; for (int i = 0 ; i &lt; 3; i++){ for (int j = 0; j &lt; 3; j++){ dizi[i][j] = i * i &#8211; j; } } cout &lt;&lt; dizi[2][1] + dizi[1][2]&lt;&lt; endl; Yukarı kod bloğu çalıştırıldığında ekrana yazdırılacak tamsayı değeri aşağıdakilerden hangisi olacaktır?",
+    "options": {
+      "A": "0",
+      "B": "-2",
+      "C": "2",
+      "D": "-4",
+      "E": "4"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-ba6a9d1f8bc0",
+    "unitNumber": 0,
+    "text": "int diz[10] = {7,12,6,21,17,5,12,32,9,2}; int indis = 0, x = 17; int boyut = (sizeof(diz)/sizeof(*diz)); while (indis &lt; boyut){ if (diz[indis] == x){ cout &lt;&lt; &#8220;Aranan tam sayi degeri dizinin &#8221; &lt;&lt; indis + 1 &lt;&lt; &#8220;. elemanidir&#8221; &lt;&lt; endl; break; } indis++; } if(indis &gt;= boyut) cout &lt;&lt; &#8220;Dizi aranan tam sayi degerini icermemektedir&#8221; &lt;&lt; endl; Yukarıdaki kod bloğu çalıştırıldığında ekrana yazdırılacak olan ifade aşağıdakilerden hangisi olacaktır?",
+    "options": {
+      "A": "Aranan tam sayi degeri dizinin 5. elemanidir",
+      "B": "Dizi aranan tam sayi degerini icermemektedir",
+      "C": "Aranan tam sayi degeri dizinin 6. elemanidir",
+      "D": "Aranan tam sayi degeri dizinin 3. elemanidir",
+      "E": "Aranan tam sayi degeri dizinin 4. elemanidir"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-d67967f7ec5b",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisinde C++ programlama dilinde double hesaplama(int a=1, int b=1, int c=1) prototipine sahip bir fonksiyon doğru bir şekilde çağrılmamıştır?",
+    "options": {
+      "A": "double w=hesaplama(3,2);",
+      "B": "double d=hesaplama(4,5,6);",
+      "C": "cout&lt;&lt;hesaplama(5)&lt;&lt;endl;",
+      "D": "double k=hesaplama(1,2,3,4) + 4.0;",
+      "E": "cout&lt;&lt;5.7 + hesaplama(9,3)&lt;&lt;endl;"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-aea50b4a8575",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? #include &lt;iostream&gt;<br />\n using namespace std; int hesapla(int a) { if(a==0) return 0; else return 5 + hesapla(a/10); } int main() { int i=324; cout&lt;&lt;hesapla(i)&lt;&lt;endl; return 0; }",
+    "options": {
+      "A": "35",
+      "B": "10",
+      "C": "15",
+      "D": "45",
+      "E": "18"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "deneme"
+  },
+  {
+    "id": "s-7bcec7333339",
+    "unitNumber": 0,
+    "text": "Bir string nesnesi oluşturabilmek için aşağıdaki kütüphanelerden hangisinin eklenmesi gerekir?",
+    "options": {
+      "A": "#include &lt;list&gt;",
+      "B": "#include &lt;ostream&gt;",
+      "C": "#include &lt;ctime&gt;",
+      "D": "#include &lt;string&gt;",
+      "E": "#include &lt;iostream&gt;"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-49458f1763c6",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? string str (&#8220;Hello World&#8221;); str.push_back(&#8216;!&#8217;); cout &lt;&lt; str;",
+    "options": {
+      "A": "Hello World!",
+      "B": "Hello!",
+      "C": "Hello! World!",
+      "D": "Hello World",
+      "E": "World!"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-5488ea0985ce",
+    "unitNumber": 0,
+    "text": "class Personel { public: void maasHesapla(); }; Personel sınıfındaki maasHesapla() fonksiyonunun sınıf dışarısında geliştirilmesi hangi şıkta doğru verilmiştir?",
+    "options": {
+      "A": "void Personel.maasHesapla(){}",
+      "B": "void Personel:: maasHesapla(){}",
+      "C": "void Personel -&gt; maasHesapla(){}",
+      "D": "void Personel: maasHesapla(){}",
+      "E": "Personel maasHesapla(){}"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-a9be643cdb7d",
+    "unitNumber": 0,
+    "text": "C++ dilindeki struct yapılarındaki değişken ve metotların varsayılan erişim belirleyici aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "protected",
+      "B": "public",
+      "C": "private",
+      "D": "internal",
+      "E": "friend"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-17cec83484fa",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? #include &lt;iostream&gt; using namespace std; int main() { int a[5]={7,-11,12,14,35}; int *ptr=&#038;a[2]; ptr++; *ptr=*ptr+12; cout&lt;&lt;a[3]&lt;&lt;endl; return 0; }",
+    "options": {
+      "A": "14",
+      "B": "24",
+      "C": "35",
+      "D": "26",
+      "E": "12"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-417bde7c1968",
+    "unitNumber": 0,
+    "text": "int diz[10] = {7, 13, 6, 21, 17, 5, 12, 32, 9, 2}; int temp; for(int i = 0; i &lt; (sizeof(diz)/sizeof(*diz))-1; i++){ for(int j = 0; j &lt; (sizeof(diz)/sizeof(*diz))-1; j++){ if(diz[j]&gt;diz[j+1]){ temp = diz[j]; diz[j] = diz[j+1]; diz[j+1] = temp; } } } for(int i = 0; i &lt; (sizeof(diz)/sizeof(*diz)); i++){ cout &lt;&lt; diz[i] &lt;&lt; &#8221; &#8220;; } Yukarıdaki kod bloğu çalıştırıldığında ekrana yazdırılacak olan ifade aşağıdakilerden hangisi olacaktır?",
+    "options": {
+      "A": "32 21 17 13 12 9 7 6 5 2",
+      "B": "2 5 6 7 9 12 13 17 21 32",
+      "C": "32",
+      "D": "7 13 6 21 17 5 12 32 9 2",
+      "E": "2"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-943efd516556",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? #include &lt;iostream&gt; using namespace std; int i=5; int main() { int i=10; cout&lt;&lt;i&lt;&lt;&#8216; &#8216;&lt;&lt;i+::i&lt;&lt;&#8216; &#8216;&lt;&lt;::i&lt;&lt;endl; return 0; }",
+    "options": {
+      "A": "15 10 5",
+      "B": "5 15 10",
+      "C": "5 10 15",
+      "D": "10 15 5",
+      "E": "10 5 15"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-2b7905780ce6",
+    "unitNumber": 0,
+    "text": "#include&lt;iostream&gt; using namespace std; int main ( ) { for(int i=3;i&lt;5;i++){ cout&lt;&lt;i&lt;&lt;&#8221; &#8220;; } } Yukarıdaki C++ programının çıktısı nedir?",
+    "options": {
+      "A": "3 4",
+      "B": "5 4 3",
+      "C": "4 3",
+      "D": "3 4 5",
+      "E": "3 4 5"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-becaa657f133",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod bloğu çalıştırıldığında ekrana yazılacak değer aşağıdakilerden hangisi olacaktır? int sayi_1 = 3, sayi_2 = 2, sayi_3 = 1; if (sayi_1 &#8211; sayi_2 &lt;= sayi_3){ cout &lt;&lt; sayi_3 &#8211; sayi_1 &lt;&lt; endl; } else { cout &lt;&lt; sayi_1 &#8211; sayi_2 &lt;&lt; endl; }",
+    "options": {
+      "A": "2",
+      "B": "0",
+      "C": "-2",
+      "D": "1",
+      "E": "-1"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-b9d7297e2469",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen kod parçasının ekran çıktısı aşağıdakilerden hangisidir? cout&lt;&lt;isdigit(&#8216;a&#8217;);",
+    "options": {
+      "A": "0",
+      "B": "false",
+      "C": "6",
+      "D": "true",
+      "E": "1"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-8498d3faf463",
+    "unitNumber": 0,
+    "text": "Ekrana bir ifade yazdırıldıktan sonra bir alt satıra geçmek için aşağıdaki komutlardan hangisi(leri) kullanılabilir?<br />I. endl<br />II. \\n<br />III. newline<br />IV. enter<br />V. space",
+    "options": {
+      "A": "III ve IV",
+      "B": "Yalnız IV",
+      "C": "Yalnız III",
+      "D": "I ve II",
+      "E": "Yalnız V"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-9f016a2773c5",
+    "unitNumber": 0,
+    "text": "Bir C++ programında, standart ya da kullanıcı tanımlı bir dosya (header) eklemek için aşağıdaki komutlardan hangisi kullanılır?",
+    "options": {
+      "A": "namespace",
+      "B": "cmath",
+      "C": "include",
+      "D": "main",
+      "E": "iostream"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-f960e83a5236",
+    "unitNumber": 0,
+    "text": "10101010 &#038; 01010101 = 00000000 şeklinde olan işlem aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Bitsel DEĞİL",
+      "B": "Bitsel VE",
+      "C": "Mantıksal VE",
+      "D": "Bitsel VEYA",
+      "E": "Bitsel XOR"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-6a662e21eaf0",
+    "unitNumber": 0,
+    "text": "STORE 15 assembly komutu ne işe yaramaktadır?",
+    "options": {
+      "A": "Akümülatöre bellek konumu 15'in değerini ekler.",
+      "B": "Akümülatöre 15 değerini yükler.",
+      "C": "Akümülatörden bellek konumu 15'in değerini çıkarır.",
+      "D": "Bellek 15'de yürütmeyi durdurur.",
+      "E": "Akümülatörün değerini bellek konumu 15'de saklar."
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-2c773720b250",
+    "unitNumber": 0,
+    "text": "I. İşlemcilerin anlayabileceği tek dildir.<br />II. Program yazmak çok kolaydır.<br />III. İşletim sistemleri tarafından oluşturulur.<br />IV. Sadece 1 ve 0&#8217;lardan oluşan bir dildir.<br />Yukarıda verilenlerden hangisi makine dili ile ilgili doğrudur?",
+    "options": {
+      "A": "I, III, IV",
+      "B": "I, III",
+      "C": "I, IV",
+      "D": "III, IV",
+      "E": "II, III"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  },
+  {
+    "id": "s-ed0efcb5b632",
+    "unitNumber": 0,
+    "text": "Sadece 0&#8217;lar ve 1&#8217;lerden oluşan sayı sistemi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "onaltılık",
+      "B": "sekizlik",
+      "C": "dörtlük",
+      "D": "onluk",
+      "E": "ikilik"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2024-2025",
+    "examType": "butunleme",
+    "sinavlar": [
+      {
+        "year": "2024-2025",
+        "examType": "butunleme"
+      }
+    ]
+  }
+]

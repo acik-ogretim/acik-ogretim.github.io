@@ -1,0 +1,772 @@
+---
+import QuizPlayer from "../../../components/QuizPlayer.astro";
+import AISettings from "../../../components/AISettings.astro";
+import AIMenu from "../../../components/AIMenu.astro";
+import YazdirmaAyarlari from "../../../components/YazdirmaAyarlari.astro";
+import Layout from "../../../layouts/Layout.astro";
+import "../../../styles/soru-karti.css";
+import CourseMedia from "../../../components/CourseMedia.astro";
+import { courseMedia } from "../../../lib/ders-medyasi";
+import { Check, ChevronRight, MessageCircle, MessageSquare, TriangleAlert, Volume2, X } from "lucide-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+// Icons go into one <symbol> sprite per page and every answer option points at it with <use>:
+// an inline SVG per option added megabytes per page and pushed the Pages artifact past 10 GB.
+const inner = (icon: typeof Check) => renderToStaticMarkup(createElement(icon)).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+const iconSprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner(Check)}</symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner(X)}</symbol><symbol id="i-uyari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner(TriangleAlert)}</symbol><symbol id="i-ileri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner(ChevronRight)}</symbol><symbol id="i-tartis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner(MessageSquare)}</symbol><symbol id="i-sohbet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner(MessageCircle)}</symbol><symbol id="i-ses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner(Volume2)}</symbol><symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol></svg>`;
+import SohbetCekmece from "../../../components/sohbet/SohbetCekmece.tsx";
+import Suzgec from "../../../components/Suzgec.tsx";
+import Simge from "../../../components/Simge.astro";
+import anadoluMaterialsData from "../../../data/anadolu-materials.json";
+import MobilMenu from "../../../components/MobilMenu.tsx";
+import KonuCekmece from "../../../components/KonuCekmece.astro";
+import Icindekiler, { type IcKonu, type IcUnite } from "../../../components/Icindekiler.tsx";
+import { getCourses, eskiCalismaOdasi, getToplamUnite, getUniversities, type KitapKonu } from "../../../lib/api";
+import { dersBaglami } from "../../../lib/ders-baglami";
+import { kitapSirala } from "../../../lib/soru-siralama";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../lib/kanonik";
+import { dereceAdi } from "../../../lib/derece";
+import { dersAciklamasi } from "../../../lib/seo";
+import { dersKaynagi, graf, kirintiListesi } from "../../../lib/yapisal-veri";
+import { mdHtml } from "../../../lib/calisma-odasi/akis";
+
+export async function getStaticPaths() {
+  const universities = await getUniversities();
+  const canonical = await canonicalDepartments();
+  const ortak = await ortakHedefler();
+  const dersBolumleri = await courseDepartments();
+  const paths = [];
+
+  for (const uni of universities) {
+    const departments = uni.departments || [];
+    for (const dept of departments) {
+      const courses = await getCourses(uni.id, dept.id);
+      for (const course of courses) {
+        const key = `${uni.id}/${course.id}`;
+        paths.push({
+          params: {
+            university: uni.id,
+            department: dept.id,
+            course: course.id,
+          },
+          props: {
+            university: uni,
+            department: dept,
+            course,
+            ortakHedef: dept.id !== ORTAK_BOLUM_ID ? ortak.get(key) : undefined,
+            primaryDept: canonical.get(key) ?? dept.id,
+            bolumler: dept.id === ORTAK_BOLUM_ID ? (dersBolumleri.get(key) ?? []) : [],
+          },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+import Tartisma from "../../../components/Tartisma.astro";
+import type { Course, Department, University } from "../../../lib/types";
+
+interface Props {
+  university: University;
+  department: Department;
+  course: Course;
+  ortakHedef?: string;
+  primaryDept: string;
+  bolumler: { id: string; ad: string }[];
+}
+
+const { university, department, course, ortakHedef, primaryDept, bolumler } = Astro.props;
+// Shared course (6+ programs): send the learner to the single "Ortak" page while keeping the department they came from
+if (ortakHedef) return Astro.redirect(`${coursePath(university.id, ORTAK_BOLUM_ID, ortakHedef)}?bolum=${department.id}`);
+// Questions, unit titles and topic names are shared with the unit files (src/lib/ders-baglami.ts)
+const baglam = await dersBaglami(university.id, course);
+const { questions, icerik, uniteAdi, konuAdi, kitap, units } = baglam;
+const toplamUnite = await getToplamUnite(university.id, course.code); // süzgecin yarıları dersin gerçek ünite sayısına göre
+
+const mobilUniteler = units.map((no) => ({
+  no,
+  ad: no === 0 ? "Diğer" : `Ünite ${no}`,
+  baslik: uniteAdi.get(no)?.baslik,
+  soru: questions.filter((q) => q.unitNumber === no).length,
+}));
+// Table of contents: a topic jumps to the first question tied to it (or any of its sub topics), else to the unit
+const kitapUnite = new Map(kitap.map((u) => [u.unite, u]));
+const icindekiler: IcUnite[] = units.map((no) => {
+  const sirali = kitapSirala(questions.filter((q) => q.unitNumber === no));
+  const hedefBul = (kno: string) => {
+    const i = sirali.findIndex((q) => q.section === kno || q.section?.startsWith(`${kno}.`));
+    return i >= 0 ? `question-${no}-${i}` : `unite-${no}`;
+  };
+  const donustur = (k: KitapKonu): IcKonu => ({ no: k.no, baslik: k.baslik, hedef: hedefBul(k.no), alt: k.alt.map(donustur) });
+  return {
+    no,
+    ad: no === 0 ? null : (uniteAdi.get(no)?.baslik ?? null),
+    soru: sirali.length,
+    konular: (kitapUnite.get(no)?.konular ?? []).map(donustur),
+  };
+});
+// Exam years shown on the course card: from the questions themselves (ders-icerik holds curriculum years)
+const sinavYillari = [...new Set(questions.flatMap((q) =>
+  (q.sinavlar ?? (q.source === "cikmis-soru" && q.year ? [{ year: String(q.year), examType: "" }] : []))
+    .map((s) => Number.parseInt(String(s.year), 10)).filter((y) => y > 1990)))].sort((a, b) => a - b);
+// Çalışma odası paketi olan derslerde "Ders anlatımı" düğmesi (paket: scripts/calisma-odasi-paketle.mjs)
+// Oda paketi ders kimliğiyle adlanır ama aynı kimlik başka üniversitelerde de var: paketin üniversitesi de eşleşmeli
+const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string }>("../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
+const calismaOdasiVar = Boolean(calismaOdasiPaketi) && !eskiCalismaOdasi(university.id, course.id);
+const calismaKitabi = university.id === "anadolu-aof"
+  ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[course.id] ?? []).find(
+      (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
+    )
+  : undefined;
+const dersBilgisiHtml = calismaOdasiPaketi?.dersBilgisi ? mdHtml(calismaOdasiPaketi.dersBilgisi.replace(/^#\s+[^\n]+\n+/, "")) : null;
+const yilMetni = sinavYillari.length === 0 ? "" : sinavYillari.length === 1
+  ? `${sinavYillari[0]} sınavı`
+  : `${sinavYillari[0]}-${sinavYillari[sinavYillari.length - 1]} · ${sinavYillari.length} yıl`;
+const media = courseMedia(university.id, course.id, { department: department.id, code: course.code });
+const videoVar = media.videos.length > 0;
+const auzefFinalBagi = university.id === "auzef" && media.videos.some(({ id }) => id === "Vh9VPG72yfo" || id === "Ag75qxUYCJg")
+  ? media.videos.find(({ id }) => id === "zI43d-u-b_4")?.url
+    ?? (course.code === "ACCG4009" && calismaOdasiVar
+      ? `${coursePath(university.id, department.id, course.id)}/calisma/?konu=1.1`
+      : undefined)
+  : undefined;
+// Search and agent metadata: description from the real counts, breadcrumb, learning resource, Markdown summary
+const cikmisSayisi = questions.filter((q) => q.source === "cikmis-soru").length;
+const dersYolu = `/${university.id}/${department.id}/${course.id}/`;
+const sayfaAciklamasi = dersAciklamasi({
+  dersAdi: course.name,
+  kod: course.code,
+  universite: university.shortName,
+  bolum: department.name,
+  soru: questions.length,
+  cikmis: cikmisSayisi,
+  yillar: sinavYillari,
+});
+const dersJsonLd = graf(
+  kirintiListesi(Astro.site, [
+    { ad: "Ana Sayfa", yol: "/" },
+    { ad: university.shortName, yol: `/${university.id}/` },
+    { ad: department.name, yol: `/${university.id}/${department.id}/` },
+    { ad: course.name, yol: dersYolu },
+  ]),
+  ...(questions.length > 0
+    ? [
+        dersKaynagi(Astro.site, {
+          yol: dersYolu,
+          dersAdi: course.name,
+          kod: course.code,
+          aciklama: sayfaAciklamasi,
+          dersAciklamasi: icerik?.amac,
+          universite: university.name,
+          universiteAdresi: university.website,
+          derece: dereceAdi(department.degree),
+          cikmis: cikmisSayisi,
+          alistirma: questions.length - cikmisSayisi,
+          uniteler: units.filter((no) => no > 0).map((no) => uniteAdi.get(no)?.baslik ?? `Ünite ${no}`),
+        }),
+      ]
+    : []),
+);
+---
+
+<Layout
+  title={`${course.name} - ${department.name}`}
+  description={sayfaAciklamasi}
+  noindex={questions.length === 0}
+  jsonLd={dersJsonLd}
+  markdown={questions.length > 0 ? `${coursePath(university.id, primaryDept, course.id)}/ozet.md` : undefined}
+  sekmeler={false}
+>
+  <Fragment set:html={iconSprite} />
+  <div class="ders-sayfa pb-12 pt-4 md:pt-10">
+    <div class="container-reading max-w-[720px]">
+      <!-- Breadcrumbs (phones go back from the floating course bar) -->
+      <nav class="hidden md:flex items-center flex-wrap mb-6 text-sm text-ink-muted" aria-label="Konum">
+        <a href="/" class="breadcrumb-link">Ana Sayfa</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <a href={`/${university.id}`} class="breadcrumb-link">{university.shortName}</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <a href={`/${university.id}/${department.id}`} class="breadcrumb-link" data-geri-bolum>{department.name}</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-ink font-medium">{course.name}</span>
+      </nav>
+
+      <!-- Course card: name, code, exam years and the course's resources -->
+      <section class="ders-giris" aria-labelledby="ders-adi">
+        <h1 id="ders-adi" class="text-[22px] md:text-3xl font-semibold leading-tight text-ink line-clamp-2">{course.name}</h1>
+        <p class="mt-1 text-[13px] text-ink-muted line-clamp-2">
+          {university.shortName} · <span class="font-mono">{course.code}</span> · {course.semester}. dönem
+        </p>
+        <p id="soru-sayisi" data-toplam={questions.length} class="text-[13px] text-ink-muted line-clamp-2" aria-live="polite">
+          Toplam {questions.length} soru bulundu.
+        </p>
+        {(yilMetni || icerik?.guncel === false) && (
+          <div class="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+            {yilMetni && <span class="bilgi-cip">{yilMetni}</span>}
+            {icerik?.guncel === false && (
+              <span class="bilgi-cip bg-warn-soft text-warn" title={`Son okutulduğu yıl: ${icerik.son_yil}`}>Güncel müfredatta yok</span>
+            )}
+          </div>
+        )}
+        <div class="mt-3 flex flex-wrap gap-2 print:hidden">
+          <a href={`/${university.id}/${department.id}/${course.id}/materyaller`} class="eylem-cip" data-materyaller>
+            <Simge ad="BookOpen" size={18} />Materyaller
+          </a>
+          {calismaKitabi && (
+            <a href={calismaKitabi.url} download class="eylem-cip" data-calisma-kitabi-indir title={calismaKitabi.title}>
+              <Simge ad="Download" size={18} />Çalışma kitabı (PDF)
+            </a>
+          )}
+          {calismaOdasiVar && (
+          <button type="button" class="eylem-cip" id="konular-ac" aria-haspopup="dialog">
+            <Simge ad="ListTree" size={18} />Konular
+          </button>
+            <a href={`${coursePath(university.id, department.id, course.id)}/calisma/`} class="eylem-cip" data-ders-anlatimi>
+              <Simge ad="Play" size={18} />Ders anlatımı
+            </a>
+            <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?sekme=vurgular`} class="eylem-cip" data-yildizli data-yildiz-anahtar={`yildizli-kavramlar-${university.id}-${course.id}`} hidden>
+              <Simge ad="Star" size={18} /><span>Yıldızlı kavramlar</span>
+            </a>
+          )}
+          {!media.empty && (
+            <button type="button" id="video-ac" class="eylem-cip" aria-expanded="false" aria-controls="video-ozet">
+              <Simge ad={videoVar ? "Play" : "Headphones"} size={18} />{videoVar ? "Video özeti" : "Ders sesleri"}
+            </button>
+          )}
+          <button
+            type="button"
+            id="cevrimdisi-indir"
+            class="eylem-cip"
+            data-uni={university.id}
+            data-ders={course.id}
+            data-ad={course.name}
+            hidden
+          >
+            <span data-simge="indir" class="inline-flex"><Simge ad="Download" size={18} /></span>
+            <span data-simge="hazir" class="inline-flex" hidden><Simge ad="CircleCheck" size={18} /></span>
+            <span data-simge="guncelleme" class="inline-flex" hidden><Simge ad="RefreshCw" size={18} /></span>
+            <span data-etiket>Çevrimdışı için indir</span>
+          </button>
+          <SohbetCekmece client:idle courseKey={`${university.id}/${course.id}`} tetikSinifi="eylem-cip" />
+          <button
+            type="button"
+            class="eylem-cip"
+            aria-label="Dersi tartış ya da hata bildir"
+            data-tartisma={`${university.id}/${course.id}`}
+            data-tartisma-etiket={`${course.name} · ${department.name}`}
+          >
+            <Simge ad="MessageSquare" size={18} />Tartış
+          </button>
+          {icerik?.url && (
+            <a href={icerik.url} target="_blank" rel="noopener" class="eylem-cip" title="Üniversitenin resmî ders sayfası (izlence)">
+              <Simge ad="ExternalLink" size={18} />Resmî sayfa
+            </a>
+          )}
+          <button type="button" onclick="window.yazdirmaAyarlariAc ? window.yazdirmaAyarlariAc() : window.print()" class="eylem-cip" title="Yazdır / PDF kaydet (P)">
+            <Simge ad="Printer" size={18} />Yazdır
+          </button>
+        </div>
+        <div id="cevrimdisi-serit" class="indir-serit" role="progressbar" aria-label="İndirme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+        <p id="cevrimdisi-bilgi" class="mt-2 text-[13px] text-ink-muted line-clamp-2" aria-live="polite" hidden></p>
+      </section>
+      {university.id === "auzef" && course.code === "ODYD0001" && media.videos.some(({ id }) => id === "gzI-95DCN-U") && (
+        <aside class="mt-4 rounded-3xl border border-line bg-card p-4 text-sm leading-relaxed text-ink" aria-label="10. ünite kaynak notu">
+          <p><strong>10. ünite notu:</strong> Final videosunun 12:59–17:20 arasındaki konusu kitapla uyuşmuyor.</p>
+          <p>Kitaptaki kibar istekler ve would kullanımını <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?konu=10.1`} class="underline text-theme">10. ünite ders anlatımından çalışın</a>.</p>
+        </aside>
+      )}
+      {!media.empty && (
+        <div id="video-ozet" hidden>
+          {auzefFinalBagi && (
+            <p class="mt-4 text-sm leading-relaxed text-theme">
+              <a href="https://auzef.istanbul.edu.tr/tr/content/olcme-degerlendirme/sinav-duyurulari" class="underline">AUZEF bitirme sınavı</a> tüm üniteleri kapsar.
+              Bu final videosu 7–12. üniteleri anlatır.
+              {" "}<a href={auzefFinalBagi} class="underline">1–6. üniteleri {course.code === "ACCG4009" ? "yazılı konulardan" : "vize videosundan"} çalış</a>.
+            </p>
+          )}
+          <CourseMedia media={media} />
+        </div>
+      )}
+      {dersBilgisiHtml && (
+        <details class="mt-6 rounded-3xl border border-line bg-card p-4" id="ders-bilgilendirmesi">
+          <summary class="cursor-pointer font-semibold">Ders bilgilendirmesi</summary>
+          <div class="mt-3 text-sm leading-relaxed space-y-2" set:html={dersBilgisiHtml} />
+        </details>
+      )}
+
+      <!-- Reading / solving mode (same state as the player's #btn-toggle-interactive), search and filters -->
+      <div class="kip-satir print:hidden" data-reader-ignore>
+        <div class="kip-secici" role="group" aria-label="Çalışma kipi">
+          <button type="button" data-kip="okuma" aria-pressed="true">Okuma</button>
+          <button type="button" data-kip="cozme" aria-pressed="false">Çözme</button>
+        </div>
+        <button type="button" class="ikon-dugme" aria-label="Sorularda ara (Ctrl+K)" title="Sorularda ara (Ctrl+K)" onclick="document.getElementById('toggleSearch')?.click()">
+          <Simge ad="Search" size={20} />
+        </button>
+        <button type="button" id="suzgec-ac" class="ikon-dugme relative" aria-label="Süzgeç" title="Süzgeç (F)" aria-haspopup="dialog">
+          <Simge ad="SlidersHorizontal" size={20} />
+          <span class="suzgec-nokta" hidden></span>
+        </button>
+      </div>
+
+      <!-- Unit strip -->
+      <nav class="mb-8 print:hidden" aria-label="Ünite Navigasyonu" data-reader-ignore>
+        <div class="flex overflow-x-auto gap-2 no-scrollbar md:flex-wrap">
+          {
+            units.map((unit) => (
+              <a href={`#unite-${unit}`} class="btn-unit-nav" data-unit={unit} title={uniteAdi.get(unit)?.baslik}>
+                {unit === 0 ? "Diğer" : `Ü ${unit}`}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+
+      <!-- Sections (Units) -->
+      <!-- Skeleton only: the cards of each unit are drawn from /ders/<uni>/<ders>/unite/<n>.json (src/scripts/soru-yukleyici.ts) -->
+      <article
+        class="max-w-none"
+        data-soru-alani
+        data-uni={university.id}
+        data-ders={course.id}
+        data-ders-ad={course.name}
+        data-uniteler={units.join(",")}
+        data-toplam-unite={toplamUnite || undefined}
+        data-calisma-yolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined}
+      >
+        <h1 class="sr-only">{course.name} - Tüm Sorular</h1>
+        <div id="soru-bos" class="my-6" hidden></div>
+        {
+          units.map((unit, idx) => {
+            // The unit's first topic: the "Anlatım" link opens the study room there (only courses that have one)
+            const ilkKonu = kitapUnite.get(unit)?.konular[0]?.no;
+            return (
+              <div
+                id={`unite-${unit}`}
+                class={`mb-16 ${idx > 0 ? "mt-24" : ""} unit-separator`}
+                data-unit={unit}
+              >
+                <h2 class="text-xl md:text-2xl font-semibold text-ink border-b border-line pb-2 mb-6">
+                  {unit === 0 ? "Ünitesi belirlenmemiş sorular" : `Ünite ${unit}`}
+                  {calismaOdasiVar && ilkKonu && (
+                    <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?konu=${encodeURIComponent(ilkKonu)}`} class="unite-anlatim print:hidden">Anlatım</a>
+                  )}
+                  {unit !== 0 && uniteAdi.get(unit) && (
+                    <span class="block text-base md:text-lg font-semibold text-theme mt-1 line-clamp-2">
+                      {uniteAdi.get(unit)!.baslik}
+                    </span>
+                  )}
+                </h2>
+                <p class="soru-yukleniyor" data-yukleniyor role="status">Sorular yükleniyor</p>
+              </div>
+            );
+          })
+        }
+      </article>
+
+      <div
+        class="hidden print-footer mt-8 text-center border-t border-line pt-4 text-xs text-ink-muted break-inside-avoid"
+      >
+        <p class="font-medium text-ink">
+          Bu çalışma kağıdı <strong>Açık Öğretim Portal</strong> (<a
+            href="https://acik-ogretim.github.io">acik-ogretim.github.io</a
+          >) üzerinden ücretsiz oluşturulmuştur.
+        </p>
+        <p class="mt-1">
+          Daha fazla ders notu, çıkmış sorular ve denemeler için web sitemizi
+          ziyaret edin.
+        </p>
+        <p class="mt-2 text-[10px] text-ink-muted">
+          © {new Date().getFullYear()} Açık Öğretim Portal. Kaynak belirterek paylaşılabilir; satılamaz, başka yerde yayımlanamaz.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <QuizPlayer />
+  <Icindekiler client:idle uniteler={icindekiler} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} videoVar={!!videoVar} />
+  <KonuCekmece uni={university.id} ders={course.id} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} />
+  <MobilMenu client:idle dersAdi={course.name} uniteler={mobilUniteler} uni={university.id} ders={course.id} bolumler={bolumler} bolum={{ id: department.id, ad: department.name }} />
+  {bolumler.length > 0 && (
+    <script type="application/json" id="ders-bolumleri" set:html={JSON.stringify({ uni: university.id, ders: course.id, bolumler, bolum: { id: department.id, ad: department.name } })} />
+  )}
+  <Suzgec client:idle ders={`${university.id}-${course.id}`} />
+  <Tartisma />
+  <AISettings />
+
+  <!-- Floating Search Button -->
+  <button
+    id="toggleSearch"
+    class="hidden"
+    tabindex="-1"
+    aria-label="Soru Ara"
+  >
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+  </button>
+
+  <!-- Question search: shared overlay contract (DESIGN.md §5); results filter the list behind it -->
+  <dialog id="searchPanel" class="katman-yuzey print:hidden" data-yer="orta" aria-labelledby="ara-baslik" closedby="any">
+    <div class="katman-tutamac" aria-hidden="true"></div>
+    <header class="katman-baslik">
+      <div class="katman-baslik-metin">
+        <h2 id="ara-baslik" class="katman-ad">Sorularda ara</h2>
+        <p id="searchCounter" class="katman-bilgi" aria-live="polite"></p>
+      </div>
+      <button id="closeSearch" type="button" class="katman-kapat" aria-label="Aramayı kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </header>
+    <div id="searchInner" class="katman-govde">
+      <label class="ara-kutu">
+        <svg class="size-5 shrink-0 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span class="sr-only">Aranacak sözcük</span>
+        <input
+          type="text"
+          id="questionSearch"
+          inputmode="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Örnek: dom eleman"
+          class="min-w-0 flex-1 bg-transparent text-ink outline-none h-12"
+        />
+      </label>
+      <div id="searchResults" class="katman-grup hidden">
+        <h3 class="katman-grup-ad">Eşleşen üniteler</h3>
+        <div id="unitResults" class="katman-ciplar"></div>
+      </div>
+    </div>
+  </dialog>
+
+
+
+  <script>
+    import { dersDugmesiniBagla } from "../../../lib/cevrimdisi/ders-dugmesi";
+    dersDugmesiniBagla();
+  </script>
+
+  <script>
+    import { geriBolumu } from "../../../lib/ders-bolumu";
+    {
+      const veri = document.getElementById("ders-bolumleri")?.textContent;
+      if (veri) {
+        const { uni, ders, bolumler, bolum } = JSON.parse(veri);
+        const b = geriBolumu(uni, ders, bolumler, bolum, location.search);
+        for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-geri-bolum]")) {
+          a.href = `/${uni}/${b.id}`;
+          a.textContent = b.ad;
+        }
+        if (b.id !== bolum.id) {
+          for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-materyaller], a[data-ders-anlatimi], a[data-yildizli], a.unite-anlatim")) {
+            const u = new URL(a.href, location.origin);
+            u.searchParams.set("bolum", b.id);
+            a.href = u.pathname + u.search + u.hash;
+          }
+        }
+      }
+    }
+    import { createFuse, normalizeTurkish } from "../../../lib/search";
+    import { SORULAR_HAZIR_OLAYI, sorularHazirMi } from "../../../lib/ders-olaylari";
+    import "../../../scripts/soru-yukleyici";
+
+    declare global {
+      interface Window {
+        openAISettings: () => void;
+      }
+    }
+
+    const toggleBtn = document.getElementById("toggleSearch");
+    const searchPanel = document.getElementById("searchPanel");
+        const searchInput = document.getElementById(
+      "questionSearch",
+    ) as HTMLInputElement;
+    const closeBtn = document.getElementById("closeSearch");
+    const counter = document.getElementById("searchCounter");
+    const unitSections = document.querySelectorAll(".unit-separator");
+
+    // Cards are drawn from the unit files after load (SORULAR_HAZIR_OLAYI): the index is built then
+    let questionCards: Element[] = [];
+    let fuse: ReturnType<typeof createFuse<{ text: string; normalizedText: string; id: number; element: HTMLElement }>> | null = null;
+    function indeksle() {
+      questionCards = Array.from(document.querySelectorAll(".question-card"));
+      const searchData = questionCards.map((card, index) => {
+        const text = (card as HTMLElement).innerText;
+        return { text, normalizedText: normalizeTurkish(text), id: index, element: card as HTMLElement };
+      });
+      fuse = createFuse(searchData, ["text", "normalizedText"], 0.4);
+    }
+
+    function openSearch() {
+      if (searchPanel instanceof HTMLDialogElement && !searchPanel.open) searchPanel.showModal();
+      searchInput?.focus();
+    }
+
+    function closeSearch() {
+      if (searchPanel instanceof HTMLDialogElement && searchPanel.open) searchPanel.close();
+    }
+    // Every way of closing (button, Esc, scrim, a result) clears the filter
+    searchPanel?.addEventListener("close", () => {
+      if (searchInput) searchInput.value = "";
+      applySearch("");
+    });
+
+    function applySearch(query: string) {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+      const unitMatches = new Map<string, number>();
+
+      // COMMAND LOGIC
+      if (q.startsWith("/")) {
+        const parts = q.split(" ");
+        const cmd = parts[0];
+        const arg = parts[1];
+
+        questionCards.forEach((card) => {
+          const unit = (card as HTMLElement).dataset.unit;
+          const qIdx = questionCards.indexOf(card) + 1;
+          const choices = (card as HTMLElement).querySelectorAll(
+            ".option-item",
+          );
+          const correctKey = Array.from(choices)
+            .find((c) => c.classList.contains("correct-option"))
+            ?.getAttribute("data-key")
+            ?.toLowerCase();
+
+          let visible = false;
+          if (cmd === "/u" || cmd === "/unite") visible = unit === arg;
+          else if (cmd === "/q" || cmd === "/soru")
+            visible = qIdx.toString() === arg;
+          else if (cmd === "/correct" || cmd === "/dogru")
+            visible = correctKey === arg;
+          else visible = true;
+
+          (card as HTMLElement).classList.toggle("hidden", !visible);
+          if (visible) {
+            visibleCount++;
+            if (unit) unitMatches.set(unit, (unitMatches.get(unit) || 0) + 1);
+          }
+        });
+      } else {
+        // NORMAL SEARCH (FUSE)
+        if (!q) {
+          // Reset
+          questionCards.forEach((card) => {
+            (card as HTMLElement).classList.remove("hidden");
+            visibleCount++;
+            const unit = (card as HTMLElement).dataset.unit;
+            if (unit) unitMatches.set(unit, (unitMatches.get(unit) || 0) + 1);
+          });
+        } else {
+          const results = fuse ? fuse.search(q) : [];
+          const foundIndices = new Set(results.map((r) => r.item.id));
+
+          questionCards.forEach((card, index) => {
+            const visible = foundIndices.has(index);
+            (card as HTMLElement).classList.toggle("hidden", !visible);
+            if (visible) {
+              visibleCount++;
+              const unit = (card as HTMLElement).dataset.unit;
+              if (unit) unitMatches.set(unit, (unitMatches.get(unit) || 0) + 1);
+            }
+          });
+        }
+      }
+
+      unitSections.forEach((section) => {
+        const hasVisible =
+          section.querySelectorAll(".question-card:not(.hidden)").length > 0;
+        (section as HTMLElement).classList.toggle("hidden", !hasVisible);
+      });
+
+      const resultsDiv = document.getElementById("searchResults");
+      const unitResultsDiv = document.getElementById("unitResults");
+
+      if (counter) {
+        if (!query) {
+          counter.textContent = "Kısayol: /u 5 ünite, /q 10 soru, /dogru A";
+          resultsDiv?.classList.add("hidden");
+        } else {
+          counter.textContent = `${visibleCount} soru bulundu`;
+
+          if (visibleCount > 0 && unitMatches.size > 0) {
+            resultsDiv?.classList.remove("hidden");
+            if (unitResultsDiv) {
+              unitResultsDiv.innerHTML = "";
+              Array.from(unitMatches.entries())
+                .sort((a, b) => parseInt(a[0]) - parseInt(b[0]))
+                .forEach(([unit, count]) => {
+                  const badge = document.createElement("button");
+                  badge.type = "button";
+                  badge.className = "katman-cip";
+                  badge.textContent = `Ünite ${unit} · ${count}`;
+                  badge.onclick = () => {
+                    closeSearch();
+                    // after the sheet lets go of the page scroll lock
+                    requestAnimationFrame(() =>
+                      document.getElementById(`unite-${unit}`)?.scrollIntoView({ block: "start" }),
+                    );
+                  };
+                  unitResultsDiv.appendChild(badge);
+                });
+            }
+          } else {
+            resultsDiv?.classList.add("hidden");
+          }
+        }
+      }
+    }
+
+    toggleBtn?.addEventListener("click", openSearch);
+    closeBtn?.addEventListener("click", closeSearch);
+
+    searchInput?.addEventListener("input", (e) =>
+      applySearch((e.target as HTMLInputElement).value),
+    );
+
+    // Initial help text; the card index follows once the questions are on the page
+    applySearch("");
+    const indeksleVeGoster = () => {
+      indeksle();
+      applySearch(searchInput?.value ?? "");
+    };
+    if (sorularHazirMi()) indeksleVeGoster();
+    else addEventListener(SORULAR_HAZIR_OLAYI, indeksleVeGoster, { once: true });
+
+    // Shortcut: Ctrl/Cmd + K (like command palette)
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  </script>
+  <script>
+    import { KIP_OLAYI, KONUM_ISTE_OLAYI, SORU_KONUMU_OLAYI, type SoruKonumu } from "../../../lib/ders-olaylari";
+
+    type Oynatici = { isInteractive: boolean; toggleInteractive: () => void };
+    const oynatici = () => (window as unknown as { quizPlayer?: Oynatici }).quizPlayer;
+
+    // Reading / solving switch mirrors the player's interactive mode both ways
+    const kipDugmeleri = [...document.querySelectorAll<HTMLButtonElement>("[data-kip]")];
+    const kipGoster = (cozme: boolean) =>
+      kipDugmeleri.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.kip === "cozme") === cozme)));
+    kipDugmeleri.forEach((b) =>
+      b.addEventListener("click", () => {
+        const p = oynatici();
+        if (p && p.isInteractive !== (b.dataset.kip === "cozme")) p.toggleInteractive();
+      }),
+    );
+    addEventListener(KIP_OLAYI, (e) => kipGoster((e as CustomEvent<{ cozme: boolean }>).detail.cozme));
+
+    // Filter sheet, and a dot on its button while some filter hides questions
+    document.getElementById("suzgec-ac")?.addEventListener("click", () => dispatchEvent(new CustomEvent("suzgec:ac")));
+    addEventListener("sorular:filtre", (e) => {
+      const { count, total } = (e as CustomEvent<{ count: number; total: number }>).detail;
+      const nokta = document.querySelector<HTMLElement>(".suzgec-nokta");
+      if (nokta) nokta.hidden = count === total;
+    });
+
+    // Video summaries open in place under the course card
+    const videoDugme = document.getElementById("video-ac");
+    videoDugme?.addEventListener("click", () => {
+      const alan = document.getElementById("video-ozet");
+      if (!alan) return;
+      alan.hidden = !alan.hidden;
+      videoDugme.setAttribute("aria-expanded", String(!alan.hidden));
+    });
+
+    // Topic chip opens the topic drawer (its table of contents button opens the contents list)
+    document.addEventListener("click", (e) => {
+      const cip = (e.target as Element | null)?.closest<HTMLElement>(".q-konu[data-konu], .q-onizle[data-konu]");
+      if (cip) dispatchEvent(new CustomEvent("konu:ac", { detail: { konu: cip.dataset.konu } }));
+    });
+
+    // Unit strip marks the unit of the current question
+    let sonUnite: number | null = null;
+    addEventListener(SORU_KONUMU_OLAYI, (e) => {
+      const { unite } = (e as CustomEvent<SoruKonumu>).detail;
+      if (unite === sonUnite) return;
+      sonUnite = unite;
+      document.querySelectorAll<HTMLElement>(".btn-unit-nav[data-unit]").forEach((el) => {
+        if (el.dataset.unit === String(unite)) el.setAttribute("aria-current", "true");
+        else el.removeAttribute("aria-current");
+      });
+    });
+    dispatchEvent(new CustomEvent(KONUM_ISTE_OLAYI));
+  </script>
+  <AIMenu />
+  <YazdirmaAyarlari />
+</Layout>
+
+
+{
+  /* Inject print styles directly to avoid CSS Variable scope issues in @page context */
+}
+<style
+  set:html={`
+  @media print {
+    @page {
+      @top-left {
+        content: "${university.shortName} · ${department.name} · ${course.semester}. dönem";
+        font-size: 7.5pt;
+        color: #777;
+        vertical-align: bottom;
+        padding-bottom: 3mm;
+      }
+      @top-right {
+        content: "${course.name}";
+        font-size: 7.5pt;
+        font-weight: bold;
+        color: #111;
+        vertical-align: bottom;
+        padding-bottom: 3mm;
+      }
+      @bottom-left {
+        content: "acik-ogretim.github.io";
+        font-size: 7.5pt;
+        color: #888;
+        vertical-align: top;
+        padding-top: 3mm;
+      }
+      @bottom-right {
+        content: "Sayfa " counter(page) " / " counter(pages);
+        font-size: 7.5pt;
+        color: #555;
+        vertical-align: top;
+        padding-top: 3mm;
+      }
+    }
+  }
+
+<script>
+  // "Konular" düğmesi: ünite > konu ağacı; bir konuya dokununca konu anlatımı çekmecesi açılır (konu:ac)
+  document.getElementById("konular-ac")?.addEventListener("click", () => window.dispatchEvent(new CustomEvent("icindekiler:ac", { detail: { mod: "anlatim" } })));
+</script>
+`}
+></style>
+
+<script>
+  // Çalışma odasında yıldızlanan kavramlar varsa ders sayfasında kısayol gösterilir (yildizli-kavramlar-<uni>-<ders>).
+  const yildizBaglantisi = document.querySelector<HTMLAnchorElement>("[data-yildizli]");
+  if (yildizBaglantisi) {
+    try {
+      const liste: unknown = JSON.parse(localStorage.getItem(yildizBaglantisi.dataset.yildizAnahtar ?? "") ?? "[]");
+      if (Array.isArray(liste) && liste.length) {
+        const ad = yildizBaglantisi.querySelector("span");
+        if (ad) ad.textContent = `Yıldızlı kavramlar, ${liste.length}`;
+        yildizBaglantisi.hidden = false;
+      }
+    } catch {
+      /* unreadable record: link stays hidden */
+    }
+  }
+</script>

@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SiradakiTarihler from "../../components/SiradakiTarihler.astro";
+import { AKADEMIK_YIL } from "../../lib/takvim";
+---
+
+<Layout title={`Açıköğretim akademik takvimi ${AKADEMIK_YIL}`} description="Anadolu AÖF, ATA-AÖF, AUZEF ve ANKUZEF için sıradaki sınav ve kayıt tarihleri.">
+  <div class="sekme-sayfa">
+    <h1 class="sekme-baslik">Akademik takvim</h1>
+    <p class="-mt-2 mb-4 text-[15px] text-ink-muted">{AKADEMIK_YIL} · okulunu seç, bütün tarihleri gör.</p>
+    <SiradakiTarihler kip="hepsi" />
+  </div>
+</Layout>

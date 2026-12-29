@@ -1,0 +1,464 @@
+---
+import { dereceAdi } from "../lib/derece";
+import type { SimgeAdi } from "../lib/simge";
+import Simge from "../components/Simge.astro";
+import SiradakiTarihler from "../components/SiradakiTarihler.astro";
+import Layout from "../layouts/Layout.astro";
+import { graf, kirintiListesi } from "../lib/yapisal-veri";
+import { getDepartments, getUniversities, getCourses } from "../lib/api";
+import type { University, Course } from "../lib/types";
+import fs from "node:fs";
+import path from "node:path";
+
+export async function getStaticPaths() {
+  const universities = await getUniversities();
+  return universities.map((uni) => ({
+    params: { university: uni.id },
+    props: { university: uni },
+  }));
+}
+
+const { university } = Astro.props;
+const allDepartments = await getDepartments(university.id);
+
+// Check which departments have courses with questions
+const COURSES_DIR = path.resolve(process.cwd(), "data/courses", university.id);
+const QUESTIONS_DIR = path.resolve(
+  process.cwd(),
+  "data/questions",
+  university.id,
+);
+
+function departmentHasQuestions(deptId: string): boolean {
+  try {
+    const coursesFile = path.join(COURSES_DIR, `${deptId}.json`);
+    if (!fs.existsSync(coursesFile)) return false;
+
+    const courses = JSON.parse(fs.readFileSync(coursesFile, "utf-8"));
+    if (!Array.isArray(courses) || courses.length === 0) return false;
+
+    // Check if at least one course has questions
+    return courses.some((course: Course) => {
+      const questionsFile = path.join(QUESTIONS_DIR, `${course.id}.json`);
+      if (!fs.existsSync(questionsFile)) return false;
+      try {
+        const questions = JSON.parse(fs.readFileSync(questionsFile, "utf-8"));
+        return Array.isArray(questions) && questions.length > 0;
+      } catch {
+        return false;
+      }
+    });
+  } catch {
+    return false;
+  }
+}
+
+// Filter departments that have questions
+const departmentsWithData = allDepartments.filter((dept) =>
+  departmentHasQuestions(dept.id),
+);
+
+// Passive programs stay in their degree group (many students are still enrolled),
+// listed after the active ones and shown faded.
+const activeDepartments = departmentsWithData;
+
+// Group departments by degree
+const degreeGroups: Record<
+  string,
+  { title: string; icon: SimgeAdi; departments: typeof activeDepartments }
+> = {
+  ortak: { title: "Ortak Dersler", icon: "Library", departments: [] },
+  lisans: { title: "Lisans Programları", icon: "GraduationCap", departments: [] },
+  onlisans: { title: "Ön Lisans Programları", icon: "BookText", departments: [] },
+  "lisans-tamamlama": {
+    title: "Lisans Tamamlama",
+    icon: "BookOpen",
+    departments: [],
+  },
+  "uzem-lisans-tamamlama": {
+    title: "UZEM Lisans Tamamlama",
+    icon: "HeartPulse",
+    departments: [],
+  },
+  "tezsiz-yuksek-lisans": {
+    title: "Tezsiz Yüksek Lisans",
+    icon: "Medal",
+    departments: [],
+  },
+};
+
+activeDepartments.forEach((dept) => {
+  const degree = dept.degree || "lisans";
+  if (degree === "ortak" || dept.id === "ortak") {
+    degreeGroups["ortak"].departments.push(dept);
+  } else if (degree === "uzem-lisans-tamamlama") {
+    degreeGroups["uzem-lisans-tamamlama"].departments.push(dept);
+  } else if (degree === "tezsiz-yuksek-lisans") {
+    degreeGroups["tezsiz-yuksek-lisans"].departments.push(dept);
+  } else if (
+    degree === "lisans-tamamlama" ||
+    dept.name?.toLowerCase().includes("(lt)")
+  ) {
+    degreeGroups["lisans-tamamlama"].departments.push(dept);
+  } else if (degree === "onlisans") {
+    degreeGroups["onlisans"].departments.push(dept);
+  } else {
+    degreeGroups["lisans"].departments.push(dept);
+  }
+});
+
+// Active first, then passive; alphabetical within each
+Object.values(degreeGroups).forEach((group) => {
+  group.departments.sort(
+    (a, b) =>
+      Number(a.active === false) - Number(b.active === false) ||
+      a.name.localeCompare(b.name, "tr"),
+  );
+});
+
+const uniStyles: Record<string, { icon: SimgeAdi }> = {
+  "anadolu-aof": { icon: "GraduationCap" },
+  "ataturk-aof": { icon: "Book" },
+  auzef: { icon: "BookOpen" },
+};
+
+const style = uniStyles[university.id] || {
+  icon: "Library",
+};
+const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length || departmentsWithData.length;
+---
+
+<Layout
+  title={university.name}
+  description={`${university.name} ${university.faculty ?? ""} öğrencileri için ${programCount} programın çıkmış soruları, ünite ünite alıştırmaları ve açıklamalı çözümleri. Ücretsiz ve üyeliksiz.`.replace(/\s+/g, " ")}
+  jsonLd={graf(kirintiListesi(Astro.site, [{ ad: "Ana Sayfa", yol: "/" }, { ad: university.shortName, yol: `/${university.id}/` }]))}
+>
+  <div class="py-8">
+    <div class="container-base">
+      <!-- Breadcrumbs -->
+      <nav class="flex mb-6 text-sm text-muted-theme">
+        <a href="/" class="hover:text-accent-ink">Ana Sayfa</a>
+        <span class="mx-2">/</span>
+        <span class="text-theme font-medium">{university.shortName}</span>
+      </nav>
+
+      <!-- Header Card -->
+      <div
+        class={`glass p-6 rounded-2xl relative overflow-hidden mb-8 border-theme`}
+      >
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+          <div
+            class={`w-20 h-20 rounded-2xl flex items-center justify-center text-4xl bg-control border border-line text-ink overflow-hidden`}
+          >
+            {
+              university.logo ? (
+                <img
+                  src={university.logo}
+                  alt={university.name}
+                  class="w-full h-full object-contain p-4"
+                />
+              ) : (
+                <Simge ad={style.icon} size={40} />
+              )
+            }
+          </div>
+          <div class="text-center md:text-left flex-1">
+            <h1 class="text-2xl md:text-3xl font-bold text-theme mb-1">
+              {university.name}
+            </h1>
+            <p class="text-muted-theme">{university.faculty}</p>
+          </div>
+          <a
+            href={university.website}
+            target="_blank"
+            class="py-2 px-4 text-sm bg-button-theme hover:bg-button-hover-theme text-theme border border-theme rounded-lg"
+          >
+            Web Sitesi
+          </a>
+        </div>
+      </div>
+
+      <SiradakiTarihler kip="okul" uni={university.id} baslik="Sıradaki tarihler" class="mb-8" />
+
+      <!-- Search Box -->
+      <div class="mb-8">
+        <div class="relative mb-12">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-muted-theme"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="deptSearch"
+            placeholder="Bölüm ara... (Örn: adalet, web tasarım, ilahiyat)"
+            class="block w-full pl-10 pr-3 py-4 border border-theme rounded-2xl bg-card-theme text-theme placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary-theme focus:border-transparent transition-all shadow-sm text-lg"
+          />
+        </div>
+
+        <!-- Favorites Section -->
+        <div id="favorites-section" class="mb-8 hidden">
+          <h2 class="text-xl font-bold text-theme flex items-center gap-2 mb-4">
+            <span><Simge ad="Star" /></span> Favorilerim
+            <span
+              id="favorites-count"
+              class="text-sm font-normal text-muted-theme"></span>
+          </h2>
+          <div
+            id="favorites-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
+          >
+          </div>
+        </div>
+
+        <div id="degreeGroups">
+          <!-- Active Departments grouped by degree -->
+          {
+            Object.entries(degreeGroups).map(
+              ([key, group]) =>
+                group.departments.length > 0 && (
+                  <div class="mb-8 degree-section">
+                    <h2 class="text-xl font-bold text-theme flex items-center gap-2 mb-4">
+                      <Simge ad={group.icon} size={18} />
+                      {group.title}
+                      <span class="text-sm font-normal text-muted-theme">
+                        ({group.departments.length})
+                      </span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                      {group.departments.map((dept) => (
+                        <div
+                          class="dept-card group"
+                          data-dept-id={dept.id}
+                          data-dept-name={dept.name}
+                          data-dept-icon={dept.icon || ""}
+                          data-uni-id={university.id}
+                          data-testid={`dept-card-${dept.id}`}
+                        >
+                          <div class="relative glass h-16 sm:h-24 px-4 flex items-center rounded-xl border border-theme bg-card-theme hover:border-line transition-all">
+                            <button
+                              class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
+                              title="Favorilere ekle"
+                            >
+                              <Simge ad="Star" size={14} class="fav-icon" />
+                            </button>
+                            <a
+                              href={`/${university.id}/${dept.id}`}
+                              title={dept.name}
+                              class="flex items-center gap-3 w-full min-w-0 pr-5"
+                            >
+                              {dept.icon ? (
+                                <img
+                                  src={dept.icon}
+                                  alt=""
+                                  class="w-10 h-10 object-contain flex-shrink-0"
+                                />
+                              ) : (
+                                <span class="text-2xl flex-shrink-0"><Simge ad="FolderOpen" /></span>
+                              )}
+                              <span class="flex flex-col min-w-0">
+                                <span class="text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-1 sm:line-clamp-2 break-words hyphens-auto">
+                                  {dept.name}
+                                </span>
+                                <span class="text-[11px] text-muted-theme">{dereceAdi(dept.degree)}{dept.active === false && " · Pasif"}</span>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ),
+            )
+          }
+        </div>
+
+        <!-- Search Results Container -->
+        <div
+          id="searchResults"
+          class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-16 pb-8"
+        >
+        </div>
+
+        {
+          departmentsWithData.length === 0 && (
+            <div class="text-center py-12">
+              <p class="text-muted-theme">Henüz yayınlanmış soru bulunamadı.</p>
+            </div>
+          )
+        }
+
+        <!-- No visible results message (for search) -->
+        <div id="noResults" class="hidden py-12 text-center">
+          <div class="text-4xl mb-4"><Simge ad="Search" /></div>
+          <h3 class="text-xl font-medium text-muted-theme">
+            Aradığınız kriterlere uygun bölüm bulunamadı.
+          </h3>
+        </div>
+      </div>
+      <script>
+        import { createFuse, normalizeTurkish } from "../lib/search";
+        import { bolumYildizDegistir, bolumYildizlari, bolumYildizliMi } from "../lib/bolum-yildiz";
+
+        // Stars are per university ("<uni>/<department>", see lib/bolum-yildiz.ts)
+        const UNI_ID = document.querySelector<HTMLElement>(".dept-card")?.dataset.uniId ?? "";
+
+        function toggleFavorite(deptId: string) {
+          bolumYildizDegistir(UNI_ID, deptId);
+          updateUI();
+        }
+
+        function updateUI() {
+          const favs = bolumYildizlari();
+          const favSection = document.getElementById("favorites-section");
+          const favGrid = document.getElementById("favorites-grid");
+          const favCount = document.getElementById("favorites-count");
+
+          // Star icons on every card (original, favourite clone, search result)
+          document.querySelectorAll(".dept-card").forEach((card) => {
+            const deptId = card.getAttribute("data-dept-id");
+            const icon = card.querySelector(".fav-icon");
+            if (deptId && bolumYildizliMi(favs, UNI_ID, deptId)) {
+              icon!.setAttribute("fill", "currentColor");
+              icon!.classList.add("text-warn");
+            } else {
+              icon!.setAttribute("fill", "none");
+              icon!.classList.remove("text-warn");
+            }
+          });
+
+          if (favGrid && favSection && favCount) {
+            const asillar = Array.from(document.querySelectorAll<HTMLElement>(".dept-card")).filter(
+              (card) => !card.closest("#favorites-grid") && !card.closest("#searchResults"),
+            );
+            const eklenen = new Set<string>();
+            favGrid.innerHTML = "";
+            for (const original of asillar) {
+              const favId = original.dataset.deptId ?? "";
+              if (!favId || eklenen.has(favId) || !bolumYildizliMi(favs, UNI_ID, favId)) continue;
+              eklenen.add(favId);
+              const clone = original.cloneNode(true) as HTMLElement;
+              clone.classList.remove("hidden");
+              clone.querySelector(".favorite-btn")?.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFavorite(favId);
+              });
+              favGrid.appendChild(clone);
+            }
+            favCount.textContent = `(${eklenen.size})`;
+            favSection.classList.toggle("hidden", eklenen.size === 0);
+          }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll(".favorite-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const deptId = btn
+                .closest(".dept-card")
+                ?.getAttribute("data-dept-id");
+              if (deptId) toggleFavorite(deptId);
+            });
+          });
+          updateUI();
+        });
+
+        // SEARCH LOGIC
+        const searchInput = document.getElementById(
+          "deptSearch",
+        ) as HTMLInputElement;
+
+        const deptCards = Array.from(
+          document.querySelectorAll(
+            ".dept-card:not(#favorites-section .dept-card)",
+          ),
+        ) as HTMLElement[];
+        const degreeGroupsContainer = document.getElementById("degreeGroups");
+        const inactiveDepartments = document.getElementById(
+          "inactiveDepartments",
+        ); // Selected newly added ID
+        const searchResults = document.getElementById("searchResults");
+        const noResults = document.getElementById("noResults");
+        const favoritesSection = document.getElementById("favorites-section");
+
+        // Prepare Fuse
+        const searchData = deptCards.map((card, index) => ({
+          name: card.dataset.deptName || "",
+          normalizedName: normalizeTurkish(card.dataset.deptName || ""),
+          id: index,
+          element: card,
+        }));
+
+        const fuse = createFuse(searchData, ["name", "normalizedName"], 0.4);
+
+        function applySearch(query: string) {
+          const q = query.trim();
+
+          if (!q) {
+            // RESET
+            degreeGroupsContainer?.classList.remove("hidden");
+            inactiveDepartments?.classList.remove("hidden"); // Show inactive back
+            searchResults?.classList.add("hidden");
+            searchResults!.innerHTML = "";
+            // Favorites of this university come back
+            updateUI();
+
+            if (noResults) noResults.classList.add("hidden");
+          } else {
+            // SEARCH
+            const results = fuse.search(normalizeTurkish(q));
+
+            degreeGroupsContainer?.classList.add("hidden");
+            inactiveDepartments?.classList.add("hidden"); // Hide inactive during search
+            favoritesSection?.classList.add("hidden"); // Hide favorites during search to reduce noise
+
+            searchResults?.classList.remove("hidden");
+            searchResults!.innerHTML = "";
+
+            if (results.length > 0) {
+              results.forEach((result) => {
+                const original = result.item.element;
+                const clone = original.cloneNode(true) as HTMLElement;
+                clone.classList.remove("hidden");
+
+                // Re-bind events
+                clone
+                  .querySelector(".favorite-btn")
+                  ?.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    original
+                      .querySelector(".favorite-btn")
+                      ?.dispatchEvent(new Event("click"));
+                  });
+
+                searchResults!.appendChild(clone);
+              });
+              if (noResults) noResults.classList.add("hidden");
+            } else {
+              if (noResults) noResults.classList.remove("hidden");
+            }
+          }
+        }
+
+        searchInput?.addEventListener("input", (e) =>
+          applySearch((e.target as HTMLInputElement).value),
+        );
+      </script>
+    </div>
+  </div></Layout
+>

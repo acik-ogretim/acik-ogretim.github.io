@@ -1,0 +1,126 @@
+---
+import Simge from "../components/Simge.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Hakkımızda" description="Açık Öğretim Portal hakkında: açık öğretim öğrencileri için ücretsiz, kaynağı açık ve ticari olmayan çalışma projesi.">
+    <div class="page-header-wrapper">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-line"
+            >
+            </div>
+        </div>
+
+        <div class="container-narrow relative">
+            <h1 class="page-title text-theme">
+                <span class="text-4xl"><Simge ad="Library" /></span>
+                Hakkımızda
+            </h1>
+
+            <div class="space-y-8 text-muted-theme">
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Misyonumuz
+                    </h2>
+                    <p>
+                        Açık Öğretim Portal, Türkiye'deki açık öğretim
+                        ve uzaktan eğitim fakültelerinde (Anadolu, Atatürk,
+                        İstanbul ve Ankara Üniversitesi) eğitim gören
+                        milyonlarca öğrencinin ders kaynaklarına ve çalışma
+                        sorularına <strong>ücretsiz ve kolay</strong> bir şekilde
+                        erişmesini sağlamak amacıyla kurulmuştur.
+                    </p>
+                    <p class="mt-4">
+                        Eğitimde fırsat eşitliğine inanıyoruz. Bu nedenle,
+                        geliştirdiğimiz tüm araçlar ve sunduğumuz içerikler
+                        herkesin erişimine açıktır.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Neler Sunuyoruz?
+                    </h2>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li>
+                            <strong>Soru bankası:</strong> Çıkmış vize ve final
+                            soruları, ünite ve konu bazında. Atatürk AÖF
+                            sorularında resmî cevap anahtarı kullanılır;
+                            zayıf açıklamalar ders kitabındaki konuya
+                            dayanılarak yapay zekâ yardımıyla yeniden yazılmıştır.
+                        </li>
+                        <li>
+                            <strong>Sohbet asistanı:</strong> Kendi yapay zekâ
+                            anahtarınızla konu anlatımı, mini sınav ve sesli
+                            konuşma. Anahtarınız yalnız tarayıcınızda kalır.
+                            <a href="/rehber#ders-asistani" class="text-accent-ink hover:underline">Rehbere bakın.</a>
+                        </li>
+                        <li>
+                            <strong>Kayıtlarınızı taşıma:</strong> İlerlemenizi
+                            kendi seçtiğiniz bir yolla cihazlar arasında
+                            eşitlersiniz. Site hiçbir kaydınızı almaz.
+                            <a href="/yedek" class="text-accent-ink hover:underline">Kayıtlarını taşı.</a>
+                        </li>
+                        <li>
+                            <strong>Hata bildirme ve tartışma:</strong> Her soru
+                            ve ders için tek dokunuşla GitHub'da bildirim ya da
+                            tartışma açabilirsiniz.
+                        </li>
+                    </ul>
+                    <p class="mt-4 text-sm">
+                        Siteyi üyeliksiz kullanırsınız. Ziyaret sayıları çerezsiz
+                        ve anonim tutulur; ayrıntılar
+                        <a href="/gizlilik" class="text-accent-ink hover:underline">Gizlilik</a>
+                        ve
+                        <a href="/kullanim-kosullari" class="text-accent-ink hover:underline">Kullanım Koşulları</a>
+                        sayfalarındadır.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Neden kaynağı açık?
+                    </h2>
+                    <p>
+                        Projemizin <strong>kaynağı herkese açıktır</strong>. Bu, projenin kodlarının şeffaf olduğu
+                        ve topluluk desteğiyle büyüdüğü anlamına gelir.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 ml-4 mt-4">
+                        <li>
+                            Herkes kodları inceleyebilir ve güvenliğinden emin
+                            olabilir.
+                        </li>
+                        <li>
+                            Yazılımcılar projeye katkıda bulunarak yeni
+                            özellikler ekleyebilir.
+                        </li>
+                        <li>Hatalar daha hızlı tespit edilir ve düzeltilir.</li>
+                    </ul>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        Projeye Katkı
+                    </h2>
+                    <p>
+                        Bu portal bir topluluk projesidir. Siz de eksik
+                        gördüğünüz bölümleri ekleyerek veya yazılım
+                        geliştirmesine katkıda bulunarak bu kaynağın büyümesine
+                        destek olabilirsiniz.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-4">
+                        <a
+                            href="https://github.com/acik-ogretim/acik-ogretim.github.io"
+                            target="_blank"
+                            class="btn-primary px-6 py-2 text-sm"
+                        >
+                            GitHub Deposunu İncele
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</Layout>

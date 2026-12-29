@@ -1,0 +1,275 @@
+---
+// "Derslerim" tab: the learner's starred courses and departments (favorite-courses, favorite-departments)
+// with progress from this device's quiz-progress-<course> records. Nothing is drawn that is not recorded.
+import Layout from "../layouts/Layout.astro";
+import { getUniversities } from "../lib/api";
+import Simge from "../components/Simge.astro";
+import SiradakiTarihler from "../components/SiradakiTarihler.astro";
+import { calismaOdalari } from "../lib/calisma-odasi/odalar";
+
+const universiteler = await getUniversities();
+const odalar = Object.fromEntries(await calismaOdalari());
+const uniKisa = Object.fromEntries(universiteler.map((u) => [u.id, u.shortName]));
+// department id -> universities that have it, to open old bare starred ids (see lib/bolum-yildiz.ts)
+const bolumler: Record<string, { uni: string; ad: string }[]> = {};
+for (const u of universiteler)
+  for (const d of u.departments ?? []) (bolumler[d.id] ??= []).push({ uni: u.id, ad: d.name });
+---
+
+<Layout noindex title="Derslerim" description="Yıldızladığın dersler ve bölümler, bu cihazdaki çözüm ilerlemesiyle">
+  <div class="sekme-sayfa" id="derslerim" data-uni={JSON.stringify(uniKisa)} data-bolum={JSON.stringify(bolumler)} data-oda={JSON.stringify(odalar)}>
+    <div class="flex items-center gap-2">
+      <h1 class="sekme-baslik min-w-0 flex-1">Derslerim</h1>
+      <button type="button" id="duzenle" class="metin-dugme -mt-3" aria-pressed="false" hidden>Düzenle</button>
+    </div>
+      <SiradakiTarihler kip="favori" baslik="Sıradaki tarihler" class="mb-3" />
+      <p class="mb-3 flex flex-wrap gap-2">
+        <a href="/calisma" class="eylem-cip no-underline"><Simge ad="MonitorPlay" size={18} />Çalışma odaları</a>
+        <a href="/takvim" class="eylem-cip no-underline"><Simge ad="CalendarDays" size={18} />Sınav takvimi</a>
+      </p>
+    <div class="ikili-secici" role="group" aria-label="Liste">
+      <button type="button" data-liste="ders" aria-pressed="true">Dersler</button>
+      <button type="button" data-liste="bolum" aria-pressed="false">Bölümler</button>
+    </div>
+    <div class="ayar-kart mb-4" id="cevrimdisi-kart" hidden>
+      <label class="ayar-satir">
+        <span class="min-w-0 flex-1">
+          <span class="ayar-ad block">Yıldızlı dersleri çevrimdışı tut</span>
+          <span class="ayar-not" id="cevrimdisi-yildizli-not">Bağlantı varken iner, güncellenir; internetsiz de açılır</span>
+        </span>
+        <input type="checkbox" id="cevrimdisi-yildizli" class="toggle-input-small" />
+      </label>
+    </div>
+    <div id="liste" aria-live="polite"></div>
+    <p id="not" class="mt-4 text-[13px] text-ink-muted" hidden>Çıkardığın dersin çözümleri silinmez; dersi yeniden yıldızlarsan kaldığın yerden sürer.</p>
+  </div>
+</Layout>
+
+<script>
+  import { devamBaglantisi, kaldiginYerOku, sonCalisilanlar, yerMetni, type Yer } from "../lib/calisma-durumu";
+  import { BOLUM_YILDIZ_ANAHTARI, bolumYildizlari, bolumYildizlariniAc } from "../lib/bolum-yildiz";
+  import { odaSatiri } from "../lib/calisma-odasi/oda-satiri";
+
+  type FavoriDers = { id: string; name?: string; code?: string; uniId: string; deptId: string };
+  type Bolum = { uni: string; ad: string };
+
+  const kok = document.getElementById("derslerim") as HTMLElement;
+  const uniKisa = JSON.parse(kok.dataset.uni ?? "{}") as Record<string, string>;
+  const bolumHaritasi = JSON.parse(kok.dataset.bolum ?? "{}") as Record<string, Bolum[]>;
+  const liste = document.getElementById("liste") as HTMLElement;
+  const odalar = JSON.parse(kok.dataset.oda ?? "{}") as Record<string, string>;
+  const duzenleDugme = document.getElementById("duzenle") as HTMLButtonElement;
+  const not = document.getElementById("not") as HTMLElement;
+
+  let gorunum: "ders" | "bolum" = "ders";
+  let duzenle = false;
+
+  const oku = <T,>(anahtar: string): T[] => {
+    try {
+      const v = JSON.parse(localStorage.getItem(anahtar) ?? "[]") as unknown;
+      return Array.isArray(v) ? (v as T[]) : [];
+    } catch {
+      return [];
+    }
+  };
+  const ilerleme = (uni: string, ders: string): Record<string, boolean[]> => {
+    try {
+      return JSON.parse(localStorage.getItem(`quiz-progress-${uni}-${ders}`) ?? "{}") as Record<string, boolean[]>;
+    } catch {
+      return {};
+    }
+  };
+
+  const el = <K extends keyof HTMLElementTagNameMap>(etiket: K, sinif = "", metin = "") => {
+    const e = document.createElement(etiket);
+    if (sinif) e.className = sinif;
+    if (metin) e.textContent = metin;
+    return e;
+  };
+
+  const bos = (baslik: string, aciklama: string) => {
+    const k = el("div", "bos-durum");
+    k.append(el("strong", "", baslik), el("span", "", aciklama));
+    const a = el("a", "eylem-cip mt-4", "Üniversiteleri gör") as HTMLAnchorElement;
+    a.href = "/#universities";
+    k.append(el("br"), a);
+    return k;
+  };
+
+  const cikar = (etiket: string, sil: () => void) => {
+    const b = el("button", "q-ikon text-bad") as HTMLButtonElement;
+    b.type = "button";
+    b.setAttribute("aria-label", `${etiket} listeden çıkar`);
+    b.innerHTML =
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>';
+    b.addEventListener("click", () => {
+      sil();
+      ciz();
+    });
+    return b;
+  };
+
+  // Every course keeps its own "kaldığın yer" (kaldigin-yer); a row with one opens at that question
+  let yerler: Record<string, Yer> = {};
+  /** Starred courses downloaded for offline use ("uni/ders"), filled below once the course cache is read. */
+  let cihazdakiler = new Set<string>();
+
+  function dersSatiri(f: FavoriDers) {
+    const yer = yerler[`${f.uniId}/${f.id}`];
+    const kayit = ilerleme(f.uniId, f.id);
+    const sonuclar = Object.values(kayit).filter((r) => Array.isArray(r) && r.length > 0);
+    const cozulen = sonuclar.length;
+    const dogru = sonuclar.filter((r) => r[r.length - 1] === true).length;
+    const oran = cozulen ? Math.round((dogru / cozulen) * 100) : 0;
+
+    const satir = el(duzenle ? "div" : "a", "liste-satir");
+    if (!duzenle) (satir as HTMLAnchorElement).href = yer ? devamBaglantisi(yer) : `/${f.uniId}/${f.deptId}/${f.id}`;
+    const govde = el("div", "liste-satir-govde");
+    govde.append(el("div", "liste-baslik", f.name || f.id));
+    const cihazda = cihazdakiler.has(`${f.uniId}/${f.id}`);
+    // Offline the row says whether the course opens (DESIGN.md PWA states: "Bu cihazda hazır" / "Bağlantı gelince açılır")
+    const cevrimdisiNot = cihazda ? "Bu cihazda hazır" : !navigator.onLine ? "Bağlantı gelince açılır" : null;
+    const meta = [uniKisa[f.uniId] ?? f.uniId, cozulen ? `${cozulen} soru çözüldü` : "Henüz çözüm yok", cevrimdisiNot].filter(Boolean).join(" · ");
+    govde.append(el("div", "liste-meta", meta));
+    if (yer && !duzenle) govde.append(el("div", "liste-meta", `Kaldığın yer: ${yerMetni(yer)}`));
+    if (cozulen && !duzenle) {
+      const serit = el("div", "serit");
+      serit.setAttribute("role", "progressbar");
+      serit.setAttribute("aria-label", "Son denemede doğru oranı");
+      serit.setAttribute("aria-valuenow", String(oran));
+      serit.setAttribute("aria-valuemin", "0");
+      serit.setAttribute("aria-valuemax", "100");
+      const dolu = el("span");
+      dolu.style.width = `${oran}%`;
+      serit.append(dolu);
+      govde.append(serit);
+    }
+    satir.append(govde);
+    if (duzenle) {
+      satir.append(
+        cikar(f.name || f.id, () => {
+          const kalan = oku<FavoriDers>("favorite-courses").filter((x) => !(x.id === f.id && x.deptId === f.deptId));
+          localStorage.setItem("favorite-courses", JSON.stringify(kalan));
+        }),
+      );
+    } else if (cozulen) {
+      const y = el("span", "liste-yuzde", `%${oran}`);
+      y.title = "Son denemede doğru";
+      satir.append(y);
+    }
+    const oda = odalar[`${f.uniId}/${f.id}`];
+    return oda && !duzenle ? odaSatiri(satir, oda, f.name || f.id) : satir;
+  }
+
+  function bolumSatiri(anahtar: string) {
+    const [uni, id] = anahtar.split("/", 2);
+    const b = (bolumHaritasi[id] ?? []).find((x) => x.uni === uni);
+    const satir = el(duzenle || !b ? "div" : "a", "liste-satir");
+    if (!duzenle && b) (satir as HTMLAnchorElement).href = `/${uni}/${id}`;
+    const govde = el("div", "liste-satir-govde");
+    govde.append(el("div", "liste-baslik", b?.ad ?? id));
+    govde.append(el("div", "liste-meta", b ? (uniKisa[uni] ?? uni) : "Bölüm bulunamadı"));
+    satir.append(govde);
+    if (duzenle)
+      satir.append(
+        cikar(b?.ad ?? id, () => {
+          localStorage.setItem(BOLUM_YILDIZ_ANAHTARI, JSON.stringify(bolumYildizlari().filter((x) => x !== anahtar)));
+        }),
+      );
+    return satir;
+  }
+
+  /** Courses studied here but not starred: listed after the starred ones so their place is not lost. */
+  function sonCalisilanSatiri(ders: string, yer: Yer) {
+    const satir = el("a", "liste-satir") as HTMLAnchorElement;
+    satir.href = devamBaglantisi(yer);
+    const govde = el("div", "liste-satir-govde");
+    govde.append(el("div", "liste-baslik", yer.ad));
+    govde.append(el("div", "liste-meta", [uniKisa[ders.split("/")[0]] ?? ders.split("/")[0], `Kaldığın yer: ${yerMetni(yer)}`].join(" · ")));
+    satir.append(govde);
+    return satir;
+  }
+
+  function ciz() {
+    yerler = kaldiginYerOku().dersler;
+    const dersler = oku<FavoriDers>("favorite-courses").filter((f) => f && f.id && f.uniId && f.deptId);
+    const bolumIdleri = bolumYildizlariniAc(bolumHaritasi);
+    const n = gorunum === "ders" ? dersler.length : bolumIdleri.length;
+    duzenleDugme.hidden = n === 0;
+    if (n === 0) duzenle = false;
+    duzenleDugme.textContent = duzenle ? "Bitti" : "Düzenle";
+    duzenleDugme.setAttribute("aria-pressed", String(duzenle));
+    not.hidden = !(duzenle && gorunum === "ders");
+    liste.replaceChildren();
+    if (gorunum === "ders") {
+      if (!dersler.length)
+        liste.append(bos("Henüz ders eklemedin", "Bölüm sayfasında dersin yanındaki yıldıza dokun; ders burada ilerlemesiyle görünür."));
+      dersler.forEach((f) => liste.append(dersSatiri(f)));
+      const yildizli = new Set(dersler.map((f) => `${f.uniId}/${f.id}`));
+      const digerleri = sonCalisilanlar({ surum: 2, dersler: yerler }).filter(([d]) => !yildizli.has(d));
+      if (digerleri.length && !duzenle) {
+        const b = el("h2", "ayar-baslik mt-6 mb-1", "Son çalıştıkların");
+        liste.append(b);
+        digerleri.slice(0, 10).forEach(([d, y]) => liste.append(sonCalisilanSatiri(d, y)));
+      }
+    } else {
+      if (!bolumIdleri.length)
+        liste.append(bos("Henüz bölüm eklemedin", "Üniversite sayfasında bölümün yanındaki yıldıza dokun."));
+      bolumIdleri.forEach((id) => liste.append(bolumSatiri(id)));
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-liste]").forEach((b) =>
+    b.addEventListener("click", () => {
+      gorunum = b.dataset.liste === "bolum" ? "bolum" : "ders";
+      duzenle = false;
+      document.querySelectorAll("[data-liste]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      ciz();
+    }),
+  );
+  duzenleDugme.addEventListener("click", () => {
+    duzenle = !duzenle;
+    ciz();
+  });
+  ciz();
+
+  // Offline: which starred courses are stored on this device, and the "keep starred courses offline" switch
+  import { CEVRIMDISI_OLAYI, YILDIZLI_ANAHTARI, destekVar, listele, yildizlilariTut } from "../lib/cevrimdisi/istemci";
+  import { bildir } from "../lib/bildirim";
+  const cihazdakileriOku = async () => {
+    cihazdakiler = new Set((await listele()).map((m) => `${m.uni}/${m.ders}`));
+    ciz();
+  };
+  if (destekVar()) {
+    const kart = document.getElementById("cevrimdisi-kart") as HTMLElement;
+    const kutu = document.getElementById("cevrimdisi-yildizli") as HTMLInputElement;
+    const yNot = document.getElementById("cevrimdisi-yildizli-not") as HTMLElement;
+    kart.hidden = false;
+    kutu.checked = localStorage.getItem(YILDIZLI_ANAHTARI) === "1";
+    const tut = async () => {
+      if (!navigator.onLine) {
+        yNot.textContent = "Açık: bağlantı gelince yıldızlı dersler iner";
+        return;
+      }
+      yNot.textContent = "Yıldızlı dersler iniyor";
+      const sayi = await yildizlilariTut().catch(() => 0);
+      yNot.textContent = sayi ? `${sayi} ders indirildi; bağlantı varken güncel kalır` : "Yıldızlı derslerin hepsi bu cihazda";
+    };
+    kutu.addEventListener("change", () => {
+      localStorage.setItem(YILDIZLI_ANAHTARI, kutu.checked ? "1" : "0");
+      if (kutu.checked) void tut();
+      else {
+        yNot.textContent = "Kapalı. İndirilenler kalır; Çevrimdışı sayfasından silebilirsin";
+        bildir({ metin: "Yeni yıldızladığın dersler artık kendiliğinden inmeyecek." });
+      }
+    });
+    window.addEventListener(CEVRIMDISI_OLAYI, () => void cihazdakileriOku());
+    addEventListener("online", () => {
+      ciz();
+      if (kutu.checked) void tut();
+    });
+    addEventListener("offline", () => ciz());
+    void cihazdakileriOku();
+    if (kutu.checked && navigator.onLine) void tut();
+  }
+</script>

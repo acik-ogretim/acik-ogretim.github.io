@@ -1,0 +1,95 @@
+---
+import Simge from "../components/Simge.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Bize Ulaşın" description="Açık Öğretim Portal ile iletişim: hata bildirimi, öneri ve katkı yolları.">
+    <div class="page-header-wrapper">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-line"
+            >
+            </div>
+        </div>
+
+        <div class="container-narrow relative">
+            <h1 class="page-title text-theme">
+                <span class="text-4xl"><Simge ad="Mail" /></span>
+                Bize Ulaşın
+            </h1>
+
+            <div class="space-y-8 text-muted-theme">
+                <section class="content-card text-center">
+                    <p class="text-lg mb-6">
+                        Açık Öğretim Portal, bir topluluk projesi olduğu için
+                        iletişim kanallarımız da <strong>açık ve şeffaf</strong> bir
+                        şekilde GitHub üzerinden yürütülmektedir.
+                    </p>
+                    <p class="mb-8">
+                        Soru, öneri, hata bildirimi veya işbirliği talepleriniz
+                        için aşağıdaki kanalları kullanabilirsiniz. Belirli bir
+                        soru ya da dersle ilgili bildirimin en hızlısı, soru
+                        kartındaki konuşma simgesi ve ders sayfasındaki bayrak
+                        simgesidir; ekrandaki bilgiyi hazır bir forma taşırlar.
+                        <a href="/rehber#hata-bildir" class="text-accent-ink hover:underline">Nasıl çalışır?</a>
+                    </p>
+                </section>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Bug/Request Card -->
+                    <a
+                        href="https://github.com/acik-ogretim/acik-ogretim.github.io/issues/new/choose"
+                        target="_blank"
+                        class="glass p-6 rounded-2xl border border-theme bg-card-theme/30 hover:border-line transition-all group text-center"
+                    >
+                        <div class="text-4xl mb-4"><Simge ad="Bug" /></div>
+                        <h3
+                            class="text-xl font-bold text-theme group-hover:text-accent-ink mb-2"
+                        >
+                            Hata Bildirimi & Talep
+                        </h3>
+                        <p class="text-sm text-muted-theme">
+                            Teknik sorunlar, hatalı sorular ya da açıklamalar,
+                            eksik ders ve bölüm veya yeni özellik istekleri için.
+                        </p>
+                    </a>
+
+                    <!-- Discussion Card -->
+                    <a
+                        href="https://github.com/acik-ogretim/acik-ogretim.github.io/discussions"
+                        target="_blank"
+                        class="glass p-6 rounded-2xl border border-theme bg-card-theme/30 hover:border-line transition-all group text-center"
+                    >
+                        <div class="text-4xl mb-4"><Simge ad="MessageCircle" /></div>
+                        <h3
+                            class="text-xl font-bold text-theme group-hover:text-accent-ink mb-2"
+                        >
+                            Soru & Cevap
+                        </h3>
+                        <p class="text-sm text-muted-theme">
+                            Genel sorularınız ve diğer öğrencilerle tartışma için
+                            GitHub Discussions. Soru ve ders tartışmaları da
+                            burada toplanır.
+                        </p>
+                    </a>
+                </div>
+
+                <section class="content-card mt-8">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        E-Posta Desteği
+                    </h2>
+                    <p>
+                        Proje şu anda aktif bir e-posta destek hattına sahip
+                        değildir. En hızlı yanıtı almak için lütfen yukarıdaki
+                        GitHub bağlantılarını kullanın. Bildirim ve tartışmalar
+                        GitHub'da herkese açık durur ve yazmak için GitHub
+                        hesabıyla giriş gerekir. Telif hakkı bildirimleri için
+                        <a href="/telif" class="text-accent-ink hover:underline">Telif Hakkı</a>
+                        sayfasına bakın.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+</Layout>

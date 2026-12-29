@@ -1,0 +1,119 @@
+---
+import Simge from "../components/Simge.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Telif Hakkı Politikası" description="Açık Öğretim Portal telif hakkı politikası: içeriklerin kaynağı, hak sahipleri ve kaldırma talebi.">
+    <div class="page-header-wrapper">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-line"
+            >
+            </div>
+        </div>
+
+        <div class="container-narrow relative">
+            <h1 class="page-title text-theme">
+                <span class="text-4xl"><Simge ad="Scale" /></span>
+                Telif Hakkı Politikası
+            </h1>
+
+            <div class="space-y-8 text-muted-theme">
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        1. Genel Bilgilendirme
+                    </h2>
+                    <p>
+                        Açık Öğretim Portal ("Portal"), Anadolu Üniversitesi,
+                        Atatürk Üniversitesi ve İstanbul Üniversitesi açık
+                        öğretim fakültelerinde okuyan öğrencilerin ders
+                        çalışmalarına yardımcı olmak amacıyla, <strong
+                            >tamamen eğitim amaçlı ve ticari olmayan</strong
+                        > bir proje olarak geliştirilmiştir.
+                    </p>
+                    <p class="mt-4">
+                        Projenin kaynağı herkese açıktır ve kâr amacı gütmez. Portal üzerinde yayınlanan içeriklerin
+                        (sorular, ders özetleri vb.) mülkiyeti ilgili
+                        üniversitelere veya hak sahiplerine aittir.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        2. İçerik ve Kullanım
+                    </h2>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li>
+                            Portalda yer alan sorular, geçmiş yıllarda çıkmış
+                            soruların derlenmesiyle oluşturulmuştur. Bazı açıklamalar çeşitli kaynaklardan derlenmiştir.
+                        </li>
+                        <li>
+                            Bu içerikler yalnızca öğrencilerin bireysel
+                            çalışmaları ve sınavlara hazırlık süreçleri için
+                            sunulmaktadır.
+                        </li>
+                        <li>
+                            İçeriklerin ticari amaçla kopyalanması, satılması
+                            veya ücretli platformlarda dağıtılması kesinlikle
+                            yasaktır ve ilgili üniversitelerin telif hakları
+                            ihlali anlamına gelebilir.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        3. Kullanım İzinleri
+                    </h2>
+                    <p>
+                        Kod, tasarım ve ders içeriklerinin bizim hazırladığımız
+                        kısımları © 2026 WildGenie.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 ml-4 mt-4">
+                        <li><strong>Serbest:</strong> incelemek, GitHub'da çatallamak, kişisel çalışmada kullanmak ve değiştirmek, katkı göndermek.</li>
+                        <li><strong>Paylaşım:</strong> tek tek çıktıları (özet, PDF, ses, görsel) kaynak belirterek ders gruplarında ve sınıfta ücretsiz paylaşabilirsiniz.</li>
+                        <li><strong>Yazılı izin gerekir:</strong> tamamını ya da önemli bir bölümünü başka bir site, uygulama, kanal veya arşivde yayımlamak; satmak.</li>
+                    </ul>
+                    <p class="mt-4">
+                        Tam metin:
+                        <a href="https://github.com/acik-ogretim/acik-ogretim.github.io/blob/main/LICENSE" target="_blank" rel="noopener" class="text-accent-ink hover:underline">lisans dosyası</a>.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <h2 class="text-xl font-bold text-theme mb-4">
+                        4. DMCA ve İçerik Kaldırma Talepleri
+                    </h2>
+                    <p class="mb-4">
+                        Eğer bir içeriğin telif haklarınızı ihlal ettiğini
+                        düşünüyorsanız, lütfen bizimle iletişime geçin. Geçerli
+                        talepler doğrultusunda ilgili içerik <strong
+                            >7 iş günü</strong
+                        > içerisinde sistemden kaldırılacaktır.
+                    </p>
+
+                    <div
+                        class="bg-accent-soft p-4 rounded-xl border border-line"
+                    >
+                        <h3 class="font-bold text-accent-ink mb-2">
+                            Başvuru Yöntemi
+                        </h3>
+                        <p class="text-sm">
+                            Taleplerinizi şeffaf bir şekilde işlemek için GitHub
+                            Issues sistemini kullanıyoruz. Lütfen "Telif Hakkı
+                            Bildirimi" etiketini seçerek sorunu bildirin.
+                        </p>
+                        <a
+                            href="https://github.com/acik-ogretim/acik-ogretim.github.io/issues/new?template=copyright.yml"
+                            target="_blank"
+                            class="inline-block mt-3 px-4 py-2 btn-primary text-sm font-medium"
+                        >
+                            Telif Hakkı İhlali Bildir
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</Layout>

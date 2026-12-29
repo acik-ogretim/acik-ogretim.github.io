@@ -1,0 +1,393 @@
+[
+  {
+    "id": "s-e0a4eb112bb1",
+    "unitNumber": 0,
+    "text": "NumPy kütüphanesinde [1, 2, 3, 4, 5] değerlerinden oluşan bir dizi (array) oluşturmak için kullanılan doğru sözdizimi (syntax) aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "np.createArray([1, 2, 3, 4, 5])",
+      "B": "numpy.diziYap([1, 2, 3, 4, 5])",
+      "C": "np.array([1, 2, 3, 4, 5])",
+      "D": "np.make([1, 2, 3, 4, 5])",
+      "E": "np.object([1, 2, 3, 4, 5])"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-03a903f87d2b",
+    "unitNumber": 0,
+    "text": "Aşağıdakilerden hangisi Python’da bir sınıfın özelliklerini başlatmak için kullanılan yapılandırıcı metottur?",
+    "options": {
+      "A": "def",
+      "B": "__init__",
+      "C": "input",
+      "D": "classmain",
+      "E": "print"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-297b38f78fdc",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Python kodunda iki boyutlu bir NumPy dizisi üzerinde median fonksiyonu kullanılmaktadır. Kod çalıştırıldığında ekrana hangi değer(ler) yazdırılır?<br /><code>import numpy as np</code><br /><code>arr = np.array([[1,2,3],</code><br /><code>    [4,5,6],</code><br /><code>    [7,8,9]])</code><br /><code>print(np.median(arr, axis=0))</code>",
+    "options": {
+      "A": "[3. 6. 9.]",
+      "B": "[2. 5. 8.]",
+      "C": "5.0",
+      "D": "[4. 5. 6.]",
+      "E": "[1. 4. 7.]"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-4ce622d09c52",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Python kodunun çıktısı ne olur?<br /><code>x = 10</code><br /><code>x //= 4</code><br /><code>print(x)</code>",
+    "options": {
+      "A": "4",
+      "B": "2.5",
+      "C": "10",
+      "D": "3",
+      "E": "2"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-a3c31b27b3aa",
+    "unitNumber": 0,
+    "text": "Python’da aşağıdaki şekilde tanımlanan veri yapısının türü nedir?<br /><code>x = {\"a\": 1, \"b\": 2}</code>",
+    "options": {
+      "A": "dict",
+      "B": "int",
+      "C": "set",
+      "D": "tuple",
+      "E": "list"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-02ec1d2747bb",
+    "unitNumber": 0,
+    "text": "Python programlama dilinde lambda fonksiyonu aşağıdakilerden hangisi ile en doğru şekilde tanımlanır?",
+    "options": {
+      "A": "Liste oluşturma yapısıdır.",
+      "B": "İsimsiz (anonymous) fonksiyon yapısıdır.",
+      "C": "Sınıf tanımlama yapısıdır.",
+      "D": "Çok satırlı fonksiyon yapısıdır.",
+      "E": "Döngü oluşturma yapısıdır."
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-616468539c02",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Pandas kod parçası bir DataFrame üzerinde eksik veri (NaN) işlemi gerçekleştirmektedir:<br /><code>df['Yas'] = df['Yas'].fillna(df['Yas'].mean())</code><br />Bu işlemin veri seti üzerindeki etkisi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "'Yas' sütunundaki tüm değerleri 0 ile değiştirir.",
+      "B": "'Yas' sütununu veri setinden tamamen kaldırır.",
+      "C": "'Yas' sütunundaki eksik (NaN) değerleri sütun ortalaması ile doldurur.",
+      "D": "'Yas' sütunundaki eksik (NaN) değerlerin oranını hesaplar.",
+      "E": "'Yas' sütununu grup bazlı ortalama hesaplar."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-07ee9c983c61",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Python kodunun çıktısı nedir?<br /><code>x = \"Python-programlama-dili\"</code><br /><code>print(len(x.split()))</code>",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "1",
+      "D": "3",
+      "E": "5"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-03b6b1bd76c8",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Python kodunun çıktısı nedir?<br /><code>x = 2</code><br /><code>while x < 10:</code><br /><code>    x += 3</code><br /><code>print(x)</code>",
+    "options": {
+      "A": "9",
+      "B": "12",
+      "C": "8",
+      "D": "10",
+      "E": "11"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-be6caa379e8b",
+    "unitNumber": 0,
+    "text": "Aşağıdaki Python kodu incelendiğinde, NumPy kullanılarak oluşturulan iki boyutlu dizide yapılan indeksleme işlemi sonucunda ekrana hangi değer yazdırılır?<br /><code>import numpy as np</code><br /><code>y = np.array([[1,2,3],</code><br /><code>    [4,5,6],</code><br /><code>    [7,8,9]])</code><br /><code>print(y[1,2])</code>",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "2",
+      "D": "8",
+      "E": "5"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-a05ddadcd0a1",
+    "unitNumber": 0,
+    "text": "Bir pandas DataFrame nesnesinin satır ve sütun sayısını birlikte (tuple olarak) elde etmek için aşağıdakilerden hangisi kullanılır?",
+    "options": {
+      "A": "shape",
+      "B": "info",
+      "C": "length",
+      "D": "size",
+      "E": "dim"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-0fc4ec0d0bed",
+    "unitNumber": 0,
+    "text": "NumPy kütüphanesinde 2&#215;3 boyutunda tüm elemanları sıfır olan bir matris oluşturmak için aşağıdaki ifadelerden hangisi kullanılmalıdır?",
+    "options": {
+      "A": "np.matrix(2,3)",
+      "B": "np.ones((2,3))",
+      "C": "np.array((2,3))",
+      "D": "np.zeros((2,3))",
+      "E": "np.zero(2,3)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-8e30c29c2eb0",
+    "unitNumber": 0,
+    "text": "Pandas kütüphanesinde df.loc[] yapısı aşağıdaki işlemlerden hangisini gerçekleştirmek amacıyla kullanılır?",
+    "options": {
+      "A": "Grafik görselleştirme işlemleri",
+      "B": "Sayısal indeksleme ile veri seçimi",
+      "C": "Dosya okuma işlemleri",
+      "D": "Etiket (label) tabanlı veri seçimi",
+      "E": "Sütun silme işlemleri"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-b9afca938a31",
+    "unitNumber": 0,
+    "text": "Python programlama dilinde aşağıdakilerden hangisi geçerli bir değişken adıdır?",
+    "options": {
+      "A": "sayi3",
+      "B": "sayi-3",
+      "C": "sayi$",
+      "D": "sayi 3",
+      "E": "3sayi"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-0de10667df0e",
+    "unitNumber": 0,
+    "text": "Aşağıdaki DataFrame’den sadece “B” sütununu silmek için hangi kod kullanılmalıdır?<br /><code>import pandas as pd</code><br /><code>df = pd.DataFrame({</code><br /><code>    \"A\": [1, 2, 3],</code><br /><code>    \"B\": [4, 5, 6],</code><br /><code>    \"C\": [7, 8, 9]</code><br /><code>})</code>",
+    "options": {
+      "A": "df.remove(\"B\")",
+      "B": "df.drop(\"B\", axis=1)",
+      "C": "df.kill(\"B\", axis=1)",
+      "D": "df.delete(\"B\")",
+      "E": "df.drop(\"B\", axis=0)"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-bf0493216223",
+    "unitNumber": 0,
+    "text": "Python’da metin veya karakter dizilerini temsil eden veri tipi aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "int",
+      "B": "float",
+      "C": "str",
+      "D": "dict",
+      "E": "bool"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  },
+  {
+    "id": "s-08ad094e065b",
+    "unitNumber": 0,
+    "text": "Aşağıda verilen Python kodunda, bir veri çerçevesindeki sayısal değişkenler arasındaki ilişkiler analiz edilmek istenmektedir:<br /><code>import seaborn as sns</code><br /><code>import pandas as pd</code><br /><code>import matplotlib.pyplot as plt</code><br /><code>df = pd.read_csv(\"veri.csv\")</code><br /><code>corr_matrix = df.corr()</code><br /><code>sns.heatmap(corr_matrix, annot=True, cmap=\"coolwarm\")</code><br /><code>plt.show()</code><br />Bu kodun amacı aşağıdakilerden hangisidir?",
+    "options": {
+      "A": "Veri çerçevesindeki eksik değerleri silmek ve temiz veri seti oluşturmak",
+      "B": "Veri setindeki tüm değişkenlerin dağılımını histogram olarak görselleştirmek",
+      "C": "Veri setini satır bazında gruplandırarak özet istatistik üretmek",
+      "D": "Veri çerçevesini grafiksel olarak çizgi grafiği (line plot) şeklinde göstermek",
+      "E": "Sayısal değişkenler arasındaki korelasyon katsayılarını ısı haritası (heatmap) ile görselleştirmek"
+    },
+    "correctAnswer": "E",
+    "explanation": "",
+    "source": "cikmis-soru",
+    "year": "2025-2026",
+    "examType": "final",
+    "sinavlar": [
+      {
+        "year": "2025-2026",
+        "examType": "final"
+      }
+    ]
+  }
+]

@@ -1,0 +1,820 @@
+/*
+ * Print Styles
+ * Loaded separately to ensure clean separation and avoid editing conflicts in global.css
+ */
+@media print {
+
+    /* Hide site chrome, metadata, and non-essential UI */
+    header.sticky,
+    nav[class*="sticky"],
+    footer,
+    #settings-drawer,
+    #quiz-player-bar,
+    .btn-primary,
+    button,
+    .notice-box,
+    .bg-amber-900\/30,
+    #mobileMenuBtn,
+    #mobileMenu,
+    [id^="btn-"],
+    .toast,
+    nav.text-muted-theme,
+    header .px-2\.5,
+    header .text-muted-theme,
+    header p,
+    /* AI Controls */
+    .ai-enrichment-controls,
+    .ai-menu-dropdown,
+    #global-ai-menu,
+    /* Modals and overlays */
+    .modal-backdrop,
+    [id$="-modal"],
+    /* Decorative elements */
+    .blur-3xl,
+    .bg-gradient-to-r,
+    .bg-gradient-to-b,
+    [class*="animate-"],
+    /* Interactive elements */
+    input,
+    select,
+    .toggle-input-small,
+    /* SVG icons in headers (but not in content) */
+    header svg,
+    nav svg {
+        display: none !important;
+    }
+
+    /* Reset body */
+    body {
+        counter-reset: print-question-counter;
+        background-color: white !important;
+        color: black !important;
+        overflow: visible !important;
+        height: auto !important;
+        font-size: 9pt !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Disable all transitions, animations, and GPU-heavy effects for print */
+    *,
+    *::before,
+    *::after {
+        /* Disable animations */
+        transition: none !important;
+        animation: none !important;
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+
+        /* Disable GPU-heavy effects */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+
+        /* Disable transforms */
+        transform: none !important;
+
+        /* Simplify backgrounds */
+        background-attachment: scroll !important;
+
+        /* Force simple rendering */
+        opacity: 1 !important;
+        visibility: visible !important;
+
+        /* Disable will-change hints */
+        will-change: auto !important;
+
+        /* Disable perspective */
+        perspective: none !important;
+    }
+
+    /* Force all questions to be visible */
+    [id^='question-'] {
+        counter-increment: print-question-counter;
+        display: block !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 0.75rem !important;
+        padding: 0.5rem !important;
+        border: none !important;
+        background: none !important;
+        box-shadow: none !important;
+        page-break-after: auto;
+    }
+
+    /* Hide original question header "Soru X" */
+    [id^='question-'] header {
+        display: none !important;
+    }
+
+
+    /* Reset space-y gaps */
+    .space-y-3 {
+        gap: 0 !important;
+    }
+
+    .space-y-3>*+* {
+        margin-top: 2px !important;
+    }
+
+    /* Question text styling */
+    .question-text {
+        font-size: 9pt !important;
+        line-height: 1.3 !important;
+        margin-bottom: 0.15rem !important;
+        padding: 0 !important;
+    }
+
+    /* Inject Number: "1) " - Must override global ::before reset */
+    [id^='question-'] .question-text::before {
+        content: counter(print-question-counter) ") " !important;
+        font-weight: 800 !important;
+        margin-right: 0.2rem !important;
+        display: inline !important;
+        visibility: visible !important;
+        font-size: 9pt !important;
+    }
+
+    /* Layout flow - 2 Columns */
+    /* Only apply columns to article to avoid nesting (4 columns) */
+    main,
+    section {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        column-count: 1 !important;
+        /* Reset layout */
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* The article container holds the questions */
+    article {
+        display: block !important;
+        -webkit-column-count: 2 !important;
+        column-count: 2 !important;
+        column-gap: 2rem !important;
+        column-fill: balance !important;
+        width: 100% !important;
+    }
+
+    /* Styling adjustments */
+    .glass {
+        background: none !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    h1 {
+        font-size: 12pt !important;
+        margin-bottom: 0.3rem !important;
+        color: black !important;
+        column-span: all !important;
+        /* Title spans both columns */
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 10pt !important;
+        margin-top: 0.3rem !important;
+        margin-bottom: 0.3rem !important;
+        padding-bottom: 0.1rem !important;
+        border-bottom: 1px solid #ddd !important;
+        color: black !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+        width: 100%;
+    }
+
+    /* Reset text colors */
+    /* Reset text colors and reduce spacing */
+    h3,
+    p,
+    span,
+    div,
+    a {
+        color: black !important;
+        text-shadow: none !important;
+        text-decoration: none !important;
+    }
+
+    p {
+        margin-bottom: 0.3rem !important;
+        /* Tighter paragraphs */
+    }
+
+    /* Tighten question text specifically */
+    [id^='question-'] .prose p {
+        margin-bottom: 0.4rem !important;
+    }
+
+    /* Lists */
+    ul,
+    li {
+        margin-bottom: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    /* Restore list styles for rich text in questions/explanations during print */
+    .question-text ul,
+    .explanation-box ul {
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .question-text ol,
+    .explanation-box ol {
+        list-style-type: decimal !important;
+        padding-left: 1.5rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .question-text li,
+    .explanation-box li {
+        display: list-item !important;
+        padding-left: 0.2rem !important;
+    }
+
+    /* Handle specific list types formatting for print */
+    .question-text ol[type="I"],
+    .explanation-box ol[type="I"] {
+        list-style-type: upper-roman !important;
+    }
+
+    .question-text ol[type="i"],
+    .explanation-box ol[type="i"] {
+        list-style-type: lower-roman !important;
+    }
+
+    .question-text ol[type="A"],
+    .explanation-box ol[type="A"] {
+        list-style-type: upper-alpha !important;
+    }
+
+    .question-text ol[type="a"],
+    .explanation-box ol[type="a"] {
+        list-style-type: lower-alpha !important;
+    }
+
+    /* Reduce gap before options start */
+    [id^='question-'] ul {
+        margin-top: 0.1rem !important;
+    }
+
+    /* Reset Tailwind spacing classes for print */
+    .mb-6,
+    .mb-8 {
+        margin-bottom: 0.25rem !important;
+    }
+
+    .mb-4 {
+        margin-bottom: 0.15rem !important;
+    }
+
+    .mb-2 {
+        margin-bottom: 0.1rem !important;
+    }
+
+    .p-4 {
+        padding: 2px !important;
+    }
+
+    /* Option styling */
+    .option-item {
+        background-color: white !important;
+        border: none !important;
+        color: black !important;
+        padding: 0 !important;
+        margin-bottom: 2px !important;
+        display: flex !important;
+        align-items: baseline !important;
+        gap: 0.3rem !important;
+    }
+
+    /* Force all states to look plain in print */
+    html body .option-item.is-wrong,
+    html body .option-item.is-correct,
+    html body .option-item.was-revealed {
+        background-color: transparent !important;
+        border: none !important;
+        color: black !important;
+    }
+
+    /* Increased specificty to override global .hide-answers rules */
+    html body .option-key,
+    html body.hide-answers .correct-option .option-key,
+    html body.hide-answers .option-key,
+    /* Override specific state styling for keys (wrong, correct, revealed) */
+    html body .option-item.is-wrong .option-key,
+    html body .option-item.is-correct .option-key,
+    html body .option-item.was-revealed .option-key,
+    /* Nuke Specificity: Match the global rule exactly and add html body prefix */
+    html body.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) .option-key {
+        border: none !important;
+        background-color: transparent !important;
+        color: black !important;
+        font-weight: 900 !important;
+        font-size: 9pt !important;
+        width: 1.5rem !important;
+        /* Fixed width for alignment */
+        height: auto !important;
+        display: inline-block !important;
+        text-align: left !important;
+        margin-right: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Format A -> A) */
+    .option-key::after {
+        content: ")";
+        display: inline-block;
+        width: 0.5rem;
+    }
+
+    .option-text {
+        color: black !important;
+        font-weight: normal !important;
+        font-size: 9pt !important;
+    }
+
+    /* Correct Answer Visibility */
+    /* Correct Answer Visibility */
+    /* Ensure correct answer looks EXACTLY like others (no background, no bold) */
+    /* Using high specificity to override global .hide-answers rules */
+    html body.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed),
+    html body .correct-option.correct-option.correct-option.correct-option.correct-option,
+    html body:not(.hide-answers) .correct-option,
+    html body .option-item.was-revealed,
+    html body .option-item.is-correct,
+    html body .correct-option {
+        background-color: transparent !important;
+        background: transparent !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Fix: Ensure correct option key stays heavy like others */
+    html body:not(.hide-answers) .correct-option .option-key,
+    html body .option-item.was-revealed .option-key,
+    html body .option-item.is-correct .option-key {
+        font-weight: 900 !important;
+        color: black !important;
+        background-color: transparent !important;
+        text-decoration: none !important;
+    }
+
+    /* Fix: Ensure correct option text stays normal */
+    html body:not(.hide-answers) .correct-option .option-text,
+    html body .option-item.was-revealed .option-text,
+    html body .option-item.is-correct .option-text,
+    html body .option-item.is-wrong .option-text,
+    /* Nuke Specificity for Text: Match global rule exactly */
+    html body.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) .option-text {
+        font-weight: normal !important;
+        color: black !important;
+        background-color: transparent !important;
+        text-decoration: none !important;
+    }
+
+    /* Explanations: Compact text-only style */
+    .explanation-box {
+        border: none !important;
+        padding: 0.1rem 0 !important;
+        margin-top: 0.1rem !important;
+        margin-bottom: 0 !important;
+        background-color: transparent !important;
+        color: #444 !important;
+        font-size: 8pt !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Correct Answer Box - Compact Line */
+    .answer-metadata-box,
+    .answer-meta-card {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-top: 0.1rem !important;
+        margin-bottom: 0 !important;
+        background-color: transparent !important;
+        color: #000 !important;
+        font-size: 8pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .answer-metadata-box p,
+    .answer-meta-card p,
+    .explanation-box p {
+        margin-bottom: 0 !important;
+        font-size: 8pt !important;
+    }
+
+    .answer-meta-card strong,
+    .answer-metadata-box strong {
+        font-size: 8pt !important;
+        font-weight: bold !important;
+    }
+
+    /* If explanation exists right before, merge visually? No, keep simple. */
+
+    /* Unit Separator */
+    /* Unit Separator */
+    .unit-separator {
+        page-break-before: auto;
+        margin-top: 0.5rem !important;
+        /* Tighten up unit spacing */
+        padding-top: 0.2rem !important;
+    }
+
+    .unit-separator:first-child {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Print Footer - Branding */
+    .print-footer {
+        display: block !important;
+        margin-top: 2rem !important;
+        padding-top: 1rem !important;
+        border-top: 1px solid #ccc !important;
+        text-align: center !important;
+        font-size: 8pt !important;
+        color: #666 !important;
+        width: 100% !important;
+        page-break-inside: avoid !important;
+        column-span: all !important;
+        /* Just in case */
+    }
+
+    .print-footer p {
+        margin-bottom: 0.2rem !important;
+    }
+
+    .print-footer strong {
+        font-weight: bold !important;
+        color: black !important;
+    }
+
+    .print-footer a {
+        color: #2563eb !important;
+        /* Blue color for links */
+        text-decoration: underline !important;
+    }
+}
+/*
+ * Print design v2 (exam booklet layout). Loaded after the rules above and scoped with
+ * `html body` so it wins over component styles. Light tokens are forced so the dark theme
+ * never reaches paper. Layout logic:
+ *  - question numbers hang in a fixed left gutter, question text and options share one edge
+ *  - option keys are "A)" in a fixed width, wrapped option lines align with the first line
+ *  - two columns with a hairline rule; unit headings span both columns
+ *  - explanation is a small block with a left rule; the answer is one short line
+ */
+@media print {
+    @page {
+        size: A4;
+        margin: 16mm 13mm 16mm 13mm;
+    }
+
+    :root,
+    :root[data-theme],
+    [data-theme='dark'],
+    [data-theme='sepia'] {
+        --bg-color: #ffffff;
+        --card-bg: #ffffff;
+        --button-bg: #ffffff;
+        --border-color: #d4d4d4;
+        --text-color: #111111;
+        --text-color-muted: #555555;
+        --primary-color: #1f4f96;
+        --primary-text: #1f4f96;
+        color-scheme: light;
+    }
+
+    html,
+    html body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Respect the on-screen filter: print exactly the questions that are shown */
+    html body [id^='question-'][style*='display: none'] {
+        display: none !important;
+    }
+
+    /* Things that only make sense on a screen */
+    html body nav[aria-label="Konum"],
+    html body .katman-bilgi,
+    html body .eylem-cip,
+    html body #video-ozet,
+    html body .q-ikon,
+    html body .soru-kunye summary svg,
+    html body .original-content-store,
+    html body .print\:hidden,
+    html body #cevrimdisi-bilgi,
+    html body astro-island {
+        display: none !important;
+    }
+
+    /* No screen spacing above the title: the page header already sits in the top margin */
+    html body .ders-sayfa { padding-top: 0 !important; margin-top: 0 !important; }
+
+    /* Course title block */
+    html body .ders-giris {
+        background: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 0 4mm 0 !important;
+        column-span: all;
+    }
+    html body .ders-giris h1 {
+        font-size: 17pt !important;
+        line-height: 1.15 !important;
+        text-align: left !important;
+        margin: 0 0 1.5mm 0 !important;
+        -webkit-line-clamp: unset !important;
+        display: block !important;
+    }
+    html body .ders-giris p {
+        font-size: 9pt !important;
+        color: #444 !important;
+        margin: 0 !important;
+        display: inline !important;
+    }
+    html body .ders-giris p + p::before { content: " · "; }
+    html body .ders-giris .bilgi-cip {
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
+        font-size: 9pt !important;
+        font-weight: 600 !important;
+        color: #444 !important;
+        line-height: inherit !important;
+        vertical-align: baseline !important;
+        display: inline !important;
+        height: auto !important;
+    }
+    html body .ders-giris > div { display: inline !important; margin: 0 !important; padding: 0 !important; vertical-align: baseline !important; }
+    html body .ders-giris > div .bilgi-cip::before { content: " · "; font-weight: 400; }
+
+    /* Two-column body with a hairline rule */
+    html body article {
+        column-count: 2 !important;
+        column-gap: 9mm !important;
+        column-rule: 0.4pt solid #bdbdbd !important;
+        column-fill: auto !important;
+    }
+
+    /* Unit heading spans both columns */
+    html body .unit-separator {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    html body .unit-separator > h2 {
+        column-span: all;
+        font-size: 8pt !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        color: #555 !important;
+        border: none !important;
+        border-top: 1.2pt solid #111 !important;
+        padding: 2.5mm 0 0 0 !important;
+        margin: 5mm 0 3.5mm 0 !important;
+        break-after: avoid !important;
+        break-inside: avoid !important;
+    }
+    html body .unit-separator:first-of-type > h2 { margin-top: 0 !important; }
+    html body .unit-separator > h2 > span {
+        display: block !important;
+        font-size: 12.5pt !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #111 !important;
+        margin-top: 0.8mm !important;
+        -webkit-line-clamp: unset !important;
+    }
+
+    /* Question: number hangs in the left gutter */
+    html body [id^='question-'] {
+        padding: 0 0 0 7mm !important;
+        margin: 0 0 4.2mm 0 !important;
+        break-inside: avoid !important;
+    }
+    html body [id^='question-'] .prose { max-width: none !important; }
+    html body [id^='question-'] .question-text {
+        font-size: 9.5pt !important;
+        line-height: 1.35 !important;
+        margin: 0 0 1.6mm 0 !important;
+    }
+    html body [id^='question-'] .question-text,
+    html body [id^='question-'] .question-text strong {
+        font-weight: 600 !important;
+        color: #111 !important;
+    }
+    html body [id^='question-'] .question-text::before {
+        content: counter(print-question-counter) "." !important;
+        display: inline-block !important;
+        width: 7mm !important;
+        margin: 0 0 0 -7mm !important;
+        text-align: left !important;
+        font-weight: 800 !important;
+        font-size: 9.5pt !important;
+    }
+
+    /* Options: fixed key column, hanging indent for wrapped lines */
+    html body .option-item,
+    html body .option-item.correct-option,
+    html body.hide-answers .option-item.correct-option {
+        display: grid !important;
+        grid-template-columns: 6.5mm 1fr !important;
+        align-items: baseline !important;
+        gap: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 0 0.6mm 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+    html body .space-y-3 > * + * { margin-top: 0 !important; }
+    html body [id^='question-'] .space-y-3 { margin: 0 0 1.4mm 0 !important; }
+    html body .option-item .option-key,
+    html body.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) .option-key {
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: #111 !important;
+        font-size: 9pt !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0 !important;
+        display: block !important;
+        text-align: left !important;
+        padding-right: 0 !important;
+        white-space: nowrap !important;
+    }
+    html body .option-key::after {
+        content: ")" !important;
+        display: inline !important;
+        width: auto !important;
+    }
+    html body .option-item .option-text {
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+        padding: 0 !important;
+        color: #111 !important;
+        font-weight: 400 !important;
+    }
+
+    /* Explanation: small block with a left rule */
+    html body .explanation-box,
+    html body .explanation-card {
+        border: none !important;
+        border-left: 1pt solid #9a9a9a !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding: 0 0 0 2.5mm !important;
+        margin: 1.2mm 0 0 0 !important;
+        font-size: 8.3pt !important;
+        line-height: 1.32 !important;
+        color: #333 !important;
+    }
+    html body .explanation-box .aciklama-ust {
+        display: block !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 0 0.4mm 0 !important;
+        padding: 0 !important;
+        line-height: 1.2 !important;
+    }
+    html body .explanation-box .explanation-content { margin: 0 !important; padding: 0 !important; }
+    html body .explanation-box .aciklama-ust strong {
+        font-size: 7pt !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: #666 !important;
+    }
+    html body .explanation-box .explanation-content,
+    html body .explanation-box .explanation-content * {
+        font-size: 8.3pt !important;
+        color: #333 !important;
+    }
+
+    /* Answer: one short line */
+    html body .answer-meta-card,
+    html body .answer-metadata-box {
+        margin: 1mm 0 0 2.5mm !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+    html body .answer-meta-card p { font-size: 8.3pt !important; margin: 0 !important; color: #111 !important; }
+    html body .answer-meta-card strong {
+        font-size: 7pt !important;
+        letter-spacing: 0.1em !important;
+        color: #666 !important;
+        margin-right: 1mm !important;
+    }
+    html body .answer-meta-card .font-bold { font-size: 9pt !important; font-weight: 800 !important; }
+
+    /* Topic heading where the topic changes (data-konu-basi is set on beforeprint) */
+    html body [id^='question-'][data-konu-basi]::before {
+        content: attr(data-konu-ad);
+        display: block;
+        margin: 0.6mm 0 1.8mm -7mm;
+        padding: 0 0 0.8mm 0;
+        border-bottom: 0.4pt solid #cfcfcf;
+        font-size: 7.3pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #555;
+        break-after: avoid;
+    }
+
+    /* Every option key looks the same, the correct one included (higher specificity than the older rules) */
+    html body .option-item.option-item .option-key.option-key,
+    html body .option-item.option-item .option-text.option-text {
+        color: #111 !important;
+        background: transparent !important;
+    }
+    html body .option-item.option-item .option-key.option-key { font-weight: 700 !important; }
+    html body .option-item.option-item .option-text.option-text { font-weight: 400 !important; }
+
+    /* Short count in the title block: "511 soru" or "170 / 511 soru" (set on beforeprint) */
+    html body #soru-sayisi[data-baski] { font-size: 0 !important; }
+    html body #soru-sayisi[data-baski]::before { content: none !important; }
+    html body #soru-sayisi[data-baski]::after { content: " · " attr(data-baski); font-size: 9pt; }
+
+    /* Only real question cards take part in numbering */
+    html body [id^='question-']:not(.question-card) { counter-increment: none !important; display: none !important; }
+
+    /* Print settings (src/lib/yazdirma.ts writes data-baski-* on <html>) */
+    html[data-baski-aciklama="yok"] body .explanation-box { display: none !important; }
+    html[data-baski-cevap="yok"] body .answer-meta-card,
+    html[data-baski-cevap="sonda"] body .answer-meta-card { display: none !important; }
+    html[data-baski-konu="yok"] body [id^='question-'][data-konu-basi]::before { content: none !important; display: none !important; }
+    html[data-baski-sutun="1"] body article { column-count: 1 !important; column-rule: none !important; }
+    html[data-baski-yazi="kucuk"] body { font-size: 8.5pt !important; }
+    html[data-baski-yazi="kucuk"] body [id^='question-'] .question-text,
+    html[data-baski-yazi="kucuk"] body .option-item .option-text,
+    html[data-baski-yazi="kucuk"] body .option-item .option-key { font-size: 8.3pt !important; }
+    html[data-baski-yazi="buyuk"] body [id^='question-'] .question-text,
+    html[data-baski-yazi="buyuk"] body [id^='question-'] .question-text::before { font-size: 11pt !important; }
+    html[data-baski-yazi="buyuk"] body .option-item .option-text,
+    html[data-baski-yazi="buyuk"] body .option-item .option-key { font-size: 10.5pt !important; }
+    html[data-baski-yazi="buyuk"] body .explanation-box .explanation-content,
+    html[data-baski-yazi="buyuk"] body .explanation-box .explanation-content * { font-size: 9.5pt !important; }
+
+    /* Answer key at the end */
+    html body .baski-cevap-anahtari {
+        break-before: page;
+        margin: 0 !important;
+        font-size: 9pt !important;
+    }
+    html body .baski-cevap-anahtari h2 {
+        font-size: 13pt !important;
+        border: none !important;
+        border-bottom: 1.2pt solid #111 !important;
+        padding: 0 0 2mm 0 !important;
+        margin: 0 0 4mm 0 !important;
+    }
+    html body .baski-anahtar-unite { break-inside: avoid; margin: 0 0 3.5mm 0; }
+    html body .baski-anahtar-unite strong {
+        display: block;
+        font-size: 7.5pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #555 !important;
+        margin-bottom: 1mm;
+    }
+    html body .baski-anahtar-unite p {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9pt !important;
+        line-height: 1.7 !important;
+        word-spacing: 0.6em;
+        margin: 0 !important;
+    }
+}
+
+@media screen {
+    .baski-cevap-anahtari { display: none; }
+}

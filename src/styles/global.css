@@ -1,0 +1,1570 @@
+@import "tailwindcss";
+@import "./katman.css";
+@source not "../../data";
+@source not "../../docs";
+@source not "../../dist";
+
+/* Shared Component Classes */
+@layer components {
+    .question-card {
+        @apply p-4 sm:p-6 md:p-8 rounded-2xl break-inside-avoid mb-12 last:mb-0;
+        background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+    }
+
+    .breadcrumb-link {}
+
+    .breadcrumb-link:hover {
+        color: var(--primary-color);
+    }
+
+    .btn-unit-nav {
+        @apply shrink-0 px-3 py-1.5 rounded-lg text-xs border flex items-center justify-center min-w-[3.5rem] md:text-sm md:px-4 md:py-2;
+        background-color: var(--button-bg);
+        border-color: var(--border-color);
+        color: var(--text-color-muted);
+    }
+
+    .btn-unit-nav:hover {
+        background-color: var(--button-bg-hover);
+        color: var(--text-color);
+    }
+
+    .option-card {
+        @apply flex items-start gap-3 md:gap-4 p-3 md:p-4 rounded-xl border transition-all;
+    }
+
+    .option-key-badge {
+        @apply w-7 h-7 md:w-8 md:h-8 rounded-lg flex items-center justify-center font-bold text-xs md:text-sm shrink-0;
+    }
+
+    .option-text-content {
+        @apply pt-1 md:pt-1.5 text-sm md:text-base block;
+    }
+
+    .explanation-card {
+        @apply mt-6 md:mt-8 p-4 md:p-6 rounded-xl border mb-4;
+        background-color: color-mix(in srgb, var(--primary-color) 5%, transparent);
+        border-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    }
+
+    .answer-meta-card {
+        @apply mt-4 p-4 rounded-xl border;
+        background-color: color-mix(in srgb, var(--primary-color) 5%, transparent);
+        border-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    }
+
+    .material-btn-base {
+        @apply text-left px-3 py-2 rounded text-sm flex items-center gap-2 border border-transparent focus:border-accent/50;
+        color: var(--text-color-muted);
+    }
+
+    .accordion-summary {
+        @apply list-none cursor-pointer flex justify-between items-center p-2 rounded text-sm font-bold uppercase tracking-wider mb-1;
+        background-color: var(--button-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-color-muted);
+    }
+
+    .accordion-summary:hover {
+        background-color: var(--button-bg-hover);
+        color: var(--text-color);
+    }
+
+    .material-btn-base:hover {
+        background-color: var(--button-bg-hover);
+        color: var(--text-color);
+    }
+
+    .material-btn-base.is-active {
+        background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+        color: var(--primary-color);
+        border-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
+    }
+
+    .tab-btn-base {
+        @apply px-3 py-1 text-xs rounded-full border;
+        /* Default State */
+        background-color: var(--button-bg);
+        border-color: var(--border-color);
+        color: var(--text-color-muted);
+    }
+
+    .tab-btn-base:hover {
+        border-color: var(--primary-color);
+        color: var(--text-color);
+    }
+
+    .tab-btn-base.is-active {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: var(--primary-color-text);
+    }
+
+    /* Layout Components */
+    .layout-header {
+        @apply sticky top-0 z-50 backdrop-blur-lg border-b;
+        background-color: color-mix(in srgb, var(--bg-color) 90%, transparent);
+        border-color: var(--border-color);
+    }
+
+    .nav-link {
+        @apply font-medium;
+        color: var(--text-color-muted);
+    }
+
+    .nav-link:hover {
+        color: var(--primary-color);
+    }
+
+    .theme-toggle-btn {
+        @apply p-1.5 rounded-full;
+        color: var(--text-color-muted);
+    }
+
+    .theme-toggle-btn:hover {
+        background-color: var(--button-bg-hover);
+        /* Specific colors can be handled via arbitrary variants or inline style if needed,
+           but generally hover text color is nice */
+    }
+
+    .disclaimer-banner {
+        @apply border-b py-2 px-4 text-center text-sm;
+        background-color: var(--warning-bg);
+        border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+        color: var(--text-color);
+    }
+
+    .footer-link {
+        @apply text-sm;
+        color: var(--text-color-muted);
+    }
+
+    .footer-link:hover {
+        color: var(--primary-color);
+    }
+
+    .mobile-menu-link {
+        @apply block text-lg px-2 rounded;
+        color: var(--text-color-muted);
+    }
+
+    .mobile-menu-link:hover {
+        background-color: var(--button-bg-hover);
+        color: var(--text-color);
+    }
+
+    /* Index Page Components */
+    .home-section {
+        @apply py-20 border-y;
+        border-color: transparent;
+    }
+
+    .home-section-alt {
+        @apply py-20 border-y;
+        background-color: color-mix(in srgb, var(--bg-color) 95%, black);
+        border-color: var(--border-color);
+    }
+
+    .faq-details {
+        @apply border rounded-xl overflow-hidden mb-4;
+        background-color: var(--button-bg);
+        border-color: var(--border-color);
+    }
+
+    .faq-summary {
+        @apply flex justify-between items-center font-medium cursor-pointer p-5 list-none;
+    }
+
+    .faq-summary:hover {
+        background-color: var(--button-bg-hover);
+    }
+
+    .faq-content {
+        @apply text-sm px-5 pb-5;
+        color: var(--text-color-muted);
+    }
+
+    .university-card {
+        @apply p-6 relative overflow-hidden flex flex-col h-full transition-all;
+        background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+    }
+
+    .university-card:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Common Layout & Typography Components */
+    .container-base {
+        width: 100%;
+        max-width: 80rem;
+        /* max-w-7xl */
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .container-narrow {
+        width: 100%;
+        max-width: 56rem;
+        /* max-w-4xl */
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .container-reading {
+        width: 100%;
+        max-width: 64rem;
+        /* max-w-5xl */
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+
+        .container-base,
+        .container-narrow,
+        .container-reading {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+
+        .container-base,
+        .container-narrow,
+        .container-reading {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+    }
+
+    .section-base {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    .section-heading {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .section-description {
+        color: var(--text-color-muted);
+        max-width: 42rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .btn-icon-base {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .content-card {
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border-color);
+        background: color-mix(in srgb, var(--card-bg) 30%, transparent);
+        backdrop-filter: blur(12px);
+    }
+
+    .icon-box {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .page-header-wrapper {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-title {
+        font-size: 1.875rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+/*
+ * Açık Öğretim Portal - Custom Theme
+ * Eğitim odaklı, profesyonel renk paleti
+ */
+
+/*
+ * Theme Definitions
+ */
+
+/* Tema 17 (docs/tasarim/mobil-2026-11/DESIGN.md). Bileşenler yalnız bu rolleri kullanır. */
+/* Açık */
+:root,
+[data-theme='light'] {
+    --bg-color: #FCFCFB;
+    --card-bg: #FFFFFF;
+    --button-bg: #F5F5F3;
+    --button-bg-hover: #ECECE9;
+    --border-color: rgba(20, 20, 20, 0.10);
+    --border-color-hover: rgba(20, 20, 20, 0.20);
+    --text-color: #151515;
+    --text-color-muted: #525252;
+    --primary-color: #2563B8;
+    --primary-color-text: #FFFFFF;
+    --primary-text: #1F56A3;
+    --primary-soft: #E4EDF8;
+    --correct-border: #17703D;
+    --correct-bg: #E0F2E6;
+    --incorrect-border: #AE2F27;
+    --incorrect-bg: #FBE5E2;
+    --warning: #7F5200;
+    --warning-bg: #FAEECE;
+    --glass: color-mix(in srgb, var(--card-bg) 86%, transparent);
+    --scrim: rgba(20, 20, 20, 0.32);
+}
+
+/* Koyu (varsayılan) */
+[data-theme='dark'] {
+    --bg-color: #151515;
+    --card-bg: #1A1A19;
+    --button-bg: #20201F;
+    --button-bg-hover: #2C2C2A;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-color-hover: rgba(255, 255, 255, 0.18);
+    --text-color: #F5F5F5;
+    --text-color-muted: #A3A3A3;
+    --primary-color: #7AB0F2;
+    --primary-color-text: #151515;
+    --primary-text: #7AB0F2;
+    --primary-soft: #1C2633;
+    --correct-border: #7BC79A;
+    --correct-bg: #18241C;
+    --incorrect-border: #E58C82;
+    --incorrect-bg: #2A1C1A;
+    --warning: #E3B75A;
+    --warning-bg: #2A2416;
+    --glass: color-mix(in srgb, var(--card-bg) 82%, transparent);
+    --scrim: rgba(0, 0, 0, 0.45);
+}
+
+/* Sepya: kâğıt tonları korunur, eksik roller türetilir */
+[data-theme='sepia'] {
+    --bg-color: #fbf0e4;
+    --card-bg: #fdf6ec;
+    --button-bg: #f2e8da;
+    --button-bg-hover: #e9decb;
+    --border-color: #e9decb;
+    --border-color-hover: #d9c8b3;
+    --text-color: #433422;
+    --text-color-muted: #6e5b46;
+    --primary-color: #8c5a2d;
+    --primary-color-text: #ffffff;
+    --primary-text: #7a4d24;
+    --primary-soft: color-mix(in srgb, var(--primary-color) 14%, var(--card-bg));
+    --correct-border: #3f7a45;
+    --correct-bg: #e4f0dc;
+    --incorrect-border: #9c3f37;
+    --incorrect-bg: #f5e0d8;
+    --warning: #7F5200;
+    --warning-bg: #F3E6C8;
+    --glass: color-mix(in srgb, var(--card-bg) 86%, transparent);
+    --scrim: rgba(67, 52, 34, 0.32);
+}
+
+/* Vurgu seçenekleri (Ayarlar, html[data-vurgu]); öğrenme renkleri değişmez */
+[data-vurgu='kehribar'] { --primary-color: #8A5A00; --primary-color-text: #FFFFFF; --primary-text: #7A4F00; --primary-soft: #F6EBD2; }
+[data-theme='dark'][data-vurgu='kehribar'] { --primary-color: #E3B75A; --primary-color-text: #151515; --primary-text: #E3B75A; --primary-soft: #2A2416; }
+[data-vurgu='kiremit'] { --primary-color: #B4532A; --primary-color-text: #FFFFFF; --primary-text: #9E4723; --primary-soft: #F8E6DD; }
+[data-theme='dark'][data-vurgu='kiremit'] { --primary-color: #E08A68; --primary-color-text: #151515; --primary-text: #E08A68; --primary-soft: #2C1F1A; }
+[data-vurgu='notr'] { --primary-color: #151515; --primary-color-text: #FFFFFF; --primary-text: #151515; --primary-soft: #ECECE9; }
+[data-theme='dark'][data-vurgu='notr'] { --primary-color: #E8E8E6; --primary-color-text: #151515; --primary-text: #F5F5F5; --primary-soft: #2C2C2A; }
+[data-theme='sepia'][data-vurgu='notr'] { --primary-color: #433422; --primary-text: #433422; --primary-soft: #e9decb; }
+
+/* Tailwind renk adları rollere bağlı: bg-card, text-ink-muted, border-line, bg-accent, text-bad ... */
+@theme inline {
+    --color-page: var(--bg-color);
+    --color-card: var(--card-bg);
+    --color-control: var(--button-bg);
+    --color-raised: var(--button-bg-hover);
+    --color-line: var(--border-color);
+    --color-line-strong: var(--border-color-hover);
+    --color-ink: var(--text-color);
+    --color-ink-muted: var(--text-color-muted);
+    --color-accent: var(--primary-color);
+    --color-on-accent: var(--primary-color-text);
+    --color-accent-ink: var(--primary-text);
+    --color-accent-soft: var(--primary-soft);
+    --color-ok: var(--correct-border);
+    --color-ok-soft: var(--correct-bg);
+    --color-bad: var(--incorrect-border);
+    --color-bad-soft: var(--incorrect-bg);
+    --color-warn: var(--warning);
+    --color-warn-soft: var(--warning-bg);
+    --color-glass: var(--glass);
+    --color-scrim: var(--scrim);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/*
+ * Semantic Utility Classes
+ * Replace hardcoded Tailwind colors with these to support theming
+ */
+.bg-theme {
+    background-color: var(--bg-color);
+}
+
+.bg-card-theme {
+    background-color: var(--card-bg);
+}
+
+.bg-button-theme {
+    background-color: var(--button-bg);
+}
+
+.bg-button-hover-theme:hover {
+    background-color: var(--button-bg-hover);
+}
+
+.text-theme {
+    color: var(--text-color);
+}
+
+.text-muted-theme {
+    color: var(--text-color-muted);
+}
+
+.text-primary-theme {
+    color: var(--primary-color);
+}
+
+.bg-primary-theme {
+    background-color: var(--primary-color);
+}
+
+.border-theme {
+    border-color: var(--border-color);
+}
+
+/* Overrides for specific components */
+.glass {
+    background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--primary-color-text);
+    border-radius: 0.875rem;
+    font-weight: 600;
+    min-height: 2.75rem;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 88%, var(--text-color));
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--button-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: all 0.3s;
+    border-radius: 0.875rem;
+    min-height: 2.75rem;
+}
+
+.btn-secondary:hover {
+    background-color: var(--button-bg-hover);
+    border-color: var(--border-color-hover);
+}
+
+/* Stats card */
+.stat-card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(4px);
+}
+
+/* Feature card */
+.feature-card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    border-color: var(--primary-color);
+    background-color: var(--button-bg-hover);
+}
+
+/* University card colors */
+.uni-anadolu {
+    --uni-color: #1d4ed8;
+    --uni-color-light: #3b82f6;
+}
+
+.uni-ataturk {
+    --uni-color: #b91c1c;
+    --uni-color-light: var(--incorrect-border);
+}
+
+.uni-auzef {
+    --uni-color: #7c3aed;
+    --uni-color-light: #8b5cf6;
+}
+
+/* Disclaimer/Notice box */
+.notice-box {
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--warning-bg);
+    border: 1px solid var(--warning);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.notice-box a {
+    color: var(--warning);
+    text-decoration: underline;
+}
+
+.notice-box a:hover {
+    color: var(--warning);
+}
+
+/* Copyright footer */
+.copyright-notice {
+    padding: 1rem;
+    background: var(--scrim);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-color-muted);
+}
+
+/* Utilities */
+/* Utilities */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+/*
+ * Interactive Quiz Features
+ */
+.hide-explanations .explanation-box:not(.reveal) {
+    display: none;
+}
+
+/* Base state for options */
+.option-item {
+    background-color: var(--button-bg);
+}
+
+.option-key {
+    background-color: var(--button-bg);
+    color: var(--text-color-muted);
+}
+
+/* Styling for correct answers when shown */
+.correct-option {
+    border-color: var(--correct-border) !important;
+    background-color: var(--correct-bg) !important;
+}
+
+.correct-option .option-key {
+    background-color: var(--correct-border) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--primary-color-text) !important;
+}
+
+/* Base state for hidden answers */
+/* Hidden answer: look exactly like the other options (same surface as .option-item), so nothing gives it away */
+.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+    /* No fade from green when the mode switches to solving: the answer would flash for 150 ms */
+    transition: none !important;
+}
+
+.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) .option-key {
+    background-color: var(--button-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color-muted) !important;
+}
+
+.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed) .option-text {
+    color: var(--text-color) !important;
+    font-weight: normal !important;
+}
+
+/* The explicit correct answer line at the bottom of questions should only be visible when printing.
+   On screen, we use visual highlights on the options themselves. */
+.correct-answer-line {
+    display: none !important;
+}
+
+@media print {
+    .correct-answer-line {
+        display: block !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Result States */
+.option-item.is-correct {
+    background-color: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--text-color) !important;
+}
+
+.option-item.is-correct .option-key {
+    background-color: var(--correct-border) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--primary-color-text) !important;
+}
+
+.option-item.is-correct .option-text {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+}
+
+.option-item.is-wrong {
+    background-color: var(--incorrect-bg) !important;
+    border-color: var(--incorrect-border) !important;
+}
+
+.option-item.is-wrong .option-key {
+    background-color: var(--incorrect-border) !important;
+    border-color: var(--incorrect-border) !important;
+    color: var(--primary-color-text) !important;
+}
+
+.option-item.is-wrong .option-text {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+}
+
+/* Revealed Correct Answer (when user gets it wrong) */
+.option-item.was-revealed {
+    background-color: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+}
+
+.option-item.was-revealed .option-key {
+    background-color: var(--correct-border) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--primary-color-text) !important;
+}
+
+.option-item.was-revealed .option-text {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+}
+
+.hide-options .option-item:not(.correct-option) {
+    display: none !important;
+}
+
+.is-interactive-mode .option-item {
+    cursor: pointer;
+}
+
+.pulse {
+    animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(0.95);
+        box-shadow: none;
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: none;
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: none;
+    }
+}
+
+/* Hide print-only answer key on screen - default to show if not hidden by JS */
+.answer-metadata-box {
+    display: block;
+}
+
+/* Toggle Switch Component */
+.toggle-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: var(--button-bg);
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toggle-option:hover {
+    border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle-track {
+    width: 3rem;
+    height: 1.5rem;
+    background-color: var(--button-bg-hover);
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+}
+
+.toggle-input:checked+.toggle-track {
+    background-color: var(--primary-color);
+}
+
+.toggle-knob {
+    position: absolute;
+    left: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: white;
+    border-radius: 9999px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-input:checked+.toggle-track .toggle-knob {
+    transform: translateX(1.5rem);
+}
+
+.toggle-input-small {
+    appearance: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    background: var(--button-bg-hover);
+    border-radius: 9999px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.toggle-input-small:checked {
+    background: var(--primary-color);
+}
+
+.toggle-input-small::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1rem;
+    height: 1rem;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.toggle-input-small:checked::after {
+    transform: translateX(1rem);
+}
+
+/* Player Bar Components (Premium Slate Theme) */
+.player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0 max(0.5rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0.5rem, env(safe-area-inset-left));
+    background-color: var(--bg-color);
+    /* bg-slate-900 */
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-color);
+    /* border-slate-700 */
+    transform: translateY(100%);
+    transition: transform 0.3s;
+    user-select: none;
+    color: var(--text-color);
+}
+
+.player-bar.visible {
+    transform: translateY(0);
+}
+
+.player-btn-icon {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    color: var(--text-color-muted);
+    /* text-slate-400 */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 380px) {
+    .player-btn-icon {
+        width: 1.85rem;
+        height: 1.85rem;
+    }
+}
+
+.player-btn-icon:hover {
+    background-color: var(--button-bg-hover);
+    color: var(--text-color);
+}
+
+.player-btn-icon.active {
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    color: var(--primary-text);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+    box-shadow: none;
+}
+
+.player-btn-icon:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+.player-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 2rem;
+    min-width: 2rem;
+    padding-left: 0.375rem;
+    padding-right: 0.375rem;
+    border-radius: 0.5rem;
+    background-color: var(--primary-color);
+    color: var(--primary-color-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+}
+
+@media (max-width: 380px) {
+    .player-action-btn {
+        height: 1.85rem;
+        min-width: 1.85rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .player-action-btn {
+        height: 2.25rem;
+        padding-right: 0.875rem;
+        padding-left: 0.5rem;
+        border-radius: 0.625rem;
+    }
+}
+
+.player-action-btn:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 88%, var(--text-color));
+    box-shadow: none;
+}
+
+.player-action-btn:active {
+    transform: scale(0.95);
+}
+
+/* Rich Text Content Formatting (Lists, etc) */
+.question-text ul,
+.explanation-box ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.question-text ol,
+.explanation-box ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Handle specific list types if provided in HTML attributes */
+.question-text ol[type="I"],
+.explanation-box ol[type="I"] {
+    list-style-type: upper-roman !important;
+}
+
+.question-text ol[type="i"],
+.explanation-box ol[type="i"] {
+    list-style-type: lower-roman !important;
+}
+
+.question-text ol[type="A"],
+.explanation-box ol[type="A"] {
+    list-style-type: upper-alpha !important;
+}
+
+.question-text ol[type="a"],
+.explanation-box ol[type="a"] {
+    list-style-type: lower-alpha !important;
+}
+
+.question-text li,
+.explanation-box li {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    display: list-item !important;
+    /* Ensure they aren't forced to block/flex by other rules */
+}
+
+/* Remove excessive spacing if paragraphs are nested inside list items */
+.question-text li p,
+.explanation-box li p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+/* Chat and AI settings (src/components/sohbet) */
+.sohbet-input {
+  min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.75rem; font-size: 1rem;
+  background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color);
+}
+.sohbet-input:focus-visible, .sohbet button:focus-visible, .sohbet a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.sohbet-md { line-height: 1.65; font-size: 1rem; }
+.sohbet-md > * + * { margin-top: 0.75rem; }
+.sohbet-md ul { list-style: disc; padding-left: 1.25rem; }
+.sohbet-md ol { list-style: decimal; padding-left: 1.25rem; }
+.sohbet-md a { color: var(--primary-color); text-decoration: underline; }
+.sohbet-md strong { font-weight: 600; }
+.sohbet-md code { font-size: 0.9em; background: var(--button-bg); padding: 0 0.25rem; border-radius: 0.25rem; }
+.yz-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2.75rem;
+  border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 500; padding: 0 0.5rem; white-space: nowrap;
+  background: var(--button-bg); color: var(--text-color); border: 1px solid var(--border-color);
+}
+.yz-btn:hover:not(:disabled) { background: var(--button-bg-hover); }
+.yz-btn:disabled { opacity: 0.45; }
+.yz-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+/* Ayarlar penceresi temayı izler (eski sabit koyu yüzey kaldırıldı) */
+@media (min-width: 768px) {
+  .yz-ayarlar .sohbet-input { font-size: 0.875rem; min-height: 2.5rem; }
+  .yz-ayarlar .yz-btn { min-height: 2.5rem; }
+}
+
+/* Course page: shared classes instead of utility strings repeated on every question and option
+   (they were half of each course page's bytes). */
+.question-text{font-size: 1rem;color: var(--text-color);margin-bottom: 1.5rem;line-height: 1.625;font-weight:500}
+.option-item{padding: 1rem;border-radius: .75rem;border: 2px solid var(--border-color);display: flex;align-items: flex-start;gap: .75rem;transition:all .15s cubic-bezier(.4,0,.2,1)}
+.option-key{flex-shrink: 0;width: 2rem;height: 2rem;display: flex;align-items: center;justify-content: center;border-radius: .5rem;border: 2px solid var(--border-color);font-size: .875rem;line-height: 1.25rem;font-weight:700}
+.option-text{flex: 1 1 0%;padding-top: .125rem;line-height:1.625}
+.option-marker svg{width: 1rem;height:1rem}
+@media (min-width:48rem){.question-text{font-size: 1.125rem;margin-bottom:2rem}}
+
+/* Ses barı görünürken yüzen arama düğmesi bara taşınır */
+body:has(#quiz-player-bar.visible) #toggleSearch { display: none; }
+/* The fixed bar (58px + 6px offset) must never cover the last lines: the page ends above it, safe area included.
+   The footer sits outside <main>, so the room goes on <body> (the tab bar below uses the same 88px). */
+body:has(#quiz-player-bar.visible) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+/*
+ * Mobile support: scroll offsets, touch behaviour, keyboard-aware panels and the compact player bar.
+ * --klavye and data-keyboard come from src/lib/viewport.ts.
+ */
+html {
+    -webkit-text-size-adjust: 100%;
+    /* Sticky header (4rem) plus the sticky unit strip sit above the content on phones */
+    scroll-padding-top: 8rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+    html {
+        scroll-padding-top: 5.5rem;
+    }
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+[data-theme='light'],
+[data-theme='sepia'] {
+    color-scheme: light;
+}
+
+a,
+button,
+[role='button'],
+select,
+summary,
+label {
+    touch-action: manipulation;
+}
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#searchResults,
+#tartisma-alan {
+    overscroll-behavior: contain;
+}
+
+/* iOS zooms into fields below 16px */
+@media (pointer: coarse) {
+
+    input:not([type='checkbox'], [type='radio'], [type='range']),
+    textarea,
+    select {
+        font-size: max(16px, 1rem);
+    }
+}
+
+html[data-keyboard] .player-bar {
+    transform: translateY(100%) !important;
+}
+
+html[data-keyboard] #toggleSearch,
+html[data-keyboard] .mobil-ustcubuk {
+    display: none;
+}
+
+html[data-keyboard] .sohbet-yazi-alani {
+    padding-bottom: 0.75rem;
+}
+
+@media (max-width: 767px) {
+    .sohbet-popup {
+        height: calc(var(--app-height, 100dvh) * 0.92);
+    }
+
+    html[data-keyboard] .sohbet-popup {
+        height: var(--app-height, 100dvh);
+    }
+
+    /* Course page: the floating course bar replaces the site header on phones */
+    body:has(.mobil-ustcubuk) .layout-header {
+        display: none;
+    }
+
+    body:has(.mobil-ustcubuk) {
+        padding-top: calc(env(safe-area-inset-top) + 68px);
+    }
+
+    html:has(.mobil-ustcubuk) {
+        scroll-padding-top: calc(env(safe-area-inset-top) + 76px);
+    }
+
+}
+
+/*
+ * Player bar row (see src/lib/cubuk.ts): fixed-size buttons, measured and trimmed by script.
+ * Narrow phones get 32 px wide by 40 px tall targets so the whole old layout still fits at 320 px.
+ */
+.player-cubuk {
+    gap: 0.125rem;
+    overflow: hidden;
+}
+
+.player-cubuk > *,
+.player-menu {
+    flex-shrink: 0;
+}
+
+[data-cubuk-gizli] {
+    display: none !important;
+}
+
+.player-bar {
+    --cb-w: 1.9rem;
+    --cb-h: 2.5rem;
+}
+
+@media (min-width: 360px) {
+    .player-bar {
+        --cb-w: 2rem;
+    }
+}
+
+@media (min-width: 480px) {
+    .player-bar {
+        --cb-w: 2.25rem;
+    }
+
+    .player-cubuk {
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .player-bar .player-btn-icon,
+    .player-bar .player-action-btn {
+        width: var(--cb-w);
+        min-width: var(--cb-w);
+        height: var(--cb-h);
+        padding: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .player-cubuk {
+        overflow: visible;
+        gap: 0.25rem;
+    }
+
+    .player-btn-etiketli {
+        width: auto;
+        padding: 0 0.5rem;
+        gap: 0.375rem;
+        font-size: 10px;
+        font-weight: 700;
+    }
+}
+
+.player-hiz {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--text-color-muted);
+}
+
+.player-hiz:hover {
+    color: var(--primary-text);
+}
+
+.player-menu {
+    border: 1px solid var(--border-color);
+}
+
+
+/* Desktop: the thin course bar takes the place of the site header while it is showing */
+@media (min-width: 768px) {
+    body:has(.mobil-ustcubuk) .layout-header {
+        transition: transform 0.2s ease-out;
+    }
+
+    html[data-ustcubuk] body:has(.mobil-ustcubuk) .layout-header {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(.mobil-ustcubuk) .layout-header {
+        transition: none;
+    }
+}
+
+/* Reading size */
+.yazi-dugme {
+    min-height: 2.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    background: var(--button-bg);
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.yazi-dugme[aria-pressed='true'] {
+    border-color: var(--primary-color);
+    background: var(--primary-soft);
+    color: var(--primary-text);
+}
+
+html[data-yazi='kucuk'] {
+    font-size: 90%;
+}
+
+html[data-yazi='buyuk'] {
+    font-size: 112.5%;
+}
+
+/* Disclaimer strip can be dismissed; theme buttons show the active theme */
+html[data-uyari-kapali] #uyari-seridi {
+    display: none;
+}
+
+.tema-secim {
+    display: flex;
+    min-width: 0;
+    min-height: 3.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color-muted);
+    background: var(--button-bg);
+}
+
+.tema-secim[aria-pressed='true'] {
+    background: var(--primary-soft);
+    border-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+.theme-toggle-btn[aria-pressed='true'] {
+    background-color: var(--button-bg-hover);
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* remoteStorage widget on /yedek: stays inside its card and follows the theme */
+#rs-gerec {
+    position: relative;
+    isolation: isolate;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#rs-gerec .rs-widget {
+    position: relative !important;
+    inset: auto !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--button-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    z-index: auto !important;
+}
+
+#rs-gerec .rs-widget * {
+    color: inherit;
+}
+
+#rs-gerec .rs-widget input {
+    color: var(--text-color) !important;
+    background: var(--card-bg) !important;
+    font-size: 16px;
+}
+
+#rs-gerec .rs-widget button {
+    min-height: 2.75rem;
+}
+
+#rs-gerec .remotestorage-widget-modal-backdrop {
+    z-index: 100 !important;
+}
+
+
+/* ---- Tema 17 bileşenleri (DESIGN.md §5). Ders sayfası: kutusuz soru, yumuşak durumlar, okunaklı sans metin ---- */
+.question-card {
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 0 0 1.75rem;
+    margin-bottom: 1.75rem;
+}
+.question-card:last-child { border-bottom: 0; }
+.question-text { font-weight: 500; font-size: 1.0625rem; line-height: 1.6; }
+.option-item { border-width: 1px; border-radius: 1rem; min-height: 3.5rem; align-items: center; background-color: var(--card-bg); }
+.option-key { border-radius: 999px; border-width: 1px; background-color: var(--button-bg); }
+.option-item:hover { border-color: var(--border-color-hover); }
+.explanation-card, .answer-meta-card {
+    background-color: var(--button-bg);
+    border-color: var(--border-color);
+    border-radius: 1.25rem;
+}
+.explanation-box strong, .explanation-box b { color: var(--text-color); }
+.player-bar {
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(env(safe-area-inset-bottom) + 6px);
+    padding: 0 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1.75rem;
+    background-color: var(--glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    transform: translateY(calc(100% + 1rem));
+}
+.player-bar.visible { transform: translateY(0); }
+.player-btn-icon { border-radius: 999px; }
+/* Bar and menu share one state language (src/lib/eylemler.ts durum/calisiyor/pasif): on = soft accent, off = neutral */
+.player-btn-icon:is(.active, [aria-pressed='true'], [data-calisiyor]) { background-color: var(--primary-soft); color: var(--primary-text); border-color: transparent; }
+.player-btn-icon:disabled { opacity: .35; }
+.player-action-btn { border-radius: 999px; }
+.player-action-btn svg { display: block; }
+.player-action-btn[aria-pressed='true'] { background-color: var(--primary-color); color: var(--primary-color-text); }
+.oynatici-sayac { flex-shrink: 0; align-items: center; gap: 4px; height: 36px; padding: 0 10px; margin-right: 4px; border-radius: 999px; background: var(--button-bg); color: var(--text-color); font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oynatici-ayrac { color: var(--text-color-muted); }
+.oynatici-dy { display: none; gap: 2px; margin-left: 4px; }
+@media (min-width: 768px) { .oynatici-dy { display: inline-flex; } }
+.oynatici-ilerleme { position: absolute; inset: auto 22px 0; height: 2px; overflow: hidden; border-radius: 999px; pointer-events: none; }
+.oynatici-ilerleme > div { width: var(--ilerleme, 0%); height: 100%; background: var(--text-color-muted); opacity: .5; transition: width .3s cubic-bezier(.2,0,0,1); }
+@media (prefers-reduced-motion: reduce) { .oynatici-ilerleme > div { transition: none; } }
+:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+
+/* Ayarlar: tema önizlemesi (gerçek tema renklerini gösterir) ve vurgu seçimi */
+.tema-dugme { display:flex; flex-direction:column; align-items:center; gap:.375rem; padding:.625rem .25rem; border-radius:1rem; border:1px solid var(--border-color); background:var(--button-bg); color:var(--text-color-muted); font-size:.75rem; font-weight:600; }
+.tema-dugme[aria-pressed='true'] { border-color: var(--primary-color); background: var(--primary-soft); color: var(--text-color); }
+.tema-ornek { position:relative; width:2.25rem; height:1.5rem; border-radius:.5rem; overflow:hidden; border:1px solid rgba(128,128,128,.35); }
+.tema-ornek i { position:absolute; inset:0; }
+.tema-ornek b { position:absolute; left:.3rem; right:.3rem; bottom:.3rem; height:.35rem; border-radius:999px; }
+.tema-ornek[data-ornek='light'] i { background:#FCFCFB } .tema-ornek[data-ornek='light'] b { background:#151515 }
+.tema-ornek[data-ornek='dark'] i { background:#151515 } .tema-ornek[data-ornek='dark'] b { background:#F5F5F5 }
+.tema-ornek[data-ornek='sepia'] i { background:#fbf0e4 } .tema-ornek[data-ornek='sepia'] b { background:#433422 }
+.vurgu-dugme { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:999px; border:1px solid var(--border-color); background:var(--button-bg); }
+.vurgu-dugme[aria-pressed='true'] { border-color: var(--text-color); }
+.vurgu-dugme span { width:1.25rem; height:1.25rem; border-radius:999px; }
+[data-vurgu-ornek='mavi'] { background:#7AB0F2 } [data-vurgu-ornek='kehribar'] { background:#E3B75A }
+[data-vurgu-ornek='kiremit'] { background:#E08A68 } [data-vurgu-ornek='notr'] { background:#A3A3A3 }
+/* Anahtarlar: kapalı iz her temada görünür, düğme gölgesiz kenarla ayrılır */
+.toggle-input-small, .toggle-track { background: var(--border-color-hover); }
+.toggle-input-small::after, .toggle-knob { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.toggle-input-small:checked, .toggle-input:checked + .toggle-track { background: var(--primary-color); }
+
+/* ---- Ders sayfası yapısı (DESIGN.md §5, UYUM.md §3, §4, §9) ---- */
+.ders-giris { border: 1px solid var(--border-color); background: var(--card-bg); border-radius: 24px; padding: 16px; margin-bottom: 16px; }
+@media (min-width: 768px) { .ders-giris { padding: 24px; } }
+.bilgi-cip { display: inline-block; flex-shrink: 0; max-width: 100%; height: 28px; line-height: 28px; padding: 0 10px; border-radius: 999px; background: var(--button-bg); color: var(--text-color); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eylem-cip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--button-bg); color: var(--text-color); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .2s cubic-bezier(.2,0,0,1), transform .12s cubic-bezier(.2,0,0,1); }
+.eylem-cip:hover { background: var(--button-bg-hover); }
+.eylem-cip:active { transform: scale(.96); }
+.eylem-cip svg { color: var(--text-color-muted); flex-shrink: 0; }
+@media (max-width: 767px) { .eylem-genis { display: none; } }
+@media print { .eylem-cip, .q-ikon, .kip-satir { display: none !important; } }
+.kip-satir { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.kip-secici { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 999px; background: var(--button-bg); border: 1px solid var(--border-color); }
+.kip-secici button { min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--text-color-muted); transition: background-color .2s cubic-bezier(.2,0,0,1), color .2s cubic-bezier(.2,0,0,1); }
+.kip-secici button[aria-pressed='true'] { background: var(--card-bg); color: var(--text-color); box-shadow: 0 0 0 1px var(--border-color); }
+.ikon-dugme { display: grid; place-items: center; width: 50px; height: 50px; flex-shrink: 0; border-radius: 999px; color: var(--text-color); background: var(--button-bg); border: 1px solid var(--border-color); }
+.ikon-dugme:hover { background: var(--button-bg-hover); }
+.ikon-dugme:active, .q-ikon:active { transform: scale(.96); }
+.suzgec-nokta { position: absolute; top: 11px; right: 11px; width: 8px; height: 8px; border-radius: 999px; background: var(--primary-color); }
+.btn-unit-nav { min-height: 44px; min-width: 3.25rem; padding: 0 14px; border: 0; border-radius: 999px; background: var(--button-bg); color: var(--text-color); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.btn-unit-nav[aria-current] { background: var(--primary-soft); color: var(--primary-text); }
+/* Question record (DESIGN.md §5 "Soru künyesi"): one muted line, tap to open the full record; native <details>, no script */
+.q-ust { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
+/* The record runs under the discuss button column so the open card gets the full width */
+.soru-kunye { flex: 1; min-width: 0; margin-inline-end: -48px; }
+.q-ust > .q-ikon { position: relative; z-index: 1; }
+.soru-kunye > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-inline-end: 48px; list-style: none; cursor: pointer; border-radius: 12px; }
+.soru-kunye > summary::-webkit-details-marker { display: none; }
+.soru-kunye-ozet { flex: 1; min-width: 0; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--text-color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.soru-kunye-ozet .q-no { color: var(--text-color); font-weight: 600; }
+.soru-kunye-parca::before { content: "·"; margin: 0 6px; color: var(--text-color-muted); }
+.soru-kunye-ok { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-color-muted); transform: rotate(90deg); transition: transform .2s cubic-bezier(.2,0,0,1); }
+.soru-kunye[open] .soru-kunye-ok { transform: rotate(-90deg); }
+.soru-kunye-ayrinti { margin: 4px 0 8px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--card-bg); overflow: hidden; }
+.soru-kunye-satir { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
+.soru-kunye-satir + .soru-kunye-satir { border-top: 1px solid var(--border-color); }
+.soru-kunye-satir dt { font-size: 13px; font-weight: 600; color: var(--text-color-muted); }
+.soru-kunye-satir dd { margin: 0; min-width: 0; color: var(--text-color); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.soru-kunye-satir a { color: var(--primary-text); text-decoration: underline; text-underline-offset: 2px; }
+.soru-kunye .q-konu { position: relative; display: inline-flex; align-items: flex-start; gap: 4px; text-align: start; color: var(--primary-text); font-weight: 500; }
+.soru-kunye .q-konu::after { content: ''; position: absolute; inset: -10px -4px; }
+.soru-kunye .q-konu svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 3px; }
+@supports (interpolate-size: allow-keywords) {
+    .soru-kunye { interpolate-size: allow-keywords; }
+    .soru-kunye::details-content { block-size: 0; overflow: clip; transition: block-size .25s cubic-bezier(.2,0,0,1), content-visibility .25s allow-discrete; }
+    .soru-kunye[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .soru-kunye-ok { transition: none; }
+    .soru-kunye::details-content { transition: none; }
+}
+@media print { .soru-kunye-ok { display: none; } }
+.q-ikon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; color: var(--text-color-muted); transition: background-color .2s, transform .12s; }
+.q-ikon:hover { background: var(--button-bg-hover); color: var(--text-color); }
+.q-ikon svg { width: 20px; height: 20px; }
+.question-text { margin-bottom: 1rem; }
+.explanation-card { margin-top: 16px; margin-bottom: 0; padding: 12px 16px 16px; }
+.aciklama-ust { display: flex; align-items: center; gap: 2px; margin: 0 -8px 4px 0; min-height: 44px; }
+.explanation-card.aciklama-yok { padding: 0; border: 0; background: none; }
+.aciklama-yok-satir { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 16px; background: var(--button-bg); color: var(--text-color-muted); font-size: 13px; text-align: left; }
+.aciklama-yok-satir:hover { background: var(--button-bg-hover); }
+.aciklama-yok-satir span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aciklama-yok-satir b { color: var(--text-color); font-weight: 600; }
+.aciklama-yok-satir svg { width: 18px; height: 18px; flex-shrink: 0; }
+.aciklama-yok .explanation-content:not(:has(.aciklama-yok-satir)) { padding: 16px; background: var(--button-bg); border-radius: 20px; }
+@media (prefers-reduced-motion: reduce) {
+    .eylem-cip, .kip-secici button, .q-ikon { transition: none; }
+    .eylem-cip:active, .ikon-dugme:active, .q-ikon:active { transform: none; }
+}
+
+/* ---- Kabuk: telefon sekme çubuğu ve sade başlık (DESIGN.md §4, §5; UYUM.md §2) ---- */
+.sekme-cubugu { display: none; }
+@media (max-width: 599px) {
+    .sekme-cubugu {
+        position: fixed; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+        bottom: calc(env(safe-area-inset-bottom) + 6px); height: 62px; padding: 0 4px;
+        border: 1px solid var(--border-color); border-radius: 999px; background-color: var(--glass);
+        backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+    }
+    html[data-keyboard] .sekme-cubugu { display: none; }
+    body:has(.sekme-cubugu) { padding-bottom: calc(env(safe-area-inset-bottom) + 88px); }
+    body:has(.sekme-cubugu) { scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 88px); }
+    /* The tab bar carries navigation: the header keeps the brand only */
+    body:has(.sekme-cubugu) .layout-header nav { height: 3.25rem; }
+    body:has(.sekme-cubugu) #mobileMenuBtn, body:has(.sekme-cubugu) #mobileMenu { display: none !important; }
+}
+.sekme { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 44px; color: var(--text-color-muted); }
+.sekme-hap { display: grid; place-items: center; width: 48px; height: 30px; border-radius: 999px; transition: background-color .2s cubic-bezier(.2,0,0,1); }
+.sekme-ad { max-width: 100%; font-size: 11px; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sekme[aria-current='page'] { color: var(--text-color); }
+.sekme[aria-current='page'] .sekme-hap { background: var(--button-bg-hover); }
+.sekme:active .sekme-hap { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .sekme-hap { transition: none; } .sekme:active .sekme-hap { transform: none; } }
+
+/* ---- Ayarlar: gruplu satırlar (pencere ve /ayarlar sayfası) ---- */
+.ayar-gruplar { display: flex; flex-direction: column; gap: 20px; }
+.ayar-gruplar > section { display: flex; flex-direction: column; gap: 8px; }
+.ayar-satir-dikey { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+.ayar-ad { font-size: 15px; font-weight: 500; }
+.ayar-eylem { text-align: left; }
+.ayar-secim { margin-left: auto; max-width: 55%; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--button-bg); color: var(--text-color); font-size: 14px; text-overflow: ellipsis; }
+label.ayar-satir > .ayar-ad:first-child { flex: 1; min-width: 0; }
+
+/* ---- Sekme sayfaları (Derslerim, Ara, İlerleme, Ayarlar) ---- */
+.sekme-sayfa { width: 100%; max-width: 680px; margin: 0 auto; padding: 20px 16px 32px; }
+.sekme-baslik { font-size: 28px; line-height: 1.1; font-weight: 600; color: var(--text-color); margin-bottom: 16px; }
+.sekme-alt { margin-top: -10px; margin-bottom: 16px; font-size: 13px; color: var(--text-color-muted); }
+.liste-satir { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 2px; border-bottom: 1px solid var(--border-color); color: var(--text-color); }
+.liste-satir-govde { min-width: 0; flex: 1; }
+.liste-baslik { font-size: 16px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.liste-meta { font-size: 13px; color: var(--text-color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.serit { margin-top: 6px; height: 6px; border-radius: 999px; background: var(--button-bg); overflow: hidden; }
+.serit > span { display: block; height: 100%; border-radius: inherit; background: var(--text-color-muted); }
+.liste-yuzde { flex-shrink: 0; min-width: 3rem; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bos-durum { padding: 32px 8px; text-align: center; color: var(--text-color-muted); font-size: 15px; }
+.bos-durum strong { display: block; margin-bottom: 6px; font-size: 17px; color: var(--text-color); }
+.bos-durum-ikon { display: block; margin: 0 auto 10px; color: var(--text-color-muted); }
+.bos-durum > span { display: block; font-variant-numeric: tabular-nums; }
+.bos-durum-dugme { margin-top: 16px; }
+.ikili-secici { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; margin-bottom: 12px; border-radius: 999px; background: var(--button-bg); border: 1px solid var(--border-color); }
+.ikili-secici button { min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--text-color-muted); }
+.ikili-secici button[aria-pressed='true'] { background: var(--card-bg); color: var(--text-color); box-shadow: 0 0 0 1px var(--border-color); }
+.metin-dugme { min-height: 44px; padding: 0 8px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--primary-text); }
+.olcu-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.olcu { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--card-bg); }
+.olcu-sayi { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text-color); }
+.olcu-ad { font-size: 13px; color: var(--text-color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ara-kutu { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 4px 0 16px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--button-bg); }
+.ara-kutu:focus-within { border-color: var(--border-color-hover); }
+.ara-kutu input::-webkit-search-cancel-button { display: none; }
+.ara-kutu input:focus-visible { outline: none; }
+/* chat input: the square outline around the rounded box looked like a drawn frame (Zeki, 21 Nov 2026); the box's own
+   border shows focus instead */
+#sohbet-girdi:focus-visible { outline: none; }
+form:has(> #sohbet-girdi:focus-visible) { border-color: var(--primary-color) !important; }
+.ara-kutu:has(input:focus-visible) { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+.kaldigin-yer { display: flex; align-items: center; gap: 14px; padding: 18px; margin-bottom: 8px; border: 1px solid var(--border-color); border-radius: 28px; background: var(--card-bg); }
+.devam-dugme { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 999px; background: var(--primary-color); color: var(--primary-color-text); transition: transform .12s cubic-bezier(.2,0,0,1); }
+.devam-dugme:active { transform: scale(.96); }
+.devam-dugme svg { margin-left: 3px; }
+@media (prefers-reduced-motion: reduce) { .devam-dugme { transition: none; } .devam-dugme:active { transform: none; } }
+/* Sheet bodies take focus on open (tabindex -1) so no control shows a ring before the learner acts */
+.katman-govde:focus-visible, .katman-yuzey:focus-visible { outline: none; }
+
+/* ---- Menu tiles (MobilMenu.tsx): state from aria-pressed / data-calisiyor / :disabled, value on a second line ---- */
+.menu-kutu { position: relative; display: flex; min-width: 0; min-height: 5rem; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--button-bg); color: var(--text-color); transition: background-color .2s cubic-bezier(.2,0,0,1), transform .12s cubic-bezier(.2,0,0,1); }
+.menu-kutu:hover { background: var(--button-bg-hover); }
+.menu-kutu:active { transform: scale(.96); }
+.menu-kutu:is([aria-pressed='true'], [data-calisiyor]) { border-color: transparent; background: var(--primary-soft); color: var(--primary-text); }
+.menu-kutu[aria-pressed='true']::after { content: ''; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 999px; background: var(--primary-color); }
+.menu-kutu:disabled { opacity: .4; }
+.menu-kutu:disabled:active { transform: none; }
+.menu-kutu-deger { font-size: 11px; line-height: 1.1; font-weight: 600; color: var(--text-color-muted); font-variant-numeric: tabular-nums; }
+.menu-kutu:is([aria-pressed='true'], [data-calisiyor]) .menu-kutu-deger { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .menu-kutu { transition: none; } .menu-kutu:active { transform: none; } }
+
+/* ---- Çalışma durumu: gizli cevap (DESIGN.md "Çalışma durumu") ----
+ * While answers are hidden every option reacts the same way: no colour transition (the answer would fade
+ * from green, or the others would still be fading from hover while it jumps) and the same hover border.
+ * Neither timing nor hover gives the answer away. */
+.hide-answers .option-item,
+.hide-answers .option-item .option-key { transition: none !important; }
+.hide-answers .correct-option:not(.is-correct):not(.is-wrong):not(.was-revealed):hover { border-color: var(--border-color-hover) !important; }
+
+/* Player counter on phones: two small stacked lines ("12/196" over "%80") instead of a wide pill, so the bar keeps room
+   for its buttons (Zeki, 21 Nov 2026). Correct and wrong counts stay in the menu and from 768 px. */
+@media (max-width: 767px) {
+  .oynatici-sayac { flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; height: 36px; min-width: 0; padding: 0 4px 0 8px; margin-right: 0; background: transparent; font-size: 12px; line-height: 1.1; }
+  .oynatici-sayac .oynatici-ayrac { display: none; }
+  .oynatici-sayac > span:nth-child(3) { font-size: 11px; font-weight: 500; color: var(--text-color-muted); }
+}
