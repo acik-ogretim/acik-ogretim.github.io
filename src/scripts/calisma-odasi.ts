@@ -44,6 +44,7 @@ import { pipAcKapat, pipDestekli } from "./calisma-pip";
 import { TopicReader } from "./konu-okuma";
 import { speechSupported } from "../lib/speech-channel";
 import { mountReadingBar } from "./okuma-cubugu";
+import { mediaFailureNotice, type MediaFailure } from "../lib/calisma-odasi/media-status";
 
 type YTOynatici = {
   getCurrentTime: () => number;
@@ -869,9 +870,18 @@ export async function calismaOdasiBaslat(): Promise<void> {
   });
 
   // ---------- Media (YouTube & Audio) ----------
-  function bildirim(goster: boolean): void {
+  function bildirim(failure: MediaFailure | null): void {
     const el = document.getElementById("co-bildirim");
-    if (el) el.hidden = !goster;
+    const message = document.getElementById("co-bildirim-metin");
+    const link = document.querySelector<HTMLAnchorElement>("#co-bildirim-youtube");
+    if (!el || !message || !link) return;
+    el.hidden = failure === null;
+    if (failure === null) { link.hidden = true; link.removeAttribute("href"); return; }
+    const notice = mediaFailureNotice(failure, navigator.onLine !== false, video?.tur === "youtube" ? video.kaynak : undefined);
+    message.textContent = notice.message;
+    link.hidden = !notice.youtubeUrl;
+    if (notice.youtubeUrl) link.href = notice.youtubeUrl;
+    else link.removeAttribute("href");
   }
 
   const kayitliHiz = (): number => {
@@ -923,7 +933,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
 
   function ytKur(): void {
     if (ytOynatici || !video || video.tur !== "youtube" || !document.getElementById("co-oynatici")) return;
-    if (navigator.onLine === false) bildirim(true);
+    if (navigator.onLine === false) bildirim("video");
     const olustur = (): void => {
       if (!window.YT?.Player || ytOynatici) return;
       const playerVars: Record<string, number | string> = {
@@ -939,12 +949,12 @@ export async function calismaOdasiBaslat(): Promise<void> {
         playerVars,
         events: {
           onReady: () => {
-            bildirim(false);
+            if (video?.tur === "youtube") bildirim(null);
             ytHizUygula(kayitliHiz());
           },
-          onError: () => bildirim(true),
+          onError: () => { if (video?.tur === "youtube") bildirim("video"); },
           onStateChange: (e) => {
-            if (e.data === 1) videoBasladi();
+            if (e.data === 1) { if (video?.tur === "youtube") bildirim(null); videoBasladi(); }
             videoKab.toggleAttribute("data-oynuyor", e.data === 1 || e.data === 3);
             dugmeleriGoster();
           },
@@ -963,7 +973,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
         const sc = document.createElement("script");
         sc.src = "https://www.youtube.com/iframe_api";
         sc.async = true;
-        sc.onerror = () => bildirim(true);
+        sc.onerror = () => { if (video?.tur === "youtube") bildirim("video"); };
         document.head.append(sc);
       }
     }
@@ -1040,8 +1050,8 @@ export async function calismaOdasiBaslat(): Promise<void> {
     };
     hizUygula();
     el.addEventListener("loadedmetadata", hizUygula);
-    el.addEventListener("error", () => bildirim(true));
-    el.addEventListener("loadeddata", () => bildirim(false));
+    el.addEventListener("error", () => { if (video?.tur === "ses") bildirim("audio"); });
+    el.addEventListener("loadeddata", () => { if (video?.tur === "ses") bildirim(null); });
     sesOynatici = {
       getCurrentTime: () => bekleyen ?? el.currentTime,
       seekTo: (sn) => {
@@ -1104,6 +1114,7 @@ export async function calismaOdasiBaslat(): Promise<void> {
   }
 
   function medyaAktifEt(m: CalismaMedyasi): void {
+    bildirim(m.tur === "youtube" && navigator.onLine === false ? "video" : null);
     medyaGoster(m);
     if (m.tur === "youtube") {
       try {
