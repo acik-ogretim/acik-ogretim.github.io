@@ -1,0 +1,1314 @@
+{
+ "v": 1,
+ "medya": "youtube-UNd3pY-DVnE",
+ "videoId": "UNd3pY-DVnE",
+ "ders": "ataturk-aof/programlama-temelleri",
+ "yayinaUygun": true,
+ "sahiplik": "birinci-taraf",
+ "konuEslemesi": "acik",
+ "sure": 3238,
+ "satirlar": [
+  {
+   "bas": 0,
+   "bit": 33.82,
+   "metin": "Atatürk Üniversitesi Açıköğretim Fakültesi Programlama Temelleri dersinin final özetine hoş geldiniz. Hata ayıklamadan dizilere, metinlere, şablonlara, dosyalara ve nesneye yönelik programlamaya birlikte ilerleyeceğiz. Yararlı bulursanız videoyu beğenip kanalı takip edin; sorularınızı yorumlara yazın. Bir programın yazım kuralı bozulduğunda söz dizimi hatası ortaya çıkar: kapanmayan tırnak veya eksik noktalı virgül gibi. Derleyici çoğu zaman hatayı yakalar ama gösterdiği satır gerçek sebebin bir satır sonrası olabilir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 34.36,
+   "bit": 63.46,
+   "metin": "Kitap, tanımsız ad ve parametre uyuşmazlığını da söz dizimi örnekleri altında toplar. C++ açısından bunlar çoğu zaman dilbilgisi değil ad çözümleme veya tür denetimi kaynaklı derleme hatasıdır. Derleme hatası geniş başlıktır; her derleme hatasına dar anlamda gramer hatası demeyelim. Hataların kaynağı yalnız kodlama değildir; yanlış anlaşılmış gereksinimler, tasarım, test ve çalışma ortamı da hataya yol açabilir.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 64.16,
+   "bit": 76.78,
+   "metin": "Bir if koşulundan sonra tek deyim varsa süslü parantez şart değildir. Burada koşul doğru olduğunda yalnız ilk yazdırma bağlıdır. Girintiye bakıp ikinci deyimin de koşula bağlı olduğunu varsaymak yanıltır.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 76.78,
+   "bit": 92.86,
+   "metin": "Örnek yanlış sonuç değil, C++ açısından geçerli bir programdır: çıktı yalnız 2 olur. İki deyimin de koşula bağlı olmasını istiyorsak ikisini süslü parantezli bir blok içine almalıyız. while koşulunun kendi yuvarlak parantezleri ise gereklidir.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 93.56,
+   "bit": 109.12,
+   "metin": "Beklenen sonuç ile gerçekleşeni karşılaştırarak hatayı daraltırız. Birden üçe toplam örneğinde her tur sonunda hem i hem toplamı yazdıralım. i döngü başlığında tanımlandığı için izleme satırı da döngünün süslü parantezleri içinde olmalı.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 109.66,
+   "bit": 127.82,
+   "metin": "İlk tur 1, ikinci tur 3, üçüncü tur 6 üretir. Sonuç 6 yerine farklıysa hangi turda ayrıldığını gözleyebiliriz. Kapsam dışına çıkan i değişkenini kullanmak programı derletmez; izleme, gerçekten çalıştırılabilir örneğin parçası olmalı.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 127.82,
+   "bit": 144.84,
+   "metin": "Bir döngü içinde sayaç bir artırılıp ardından bir azaltılırsa aynı değerde kalabilir; çıkış koşulu hiç değişmez. Bu mantık hatasını izleme veya kesme noktasıyla görürüz. Çalıştırmadan önce i değerinin her tur değişip değişmediğini elle de izleyebiliriz.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 145.38,
+   "bit": 162.98,
+   "metin": "Sınır dışı ham dizi erişimi ve tamsayının sıfıra bölünmesi C++ dilinde tanımsız davranıştır. Her zaman istisna veya düzgün bir hata mesajı bekleyemeyiz; program çökmeyebilir ve sonuç güvenilir değildir. Sıfır böleni bölmeden önce kontrol etmek gerekir.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 163.68,
+   "bit": 177.02,
+   "metin": "Üç elemanlı dizinin indisleri 0, 1 ve 2’dir. 3 indisli bir erişim sınır dışıdır. Bu örnek erişmeden önce indeksi, bölmeden önce böleni kontrol eder; sorun varsa hesap yerine anlaşılır mesaj verir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 177.64,
+   "bit": 203.06,
+   "metin": "std::array::at geçersiz indiste std::out_of_range istisnası verebilir. Ham diziye köşeli parantezle erişimde böyle bir güvence yoktur. İstisna yönetimi yararlıdır ama tanımsız davranışı otomatik yakalama yöntemi değildir. Kitap, bellek yetersizliği ve geçersiz tür dönüşümünü de çalışma zamanı sorunları arasında ele alır. Bunların istisna oluşturması kullanılan dil ve işleme bağlıdır.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 203.74,
+   "bit": 217.22,
+   "metin": "Sekiz eksi dört bölü iki ifadesinde bölme önce yapılır; sonuç altıdır. Önce çıkarıp sonra bölmek istiyorsak parantez kullanırız; sonuç ikidir. Program iki durumda da derlenir ama amaçlanan hesap farklı olabilir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 217.8,
+   "bit": 235.8,
+   "metin": "Ayrıca karşılaştırmada çift eşittir kullanılır; tek eşittir atamadır. Küçük ve büyük harf farklı ad sayılır. Tanımsız değişken ya da yanlış argüman sayısı derleme tanısı doğurur; matematiksel öncelik yanılgısı ise çalışan programda yanlış sonuç verebilir.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 236.68,
+   "bit": 255.44,
+   "metin": "Hata ayıklama hatayı teşhis etme ve düzeltme sürecidir. Önce aynı girdide sorunu yeniden üret; beklenen ve gerçek sonucu yaz. Gözlenen değerlerden hareketle olası nedenleri sınamak tümevarım, bir hipotezden sonuç çıkarıp sınamak tümdengelimdir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 256.56,
+   "bit": 289.34,
+   "metin": "Geriye doğru izlerken yanlış sonucun üretildiği satırdan önceki atamalara gideriz; örneğin sıfır bölenin nerede oluştuğunu ararız. Çok sayıda izleme mesajı geniş arama sağlar, fakat rastgele deneme her durumda en etkili yöntem değildir. Düzeltme sonrası ilgili ve komşu durumları tekrar test ederiz. Kitap bu geniş yürütme izlemesini kaba kuvvet yaklaşımı diye adlandırır. Olası nedenleri listelemek, kısa ara verip yeniden bakmak veya sorunu bir başkasına anlatmak daha sistematik teşhise yardımcı olur.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 290.24,
+   "bit": 314.28,
+   "metin": "Visual Studio varsayılan tuş düzeninde F9 seçilen satırda kesme noktasını açar veya kaldırır. Program o satıra geldiğinde, satırı yürütmeden durur; yerel değişkenleri ve çağrı yığınını inceleyebiliriz. Bu, uygulamayı sonlandırmakla aynı şey değildir. Kitapta editörün ilgili satırındaki sol kenara tıklamak da kesme noktası ekleme yolu olarak gösterilir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 314.8,
+   "bit": 335.36,
+   "metin": "F10 üzerinden adımlar; çağrılan fonksiyonun içine girmeden sonraki satıra ilerler. F11 fonksiyonun içine girebilir, Shift+F11 dışarı çıkar. Kısayollar kullanılan geliştirme ortamı ve tuş düzenine bağlıdır. Debug derlemesi hata ayıklama bilgilerini kullanır; Release genellikle optimizasyon odaklıdır.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 335.86,
+   "bit": 351.14,
+   "metin": "Çok tekrarlı bir döngüde her tur durmak yerine koşullu kesme noktası koyabiliriz. Örneğin i eşittir 50 olduğunda durmasını isteyip o turdaki toplamı inceleriz. Run to Cursor seçilen konuma kadar çalıştırmayı sürdürür.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 351.14,
+   "bit": 365.02,
+   "metin": "Kesme noktası kalıcı bir hata değildir; eklenebilir, devre dışı bırakılabilir veya kaldırılabilir. Çalıştırma seçilen satıra ulaşmazsa orada durmaz. Adımlama ve izleme birlikte, akışın yanlış yola ne zaman saptığını gösterir.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 365.48,
+   "bit": 384.54,
+   "metin": "Önce geliştirici ekibi iç testle birimleri ve bilinen durumları sınar. Sonra bağımsız harici test farklı bakış açısıyla hataları arar; kullanıcı testi gerçek kullanım ihtiyaçlarını değerlendirir. Bu sıralama sorunları erken bulmayı ve son aşamada kullanım beklentilerini görmeyi sağlar.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 385.22,
+   "bit": 407.02,
+   "metin": "Yalnız normal veri yetmez: boş girdi, sınırın hemen altı ve üstü, sıfır bölen gibi geçersiz durumları da seçeriz. Her testte beklenen sonuç önceden belli olmalı. Derlemenin başarılı olması bu davranışların doğru olduğu anlamına gelmez. Düzeltme başka bir hatayı görünür kılabilir veya önceki hatanın izini değiştirebilir; bu nedenle farklı veri kümeleriyle tekrar doğrularız.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 407.02,
+   "bit": 421.12,
+   "metin": "Değişkenleri kullanmadan başlat, anlamlı adlar seç, blokları açıkça sınırla ve her fonksiyonu küçük girdilerle doğrula. Bir hata için düzeltme yaparken ilgisiz alanları da değiştirmek yeni hata kaynağı olabilir.",
+   "konusmaci": "Can",
+   "unite": 8
+  },
+  {
+   "bas": 422,
+   "bit": 433.32,
+   "metin": "Derleyici uyarıları, kod okuma ve sınır testleri birbirini tamamlar. İstisna sunan bir arayüzün hata durumunu belgelenmiş biçimde ele alırız; güvenlik denetimini derleyiciye veya rastgele çökmeye bırakmayız.",
+   "konusmaci": "Ayse",
+   "unite": 8
+  },
+  {
+   "bas": 433.32,
+   "bit": 444.68,
+   "metin": "Birden çok aynı türden değerle çalışırken her değer için ayrı ad tanımlamak zorunda değiliz. Diziler bu değerleri bellekte yan yana tutar ve sıra numarasıyla bulmamızı sağlar.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 445.16,
+   "bit": 458.78,
+   "metin": "Bunu posta kutuları gibi düşünebiliriz: kutular aynı tür bilgi taşır, her kutunun yeri bellidir. Dizi boyutu baştan bilinir; elemanların adresi ardışık ilerler. Bu yüzden hangi sırayı istediğimizi indisle belirtiriz.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 458.78,
+   "bit": 471.3,
+   "metin": "Tanım kalıbını sırayla okuyalım: önce tür, sonra dizi adı, köşeli parantez içinde eleman sayısı. Örneğin int puan[4] dört tam sayı için yer ayırır.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 471.68,
+   "bit": 505,
+   "metin": "Tür, her elemanın nasıl saklanacağını belirler; ad diziyi tanımamızı sağlar; sayı da kaç kutu bulunduğunu söyler. Başlangıç listesiyle int puan[] = {7, 9, 4} yazarsak derleyici üç eleman olduğunu çıkarabilir. Dizi adını tek bir sayı gibi kullanmak ile elemanını kullanmak aynı şey değildir. Yerel, boyutu çıkarılan bu dizi tanımında boş olmayan bir başlangıç listesi gerekir. Örneğin double A[]; tek başına geçerli bir standart C++ dizi tanımı değildir.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 505.54,
+   "bit": 512.74,
+   "metin": "Dizi tanımlanırken başlangıç değerleri verilebilir. Program çalışırken ise köşeli parantezle belirttiğimiz elemana yeni değer yazarız.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 512.74,
+   "bit": 533.2,
+   "metin": "Örneğin notlar[2] = 10, üçüncü elemana 10 atar; çünkü indisler sıfırdan başlar. Dizi bir nesnedir; çoğu ifadede dizi adı ilk elemana işaretçiye dönüşür, dolayısıyla notlar = 10 yazıp dizinin tümünü değiştirmiş olmayız. Hangi elemanın güncellendiğini indis gösterir.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 533.92,
+   "bit": 541.76,
+   "metin": "Başlangıç listesi süslü parantez içine yazılır. Beş elemanlık bir diziye yalnızca 4 ve 5'i verirsek kalan elemanlar sıfırla başlar.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 541.76,
+   "bit": 558.02,
+   "metin": "Tek bir sıfır yazmak da kalanları sıfırlar; boş listeyle değer başlatmak da sıfır değerli elemanlar oluşturur. Ama beş elemanlı diziye süslü parantez dışında tek bir sayı yazmak aynı başlatma biçimi değildir. Liste içindeki her değeri sırayla bir elemana eşleyin.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 558.72,
+   "bit": 566.48,
+   "metin": "Dizinin ilk elemanına dizi[0] ile erişiriz. Beş eleman varsa son geçerli indis 4'tür; çünkü saymaya sıfırdan başlarız.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 566.48,
+   "bit": 583.12,
+   "metin": "İndis bellekteki sıralı kayıt alanını seçer. dizi[2] üçüncü elemandır. Beş kutuda dizi[5] diye altıncı bir kutu yoktur; boyutu indis gibi sayılmaz. Başka bir dizinin aynı indisindeki değeri de ayrı bir dizi erişimiyle alıp birlikte kullanabiliriz.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 583.56,
+   "bit": 597.04,
+   "metin": "Beş değerin tamamını yazdırmak için sayaç 0, 1, 2, 3 ve 4 olur. Her turda dizi[sayaç] seçilir; koşul sayaç < 5 olduğu için 5 indisli erişime geçilmez.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 597.56,
+   "bit": 614.28,
+   "metin": "İçeriğin kendisini yazdırmak istiyorsak her elemana erişen döngü kurarız. Sayısal dizinin adını doğrudan cout'a vermek değer listesini sırayla basan yol değildir; adı başlangıç adresiyle ilişkilidir. Sınırda küçük eşit kullanmak burada fazladan ve geçersiz bir indis doğurabilir.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 615.12,
+   "bit": 624.98,
+   "metin": "Karakter dizisini de tür, ad ve boyutla tanımlarız. Örneğin char ad[20] yirmi karakterlik yer ayırır; bir harfi indisiyle seçebiliriz.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 625.5,
+   "bit": 640.78,
+   "metin": "Sayısal dizide cout ile tek tek elemanları döngüden geçiriyorduk. Karakter dizisinde cout, sonlandırma işaretine rastlayana kadar karakterleri metin gibi yazar. Bu özel davranış, karakter dizisinin sonlandırma işaretinin doğru yerde olmasına bağlıdır.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 641.48,
+   "bit": 651.46,
+   "metin": "C++ karakter dizisinde metnin bittiği yer sıfır değerli '\\0' karakteriyle işaretlenir. Bu işaret yazdırma işleminin nerede duracağını bildirir.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 651.74,
+   "bit": 668.54,
+   "metin": "Boyut yalnız görünen harfleri değil sonlandırma karakterinin yerini de karşılamalıdır. Örneğin on karakterli metin için sonlandırma işaretiyle birlikte on bir hücre gerekir. İçte bir karakteri '\\0' yaparsak cout orada keser; sonraki belleği metin diye okumaz.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 669.04,
+   "bit": 689.9,
+   "metin": "Dizi ayrı bir nesnedir; fonksiyondaki T a[] parametresi T* olarak ayarlanır. Fonksiyon çağrısında dizi adını, kaç eleman üzerinde işlem yapılacağını söyleyen boyutla birlikte göndeririz. Bu örnekte tersYaz fonksiyonu diziyi ve eleman sayısını alır, sondan başa dolaşır. Diziyi değiştirmeden değerlerini ekrana yazar.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 690.36,
+   "bit": 732.6,
+   "metin": "Fonksiyon içindeki indis döngüsü boyut kadar ilerleyince elemanları güvenli biçimde görür. Tek bir dizi elemanını göndermek dizi başlangıç adresini göndermekle aynı değildir. Sıradan int parametresi kopya değer alır; fonksiyonun değiştirdiği kopya dışarıdaki değişkeni kendiliğinden değiştirmez. const olmayan işaretçi üzerinden a[i] değişirse asıl dizideki değer de değişir. dizi[1] elemanın değerini verir, dizi+2 ikinci ofsetin adresini gösterir. Farklı bir b dizisine ters kopyalamak için b[i] = a[n-1-i] yazılır.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 733.1,
+   "bit": 742.46,
+   "metin": "Aradığımız değeri bulmak için diziyi baştan sona dolaşırız. Her turda geçerli indis seçilir ve eleman, aranan değerle karşılaştırılır.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 742.98,
+   "bit": 755.54,
+   "metin": "Karşılaştırma eşleşirse o elemanın indisini döndürürüz. Döngü sonuna kadar eşleşme yoksa -1 gibi indis olamayacak değer döner. Boyutu fonksiyona vermek, taramanın nerede duracağını açık eder.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 756.1,
+   "bit": 765.88,
+   "metin": "Bir diziyi sıralarken elemanlar arasındaki sırayı karşılaştırıp gerektiğinde yer değiştiririz. Algoritmanın seçimi veri ve uygulama durumuna göre değişebilir.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 766.46,
+   "bit": 793.52,
+   "metin": "Kabarcık sıralamasında komşu iki eleman A[j] > A[j+1] ise yer değiştirir; örneğin 3, 1, 2 dizisi bir turda 1, 2, 3 olur. Seçmeli sıralama ise kalan bölümün en küçük elemanını arar. Önemli olan tur ve indis sınırlarını doğru kurmaktır. Aynı veri kümesini sıralama sonunda baştan sona kontrol ederek sonucun düzenini görürüz.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 794.04,
+   "bit": 804.1,
+   "metin": "Seçmeli sıralamada önce tüm dizideki en küçüğü bulup ilk elemanla yer değiştiririz. Sonraki turda ilk yeri sabit sayıp kalan bölümde en küçüğü seçeriz.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 804.84,
+   "bit": 820.84,
+   "metin": "Her turda sıralı önek bir eleman uzar; kalan bölüm kısalır. N eleman için en fazla N eksi bir seçim turu yeterli, çünkü son değer kendiliğinden sona kalır. Seçilen değeri ve bulunduğu indisi ayrı tutmak hangi elemanların yer değiştireceğini açıklaştırır.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 821.18,
+   "bit": 833.6,
+   "metin": "Bu örneklerdeki sabit boyutlu C++ dizisinde eleman sayısı derleme zamanında bilinir. Kaç değer geleceği ancak çalışma sırasında belli oluyorsa vektör gibi dinamik yapı kullanılabilir.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 834.32,
+   "bit": 846.86,
+   "metin": "C++ vektörü yeni eleman eklendikçe boyutunu ayarlayabilir; push_back ile ekleme ve size ile güncel boyutu görebiliriz. Bu başlık ayrıntılı kullanım değil, statik diziyle temel farkını anlatıyor.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 847.48,
+   "bit": 856.06,
+   "metin": "Aralık tabanlı for, dizinin elemanlarını baştan sona dolaşır. Her turda elemanın kendisini bir değişkene alır; ayrıca i sayacı yazmamız gerekmez.",
+   "konusmaci": "Can",
+   "unite": 9
+  },
+  {
+   "bas": 856.06,
+   "bit": 871.58,
+   "metin": "Bu biçim elemanları okumak ve denetlemek için kısa, anlaşılır bir yol sunar. İndis gerektiğinde klasik sayaçlı döngü hâlâ yararlıdır; aralık tabanlı döngüdeyse dizi sınırını elle yazmadığımız için yanlış sınır sayma ihtimali azalır.",
+   "konusmaci": "Ayse",
+   "unite": 9
+  },
+  {
+   "bas": 872.18,
+   "bit": 881.32,
+   "metin": "Bir boyutlu dizide değerleri tek sıra boyunca tutuyorduk. İki boyutlu dizide aynı tür değerleri satır ve sütunlardan oluşan bir tablo gibi düzenleriz.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 881.86,
+   "bit": 895.1,
+   "metin": "Örneğin öğrencilerin ders notlarını düşünelim. Satır öğrenciyi, sütun ders başlığını gösterebilir. Her değerin yerini bulmak için hem satırı hem sütunu söylememiz gerekir; bu düzen matris olarak da adlandırılır.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 895.64,
+   "bit": 914.86,
+   "metin": "Tanımda önce veri türü ve ad, sonra iki köşeli parantez içinde boyutlar gelir. int notlar[2][3], iki satır ve her satırda üç sütun, yani altı tam sayı alanıdır. Standart C++ ham dizisinde her belirtilen boyut sıfırdan büyük bir derleme zamanı sabiti olmalıdır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 915.02,
+   "bit": 925.72,
+   "metin": "Toplam hücre sayısı satır sayısıyla sütun sayısının çarpımıdır. Bu, boyutları toplayıp bulduğumuz sayı değildir. Üç boyut eklenirse bütün boyutların eleman sayılarını çarparız.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 926.26,
+   "bit": 934.96,
+   "metin": "Başlangıç değerlerini verirken her satırı bir iç süslü parantez grubuyla gösterebiliriz. İlk grup birinci satırı, sonraki grup ikinci satırı doldurur.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 934.96,
+   "bit": 949.72,
+   "metin": "Grupları yazmak satır sınırını gözle görmeyi kolaylaştırır. Değerleri tek listede virgülle vermek de satır satır belleğe yerleştirilir, ancak eleman sayısı toplam hücreyi aşmamalıdır. Her iç satırın üç sütunlu olduğunu koruyalım.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 950.38,
+   "bit": 958.92,
+   "metin": "Bir elemana a[satır][sütun] biçimiyle erişiriz. İlk indis satırı, ikinci indis o satırdaki sütunu seçer. İkisi de sıfırdan sayılır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 959.26,
+   "bit": 979.62,
+   "metin": "İndislerin sırasını ters çevirmek başka hücreyi seçebilir. a[1][2], ikinci satır ve üçüncü sütundur; a[2][1] ile aynı değildir; int a[2][3] olarak tanımlanmış bir dizide satır indisleri yalnız 0 ve 1 olduğundan a[2][1] geçersizdir. Bir hücreyi okurken ve yazarken bu sırayı koruruz.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 980.16,
+   "bit": 987.86,
+   "metin": "Bütün matrisi taramak için iç içe iki döngü kullanırız. Dış sayaç satırda ilerler; her satır için iç sayaç sütunları baştan sona gezer.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 987.86,
+   "bit": 1001.66,
+   "metin": "İki satır ve üç sütunda dış sayaç iki tur, iç sayaç her dış turda üç tur yapar. Böylece altı hücrenin her biri okunur. Her sayaç kendi boyutunun sınırından küçük kaldığı için satır veya sütun dışına taşmayız.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1002.14,
+   "bit": 1009.12,
+   "metin": "Klavyeden matris doldururken her hücre için cin akışını aynı yerde tutarız. İki sayaç hangi hücrenin değerini alacağını belirler.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1009.62,
+   "bit": 1021.3,
+   "metin": "İç döngü bir satırdaki sütunları tamamlar, sonra dış döngü yeni satıra geçer. Yazdırırken aynı dolaşma düzenini kullanabiliriz; satırın son sütununda satır sonu vererek tablo görünümünü koruruz.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1022.06,
+   "bit": 1036.24,
+   "metin": "Bir hücreye değer atamak için iki indis yazarız. Beş satır beş sütunlu bu örnekte her hücreye a[i][j] = i * j atıyoruz. Dış döngü satırı, iç döngü sütunu seçer. Her hücrenin değeri, bulunduğu iki indisin çarpımıdır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1036.96,
+   "bit": 1047.4,
+   "metin": "İki indisli erişim yalnız okumaya ait değildir: aynı biçimle değer atayabilir, karşılaştırabilir ve ekrana yazdırabiliriz. Birinci indis satırı, ikincisi sütunu belirtmeye devam eder.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1047.96,
+   "bit": 1070.5,
+   "metin": "Dış sayaç i satırı seçer. Bu defa hücreye i ile j çarpımı yerine i artı bir yazalım. Sütun sayacı sıfırdan başlarsa bütün satır dolar. İkinci dizide sütun sayacı i değerinden başlıyor; bu yüzden yalnız köşegen ve onun üstündeki hücreler değişir. İki dizi başta sıfırla dolduruldu, dokunmadığımız hücreler sıfır kalır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1070.5,
+   "bit": 1089.68,
+   "metin": "Tam satır örneğinde ilk sırada bir, ikinci sırada iki, üçüncü sırada üç değerleri her sütuna yazıldı. Üçgen örnekte ikinci satırın ilk hücresi ve üçüncü satırın ilk iki hücresi sıfır. Bu iki çıktıyı karşılaştırınca iç döngünün nereden başladığının sonucu nasıl değiştirdiği görülür.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1090.14,
+   "bit": 1101.04,
+   "metin": "Matris toplamada karşılık gelen konumları toplarız. Bu yüzden iki girdinin satır ve sütun sayıları aynı olmalıdır. Her i, j çifti için bir sonuç hücresi hesaplarız.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1101.54,
+   "bit": 1118.22,
+   "metin": "İlk satırda 1+6, 2+5 ve 3+4; ikinci satırda da 4+3, 5+2 ve 6+1 hesaplanır. Her hücre 7 olur. Farklı boyutlu tabloları konum konum eşleştiremeyeceğimiz için toplama tanımlı değildir.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1118.76,
+   "bit": 1130.88,
+   "metin": "Çarpımda önce uyumluluğu kontrol ederiz: soldaki matrisin sütun sayısı sağdakinin satır sayısıyla eşit olmalıdır. İki satır üç sütunlu bir matris, üç satır iki sütunlu bir matrisle çarpılabilir.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1131.4,
+   "bit": 1163.78,
+   "metin": "Üç boyutun rollerini ayıralım: i sonuç satırını, j sonuç sütununu, k ise eşleşen çarpanları dolaşır. Örneğin sol matrisin ilk satırıyla sağ matrisin ilk sütununu çarpar ve toplarız. Sonuç iki satır iki sütundur; satır ve sütun sayılarının hepsinin aynı olması gerekmez. İlk hücre 1×1 + 2×3 + 3×5 = 22 olur. Bu örneğin sonuç matrisi ilk satır 22, 28; ikinci satır 49, 64 değerlerini içerir.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1164.022,
+   "bit": 1175.202,
+   "metin": "İki boyutlu diziyi alan fonksiyonun parametresinde ikinci boyutun eleman sayısını yazmalıyız. Örneğin üç sütun için int a[][3] kullanılır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1175.642,
+   "bit": 1206.742,
+   "metin": "İlk boyut, kaç satır geldiğini ayrıca parametreyle bildirebildiğimiz için boş bırakılabilir. Sütun sayısıysa derleyicinin satır genişliğini hesaplaması için gerekir. Dizi adını tek bir hücre veya boyutsuz belirsiz bir liste gibi göndermeyiz. Ayrı bir dizi tanımında da ilk boyut başlangıç listesinden çıkarılabilir. Örneğin üç sütunlu bir tam sayı dizisine başlangıçta iki satır verirsek derleyici satır sayısını iki olarak belirler. Başlangıç listesi olmadan aynı tanımda ilk boyut boş bırakılamaz.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1207.602,
+   "bit": 1215.422,
+   "metin": "Üç boyutlu bir dizide her boyutun eleman sayısı toplam hücre sayısını çarpar. İki, üç ve iki boyutlu bir tanım on iki eleman içerir.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1216.142,
+   "bit": 1231.562,
+   "metin": "Bellekte değerler doğrusal olarak art arda yer alır; satır ve katman görünümünü indislerle derleyici sağlar. Çok boyutlu yazım, ilişkili verileri insanın tablo veya katman gibi görmesini kolaylaştırır. Boyutların çarpımı bellek ihtiyacını da büyütür.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1232.282,
+   "bit": 1249.202,
+   "metin": "İki satır üç sütunlu bir diziyle altı elemanlı tek boyutlu bir dizi aynı sayıda tam sayı saklayabilir. Ama bu iki tanım aynı dizi türü ya da aynı indis düzeni değildir: birinde iki indis, diğerinde tek indis kullanılır. Karşılaştırırken toplam kapasiteyle boyut biçimini birbirinden ayırırız.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1250.102,
+   "bit": 1259.762,
+   "metin": "İki çarpı üç çarpı iki boyutlu örnekte dış döngü ilk boyutu, ortadaki döngü ikinciyi, en iç döngü üçüncüyü dolaşır. Böylece on iki değerin tamamını alabiliriz.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1260.362,
+   "bit": 1276.462,
+   "metin": "Okurken de aynı üç katmanlı dolaşımı kullanıp test[i][j][k] değerini ve indislerini yazdırırız. Her sayaç kendi boyutunun sınırında durur. Bir boyutu atlamak bazı hücreleri işlem dışı bırakır; sınırı aşmaksa geçersiz erişim doğurur.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1276.482,
+   "bit": 1289.122,
+   "metin": "İki boyutlu dizide hücreyi seçmek için satır-sütun indislerini, tüm tabloyu dolaşmak için iç içe sayaçları kullanıyoruz. Atama, okuma ve yazdırma aynı hücre adreslemesini paylaşır.",
+   "konusmaci": "Can",
+   "unite": 10
+  },
+  {
+   "bas": 1289.902,
+   "bit": 1307.582,
+   "metin": "İşleme başlamadan boyut ilişkisini kontrol edelim: toplamada iki matris aynı biçimde olmalı; çarpmada solun sütunu sağın satırına uymalı. Fonksiyona aktarırken ikinci boyutun sütun sayısını belirtelim. Bu üç kontrol, farklı kuralları birbirine karıştırmamıza engel olur.",
+   "konusmaci": "Ayse",
+   "unite": 10
+  },
+  {
+   "bas": 1308.542,
+   "bit": 1323.482,
+   "metin": "C++ dilinde metin saklamak için string başlık dosyasını ekleriz. std::string bir sınıftır; selam nesnesini Merhaba değeriyle oluşturuyoruz. Noktadan sonra size() çağrısını yapınca yedi karakteri sayar.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1324.082,
+   "bit": 1339.442,
+   "metin": "Şimdi klavyeden Ada Yilmaz yazalım. cin ile boşluklardan ayrılan ilk kelime okunur: Ada. Okuma başarılıysa empty() bize metnin boş olup olmadığını söyler; burada hayır. Metin nesnesi ile sayı farklı türlerdir.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1340.162,
+   "bit": 1347.482,
+   "metin": "Boş nesne tanımlayıp sonra değer verebilir veya başlangıç metnini doğrudan yazabiliriz. Bitişik metin sabitleri birleşebilir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1348.342,
+   "bit": 1371.922,
+   "metin": "Büyük harfli String standart C++ türü değildir. Birden çok kelimeyi tek metin değeri olarak vermek için tırnak içindeki metni kullanırız. Burada mesaj nesnesi daha tanımlandığı anda Merhaba değerini alır. bos nesnesi ise önce boş başlar, sonra Ders atanır. Tanımlama sırasında türü bir kez yazıyoruz; sonradan atama yaparken türü tekrar yazmıyoruz.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1372.722,
+   "bit": 1394.462,
+   "metin": "Ada metni üç karakterli. size() ve length() bu uzunluğu verir. capacity() yeniden yer ayırmadan tutulabilecek kapasiteyi bildirir; üçten küçük olamaz, kesin değer derleyici kitaplığına bağlıdır. Ekranda sabit bir kapasite tahmini değil, bu koşulu doğruluyoruz. Buradaki metin ASCII olduğu için char birimi ve görünen harf sayısı aynıdır.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1395.002,
+   "bit": 1409.882,
+   "metin": "reserve(40) kapasiteyi en az kırka çıkarır ama metni değiştirmez; size yine üçtür. resize(5, '!') ise gerçek uzunluğa iki ünlem ekler: Ada!!, uzunluk beş. Kapasite ve içerik aynı şey değildir.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1409.882,
+   "bit": 1420.882,
+   "metin": "reserve(n) bellek kapasitesi için istek yapar, karakter eklemez. resize(n) metnin boyunu değiştirir; kısaltabilir veya yeni konumlar açabilir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1421.602,
+   "bit": 1442.802,
+   "metin": "Çıktı Progra olur. resize(6) altı karakter bırakır; reserve metin içeriğini değiştirmez. Programlama sözcüğünde ilk altı karakter P, r, o, g, r, a şeklinde kalır. reserve(40) için ayrılan alan değişebilir ama ekrandaki metin değişmez; bir sonraki resize çağrısı gerçek içeriği kısaltır.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1443.882,
+   "bit": 1450.022,
+   "metin": "empty() metnin boş olup olmadığını denetler ve bool verir. clear() içeriği boşaltır.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1450.562,
+   "bit": 1470.502,
+   "metin": "Mantıksal sonuç ilkinde false, temizlemeden sonra true olur; cout varsayılan biçimde bunları 0 ve 1 olarak yazar. empty metni silmez. Bu yüzden boş metin kontrolünü yapıp kullanıcıdan eksik girdi uyarısı verebiliriz. Sadece kontrol etmek istiyorsak empty, içeriği gerçekten temizlemek istiyorsak clear kullanırız.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1471.402,
+   "bit": 1486.042,
+   "metin": "Ornek String metninde indisler sıfırdan başlar. Üç numaralı indis dördüncü karakter, yani e. Geçerli indiste [] ve at() aynı harfi verir. Karakteri değiştirmek için de aynı geçerli indise yeni char atanabilir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1486.882,
+   "bit": 1515.642,
+   "metin": "Elli numaralı indis bu metinde geçerli değildir. Köşeli parantez kontrol yapmadığından önce hedefin size() değerinden küçük olduğunu doğruluyoruz, geçersiz erişimi çalıştırmıyoruz. at(50) ise std::out_of_range istisnası fırlatır; try-catch ile bunu yakalayabiliriz. Bu örnekte ASCII harfler kullanıyoruz. UTF-8 kodlamasında Ö gibi harfler birden fazla char birimi kaplayabilir; std::string indisi görünen harf sayısı ile her zaman aynı değildir.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1515.642,
+   "bit": 1546.322,
+   "metin": "Bir örnekte indisleri ikişer artırırsak BILGISAYAR metninin 0, 2, 4, 6 ve 8 numaralı harfleri sırasıyla B, L, I, A, A olur. Hedefi önce on karaktere büyüttüğümüz için bu beş harf başa yazılır, kalan beş sıfır karakteri yerinde kalır. Ekranda görünen BLIAA ile string nesnesinin on char birimlik boyutu aynı şey değildir. Burada gerçek boyutu ayrıca yazdırıyoruz.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1547.342,
+   "bit": 1562.702,
+   "metin": "assign eski içeriği yeniler, insert belirli konuma ekler, erase seçilen kısmı siler. BILGISAYAR kelimesinde B sıfırıncı, S beşinci indistedir. insert(5, \"101\") S'nin önüne yeni metni koyar.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1563.222,
+   "bit": 1579.222,
+   "metin": "Çıktı BILGI101SAYAR. erase(5,3) aynı üç karakteri siler ve BILGISAYAR geri gelir. assign(\"YAZILIM\") tamamını değiştirir; append(\" 101\") sona ekler. Başlangıç konumu ile kaç karakter silineceğini karıştırmayalım.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1579.882,
+   "bit": 1586.462,
+   "metin": "append metni sona ekler; push_back yalnız tek char ekler. Artı operatörü de iki stringi birleştirebilir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1587.162,
+   "bit": 1616.082,
+   "metin": "Sonuç C++ Dersi! olur. Metin parçası çift, tek karakter tek tırnakla yazılır. Başlangıçtaki C++ metnine önce başında boşluk olan Dersi parçası eklenir. Boşluk unutulursa iki kelime yapışır. Sonra tek ünlem karakteri eklenir. + iki metni birleştirir; birleşimi başka bir değişkende de saklayabiliriz. += mevcut metne ekler; standart string sınıfında push() diye üye yoktur, tek karakter için push_back() kullanılır.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1616.602,
+   "bit": 1629.002,
+   "metin": "swap iki string nesnesinin içeriğini takas eder. Önce sol nesnesinde Ders, sağ nesnesinde C++ var. sol.swap(sag) çağrısında nesneler kalır ama değerleri karşılıklı değişir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1629.542,
+   "bit": 1646.802,
+   "metin": "Şimdi sol C++, sağ Ders. İki metni birleştirip C++ Ders başlığını kuruyoruz. replace(4,4,\"Programlama\") dördüncü indisten başlayan dört karakteri değiştirir; çıktı C++ Programlama. swap takas yapar, replace yalnız seçilen aralığı yeniler.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1647.382,
+   "bit": 1678.122,
+   "metin": "find aranan parçanın başladığı indisi verir; eşleşme yoksa string::npos döner, bu bir unsigned boyut sabitidir. C++ String Sinifi metninde String dördüncü indiste başlar. Python yok, bu yüzden npos ile bulunmadığını anlarız. Aramayı belirli bir yerden başlatmak için find(\"String\", 4) gibi metin ve başlangıç indisi verilebilir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1678.122,
+   "bit": 1701.462,
+   "metin": "substr(4,6) ile String parçasını alırız. c_str ve data ile karakter dizisine erişebiliriz; C++17'de değiştirilebilir data() char* döndürebilir, burada yalnız okuyoruz. compare eşit metinde sıfır, önce gelen metinde negatif, sonra gelende pozitif değer döndürür; kesin artı veya eksi bir şart değildir.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1701.462,
+   "bit": 1719.222,
+   "metin": "c_str() const char* verir. data() C++17 ve sonrasında değiştirilebilir string için char* overload sunar; const string için const char* verir. C++11 ve sonrasında dönen dizi null ile sonlandırılır.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1719.742,
+   "bit": 1740.142,
+   "metin": "Pointer string kopyası değildir. Null sonlandırma garantisini eski C++ sürümlerine taşımayalım. Bu örnekte yol, dosya nesnesinin karakter dizisine işaret eder. Ekranda rapor.txt görünür. Nesne yok edilirse ya da metin yeniden bellek ayıracak biçimde değiştirilirse bu işaretçiyi eski adresle kullanmamalıyız.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1740.722,
+   "bit": 1759.622,
+   "metin": "stoi metinden tam sayıya, stod ondalıklı sayıya, to_string ise sayıdan metne dönüşüm sağlar. 25kg metninde stoi sayısal ön eki okur; ikinci parametre pos, kalan kısmın başladığı iki numaralı indisi gösterir. stod(\"12.5\") double 12.5 verir.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1759.742,
+   "bit": 1777.222,
+   "metin": "abc metninde sayı okunamadığı için stoi std::invalid_argument fırlatır; örnekte yakalıyoruz. Sonra 25'e 5 ekleyip 30 sonucunu to_string ile metne çeviriyoruz; ekrana Toplam: 30kg gelir. Tam metnin sayı olması gerekiyorsa pos değerini de kontrol ederiz.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1777.582,
+   "bit": 1799.842,
+   "metin": "Metin literalinde tırnak sınırdır; içeride göstermek için kaçırırız. \\n yeni satır, \\t sekme, \\\" tırnak ve \\\\ ters bölü verir. Tek tırnağı karakter literalinde göstermek için \\' kullanılır; çift tırnakla çevrili bir metinde sıradan tek tırnağı ayrıca kaçırmak gerekmez.",
+   "konusmaci": "Can",
+   "unite": 11
+  },
+  {
+   "bas": 1800.522,
+   "bit": 1822.922,
+   "metin": "Kaynakta yazılan kaçış dizisiyle ekrandaki karakter aynı olmayabilir. Sekme yatay boşluk oluşturur. Konsolda önce Baslik: ve çift tırnak içinde Ders görünür. Sonra yeni satıra geçilir, sekmeden sonra Temel, bir ters bölü ve Kurallar yazılır. Kodda iki ters bölü yazdığımızda ekranda bir ters bölü görürüz.",
+   "konusmaci": "Ayse",
+   "unite": 11
+  },
+  {
+   "bas": 1823.702,
+   "bit": 1844.582,
+   "metin": "Aynı iki sayının büyüğünü int ve double için ayrı fonksiyonlarla yazmak aynı mantığı tekrarlar. Şablonda türü parametre gibi bırakırız; çağrıda kullanılan türe uygun kodu derleyici derleme zamanında üretir. Şablon, her türde her işlemin çalışacağı garantisi değildir: kullanılan karşılaştırma gibi işlemler o tür için tanımlı olmalıdır.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 1845.142,
+   "bit": 1858.202,
+   "metin": "Bu fikir genel programlamanın temelidir. Örneğin metinleri karşılaştırmak için de türün karşılaştırma işlemi gerekir. Şablon çalışırken yeni tür seçmez; derleme sırasında kullanılan çağrılardan somut kod çıkarır.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 1858.882,
+   "bit": 1872.462,
+   "metin": "Fonksiyon şablonunun başında template bildirimi, ardından genel tür T gelir. Tek fonksiyon gövdesi farklı türlerle çağrılabilir. Derleyici çağrıdaki türü çıkarabilir; ancak gövdedeki işlemler seçilen türe uymalıdır.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 1873.102,
+   "bit": 1883.802,
+   "metin": "int çağrısı tam sayı, double çağrısı ondalıklı karşılaştırma üretir. Aynı türde iki değer bekleyen T parametrelerine farklı türler verilirse tür çıkarımı başarısız olabilir.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 1884.742,
+   "bit": 1900.242,
+   "metin": "Fonksiyon şablonu, parametre tiplerini T ile tanımlar; Yazdir gibi bir işlev int, double veya char ile çağrılabilir. Kullanılan türün cout ile yazdırılabilir olması gerekir. typename T ve class T bu bağlamda aynı şablon parametresini bildirir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 1900.702,
+   "bit": 1909.482,
+   "metin": "Çağrılar ayrı ayrı türlere uygun örnek üretir; tek bir runtime tür kontrolü değildir. Bu nedenle şablon kodu derlemede somutlaştırılır.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 1910.002,
+   "bit": 1928.462,
+   "metin": "İki parametre farklı türdeyse template bildiriminde iki sembolik tür tanımlarız. Dönüş türü T seçilirse ilk parametrenin türüne dönülür; int ile double toplandığında kesir kısmı kaybolabilir. C++14 ve sonrasında auto dönüş türü ifadenin türünü koruyabilir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 1929.222,
+   "bit": 1953.342,
+   "metin": "4 ile 3.7 toplamı auto ile 7.7 türünde kalır. T döndüren biçimde sonuç int olup 7’ye daralabilir. Şablon çeşitliliği veri dönüşümünün güvenliğini kendiliğinden çözmez. T& ile alınan parametre referanstır; örneğin 5 ve 10 değerlerini takas eden fonksiyon orijinal değişkenleri 10 ve 5 yapar. Değer parametresinde yalnız kopyalar değişir.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 1954.022,
+   "bit": 1971.082,
+   "metin": "Sınıf şablonu, aynı sınıf yapısını farklı veri türleriyle kullanmamızı sağlar. Üye alanı T ise Kutu<int> nesnesinde int, Kutu<string> nesnesinde string saklanır. Bu örnekte nesneyi oluştururken açılı parantez içinde gerçek türü açıkça veriyoruz.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 1971.082,
+   "bit": 1982.942,
+   "metin": "Aynı set ve get işlevleri iki türle de kullanılır. Türü nesne oluştururken belirtmek, şablonun runtime’da alan tipini değiştirdiği anlamına gelmez; her tür için ayrı sınıf örneği derlenir.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 1983.422,
+   "bit": 2001.502,
+   "metin": "STL hazır depoları ve bu depolar üzerinde çalışan algoritmaları bir araya getirir. Depo elemanları tutar, iteratör elemanlara ulaşan konumu gösterir, algoritma da bir aralıkta arama veya sıralama yapar. Örneğin bir vector dinamik büyür ve indeksle erişim verir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2001.682,
+   "bit": 2013.062,
+   "metin": "vector başlığını ekleriz; at(1) ikinci elemandır ve indis sıfırdan başlar. STL yalnızca depo adlarından ibaret değildir; iterator ile algoritma bağlantısı önemlidir.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2013.562,
+   "bit": 2035.722,
+   "metin": "vector dinamik dizi gibi davranır; indeksli erişim hızlıdır, sona ekleme uygundur. deque baştan ve sondan ekleme/silmeyi destekler. list çift bağlı liste yapısındadır; araya ekleme ve silme için elverişlidir fakat indeksle doğrudan erişmez. Bir depoyu yalnız adından değil, gereken işlemlerden seçeriz.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2036.342,
+   "bit": 2068.062,
+   "metin": "Bu deque örneği iki ucunu kullanıp 5 20 yazdırır. vector’da push_front bulunmaz; listede de sayilar[2] gibi indis erişimi yoktur. Her konteynerin arayüzü aynıdır diye varsaymayalım. erase(it) gösterilen tek elemanı, erase(first,last) ilk konumdan son konuma kadar son konum hariç elemanları siler. Örneğin deque {2,4,6,8} üzerinde begin()+1 ile begin()+3 aralığı silinirse 2 ve 8 kalır.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2069.002,
+   "bit": 2086.872,
+   "metin": "set değerleri sıralı ve tekil tutar; multiset aynı değeri birden fazla saklar. map anahtarı değere bağlar ve anahtar benzersizdir; multimap aynı anahtara birden fazla değer bağlayabilir. Anahtar-değer çiftinde first anahtar, second değerdir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2087.792,
+   "bit": 2102.252,
+   "metin": "Ekranda 10 20 30 çıkar: tekrar eden 10 tek kalır ve artan sıraya yerleşir. Tekrarı korumak istiyorsak multiset seçeriz. map’te ise anahtar tekrarını değil, farklı anahtarlara bağlanan değerleri düşünürüz.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2102.252,
+   "bit": 2122.172,
+   "metin": "stack son gireni önce çıkarır; yalnız tepedeki eleman top ile görülür. queue ilk gireni önce çıkarır; front ve back uçlarını sunar. priority_queue varsayılan olarak en büyük değeri önce verir. Bu adaptor’lar doğrudan iterator sunmaz; genel algoritmaların begin/end aralığına uygun değildir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2122.852,
+   "bit": 2134.472,
+   "metin": "top 30 verir çünkü son eklenen tepededir; pop o elemanı kaldırır. pop değeri döndürmez. Iterator bekleyen bir algoritmayı stack’e uygulamak adaptor arayüzüyle uyuşmaz.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2135.292,
+   "bit": 2153.252,
+   "metin": "Şimdi öncelik kuyruğuna bakalım. Sırasıyla 15, 40 ve 10 ekliyoruz. priority_queue doğrudan begin ve end iteratörleri sunmaz; elemanları top ile görür, pop ile çıkarırız. Varsayılan öncelik kuralında eklenme sırasından bağımsız olarak 40, 15 ve 10 çıkar.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2153.872,
+   "bit": 2169.772,
+   "metin": "İteratör, depo içinde bir konumu gösterir. begin ilk elemana, end son elemandan sonraki konuma gider; end bir eleman değildir ve dereference edilmez. ++it ile ilerler, *it ile gösterilen değeri okuruz.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2170.172,
+   "bit": 2186.752,
+   "metin": "Bir artıştan sonra iteratör 20’yi gösterir. Döngüde it != v.end() koşulu, sonrasındaki sınır konumunu dereference etmememizi sağlar. Her depo iterator yeteneğinde aynı değildir; stack gibi adaptor’larda iterator yoktur.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2186.892,
+   "bit": 2209.532,
+   "metin": "STL algoritmaları depo türünden çok iterator aralığıyla çalışır. sort için uygun sıralı erişimli iterator gerekir; list iterator’ı random access değildir, bu yüzden genel sort(list.begin(), list.end()) uygun değildir. list kendi sort üye fonksiyonunu sağlar. find gibi algoritmalar aralığın sonrasını da arama sınırı sayar.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2210.152,
+   "bit": 2221.712,
+   "metin": "Çıktı 10 20 30 olur. vector iterator’ları sort’un gereken erişim gücünü sunar. Algoritma kullanmadan önce hem başlığı hem de iterator kategorisi kısıtını kontrol ederiz.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2222.092,
+   "bit": 2243.652,
+   "metin": "STL konteynerleri ve algoritmaları kendi başlıklarıyla kullanılır: vector için vector, deque için deque, list için list; set ve multiset için set, map ve multimap için map, stack için stack, queue ve priority_queue için queue başlığı gerekir. sort gibi algoritmalar algorithm başlığındadır.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2244.172,
+   "bit": 2255.872,
+   "metin": "Eksik başlık tür veya fonksiyon bildirimini görünmez kılar ve derleme hatası doğurur. Bir başlık eklemek başka konteynerlerin tümünü otomatik olarak tanımlamaz; kullanılan adlara göre açıkça ekleyelim.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2256.292,
+   "bit": 2273.092,
+   "metin": "find ile arama iki biçimde karşımıza çıkar: genel algoritma aralık alır, set ise kendi find üye fonksiyonunu sunar. Bu örnekte s.find(7) çağrısı kümeye ait aramadır. Sonuç s.end() değilse bulunan iterator üzerinden değer okunabilir.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2273.892,
+   "bit": 2290.492,
+   "metin": "İlk aramada çıktı 7 olur. Sekiz bulunmadığı için ikinci çağrı s.end() döndürür ve bulunamadı mesajı çıkar. find sonucu sayısal indis değil iteratördür. Genel std::find ile set.find çağrısının biçimleri farklıdır.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2290.492,
+   "bit": 2308.872,
+   "metin": "Şablon aynı mantığı farklı türlerde yeniden kullanır; STL hazır depo, iterator ve algoritmaları birleştirir. Doğru seçim için tekrar kuralını, sıralamayı, uç işlemlerini, erişim biçimini ve algoritmanın istediği iterator gücünü birlikte düşünürüz.",
+   "konusmaci": "Can",
+   "unite": 12
+  },
+  {
+   "bas": 2309.372,
+   "bit": 2325.792,
+   "metin": "Bir stack’te LIFO gerekebilir ama iterator ve sort gerekirse stack uygun değildir. Tekil sıralı değer gerekiyorsa set; anahtarla değer gerekiyorsa map; sıralama algoritması için uygun iterator sağlayan vector gibi konteyner kullanılır.",
+   "konusmaci": "Ayse",
+   "unite": 12
+  },
+  {
+   "bas": 2326.212,
+   "bit": 2341.912,
+   "metin": "Bir değişken RAM’de yaşar; program sona erince içeriği kaybolur. Bir dosya ise SSD veya USB gibi kalıcı ortamda tutulur, bu yüzden sonraki çalıştırmada yeniden okunabilir. Program, veriyi dosyaya yazıp daha sonra dosyadan geri alır.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2341.912,
+   "bit": 2350.662,
+   "metin": "Akış, verinin program ile aygıt arasında ilerleyişini anlatır. cout ekrana giden çıkış, cin klavyeden gelen giriş akışıdır. Dosya sınıfları aynı fikri diskteki dosya için kullanır.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2355.052,
+   "bit": 2371.592,
+   "metin": "Sıralı erişimde ortadaki kayda ulaşmak için önceki kayıtları sırayla okuruz. Rastgele erişimde konumu doğrudan ayarlayabilirsin. Bu ayrım, metin ve ikili ayrımından farklıdır: metin okunabilir karakterler tutar, ikili dosya ham baytlar tutar.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2372.292,
+   "bit": 2390.292,
+   "metin": ".txt ve .csv metin, .cpp kaynak kod, .png resim için yaygındır. Uzantı işletim sistemine ve kişiye ipucu verir; içeriğin kendisini tek başına garanti etmez. Bir dosyayı yalnız uzantısına bakıp başka tür kabul etmeyelim.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2390.772,
+   "bit": 2405.612,
+   "metin": "open(\"notlar.txt\") göreli yolu, programın çalışma dizininde notlar.txt arar. Kaynak kodun bulunduğu klasör ile çalışma dizini aynı olmak zorunda değildir. Dosya bulunamadıysa önce çalışma dizinini ve yolu denetle.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2406.072,
+   "bit": 2419.312,
+   "metin": "Başka klasördeki dosya için o konumu gösteren yol gerekir. Sabit bir mutlak yol makineye bağlı kalabilir; taşınabilir programda göreli yol ve kontrollü çalışma klasörü seçmek daha uygundur.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2419.503,
+   "bit": 2461.943,
+   "metin": "ifstream dosyadan okur, ofstream dosyaya yazar, fstream iki yönlü işlem yapabilir. ios::in giriş, ios::out çıkış, ios::app her yeni yazıyı sona ekleme, ios::trunc açarken eski içeriği kesme modudur. Mod seçimi dosyanın önceki içeriğini koruyup korumayacağını belirler. ifstream istream’den, ofstream ostream’den, fstream iostream’den türemiştir ve <fstream> başlığında tanımlanırlar. ios::binary ikili kip seçer. ios::noreplace C++23 ile var olan dosyanın üzerine açmayı reddeder; eski nocreate ve üç parametreli open standart güncel C++ değildir.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2462.743,
+   "bit": 2480.223,
+   "metin": "Örneğin günlük dosyasına ekleme için app, sıfırdan üretilecek sonuç için trunc seçilebilir. app ile eski veri korunur; trunc ile aynı dosya yeniden açıldığında içeriği silinir. Bu farkı gözden kaçırmak veri kaybına veya beklenmeyen eski satırlara yol açar.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2481.183,
+   "bit": 2495.903,
+   "metin": "Bu örnek yalnız geçici çalışma klasöründe demo.txt oluşturur. ofstream dosyayı açar; açılış başarısızsa yazmaya devam etmeyiz. Çıkış akışına << ile veri gönderir, sonunda close ile akışı kapatırız.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2496.583,
+   "bit": 2510.043,
+   "metin": "ios::out mevcut içeriği kesebilir; bu yüzden burada kullanıcının gerçek dosyası değil, yalnız geçici test klasöründeki demo.txt kullanılır. Açılışı denetler, yazıyı gönderir ve akışı kapatırız.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2510.763,
+   "bit": 2524.923,
+   "metin": "ifstream giriş akışıdır. >> boşlukla ayrılmış sözcük veya sayıları okumada kullanışlıdır; satırın tamamı gerekiyorsa getline seçeriz. Okuma döngüsünü akışın başarılı olmasına bağlamak, dosya sonu ve hatalı okumayı doğru ele alır.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2525.403,
+   "bit": 2540.323,
+   "metin": "getline satır sonuna kadar alır ve satır sonu karakterini sonuç metnine koymaz. >> ile aynı dosyayı okursak ilk boşlukta durur; metnin geri kalanını kaybetmiş gibi görünürüz. Önce alanın mı, satırın mı gerektiğine karar verelim.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2540.803,
+   "bit": 2555.783,
+   "metin": "Aşağıdaki iki açılış da yalnız geçici demo.txt üzerinde denenir. app yeni satırı eski içeriğin sonuna ekler. trunc dosyayı açarken sıfırlar; aynı yazma deyimi bu yüzden farklı sonuç verir.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2555.783,
+   "bit": 2578.403,
+   "metin": "Önce dosyada ilk satır varsa app sonrasında iki satır kalır; trunc ile açarsak yalnız yeni yazılan satır kalır. out kullanımında kesme davranışını açıkça seçip dosyanın varlığına göre düşünmeliyiz. Bu gerçek kullanıcı dosyası değil, geçici örnek dosyadır. app dosya yoksa yeni dosya oluşturabilir.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2579.903,
+   "bit": 2614.963,
+   "metin": "tellg okuma işaretçisinin, tellp yazma işaretçisinin byte konumunu bildirir. seekg ve seekp ilgili işaretçiyi belirli bir uzaklığa taşır. ios::beg başlangıca, ios::cur mevcut konuma, ios::end sona göre başlangıç noktası seçer. C stdio fseek için karşılıklar SEEK_SET, SEEK_CUR ve SEEK_END; C++ akışında ios::beg, ios::cur ve ios::end kullanılır.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2616.143,
+   "bit": 2634.243,
+   "metin": "0L, seçilen referans konumunun tam yeridir; pozitif uzaklık ileri, negatif uzaklık geriye gider. tellg ve tellp birbirinin yerine geçmez: biri okuma, diğeri yazma konumunu verir. Metin kipinde dönüşüm olabileceği için byte konumları karakter indisiyle her zaman aynı değildir.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2634.983,
+   "bit": 2652.383,
+   "metin": "Rastgele erişim, baştan sona okumadan belirli byte konumuna gitmeyi sağlar. Bu küçük örnek geçici klasörde alfabe.txt dosyasını ABCDEF ile kurar, üçüncü byte’ı X yapar. seekp yazma konumunu, seekg okuma konumunu taşır.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2653.163,
+   "bit": 2672.283,
+   "metin": "Sıfırdan sayınca 2 konumu üçüncü byte’tır; içerik ABXDEF olur. İkili kipte seekg(-2L, ios::end) konumu sondan iki byte geriye taşır; get ile E karakteri okunur. Okuma ve yazma işaretçilerini ayrı izlemek sonucu anlamayı kolaylaştırır.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2672.283,
+   "bit": 2691.203,
+   "metin": "Dosyaya yalnız yazacaksak ofstream, yalnız okuyacaksak ifstream, iki yön gerekiyorsa fstream seçeriz. Her nesne açma sonucunu is_open veya akış durumuyla denetleyebilir. Yanlış sınıfı seçmek, istenen okuma/yazma işleminin derlenmemesine ya da açılamamasına neden olur.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2691.763,
+   "bit": 2709.423,
+   "metin": "ios::in ve ios::out yönü, app ve trunc ise yazma davranışını etkiler. app her yeni yazıyı sona alır; ate dosyayı açarken konumu sona taşır ama sonraki yazıları zorunlu olarak sona ekleyen mod app’tir. Bu iki adı birbirine karıştırmayalım.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2710.043,
+   "bit": 2724.563,
+   "metin": "Dosya adı bulunmuyorsa önce çalışma dizinini kontrol ederiz. Açılma başarısını denetlemeden >> veya << kullanmak sessizce başarısız işlem yapabilir. Dosyayı aç, durumu sınayıp ancak başarılıysa oku ya da yaz.",
+   "konusmaci": "Can",
+   "unite": 13
+  },
+  {
+   "bas": 2724.563,
+   "bit": 2738.723,
+   "metin": "Bu sıra yol hatasını program verisi gibi yorumlamayı önler. Örnekte yalnız demo.txt açılır; dosya yoksa test kurulumunda oluştururuz. Kullanıcının gerçek dosyasını üzerine yazan bir örnek kullanmayız.",
+   "konusmaci": "Ayse",
+   "unite": 13
+  },
+  {
+   "bas": 2739.223,
+   "bit": 2758.623,
+   "metin": "Bir sınıfı, aynı türden varlıkların ortak özellik ve davranışlarını tarif eden plan gibi düşün. Sınıfın kendisi tek bir öğrenci kaydı değildir; sınıftan oluşturduğumuz her nesne bellekte kendi üye değerlerine sahip olur. Mesela Ogrenci sınıfından iki nesne kurduğumuzda ikisinin notları ayrı olabilir.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2759.323,
+   "bit": 2787.563,
+   "metin": "Nesneye yönelik yaklaşım veriyi ve o veriyle çalışan davranışı birlikte düzenler. Bu, kodu tekrar kullanmayı ve bakımı kolaylaştırır. Sınıf ortak biçimi belirler; nesnenin çalışma anındaki durumu ve yaptığı çağrılar somut örnektir. Kalıtım mevcut sınıfın davranış ve özelliklerinden yeni sınıf türetmeyi sağlar. Veri gizleme ve sınıf-nesne ayrımı başka OOP yapı taşlarıdır. Döngü ise genel program kontrol yapısıdır.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2788.163,
+   "bit": 2803.423,
+   "metin": "Bir nesne, üye değişkenlerinde durumunu saklar ve üye fonksiyonlarıyla bu durum üzerinde işlem yapar. Daire için yarıçap veri, alan hesaplama davranıştır. İki farklı daire nesnesinin yarıçapları ayrıdır; metot aynı sınıf tanımını kullanır.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2803.883,
+   "bit": 2817.643,
+   "metin": "Bir metodu çağırınca yalnız formülü görmeyiz: hangi nesne üzerinden çağırdıysak o nesnenin üye verisiyle çalışır. Nesne ile sınıfı aynı şey saymak, ortak tanımla ayrı çalışma zamanı değerlerini karıştırır.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2818.303,
+   "bit": 2833.023,
+   "metin": "C++ sınıfı class sözcüğüyle başlar, adını verir ve gövdesini süslü parantezlere alırız. Sınıf tanımı kapanışta noktalı virgül ister. Bu noktalı virgül main içindeki nesne tanımına değil, sınıf bildirimine aittir.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2833.023,
+   "bit": 2846.623,
+   "metin": "Tanım tek başına sayac nesnesi oluşturmaz. main içinde Sayac s; yazınca sınıfın bir örneği oluşur. Aynı sınıftan başka nesne kurabiliriz; her birinin degeri kendi içinde tutulur.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2847.003,
+   "bit": 2862.363,
+   "metin": "Sınıf içinde tanımlanan degisken bir üye değişkendir; aynı yerde tanımlanan fonksiyon üye fonksiyondur. Bir metot sınıfın üyelerine erişebilir ve parametre alabilir ya da sonuç döndürebilir. Alan ile metodu birbirinin yerine kullanmayız.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2862.363,
+   "bit": 2875.763,
+   "metin": "Alan hesabında yaricap parametresi ayrıca verilmedi; metot, çağrıldığı nesnenin yaricap üyesini kullanır. İki Daire nesnesi farklı yarıçap taşırsa aynı alan() metodu iki ayrı sonuç hesaplar.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2876.283,
+   "bit": 2890.883,
+   "metin": "class içinde public bölümündeki üyeye nesne üzerinden erişebiliriz. private üyeye sınıf dışından doğrudan ulaşamayız; sınıfın kendi metotları onu kullanabilir. class içinde erişim belirteci yazılmazsa üyeler varsayılan olarak private olur.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2890.883,
+   "bit": 2906.123,
+   "metin": "Kutu k; k.ata(8) geçerli, çünkü ata public. k.veri yazmak geçersiz; veri private. Kapsülleme, iç durumu kontrollü metotlardan değiştirmemizi sağlar ve dışarıdan yanlış kullanımı sınırlar.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2906.863,
+   "bit": 2919.083,
+   "metin": "Yapıcı, sınıf adıyla aynı adlı özel üye fonksiyondur. Nesne kurulurken kendiliğinden çalışır ve ilk durumunu hazırlar. Önüne void ya da başka dönüş türü yazmayız; yazarsak artık yapıcı bildirimi olmaz.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2919.083,
+   "bit": 2934.923,
+   "metin": "Deneme d satırı yapıcıyı çağırır; ayrıca d.Deneme() diye çağırmayız. Sonra d.a ve d.b değerleri 10 ve 20 olur. Yapıcıyı normal metot sanıp dönüş türü eklemek temel bir sözdizimi hatasıdır.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2935.663,
+   "bit": 2951.083,
+   "metin": "Varsayılan yapıcı, hiç argüman vermeden çağrılabilen yapıcıdır. Nesne oluşturulduğunda otomatik çağrılır; üye alanlara güvenilir başlangıç değerleri verebilir. Böylece nesneyi kullanmadan önce her alanı dışarıdan tek tek ayarlama zorunluluğu azalır.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2951.663,
+   "bit": 2966.243,
+   "metin": "c kurulduğunda maas 1000 olur. Bu örnekte üye başlatma listesi yapıcının gövdesinden önce başlangıç değerini verir. Varsayılan yapıcıyı parametreli yapıcıyla karıştırırsak Calisan c; biçiminde kurulum mümkün olmayabilir.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2967.083,
+   "bit": 2980.943,
+   "metin": "Parametreli yapıcı, nesne kurulurken gelen değerleri üyelere aktarır. Bu Kitap örneğinde sayfa sayısı nesne kurulurken verilerek eksik başlangıç durumu önlenir. Yapıcı adı yine sınıf adıyla aynıdır ve dönüş türü yoktur.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 2981.703,
+   "bit": 2996.323,
+   "metin": "k nesnesi kurulurken 22 yapıcı parametresine gider, sonra sayfa alanı 22 olur ve çıktı 22’dir. Argümanı normal metot çağrısı gibi k.Kitap(22) yazmayız; yapıcı nesne kurulumunun parçasıdır.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 2996.323,
+   "bit": 3017.123,
+   "metin": "Yıkıcı sınıf adı önüne tilde koyarak yazılır, dönüş türü ve parametresi olmaz. Yerel nesnenin kapsamı sona erince otomatik çağrılır. Bu, nesnenin ömrünün bittiğini ve tuttuğu kaynakların temizlenmesi gerektiğini gösterir. Yıkıcı nesnenin ömrü bitince kaynaklarını temizler; bellek serbest bırakma ayrı yaşam döngüsü mekanizmasıdır.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3017.643,
+   "bit": 3031.283,
+   "metin": "Çıktıda önce kuruldu, main kapanırken bitti görülür. Yıkıcıyı parametreli fonksiyon gibi düşünmeyiz ve nesne daha yaşarken elle çağırmayız. Nesne ömrünü sınırlayan kapsam, çağrı sırasını anlamamıza yardım eder.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3031.823,
+   "bit": 3049.923,
+   "metin": "Üye fonksiyonun bildirimi class içinde kalabilir, gövdesini dışarıda yazabiliriz. Kapsam çözünürlük operatörü ::, yaz fonksiyonunun Programlama sınıfına ait olduğunu belirtir. Bildirim ile dış tanımın adı ve imzası eşleşmelidir.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3049.923,
+   "bit": 3066.983,
+   "metin": "Programlama::yaz içindeki çift iki nokta sınıf kapsamını gösterir; nesneden çağırırken ise p.yaz() biçiminde tek nokta kullanılır. Bu semboller iki ayrı işi yapar: biri tanımın sahibini, diğeri nesne üyesine erişimi belirtir.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3067.763,
+   "bit": 3079.623,
+   "metin": "Nokta operatörü, belirli bir nesnenin public üye değişkenine veya üye fonksiyonuna ulaşır. Önce sınıftan nesne kurarız, sonra nesne adını, noktayı ve üye adını yazarız.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3080.263,
+   "bit": 3093.903,
+   "metin": "Bu çağrı 7 yazdırır. Nokta operatörü sınıfın private alanlarını görünür yapmaz; yalnız erişim izni olan public üyeler kullanılabilir. Sınıf adından static olmayan nesne üyesine noktayla değil, nesne örneği üzerinden gideriz.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3094.343,
+   "bit": 3110.843,
+   "metin": "Private veri doğrudan dışarıdan değiştirilemez; sınıfın public metodu kontrollü erişim sağlar. Bu örnekte yarıçap yalnız pozitifse atanır. Alan metodu nesnenin sakladığı yarıçapı kullanır; kullanıcı iç alanın nasıl saklandığını bilmek zorunda değildir.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3111.483,
+   "bit": 3128.803,
+   "metin": "Daire d; d.yaricapAta(3); d.alan() sonucu 28.26 olur. d.r yazmak private erişimi ihlal eder. Public alanı doğrudan açmak kolay görünür ama doğrulama kuralını atlatır; metot bu kuralı tek yerde uygular.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3128.803,
+   "bit": 3144.283,
+   "metin": "Sınıf yeni bir kullanıcı tanımlı türdür; nesne o türden oluşturulmuş örnektir. Üye değişken nesnenin durumunu, üye fonksiyon davranışını temsil eder. Constructor nesneyi kurar, destructor ömrü bitince temizler.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3144.683,
+   "bit": 3159.503,
+   "metin": "Bu terimleri ayırınca kodu izlemek kolaylaşır: class tanımı ortak yapıyı verir, nesne adı hangi örneğe eriştiğimizi belirler. public/private erişimi, nokta çağrısı nesne üyesini, :: ise sınıf kapsamını belirtir.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3159.883,
+   "bit": 3175.403,
+   "metin": "Şimdi parçaları birleştirelim. Yapıcı yarıçapı alıp private alana koyar; alan metodu aynı nesnenin değerinden hesap yapar. Böylece yarıçapı nesne kurulurken veririz; bu örnekte yarıçapın pozitif olup olmadığı denetlenmez.",
+   "konusmaci": "Can",
+   "unite": 14
+  },
+  {
+   "bas": 3176.303,
+   "bit": 3193.283,
+   "metin": "Nesne Daire d(3) sırasında kurulur. d.alan() nokta ile public metoda gider ve 28.26 yazdırır. Sınıf adı türü, d örneği durumu, constructor başlangıcı; bunların hepsini tek satırda birbirine karıştırmadan okuyabiliriz.",
+   "konusmaci": "Ayse",
+   "unite": 14
+  },
+  {
+   "bas": 3194.043,
+   "bit": 3237.283,
+   "metin": "Daire alanı ve silindir hacmi farklı hesaplamalardır. Bu silindir örneğinde yarıçap 1, yükseklik 3 ve örneğe özel pi sabiti 3. Hacim metodu pi çarpı yarıçapın karesi çarpı yükseklik değerini döndürür: 3 çarpı 1 çarpı 1 çarpı 3, yani 9. Daire örneğindeki 3,14 yerine bu örnekte hesaplamayı kolaylaştırmak için pi değerini 3 alıyoruz. Bu yedi ünitede kodu okurken önce değişkenlerin ve indislerin neyi gösterdiğine, ardından doğru işlem sırasına ve gerçek çıktıya baktık. Bir örneği kendi başınıza izlerken önce beklenen sonucu düşünün, sonra kodun hangi adımda o sonucu ürettiğini kontrol edin. Çalışmalarınızda başarılar.",
+   "konusmaci": "Can",
+   "unite": 14
+  }
+ ]
+}
