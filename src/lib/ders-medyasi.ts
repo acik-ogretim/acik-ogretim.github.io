@@ -115,6 +115,8 @@ const transcriptSources = import.meta.glob([
   "../../data/calisma-odasi-medya/web-tasariminin-temelleri/youtube-qYlf-SDc4uU.json",
   "../../data/calisma-odasi-medya/gorsel-kimlik-ve-marka-tasarimi/youtube-kvDyJKKdd1M.json",
   "../../data/calisma-odasi-medya/illustrasyon/youtube-1TQfwfZVxAE.json",
+  "../../data/calisma-odasi-medya/modern-felsefe-i/youtube-1250L9CD2Fg.json",
+  "../../data/calisma-odasi-medya/tarih-felsefesi-i/youtube-PmzMwee1iNI.json",
 ], { eager: true, import: "default" });
 const transcriptSchema = z.object({
   ders: z.string(), medya: z.string(), videoId: z.string(), sure: z.number().positive(),
