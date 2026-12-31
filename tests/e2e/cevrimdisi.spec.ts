@@ -274,6 +274,41 @@ test('6d. Sonra seçilen aynı sürüm her girişte tekrar gösterilmez', async 
   expect(await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))).toBe(true);
 });
 
+test('6e. consent and an active download take precedence over the update banner', async ({ page }, info) => {
+  await page.goto(A.yol);
+  await calisanHazir(page);
+  await test_('sw');
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.update());
+  const bant = page.locator('#surum-bandi');
+  await expect(bant).toBeVisible({ timeout: 60000 });
+  // A test build without a GA measurement ID has no consent element. Use the same DOM contract.
+  await page.evaluate(() => {
+    let panel = document.querySelector<HTMLElement>('[data-google-analytics-consent]');
+    if (!panel) {
+      panel = document.createElement('aside');
+      panel.setAttribute('data-google-analytics-consent', '');
+      panel.textContent = 'İsteğe bağlı ziyaret analizi';
+      document.body.append(panel);
+    }
+    panel.hidden = false;
+  });
+  await expect(bant).toBeHidden();
+  await page.evaluate(() => { document.querySelector<HTMLElement>('[data-google-analytics-consent]')!.hidden = true; });
+  await expect(bant).toBeVisible();
+  // Slow the actual course download, not the update worker installation.
+  await test_('yavas?ms=6000');
+  const dugme = page.locator('#cevrimdisi-indir');
+  await expect(dugme).toHaveAttribute('data-durum', 'yok');
+  await dugme.click();
+  await expect(bant).toHaveAttribute('data-indirme', '');
+  await expect(bant).toBeHidden();
+  await ekran(page, info, '6e-indirme-korundu');
+  await test_('yavas?ms=0');
+  await expect(dugme).toHaveAttribute('data-durum', 'hazir', { timeout: 60000 });
+  await expect(bant).not.toHaveAttribute('data-indirme', '');
+  await expect(bant).toBeVisible();
+});
+
 test('7. yavaş ağ: 3 saniye sonra kayıtlı sayfa açılır', async ({ page }) => {
   await page.goto('/');
   await calisanHazir(page);

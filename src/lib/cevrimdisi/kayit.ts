@@ -3,7 +3,7 @@
 // that will not open offline, warms department pages in the background and runs the download housekeeping.
 import { bildir } from "../bildirim";
 import { anahtarUrl, dersKimligi, dersYolu } from "./anahtar";
-import { CEVRIMDISI_OLAYI, bakim, destekVar, listele } from "./istemci";
+import { CEVRIMDISI_OLAYI, bakim, destekVar, indirmeSuruyor, listele } from "./istemci";
 
 const ISINMA_ANAHTARI = "cevrimdisi-bolumler";
 const BAKIM_ANAHTARI = "cevrimdisi-son-bakim";
@@ -27,11 +27,19 @@ function oturumYaz(key: string, value: string): boolean {
   try { sessionStorage.setItem(key, value); return true; } catch { return false; }
 }
 
+function izinKartiAcik(): boolean {
+  return !!document.querySelector("[data-google-analytics-consent]:not([hidden])");
+}
+
+function yenilemeEngelli(): boolean {
+  return indirmeSuruyor() || izinKartiAcik();
+}
+
 /** Do not reload or auto-activate from a course, study room, settings or other work session. */
 function bosGezinme(): boolean {
   const p = location.pathname.split("/").filter(Boolean);
   return navigator.onLine && document.visibilityState === "visible" && !etkilesimVar
-    && p.length <= 2 && !location.hash && !location.search
+    && !yenilemeEngelli() && p.length <= 2 && !location.hash && !location.search
     && !document.querySelector("dialog[open], [contenteditable='true']:focus, input:focus, textarea:focus, select:focus")
     && !document.querySelector("form:focus-within");
 }
@@ -60,6 +68,7 @@ function surumBandi(bekleyen: ServiceWorker, surum?: string): void {
   yenile.className = "surum-bandi-dugme";
   yenile.textContent = "Yenile";
   yenile.addEventListener("click", () => {
+    if (yenilemeEngelli()) return;
     onayVerildi = true;
     yenile.disabled = true;
     bekleyen.postMessage({ tur: "atla" });
@@ -74,12 +83,16 @@ function surumBandi(bekleyen: ServiceWorker, surum?: string): void {
     if (surum) oturumYaz(SONRA_SURUM, surum);
     bant.remove();
   });
+  bant.toggleAttribute("data-indirme", indirmeSuruyor());
   bant.append(metin, yenile, kapat);
   document.body.append(bant);
 }
 
 function guncellemeyiIzle(kayit: ServiceWorkerRegistration): void {
   const gorulen = new WeakSet<ServiceWorker>();
+  window.addEventListener(CEVRIMDISI_OLAYI, () => {
+    document.getElementById("surum-bandi")?.toggleAttribute("data-indirme", indirmeSuruyor());
+  });
   const uygunSurumuIsle = async (w: ServiceWorker) => {
     const bilgi = await workerSor<{ surum?: string }>(w, { tur: "surum" });
     const surum = bilgi?.surum;
@@ -110,7 +123,7 @@ function guncellemeyiIzle(kayit: ServiceWorkerRegistration): void {
     // Never reload a page that acquired learner input while the worker was installing.
     if (onayVerildi) {
       onayVerildi = false;
-      location.reload();
+      if (!yenilemeEngelli()) location.reload();
     } else if (otomatikSurum && bosGezinme() && oturumYaz(ATLANAN_SURUM, otomatikSurum)) {
       otomatikSurum = null;
       location.reload();

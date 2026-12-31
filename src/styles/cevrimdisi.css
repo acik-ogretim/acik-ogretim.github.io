@@ -41,6 +41,11 @@ html[data-cevrimdisi] a[data-cevrimdisi-yok]:focus-visible {
   font-size: 15px;
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.14);
 }
+/* Give the consent decision its own space; never offer reload during a course download. */
+.surum-bandi[data-indirme],
+body:has([data-google-analytics-consent]:not([hidden])) .surum-bandi {
+  display: none;
+}
 .surum-bandi-dugme {
   min-height: 44px;
   padding: 0 16px;

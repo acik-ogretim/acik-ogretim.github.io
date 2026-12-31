@@ -79,6 +79,8 @@ export async function hedefBul(uni: string, ders: string, ad?: string): Promise<
 const suren = new Map<string, Promise<DersMeta | null>>();
 
 export const indiriliyorMu = (uni: string, ders: string): boolean => suren.has(dersKimligi(uni, ders));
+/** A foreground course download must never be interrupted by a page reload. */
+export const indirmeSuruyor = (): boolean => suren.size > 0;
 
 type BgKayit = EventTarget & { id: string; downloaded: number; abort(): Promise<boolean> };
 type BgYonetici = {
