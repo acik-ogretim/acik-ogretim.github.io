@@ -11,6 +11,7 @@ import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { decode } from "he";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
+import { writtenTopic } from "./lib/konu-anlatimi-kaynak.mjs";
 import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
 
 const kok = resolve(import.meta.dirname, "..");
@@ -551,8 +552,10 @@ async function paketle(ders) {
   if (existsSync(anlatimYolu)) {
     const anlatimlar = oku(anlatimYolu);
     for (const k of konuListesi) {
-      const a = anlatimlar[k.no];
-      if (typeof a === "string" && a.trim() && !RED_ANLATIM_RE.test(a)) k.anlatim = a;
+      const result = writtenTopic(anlatimlar, k);
+      if (result.status === "stale" || result.status === "legacy-review")
+        console.warn(`[anlatim-kaynak] ${UNI}/${ders} ${k.no} ${k.baslik}: ${result.status}`);
+      if (result.text && !RED_ANLATIM_RE.test(result.text)) k.anlatim = result.text;
     }
     console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.anlatim).length} konuda yazılı konu anlatımı`);
   }
