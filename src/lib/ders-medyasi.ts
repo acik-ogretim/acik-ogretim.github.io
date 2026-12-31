@@ -3,6 +3,7 @@
 // video and audio files on medya.zeki.website). The same YouTube video in both sources shows once.
 // The data files keep their Turkish keys (quoted below); everything in code is English.
 import { z } from "zod";
+import { timedTranscriptRows, ownedAudioTranscript } from "./media-transcript.mjs";
 import raw from "../data/youtube-videolar.json";
 import yayinDisi from "../data/youtube-yayin-disi.json";
 
@@ -22,6 +23,8 @@ export interface Video {
 export interface AudioTrack {
   title: string;
   src: string;
+  transcriptId?: string;
+  transcript?: Chapter[];
 }
 export interface CourseMedia {
   videos: Video[];
@@ -96,7 +99,7 @@ export function mergeMedia(summaries: unknown[], contract: unknown): CourseMedia
 const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { eager: true, import: "default" });
 
 // Server-only lookup by actual sidecar name. No eager import or hand-maintained list.
-const transcriptSources = import.meta.glob("../../data/calisma-odasi-medya/*/youtube-*.json", { import: "default" });
+const transcriptSources = import.meta.glob("../../data/calisma-odasi-medya/*/*.json", { import: "default" });
 const transcriptCourseIds = new Set(Object.keys(transcriptSources).map(path => path.split("/").at(-2)));
 export const hasTranscriptCandidate = (course: string): boolean => transcriptCourseIds.has(course);
 const transcriptSchema = z.object({
@@ -109,10 +112,7 @@ export function ownedTranscript(raw: unknown, scope: string, id: string): Chapte
   if (!parsed.success) return;
   const d = parsed.data;
   if (d.ders !== scope || d.videoId !== id || d.medya !== "youtube-" + id) return;
-  const tolerance = Math.min(30, Math.max(3, d.sure * 0.05));
-  if (d.satirlar[0]!.bas > tolerance || d.satirlar.at(-1)!.bit < d.sure - tolerance ||
-      d.satirlar.some((r, i) => r.bit <= r.bas || r.bit > d.sure + 2 || (i > 0 && r.bas < d.satirlar[i - 1]!.bas))) return;
-  return d.satirlar.map((r) => ({sec: r.bas, title: r.metin}));
+  return timedTranscriptRows(d.satirlar, d.sure);
 }
 
 const SOCIAL_WORK_SOCIOLOGY_DEPARTMENTS = new Set(["sosyal-hizmet", "sosyal-hizmetler"]);
@@ -152,20 +152,43 @@ export function courseMedia(uni: string, course: string, route?: { department: s
  */
 export async function courseMediaWithTranscripts(uni: string, course: string, route?: { department: string; code?: string }): Promise<CourseMedia> {
   const media = courseMedia(uni, course, route);
+  const key = uni === "ataturk-aof" ? course : `${uni}--${course}`;
+  const contract = contracts[`../../data/calisma-odasi-medya/${key}.json`] as { uni?: string; ders?: string; medyalar?: Array<{ tur?: string; id?: string; kaynak?: string; dokum?: string; dokumKaniti?: unknown }> } | undefined;
   const videos = await Promise.all(media.videos.map(async (v) => {
     if (!v.id || !/^[\w-]{11}$/.test(v.id)) return v;
-    const loader = transcriptSources[`../../data/calisma-odasi-medya/${course}/youtube-${v.id}.json`];
+    const base = `../../data/calisma-odasi-medya/${course}/youtube-${v.id}`;
+    let loader = transcriptSources[`${base}.json`];
+    // Legacy pointers are part of the existing exact course contract, never searched by title.
+    if (!loader && contract?.uni === uni && contract?.ders === course) {
+      const legacy = contract.medyalar?.filter(m => m.tur === "youtube" && m.kaynak === v.id && m.id === `youtube-${v.id}`) ?? [];
+      if (legacy.length === 1 && legacy[0]!.dokum === `youtube-${v.id}-dokum.json`) loader = transcriptSources[`${base}-dokum.json`];
+    }
     if (!loader) return v;
     const transcript = ownedTranscript(await loader(), `${uni}/${course}`, v.id);
     return transcript ? { ...v, transcript } : v;
   }));
-  return { ...media, videos };
+  const audios = await Promise.all(media.audios.map(async a => {
+    if (contract?.uni !== uni || contract?.ders !== course) return a;
+    const candidates = (contract.medyalar ?? []).filter(m => m.tur === "ses" && m.kaynak === a.src && m.dokumKaniti);
+    if (candidates.length !== 1) return a;
+    const m = candidates[0]!;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m.id ?? "")) return a;
+    const loader = transcriptSources[`../../data/calisma-odasi-medya/${course}/${m.id}.json`];
+    if (!loader) return a;
+    const transcript = await ownedAudioTranscript(await loader(), `${uni}/${course}`, m);
+    return transcript ? { ...a, transcriptId: `ses-${m.id}`, transcript } : a;
+  }));
+  return { ...media, videos, audios };
 }
 /** The exact same byte projection feeds the public route and offline package directory.
  * Only time point and spoken line, never raw sidecar metadata or unverified topic tags.
  */
 export function transcriptFiles(media: CourseMedia): { mediaId: string; yol: string; metin: string }[] {
-  return media.videos.flatMap(v => v.id && v.transcript?.length
+  const videos = media.videos.flatMap(v => v.id && v.transcript?.length
     ? [{ mediaId: `youtube-${v.id}`, yol: `medya/youtube-${v.id}.json`, metin: JSON.stringify(v.transcript) }]
     : []);
+  const audios = media.audios.flatMap(a => a.transcriptId && a.transcript?.length
+    ? [{ mediaId: a.transcriptId, yol: `medya/${a.transcriptId}.json`, metin: JSON.stringify(a.transcript) }]
+    : []);
+  return [...videos, ...audios];
 }

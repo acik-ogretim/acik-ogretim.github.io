@@ -33,3 +33,6 @@ DURUM_DIST=dist npm run test:e2e:durum
 ```
 
 Yerel Chrome kullanılacaksa `PW_CHROMIUM_PATH` verilir. Ekran görüntüleri `/tmp/durum-ekran/` altındadır. Tam derleme için disk yeterli değilse `ONIZLEME_BOLUMLERI` ile önizleme yapılır; canlı tam derleme GitHub Actions kanıtıyla ayrıca doğrulanır. Şema testi her çalışma odası paketini oynatıcının gerçek şemasıyla denetler.
+
+### Ders sayfasında ayrı ses ve video dökümleri (31 Aralık 2026)
+Ders medyası, video ve sesin kendi kimliği ve zaman çizelgesine göre döküm bağlantısı gösterir. Ortak `media-transcript` doğrulayıcısı ve `medya/<kimlik>.json` uç noktası konuşma metnini yalnız açıldığında indirir; çevrimdışı paketle aynı baytları kullanır. Sesin zamanları bir videodan türetilmez. Ses bağlantısındaki `dokumKaniti` alanı gerçek üretim kaynağına, ders/URL/süre ve satır özetine bağlanır; eski ses hash bilgisi olmayanı ayrı kanıt türüyle belirtir. Geçersiz veya farklı ses/video kimliği yayımlanmaz. Ders anlatımı ve konu özeti ayrı içerik alanlarıdır.

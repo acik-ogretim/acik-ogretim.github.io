@@ -68,7 +68,7 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
               )}
               {v.transcript && v.id && (
                 <details class="mt-2" data-transcript-src={paketDosyalari.medya(uni, course, `youtube-${v.id}`)} data-transcript-video={v.id} data-transcript-count={v.transcript.length}>
-                  <summary class="cursor-pointer text-sm text-muted-theme">Zaman kodlu döküm ({v.transcript.length})</summary>
+                  <summary class="cursor-pointer text-sm text-muted-theme">Video dökümü ({v.transcript.length})</summary>
                   <p class="mt-2 text-sm text-ink-muted" data-transcript-status role="status" aria-live="polite">Dökümü açınca yüklenir.</p>
                   <button type="button" class="btn-secondary mt-2 text-sm" data-transcript-retry hidden>Tekrar dene</button>
                   <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto" data-transcript-list hidden></ol>
@@ -89,6 +89,14 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
                 </span>
                 <span class="line-clamp-2">{a.title}</span>
               </a>
+              {a.transcriptId && a.transcript && (
+                <details class="mt-2" data-transcript-src={paketDosyalari.medya(uni, course, a.transcriptId)} data-transcript-audio-id={a.transcriptId} data-transcript-audio={a.src} data-transcript-count={a.transcript.length}>
+                  <summary class="cursor-pointer text-sm text-muted-theme">Ses dökümü ({a.transcript.length})</summary>
+                  <p class="mt-2 text-sm text-ink-muted" data-transcript-status role="status" aria-live="polite">Dökümü açınca yüklenir.</p>
+                  <button type="button" class="btn-secondary mt-2 text-sm" data-transcript-retry hidden>Tekrar dene</button>
+                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto" data-transcript-list hidden></ol>
+                </details>
+              )}
             </li>
           ))}
         </ul>

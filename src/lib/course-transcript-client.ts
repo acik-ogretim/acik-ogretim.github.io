@@ -26,8 +26,19 @@ export function bindCourseTranscripts(root: ParentNode = document): void {
     const status = detail.querySelector<HTMLElement>("[data-transcript-status]");
     const retry = detail.querySelector<HTMLButtonElement>("[data-transcript-retry]");
     const src = detail.dataset.transcriptSrc, id = detail.dataset.transcriptVideo;
+    const audioId = detail.dataset.transcriptAudioId, audioSrc = detail.dataset.transcriptAudio;
+    const videoMediaId = id && /^[\w-]{11}$/.test(id) ? `youtube-${id}` : null;
+    const audioMediaId = audioId && /^ses-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(audioId) ? audioId : null;
+    const mediaId = videoMediaId ?? audioMediaId;
+    let audioUrl: URL | undefined;
+    if (audioMediaId && audioSrc) {
+      try {
+        const url = new URL(audioSrc);
+        if (url.origin === "https://medya.zeki.website" && !url.username && !url.password && !url.search && !url.hash && /\.(mp3|m4a)$/i.test(url.pathname)) audioUrl = url;
+      } catch { /* Invalid audio never becomes a transcript link. */ }
+    }
     const expected = Number(detail.dataset.transcriptCount);
-    if (!list || !status || !retry || !src || !id || !/^[\w-]{11}$/.test(id)) continue;
+    if (!list || !status || !retry || !src || !mediaId || (videoMediaId && audioMediaId) || (audioMediaId && !audioUrl)) continue;
     let state = "idle";
     const load = async () => {
       if (!detail.open || state === "loading" || state === "done") return;
@@ -37,7 +48,7 @@ export function bindCourseTranscripts(root: ParentNode = document): void {
       status.textContent = "Döküm yükleniyor…";
       try {
         const url = new URL(src, location.origin);
-        if (url.origin !== location.origin || !url.pathname.endsWith(`/medya/youtube-${id}.json`)) throw new Error();
+        if (url.origin !== location.origin || !url.pathname.endsWith(`/medya/${mediaId}.json`)) throw new Error();
         const response = await fetch(url);
         if (!response.ok) throw new Error();
         const rows = transcriptRows(await response.json(), expected);
@@ -46,7 +57,7 @@ export function bindCourseTranscripts(root: ParentNode = document): void {
         for (const row of rows) {
           const li = document.createElement("li");
           const a = document.createElement("a");
-          a.href = `https://youtu.be/${id}?t=${Math.floor(row.sec)}`;
+          a.href = audioUrl ? `${audioUrl.href}#t=${Math.floor(row.sec)}` : `https://youtu.be/${id}?t=${Math.floor(row.sec)}`;
           a.target = "_blank"; a.rel = "noopener";
           a.dataset.disBaglanti = "";
           a.className = "flex gap-2 text-sm text-theme hover:underline";

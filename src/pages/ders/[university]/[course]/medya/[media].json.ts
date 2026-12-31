@@ -1,4 +1,4 @@
-// Only verified, first-party course-video captions. The raw sidecar is never returned.
+// Only verified, first-party video and audio transcripts. The raw sidecar is never returned.
 import type { APIRoute, GetStaticPaths } from "astro";
 import { canonicalDepartments, ortakHedefler } from "../../../../../lib/kanonik";
 import { courseMediaWithTranscripts, hasTranscriptCandidate, transcriptFiles } from "../../../../../lib/ders-medyasi";

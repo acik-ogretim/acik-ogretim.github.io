@@ -126,7 +126,7 @@ describe("AUZEF Türk Dili I video versions", () => {
     const { videos } = await courseMediaWithTranscripts("auzef", "turk-dili-i");
     expect(videos.map((v) => v.id)).toEqual(["TFtskl5QzXI", "B8aLT7OHYyg"]);
     expect(videos.map((v) => v.chapters?.length)).toEqual([23, 23]);
-    expect(videos[0]?.transcript).toBeUndefined();
+    expect(videos[0]?.transcript).toHaveLength(634);
   });
 });
 
