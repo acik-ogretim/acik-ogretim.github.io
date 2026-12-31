@@ -29,6 +29,7 @@ export function buyukHarfiDuzelt(metin) {
     s[i - 1] === "’" || s[i - 1] === "'" || (i > 0 && kucuk.has(w)) ? w : w[0].toLocaleUpperCase(yer) + w.slice(1),
   );
 }
+export const topicDisplayTitle = (title) => buyukHarfiDuzelt(title.replace(/^\d+\.\d+(?:\.\d+)*\.?\s+(?=\S)/, ""));
 const kitapKok = resolve(kok, process.env.KITAP_DIZINI ?? "../ders-kitaplari");
 const cikti = process.env.CALISMA_CIKTI ? resolve(kok, process.env.CALISMA_CIKTI) : join(kok, "src", "data", "calisma-odasi");
 const TUM_UNIVERSITELER = ["ataturk-aof", "anadolu-aof", "auzef"];
@@ -552,7 +553,8 @@ async function paketle(ders) {
   if (existsSync(anlatimYolu)) {
     const anlatimlar = oku(anlatimYolu);
     for (const k of konuListesi) {
-      const result = writtenTopic(anlatimlar, k);
+      // Match the exact display title used by the packaged topic; PDFs may print it in all caps.
+      const result = writtenTopic(anlatimlar, { ...k, baslik: topicDisplayTitle(k.baslik) });
       if (result.status === "stale" || result.status === "legacy-review")
         console.warn(`[anlatim-kaynak] ${UNI}/${ders} ${k.no} ${k.baslik}: ${result.status}`);
       if (result.text && !RED_ANLATIM_RE.test(result.text)) k.anlatim = result.text;
@@ -647,7 +649,7 @@ async function paketle(ders) {
   for (const v of videolar) for (const s of v.satirlar) if (s.konu && takma.has(s.konu)) s.konu = takma.get(s.konu);
   const sayac = new Map();
   for (const k of konuListesi) {
-    k.baslik = buyukHarfiDuzelt(k.baslik.replace(/^\d+\.\d+(?:\.\d+)*\.?\s+(?=\S)/, ""));
+    k.baslik = topicDisplayTitle(k.baslik);
     const derinlik = k.no.split(".").length;
     const say = sayac.get(k.unite) ?? [];
     say.length = Math.max(say.length, derinlik);
