@@ -64,12 +64,16 @@ export function syncProgramPlaylists(root, production) {
   const registry = JSON.parse(readFileSync(registryPath, "utf8"));
   if (!Array.isArray(registry.listeler)) throw new Error("Invalid playlist registry");
   const links = new Map();
+  const nonPublic = new Set();
   for (const entry of registry.listeler) {
-    if (entry?.mevcut?.gizlilik !== "public") continue;
     const department = entry.tur === "ortak" ? "ortak" :
       entry.tur === "bolum" ? entry.bolum : null;
     if (!department || !entry.kurum || !/^[A-Za-z0-9_-]+$/.test(entry.id ?? "")) continue;
     const key = `${entry.kurum}/${department}`;
+    if (entry.mevcut?.gizlilik !== "public") {
+      if (["private", "unlisted"].includes(entry.mevcut?.gizlilik)) nonPublic.add(key);
+      continue;
+    }
     if (links.has(key) && links.get(key) !== entry.id) throw new Error(`Duplicate playlist: ${key}`);
     links.set(key, entry.id);
   }
@@ -82,7 +86,7 @@ export function syncProgramPlaylists(root, production) {
       if (id) {
         department.youtubePlaylistId = id;
         count++;
-      } else {
+      } else if (nonPublic.has(`${university.id}/${department.id}`)) {
         delete department.youtubePlaylistId;
       }
     }
@@ -92,8 +96,45 @@ export function syncProgramPlaylists(root, production) {
   return count;
 }
 
-export function connect(root, production, content) {
-  syncProgramPlaylists(root, production);
+// Only completed, public, matching publication receipts and packages qualify.
+export function nativeReceiptVideos(production, allowedIds) {
+  if (!production) return [];
+  const found = [];
+  for (const [dir, uni] of [["ata-aof", "ataturk-aof"], ["ataturk-aof", "ataturk-aof"], ["anadolu-aof", "anadolu-aof"], ["auzef", "auzef"], ["ankuzef", "ankuzef"]]) {
+    const base = join(production, "data", dir, "yayin/youtube");
+    const states = join(base, "durum");
+    if (!existsSync(states)) continue;
+    for (const file of readdirSync(states).filter((f) => f.endsWith(".json"))) {
+      const state = JSON.parse(readFileSync(join(states, file), "utf8"));
+      const id = state.video_id;
+      if (!isValidId(id) || (allowedIds && !allowedIds.has(id))) continue;
+      const receipt = state.publication_receipt;
+      const slug = state.ders_id;
+      const exam = state.sinav;
+      if (receipt?.type !== "course-publication" || receipt.version !== 1 ||
+          receipt.institution !== dir || receipt.course !== slug || receipt.exam !== exam ||
+          !/^[a-f0-9]{64}$/.test(receipt.inputDigest ?? "") ||
+          !/^[a-z0-9-]+$/.test(slug ?? "") || !["vize", "final"].includes(exam) ||
+          ![slug + ".json", slug + "-" + exam + ".json"].includes(file) ||
+          state.video !== id || videoId(state.url) !== id || state.gizlilik !== "public" ||
+          !state.tamam || !state.acik || !Number.isFinite(Date.parse(state.tamam)) ||
+          !Number.isFinite(Date.parse(state.acik)) || videoExamSlot(state.title) !== exam) continue;
+      const packagePath = join(base, "paket", slug + "-" + exam + ".json");
+      if (!existsSync(packagePath)) continue;
+      const pkg = JSON.parse(readFileSync(packagePath, "utf8"));
+      if (pkg.title !== state.title || pkg.privacyStatus !== "public") continue;
+      const playlist = (state.playlist_ids ?? []).find((p) => /^[A-Za-z0-9_-]+$/.test(p) && (pkg.playlistIds ?? []).includes(p));
+      found.push({ uni, slug, id, video: { baslik: state.title, url: `https://youtu.be/${id}`, ...(playlist ? { liste: `https://www.youtube.com/playlist?list=${playlist}` } : {}) } });
+    }
+  }
+  return found;
+}
+
+export function connect(root, production, content, { receiptIds } = {}) {
+  const scoped = receiptIds !== undefined;
+  const allowedIds = scoped ? new Set(receiptIds) : undefined;
+  if (!scoped) syncProgramPlaylists(root, production);
+  const nativeIds = new Map();
   const path = join(root, "src/data/youtube-videolar.json");
   const rawCatalog = readFileSync(path, "utf8");
   const catalogSpace = /^\{\r?\n "(?! )/u.test(rawCatalog) ? 1 : 2;
@@ -174,7 +215,7 @@ export function connect(root, production, content) {
     const parsedId = videoId(match[2]);
     if (c && isValidId(parsedId) && !ids[c.id]) ids[c.id] = parsedId;
   }
-  for (const [slug, id] of Object.entries(ids)) {
+  if (!scoped) for (const [slug, id] of Object.entries(ids)) {
     const key = `ataturk-aof/${slug}`;
     if (!isAllowedCourse("ataturk-aof", slug) || excluded(key, id)) continue;
     const list = source.dersler[key] ?? [];
@@ -188,7 +229,7 @@ export function connect(root, production, content) {
     }
     if (list.length > 0) source.dersler[key] = list;
   }
-  if (content && existsSync(join(content, "dersler")))
+  if (!scoped && content && existsSync(join(content, "dersler")))
     for (const code of readdirSync(join(content, "dersler"))) {
       const p = join(content, "dersler", code, "youtube/paket.json");
       if (!existsSync(p)) continue;
@@ -209,6 +250,19 @@ export function connect(root, production, content) {
       }
       if (list.length > 0) source.dersler[key] = list;
     }
+  for (const { uni, slug, id, video } of nativeReceiptVideos(production, allowedIds)) {
+    const key = `${uni}/${slug}`;
+    if (!knownByUni.get(uni)?.has(slug) || excluded(key, id)) continue;
+    const list = source.dersler[key] ?? [];
+    const same = list.find((v) => videoId(v.url) === id);
+    if (same && videoExamSlot(same.baslik) !== videoExamSlot(video.baslik)) continue;
+    if (!same && !canAppendLegacyVideo(list, id, video.baslik)) continue;
+    if (!same) list.push(video);
+    source.dersler[key] = list;
+    rememberNewLink(key, id);
+    if (!nativeIds.has(key)) nativeIds.set(key, new Set());
+    nativeIds.get(key).add(id);
+  }
   const writeJsonIfChanged = (targetPath, nextValue, space) => {
     if (existsSync(targetPath)) {
       const prevRaw = readFileSync(targetPath, "utf8");
@@ -225,6 +279,7 @@ export function connect(root, production, content) {
     );
   };
   for (const [key, videos] of Object.entries(source.dersler)) {
+    if (scoped) continue;
     const filtered = (Array.isArray(videos) ? videos : []).filter(
       (v) => !excluded(key, videoId(v.url)),
     );
@@ -239,6 +294,7 @@ export function connect(root, production, content) {
     ...Object.keys(source.calismaDisi ?? {}),
   ]);
   for (const key of targetKeys) {
+    if (scoped && !nativeIds.has(key)) continue;
     const videos = source.dersler[key] ?? [];
     const addedIds = newlyLinkedIds.get(key) ?? new Set();
     const [uni, ders] = key.split("/");
@@ -254,11 +310,12 @@ export function connect(root, production, content) {
       contract = existsSync(contractPath)
         ? JSON.parse(readFileSync(contractPath, "utf8"))
         : { v: 1, uni, ders, medyalar: [] };
-      contract.medyalar = (contract.medyalar ?? []).filter(
+      contract.medyalar = scoped ? (contract.medyalar ?? []) : (contract.medyalar ?? []).filter(
         (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
       );
       for (const video of videos) {
         const id = videoId(video.url);
+        if (scoped && !nativeIds.get(key)?.has(id)) continue;
         const alreadyInContract = contract.medyalar.some(
           (m) => m.tur === "youtube" && m.kaynak === id,
         );
@@ -272,11 +329,15 @@ export function connect(root, production, content) {
     const roomPath = join(root, "src/data/calisma-odasi", `${fileKey}.json`);
     if (existsSync(roomPath)) {
       const room = JSON.parse(readFileSync(roomPath, "utf8"));
-      room.medyalar = (room.medyalar ?? []).filter(
+      room.medyalar = scoped ? (room.medyalar ?? []) : (room.medyalar ?? []).filter(
         (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
       );
       for (const video of videos) {
         const id = videoId(video.url);
+        if (scoped && !nativeIds.get(key)?.has(id)) continue;
+        if (nativeIds.get(key)?.has(id) && !room.medyalar.some((m) => m.tur === "youtube" && m.kaynak === id)) {
+          room.medyalar = mergeVideo(room.medyalar, video).map((m) => m.kaynak === id ? { ...m, sure: null, satirlar: [], konuAraliklari: {} } : m);
+        }
         const existingRoomMedia = room.medyalar.find(
           (m) => m.tur === "youtube" && m.kaynak === id,
         );
@@ -293,19 +354,23 @@ export function connect(root, production, content) {
     const manifestPath = join(calismaDir, "manifest.json");
     if (existsSync(manifestPath)) {
       const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-      if (Array.isArray(manifest.medyalar)) {
+      if (!scoped && Array.isArray(manifest.medyalar)) {
         manifest.medyalar = manifest.medyalar.filter(
           (m) => m.tur !== "youtube" || !excluded(key, m.kaynak),
         );
       }
-      if (Array.isArray(manifest.uniteler)) {
+      if (!scoped && Array.isArray(manifest.uniteler)) {
         for (const u of manifest.uniteler) {
           if (u?.videoId && excluded(key, u.videoId)) u.videoId = null;
         }
       }
       for (const video of videos) {
         const id = videoId(video.url);
+        if (scoped && !nativeIds.get(key)?.has(id)) continue;
         if (!Array.isArray(manifest.medyalar)) continue;
+        if (nativeIds.get(key)?.has(id) && !manifest.medyalar.some((m) => m.tur === "youtube" && m.kaynak === id)) {
+          manifest.medyalar = mergeVideo(manifest.medyalar, video).map((m) => m.kaynak === id ? { ...m, sure: null, konuAraliklari: {} } : m);
+        }
         const existingManifestMedia = manifest.medyalar.find(
           (m) => m.tur === "youtube" && m.kaynak === id,
         );
@@ -318,7 +383,7 @@ export function connect(root, production, content) {
       }
       writeJsonIfChanged(manifestPath, manifest, 0);
     }
-    if (existsSync(calismaDir)) {
+    if (!scoped && existsSync(calismaDir)) {
       for (const f of readdirSync(calismaDir).filter(
         (x) => x.startsWith("unite-") && x.endsWith(".json"),
       )) {
@@ -333,7 +398,7 @@ export function connect(root, production, content) {
       }
     }
     const icerikPath = join(root, "data/ders-icerik", uni, `${ders}.json`);
-    if (existsSync(icerikPath)) {
+    if (!scoped && existsSync(icerikPath)) {
       const icerik = JSON.parse(readFileSync(icerikPath, "utf8"));
       if (Array.isArray(icerik.videolar)) {
         const filtered = icerik.videolar.filter(

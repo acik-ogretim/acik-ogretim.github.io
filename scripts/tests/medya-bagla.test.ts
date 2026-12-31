@@ -11,7 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { refreshInventoryVideos } from "../durum-uret.mjs";
-import { connect, mergeVideo, syncProgramPlaylists, videoExamSlot, videoId } from "../medya-bagla.mjs";
+import { connect, mergeVideo, nativeReceiptVideos, syncProgramPlaylists, videoExamSlot, videoId } from "../medya-bagla.mjs";
 describe("published media connections", () => {
   it("links only exact public program and shared playlists, then stays idempotent", () => {
     const root = mkdtempSync(join(tmpdir(), "program-playlists-"));
@@ -23,7 +23,7 @@ describe("published media connections", () => {
         { id: "program", name: "Program" },
         { id: "ortak" },
         { id: "other", youtubePlaylistId: "stale" },
-      ] }, { id: "different", departments: [{ id: "program" }] }]));
+      ] }, { id: "different", departments: [{ id: "program", youtubePlaylistId: "PLverified" }] }]));
       writeFileSync(join(registry, "oynatma-listeleri.json"), JSON.stringify({ listeler: [
         { kurum: "uni", tur: "bolum", bolum: "program", id: "PLprogram", mevcut: { gizlilik: "public" } },
         { kurum: "uni", tur: "ortak", id: "PLcommon", mevcut: { gizlilik: "public" } },
@@ -35,7 +35,7 @@ describe("published media connections", () => {
         { id: "program", name: "Program", youtubePlaylistId: "PLprogram" },
         { id: "ortak", youtubePlaylistId: "PLcommon" },
         { id: "other" },
-      ] }, { id: "different", departments: [{ id: "program" }] }]);
+      ] }, { id: "different", departments: [{ id: "program", youtubePlaylistId: "PLverified" }] }]);
       expect(syncProgramPlaylists(root, root)).toBe(2);
       expect(readFileSync(universities, "utf8")).toBe(first);
     } finally {
@@ -43,6 +43,39 @@ describe("published media connections", () => {
     }
   });
 
+  it("accepts matching native receipt and package only, and imports a scoped link once", () => {
+    const root = mkdtempSync(join(tmpdir(), "native-receipt-"));
+    try {
+      const save = (name, data) => {
+        const file = join(root, name);
+        mkdirSync(resolve(file, ".."), { recursive: true });
+        writeFileSync(file, JSON.stringify(data));
+      };
+      const id = "FSvc29mmbnM";
+      const title = "Course Final Özeti";
+      const state = { publication_receipt: { type: "course-publication", version: 1, institution: "ata-aof", course: "course", exam: "final", inputDigest: "a".repeat(64) }, ders_id: "course", sinav: "final", video_id: id, video: id, url: `https://youtu.be/${id}`, title, gizlilik: "public", tamam: "2026-12-30T00:00:00Z", acik: "2026-12-30T00:00:00Z" };
+      save("data/ata-aof/yayin/youtube/durum/course-final.json", state);
+      save("data/ata-aof/yayin/youtube/paket/course-final.json", { title, privacyStatus: "private" });
+      expect(nativeReceiptVideos(root)).toEqual([]);
+      save("data/ata-aof/yayin/youtube/paket/course-final.json", { title, privacyStatus: "public" });
+      save("data/courses/ataturk-aof/example.json", [{ id: "course", name: "Course" }]);
+      save("src/data/youtube-videolar.json", { dersler: { "ataturk-aof/other": [{ baslik: "Other", url: "https://youtu.be/invalid" }] } });
+      save("src/data/calisma-odasi/course.json", { medyalar: [] });
+      save("public/calisma/ataturk-aof/course/manifest.json", { medyalar: [], uniteler: [] });
+      expect(nativeReceiptVideos(root, new Set([id]))).toHaveLength(1);
+      connect(root, root, "", { receiptIds: [id] });
+      const catalog = readFileSync(join(root, "src/data/youtube-videolar.json"), "utf8");
+      expect(JSON.parse(catalog).dersler["ataturk-aof/course"]).toEqual([{ baslik: title, url: state.url }]);
+      expect(JSON.parse(catalog).dersler["ataturk-aof/other"]).toHaveLength(1);
+      const room = JSON.parse(readFileSync(join(root, "src/data/calisma-odasi/course.json"), "utf8"));
+      expect(room.medyalar[0]).toMatchObject({ kaynak: id, sure: null, satirlar: [], konuAraliklari: {} });
+      connect(root, root, "", { receiptIds: [id] });
+      expect(readFileSync(join(root, "src/data/youtube-videolar.json"), "utf8")).toBe(catalog);
+      expect(JSON.parse(readFileSync(join(root, "src/data/calisma-odasi/course.json"), "utf8")).medyalar).toHaveLength(1);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
   it("recognizes existing ids and rejects invalid sources", () => {
     expect(videoId("https://youtu.be/wjR5nBMs6Jo")).toBe("wjR5nBMs6Jo");
     expect(videoId("https://youtu.be/invalid")).toBeNull();
