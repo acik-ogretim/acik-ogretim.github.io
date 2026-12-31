@@ -184,6 +184,18 @@ describe("konu konu akışı", () => {
     const html = uniteBaskiHtml(1, "Ünite", [k], [], new Map([["1.1", [soru("a", "1.1")]]]));
     expect(html.indexOf("Cevap anahtarı")).toBeGreaterThan(html.indexOf("Çıkmış sorular"));
   });
+  it("baskıda gerçek seçenek anahtarları, şekil ve ayrı cevap anahtarı korunur", () => {
+    const k = { no: "1.1", baslik: "Giriş", unite: 1, sayfa: 1, html: "", metin: "kitap", video: {}, gorsel: "/calisma/auzef/ders/gorsel/1.1.webp" };
+    const q = { ...soru("a", "1.1"), options: { A: "Bir", C: "Üç", E: "Beş" }, answer: "C" };
+    const html = uniteBaskiHtml(1, "Ünite", [k], [], new Map([["1.1", [q]]]), "anlatim");
+    expect(html).toContain('src="/calisma/auzef/ders/gorsel/1.1.webp"');
+    for (const key of ["A", "C", "E"]) expect(html).toContain(`class="co-baski-secenek-key">${key})</b>`);
+    expect(html).not.toContain('class="co-baski-secenek-key">B)');
+    expect(html).toContain("<b>1. C</b>");
+    expect(html.indexOf("Cevap anahtarı")).toBeGreaterThan(html.indexOf("Çıkmış sorular"));
+    const unsafe = uniteBaskiHtml(1, "Ünite", [{ ...k, gorsel: "javascript:alert(1)" }], [], new Map(), "anlatim");
+    expect(unsafe).not.toContain("javascript:");
+  });
   it("konu anlatımı sekmesinden yazdırınca anlatımın tamamını basar, özeti basmaz", () => {
     const k = { no: "1.1", baslik: "Giriş", unite: 1, sayfa: 1, html: "", metin: "kitap", video: {}, anlatim: "**Uzun** anlatım metni", calisma: { ozet: "Kısa özet cümlesi" } };
     const anlatim = uniteBaskiHtml(1, "Ünite", [k], [], new Map(), "anlatim");

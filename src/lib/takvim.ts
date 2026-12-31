@@ -54,6 +54,17 @@ const gunAdi = new Intl.DateTimeFormat("tr-TR", { weekday: "long", timeZone: "UT
 export const tarihAraligi = (e: Etkinlik) =>
   e.son === e.bas ? bicim.format(tarih(e.bas)) : bicim.formatRange(tarih(e.bas), tarih(e.son));
 
+/** Compact calendar tile; cross-month/year ranges retain both endpoints. */
+export function tarihRozeti(e: Pick<Etkinlik, "bas" | "son">): { gun: string; ay: string } {
+  const bas = tarih(e.bas), son = tarih(e.son);
+  const ay = new Intl.DateTimeFormat("tr-TR", { month: "short", timeZone: "UTC" });
+  const ayniAy = e.bas.slice(0, 7) === e.son.slice(0, 7);
+  if (ayniAy) return { gun: e.bas === e.son ? String(bas.getUTCDate()) : `${bas.getUTCDate()}–${son.getUTCDate()}`, ay: new Intl.DateTimeFormat("tr-TR", { month: "long", timeZone: "UTC" }).format(bas) };
+  const farkliYil = bas.getUTCFullYear() !== son.getUTCFullYear();
+  const ucu = (d: Date) => `${d.getUTCDate()} ${ay.format(d)}${farkliYil ? " " + d.getUTCFullYear() : ""}`;
+  return { gun: ucu(bas), ay: ucu(son) };
+}
+
 /** Weekday for one or two day events ("Cumartesi-Pazar"), length for longer ones ("15 gün"). */
 export const sureMetni = (e: Etkinlik) => {
   const n = gunFarki(e.bas, e.son) + 1;

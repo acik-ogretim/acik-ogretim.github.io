@@ -90,22 +90,23 @@ export function paketDizini(uni: string, course: Pick<Course, "id" | "name" | "c
     k.alt.forEach((a) => say(unit, k.no, a));
   };
   b.kitap.forEach((u) => u.konular.forEach((k) => say(u.unite, undefined, k)));
-  return {
+  const dizin = {
     v: 1,
     uni,
     ders: course.id,
     ad: course.name,
     kod: course.code,
     donem: course.semester,
-    surum: createHash("sha256").update(dosyalar.map((d) => d.metin).join("\n")).digest("hex").slice(0, 12),
-    uretim: new Date().toISOString(),
     uniteler: b.units
       .filter((u) => u > 0)
       .map((no) => ({ no, baslik: b.uniteAdi.get(no)?.baslik ?? "", konular: b.kitap.find((u) => u.unite === no)?.konular.map((k) => k.no) ?? [], soruSayisi: b.questions.filter((q) => q.unitNumber === no).length })),
     konular,
     medyalar: [],
-    dosyalar: dosyalar.map(({ yol, boyut }) => ({ yol, boyut })),
+    dosyalar: dosyalar.map(({ yol, boyut, metin }) => ({ yol, boyut, sha256: createHash("sha256").update(metin).digest("hex") })),
   };
+  // The entire directory (including topic/title changes and file contents) defines its
+  // revision. A rebuild with unchanged sources must produce byte-identical JSON.
+  return { ...dizin, surum: createHash("sha256").update(JSON.stringify(dizin)).digest("hex") };
 }
 
 /** Unit numbers per course, read once (the question files are large; getStaticPaths of the package routes asks per request in dev). */

@@ -818,3 +818,43 @@
 @media screen {
     .baski-cevap-anahtari { display: none; }
 }
+
+/* Keep instructional figures and tables inside the printed question column. */
+@media print {
+    html:not(.co-baskida) body .question-text,
+    html:not(.co-baskida) body .explanation-box {
+        orphans: 3;
+        widows: 3;
+        overflow-wrap: anywhere;
+    }
+    html:not(.co-baskida) body .question-text img,
+    html:not(.co-baskida) body .explanation-box img,
+    html:not(.co-baskida) body .option-text img {
+        max-width: 100% !important;
+        max-height: 90mm;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain;
+        break-inside: avoid-page;
+    }
+    html:not(.co-baskida) body .question-text table,
+    html:not(.co-baskida) body .explanation-box table {
+        width: 100% !important;
+        table-layout: fixed;
+        border-collapse: collapse;
+        max-width: 100% !important;
+    }
+    html:not(.co-baskida) body .question-text th,
+    html:not(.co-baskida) body .question-text td,
+    html:not(.co-baskida) body .explanation-box th,
+    html:not(.co-baskida) body .explanation-box td {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        border: .5pt solid #777 !important;
+        vertical-align: top;
+    }
+    html:not(.co-baskida) body .question-text thead,
+    html:not(.co-baskida) body .explanation-box thead {
+        display: table-header-group;
+    }
+}

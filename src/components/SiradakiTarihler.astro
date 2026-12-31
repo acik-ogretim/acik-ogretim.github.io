@@ -1,7 +1,7 @@
 ---
 // Next exam and registration date per school, one row each, linking to that school's calendar page.
-// "favori": only the schools of starred courses/departments (hidden when there are none; slot "yok" shows instead)
-// "okul": one school · "hepsi": every school, the last visited one first
+// All schools remain visible; the shared university preference control sorts selected schools first.
+// "okul": one school · "hepsi": every school. Legacy "favori" remains compatible.
 import Simge from "./Simge.astro";
 import { getUniversities } from "../lib/api";
 import { TAKVIMLER } from "../lib/takvim";
@@ -19,17 +19,21 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
 
 {okullar.length > 0 && (
 <div data-siradaki={kip} class={sinif}>
-  <div data-siradaki-blok hidden={kip === "favori"}>
+  <div data-siradaki-blok>
     {baslik && <h2 class="ayar-baslik mb-1">{baslik}</h2>}
-    <ul class="list-none p-0 m-0">
+    <ul class="list-none p-0 m-0" data-uni-sirala>
       {
         okullar.map((t) => (
-          <li data-okul={t.uni}>
+          <li data-okul={t.uni} data-uni-sira={t.uni}>
             <a href={`/takvim/${t.uni}/`} class="liste-satir no-underline">
               <span class="liste-satir-govde">
                 <span class="liste-baslik block">{kisa.get(t.uni) ?? t.ad}</span>
-                <span class="block line-clamp-2 text-sm text-ink" data-tur="sinav">Sınav tarihleri</span>
-                <span class="block line-clamp-2 text-[13px] text-ink-muted" data-tur="kayit" />
+                {(["sinav", "kayit"] as const).map((tur) => (
+                  <span data-tur={tur} class="tarih-satiri">
+                    <span class="tarih-karo" aria-hidden="true"><strong data-gun></strong><small data-ay></small></span>
+                    <span class="min-w-0"><span class="block text-sm text-ink" data-ad>{tur === "sinav" ? "Sınav tarihleri" : "Kayıt tarihleri"}</span><span class="block text-[13px] text-ink-muted" data-kalan></span></span>
+                  </span>
+                ))}
               </span>
               <Simge ad="ChevronRight" size={18} class="shrink-0 text-ink-muted" />
             </a>
@@ -38,49 +42,36 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
       }
     </ul>
   </div>
-  {kip === "favori" && <div data-siradaki-yok><slot name="yok" /></div>}
+
 </div>
 )}
 
+<style>
+  .tarih-satiri { display:flex; align-items:center; gap:.65rem; margin-top:.5rem; }
+  .tarih-satiri[hidden] { display:none; }
+  .tarih-karo { flex:none; min-width:3.65rem; min-height:3.25rem; display:grid; place-content:center; text-align:center; padding:.2rem .35rem; border:1px solid currentColor; border-radius:.65rem; color:var(--color-accent-ink, currentColor); }
+  .tarih-karo strong { font-size:1.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .tarih-karo small { font-size:.75rem; font-weight:600; }
+  [data-tur="kayit"] .tarih-karo { color:inherit; }
+</style>
 <script>
-  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi } from "../lib/takvim";
-  import { bolumYildizlari } from "../lib/bolum-yildiz";
-
-  const favoriOkullar = () => {
-    let dersler: { uniId?: string }[] = [];
-    try {
-      const v: unknown = JSON.parse(localStorage.getItem("favorite-courses") ?? "[]");
-      if (Array.isArray(v)) dersler = v;
-    } catch {
-      // A broken record counts as no favorites.
-    }
-    const bolumler = bolumYildizlari().filter((x) => x.includes("/")).map((x) => x.split("/")[0]);
-    return new Set([...dersler.map((d) => d?.uniId), ...bolumler]);
-  };
-
+  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi, tarihRozeti } from "../lib/takvim";
   const gun = bugun();
-  const etiket = { sinav: "Sınav", kayit: "Kayıt" } as const;
   for (const kap of document.querySelectorAll<HTMLElement>("[data-siradaki]")) {
-    const satirlar = [...kap.querySelectorAll<HTMLElement>("[data-okul]")];
-    for (const li of satirlar) {
+    for (const li of kap.querySelectorAll<HTMLElement>("[data-okul]")) {
       const takvim = TAKVIMLER.find((t) => t.uni === li.dataset.okul);
       if (!takvim) continue;
       for (const tur of ["sinav", "kayit"] as const) {
         const e = siradaki(takvim.etkinlikler, tur, gun);
-        const yer = li.querySelector(`[data-tur="${tur}"]`) as HTMLElement;
-        yer.textContent = e ? `${etiket[tur]}: ${kalanMetni(e, gun)} · ${e.ad}, ${tarihAraligi(e)}` : "";
+        const yer = li.querySelector<HTMLElement>(`[data-tur="${tur}"]`)!;
+        yer.hidden = !e;
+        if (!e) continue;
+        const rozet = tarihRozeti(e);
+        yer.querySelector("[data-gun]")!.textContent = rozet.gun;
+        yer.querySelector("[data-ay]")!.textContent = rozet.ay;
+        yer.querySelector("[data-ad]")!.textContent = e.ad;
+        yer.querySelector("[data-kalan]")!.textContent = `${tarihAraligi(e)} · ${kalanMetni(e, gun)}`;
       }
-    }
-    if (kap.dataset.siradaki === "hepsi") {
-      const secili = satirlar.find((li) => li.dataset.okul === localStorage.getItem("takvim-okul"));
-      if (secili) secili.parentElement?.prepend(secili);
-    }
-    if (kap.dataset.siradaki === "favori") {
-      const favori = favoriOkullar();
-      for (const li of satirlar) li.hidden = !favori.has(li.dataset.okul);
-      const var_ = satirlar.some((li) => !li.hidden);
-      (kap.querySelector("[data-siradaki-blok]") as HTMLElement).hidden = !var_;
-      (kap.querySelector("[data-siradaki-yok]") as HTMLElement).hidden = var_;
     }
   }
 </script>

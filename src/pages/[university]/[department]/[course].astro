@@ -6,6 +6,7 @@ import YazdirmaAyarlari from "../../../components/YazdirmaAyarlari.astro";
 import Layout from "../../../layouts/Layout.astro";
 import "../../../styles/soru-karti.css";
 import CourseMedia from "../../../components/CourseMedia.astro";
+import CoursePrograms from "../../../components/CoursePrograms.astro";
 import { courseMedia } from "../../../lib/ders-medyasi";
 import { Check, ChevronRight, MessageCircle, MessageSquare, TriangleAlert, Volume2, X } from "lucide-react";
 import { createElement } from "react";
@@ -21,7 +22,8 @@ import anadoluMaterialsData from "../../../data/anadolu-materials.json";
 import MobilMenu from "../../../components/MobilMenu.tsx";
 import KonuCekmece from "../../../components/KonuCekmece.astro";
 import Icindekiler, { type IcKonu, type IcUnite } from "../../../components/Icindekiler.tsx";
-import { getCourses, eskiCalismaOdasi, getToplamUnite, getUniversities, type KitapKonu } from "../../../lib/api";
+import { getCourses, getToplamUnite, getUniversities, type KitapKonu } from "../../../lib/api";
+import { calismaOdalari } from "../../../lib/calisma-odasi/odalar";
 import { dersBaglami } from "../../../lib/ders-baglami";
 import { kitapSirala } from "../../../lib/soru-siralama";
 import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath, ortakHedefler } from "../../../lib/kanonik";
@@ -113,7 +115,8 @@ const sinavYillari = [...new Set(questions.flatMap((q) =>
 // Çalışma odası paketi olan derslerde "Ders anlatımı" düğmesi (paket: scripts/calisma-odasi-paketle.mjs)
 // Oda paketi ders kimliğiyle adlanır ama aynı kimlik başka üniversitelerde de var: paketin üniversitesi de eşleşmeli
 const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string }>("../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
-const calismaOdasiVar = Boolean(calismaOdasiPaketi) && !eskiCalismaOdasi(university.id, course.id);
+const calismaYolu = (await calismaOdalari()).get(`${university.id}/${course.id}`);
+const calismaOdasiVar = Boolean(calismaYolu);
 const calismaKitabi = university.id === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[course.id] ?? []).find(
       (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
@@ -128,7 +131,7 @@ const videoVar = media.videos.length > 0;
 const auzefFinalBagi = university.id === "auzef" && media.videos.some(({ id }) => id === "Vh9VPG72yfo" || id === "Ag75qxUYCJg")
   ? media.videos.find(({ id }) => id === "zI43d-u-b_4")?.url
     ?? (course.code === "ACCG4009" && calismaOdasiVar
-      ? `${coursePath(university.id, department.id, course.id)}/calisma/?konu=1.1`
+      ? `${calismaYolu}?konu=1.1`
       : undefined)
   : undefined;
 // Search and agent metadata: description from the real counts, breadcrumb, learning resource, Markdown summary
@@ -171,7 +174,7 @@ const dersJsonLd = graf(
 ---
 
 <Layout
-  title={`${course.name} - ${department.name}`}
+  title={`${university.shortName} ${course.name}${cikmisSayisi > 0 ? " · Çıkmış Sorular" : ""}${department.id !== "ortak" ? " · " + department.name : ""}`}
   description={sayfaAciklamasi}
   noindex={questions.length === 0}
   jsonLd={dersJsonLd}
@@ -222,15 +225,15 @@ const dersJsonLd = graf(
           <button type="button" class="eylem-cip" id="konular-ac" aria-haspopup="dialog">
             <Simge ad="ListTree" size={18} />Konular
           </button>
-            <a href={`${coursePath(university.id, department.id, course.id)}/calisma/`} class="eylem-cip" data-ders-anlatimi>
+            <a href={`${calismaYolu}`} class="eylem-cip" data-ders-anlatimi title="Ders anlatımı, notlar ve çalışma odası">
               <Simge ad="Play" size={18} />Ders anlatımı
             </a>
-            <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?sekme=vurgular`} class="eylem-cip" data-yildizli data-yildiz-anahtar={`yildizli-kavramlar-${university.id}-${course.id}`} hidden>
+            <a href={`${calismaYolu}?sekme=vurgular`} class="eylem-cip" data-yildizli data-yildiz-anahtar={`yildizli-kavramlar-${university.id}-${course.id}`} hidden>
               <Simge ad="Star" size={18} /><span>Yıldızlı kavramlar</span>
             </a>
           )}
           {!media.empty && (
-            <button type="button" id="video-ac" class="eylem-cip" aria-expanded="false" aria-controls="video-ozet">
+            <button type="button" id="video-ac" class="eylem-cip" aria-expanded="true" aria-controls="video-ozet">
               <Simge ad={videoVar ? "Play" : "Headphones"} size={18} />{videoVar ? "Video özeti" : "Ders sesleri"}
             </button>
           )}
@@ -270,14 +273,18 @@ const dersJsonLd = graf(
         <div id="cevrimdisi-serit" class="indir-serit" role="progressbar" aria-label="İndirme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
         <p id="cevrimdisi-bilgi" class="mt-2 text-[13px] text-ink-muted line-clamp-2" aria-live="polite" hidden></p>
       </section>
+      <CoursePrograms universityId={university.id} programs={bolumler ?? []} />
       {university.id === "auzef" && course.code === "ODYD0001" && media.videos.some(({ id }) => id === "gzI-95DCN-U") && (
         <aside class="mt-4 rounded-3xl border border-line bg-card p-4 text-sm leading-relaxed text-ink" aria-label="10. ünite kaynak notu">
           <p><strong>10. ünite notu:</strong> Final videosunun 12:59–17:20 arasındaki konusu kitapla uyuşmuyor.</p>
-          <p>Kitaptaki kibar istekler ve would kullanımını <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?konu=10.1`} class="underline text-theme">10. ünite ders anlatımından çalışın</a>.</p>
+          <p>{calismaYolu ? <>Kitaptaki kibar istekler ve would kullanımını <a href={`${calismaYolu}?konu=10.1`} class="underline text-theme">10. ünite ders anlatımından çalışın</a>.</> : "Kitaptaki kibar istekler ve would kullanımını 10. üniteden çalışın."}</p>
         </aside>
       )}
       {!media.empty && (
-        <div id="video-ozet" hidden>
+        <details id="video-ozet" open class="mt-4">
+          <summary class="cursor-pointer font-semibold text-sm text-ink">
+            {videoVar ? "Ders videoları ve bölüm zamanları" : "Ders sesleri"}
+          </summary>
           {auzefFinalBagi && (
             <p class="mt-4 text-sm leading-relaxed text-theme">
               <a href="https://auzef.istanbul.edu.tr/tr/content/olcme-degerlendirme/sinav-duyurulari" class="underline">AUZEF bitirme sınavı</a> tüm üniteleri kapsar.
@@ -286,7 +293,7 @@ const dersJsonLd = graf(
             </p>
           )}
           <CourseMedia media={media} />
-        </div>
+        </details>
       )}
       {dersBilgisiHtml && (
         <details class="mt-6 rounded-3xl border border-line bg-card p-4" id="ders-bilgilendirmesi">
@@ -333,9 +340,9 @@ const dersJsonLd = graf(
         data-ders-ad={course.name}
         data-uniteler={units.join(",")}
         data-toplam-unite={toplamUnite || undefined}
-        data-calisma-yolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined}
+        data-calisma-yolu={calismaOdasiVar ? `${calismaYolu}` : undefined}
       >
-        <h1 class="sr-only">{course.name} - Tüm Sorular</h1>
+        <h2 class="sr-only">{course.name} - Tüm Sorular</h2>
         <div id="soru-bos" class="my-6" hidden></div>
         {
           units.map((unit, idx) => {
@@ -350,7 +357,7 @@ const dersJsonLd = graf(
                 <h2 class="text-xl md:text-2xl font-semibold text-ink border-b border-line pb-2 mb-6">
                   {unit === 0 ? "Ünitesi belirlenmemiş sorular" : `Ünite ${unit}`}
                   {calismaOdasiVar && ilkKonu && (
-                    <a href={`${coursePath(university.id, department.id, course.id)}/calisma/?konu=${encodeURIComponent(ilkKonu)}`} class="unite-anlatim print:hidden">Anlatım</a>
+                    <a href={`${calismaYolu}?konu=${encodeURIComponent(ilkKonu)}`} class="unite-anlatim print:hidden">Anlatım</a>
                   )}
                   {unit !== 0 && uniteAdi.get(unit) && (
                     <span class="block text-base md:text-lg font-semibold text-theme mt-1 line-clamp-2">
@@ -385,8 +392,8 @@ const dersJsonLd = graf(
   </div>
 
   <QuizPlayer />
-  <Icindekiler client:idle uniteler={icindekiler} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} videoVar={!!videoVar} />
-  <KonuCekmece uni={university.id} ders={course.id} calismaYolu={calismaOdasiVar ? `${coursePath(university.id, department.id, course.id)}/calisma/` : undefined} />
+  <Icindekiler client:idle uniteler={icindekiler} calismaYolu={calismaYolu} videoVar={!!videoVar} />
+  <KonuCekmece uni={university.id} ders={course.id} calismaYolu={calismaYolu} />
   <MobilMenu client:idle dersAdi={course.name} uniteler={mobilUniteler} uni={university.id} ders={course.id} bolumler={bolumler} bolum={{ id: department.id, ad: department.name }} />
   {bolumler.length > 0 && (
     <script type="application/json" id="ders-bolumleri" set:html={JSON.stringify({ uni: university.id, ders: course.id, bolumler, bolum: { id: department.id, ad: department.name } })} />
@@ -677,11 +684,14 @@ const dersJsonLd = graf(
 
     // Video summaries open in place under the course card
     const videoDugme = document.getElementById("video-ac");
+    const videoAlan = document.querySelector<HTMLDetailsElement>("#video-ozet");
     videoDugme?.addEventListener("click", () => {
-      const alan = document.getElementById("video-ozet");
-      if (!alan) return;
-      alan.hidden = !alan.hidden;
-      videoDugme.setAttribute("aria-expanded", String(!alan.hidden));
+      if (!videoAlan) return;
+      videoAlan.open = !videoAlan.open;
+      videoDugme.setAttribute("aria-expanded", String(videoAlan.open));
+    });
+    videoAlan?.addEventListener("toggle", () => {
+      videoDugme?.setAttribute("aria-expanded", String(videoAlan.open));
     });
 
     // Topic chip opens the topic drawer (its table of contents button opens the contents list)

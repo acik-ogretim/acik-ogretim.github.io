@@ -106,7 +106,7 @@ async function kabukKur(): Promise<void> {
 
 self.addEventListener("install", (e) => {
   e.waitUntil(kabukKur());
-  // No skipWaiting here: an update waits until the learner taps "Yenile" (message "atla").
+  // No skipWaiting at install: wait for learner consent or a verified idle public navigation.
 });
 
 // --------------------------------------------------------------------------------------------- activate
@@ -313,15 +313,32 @@ async function bolumleriIsit(oncelik: string | undefined, adet: number): Promise
 
 type Mesaj =
   | { tur: "atla" }
+  | { tur: "otomatik-atla" }
   | { tur: "surum" }
   | { tur: "isit"; oncelik?: string; adet?: number }
   | { tur: "buda" };
 
 self.addEventListener("message", (e) => {
   const m = e.data as Mesaj | null;
-  const cevap = (veri: unknown) => (e.source as Client | null)?.postMessage(veri);
+  const cevap = (veri: unknown) => e.ports[0] ? e.ports[0].postMessage(veri) : (e.source as Client | null)?.postMessage(veri);
   if (!m || typeof m !== "object") return;
   if (m.tur === "atla") void self.skipWaiting();
+  else if (m.tur === "otomatik-atla") e.waitUntil((async () => {
+    const kaynak = e.source as Client | null;
+    if (!kaynak?.id || !kaynak.url) { cevap({ atlandi: false, neden: "kaynak" }); return; }
+    const url = new URL(kaynak.url);
+    const p = url.pathname.split("/").filter(Boolean);
+    const katalog = p.length === 0 || (p.length <= 2 && UNILER.has(p[0]));
+    if (url.origin !== self.location.origin || !katalog || url.search || url.hash) {
+      cevap({ atlandi: false, neden: "calisma" }); return;
+    }
+    const pencereler = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    if (pencereler.some(c => c.id !== kaynak.id)) {
+      cevap({ atlandi: false, neden: "diger-pencere" }); return;
+    }
+    cevap({ atlandi: true });
+    await self.skipWaiting();
+  })());
   else if (m.tur === "surum") cevap({ tur: "surum", surum: SURUM, bolum: ISINMA_LISTE.length });
   else if (m.tur === "isit") e.waitUntil(bolumleriIsit(m.oncelik, Math.min(60, m.adet ?? 25)).then((d) => cevap({ tur: "isinma", ...d })));
   else if (m.tur === "buda") e.waitUntil(varliklariBuda());

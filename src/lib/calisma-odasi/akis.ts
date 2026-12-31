@@ -218,8 +218,13 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
       const kav = kavramlar.filter((v) => v.konu === k.no);
       const sor = sorular.get(k.no) ?? [];
       const icerik = bolum === "anlatim" ? dersAnlatimiHtml(k) : konuOzetiHtml(k);
+      // The same packaged topic image shown on screen; only local study-room assets.
+      const gorsel = k.gorsel && /^\/calisma\/[a-z0-9-]+\/[a-z0-9-]+\/gorsel\/[a-z0-9.-]+\.(?:webp|png|jpe?g)$/i.test(k.gorsel)
+        ? `<figure class="co-baski-gorsel"><img src="${escape(k.gorsel)}" alt="${escape(k.baslik)}"><figcaption>${escape(k.baslik)}</figcaption></figure>`
+        : "";
       return (
         `<section class="co-baski-konu"><h2><span>${escape(k.goster ?? k.no)}</span> ${escape(k.baslik)}</h2>` +
+        gorsel +
         icerik +
         (kav.length ? `<h4 class="co-alt-baslik">Kavramlar</h4><dl class="co-tanimlar">${kav.map((v) => `<div><dt>${escape(v.terim)}</dt><dd>${escape(v.tanim)}</dd></div>`).join("")}</dl>` : "") +
         (sor.length
@@ -228,7 +233,7 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
               .map((q) => {
                 const n = ++sayac;
                 anahtar.push({ n, cevap: q.answer, aciklama: q.explanation });
-                return `<div class="co-baski-soru"><p><b>${n}.</b> ${escape(q.text)}</p><ol type="A">${Object.values(q.options).map((o) => `<li>${escape(o)}</li>`).join("")}</ol></div>`;
+                return `<div class="co-baski-soru"><p><b>${n}.</b> ${escape(q.text)}</p><ul class="co-baski-secenekler">${Object.entries(q.options).map(([key, o]) => `<li><b class="co-baski-secenek-key">${escape(key)})</b><span>${escape(o)}</span></li>`).join("")}</ul></div>`;
               })
               .join("")
           : "") +
@@ -237,7 +242,7 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
     })
     .join("");
   const anahtarHtml = anahtar.length
-    ? `<section class="co-baski-anahtar"><h2>Cevap anahtarı</h2><ol>${anahtar.map((a) => `<li value="${a.n}"><b>${escape(a.cevap)}</b>${a.aciklama ? ` ${escape(a.aciklama)}` : ""}</li>`).join("")}</ol></section>`
+    ? `<section class="co-baski-anahtar"><h2>Cevap anahtarı</h2><ol class="co-baski-cevaplar">${anahtar.map((a) => `<li><b>${a.n}. ${escape(a.cevap)}</b>${a.aciklama ? ` ${escape(a.aciklama)}` : ""}</li>`).join("")}</ol></section>`
     : "";
   return `<h1>Ünite ${unite}${baslik ? `: ${escape(baslik)}` : ""}</h1>${govde}${anahtarHtml}`;
 }

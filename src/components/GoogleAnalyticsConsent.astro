@@ -1,0 +1,26 @@
+---
+import { configuredMeasurementId } from "../lib/google-analytics";
+const enabled = import.meta.env.PUBLIC_GA4_ENABLED;
+const id = configuredMeasurementId(enabled, import.meta.env.PUBLIC_GA4_MEASUREMENT_ID);
+---
+{id && Astro.site && (
+  <aside hidden data-google-analytics-consent data-enabled={enabled} data-measurement={id} data-site-origin={Astro.site.origin}
+    class="fixed top-3 right-3 left-3 md:left-auto md:max-w-md z-50 rounded-2xl border border-line bg-card p-4 shadow-lg text-sm text-ink"
+    role="region" aria-labelledby="analytics-choice-heading">
+    <h2 id="analytics-choice-heading" class="font-semibold">İsteğe bağlı ziyaret analizi</h2>
+    <p class="mt-1">İzin verirseniz Google Analytics, portalın hangi sayfalarının kullanıldığını anlamamıza yardımcı olur. İzin vermeden de dersleri kullanabilirsiniz. <a class="underline text-theme" href="/gizlilik/#ziyaret-analizi">Ayrıntılar</a></p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button type="button" data-analytics-allow class="btn-secondary">İzin ver</button>
+      <button type="button" data-analytics-deny class="btn-secondary">İzin verme</button>
+    </div>
+  </aside>
+)}
+<script>
+  import { mountGoogleAnalytics } from "../lib/google-analytics";
+  function setup() {
+    const panel = document.querySelector<HTMLElement>("[data-google-analytics-consent]");
+    if (panel) mountGoogleAnalytics(panel);
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

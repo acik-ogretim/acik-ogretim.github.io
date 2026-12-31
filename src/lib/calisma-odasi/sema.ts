@@ -127,6 +127,7 @@ export const ManifestUniteSemasi = z.object({
   baslik: z.string(),
   adres: z.string(),
   boyut: z.number(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   sure: z.number().nullable(),
   videoId: z.string().nullable(),
   konular: z.array(z.string()),

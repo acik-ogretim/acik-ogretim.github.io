@@ -51,6 +51,9 @@ jobs:
           # Public OAuth client id for "Google ile eşitle" (repo variable; empty hides the feature)
           PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
           PUBLIC_DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
+          # GA4 is public client configuration, activated only by explicit repository variable.
+          PUBLIC_GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-JDLXSMXXHZ' }}
+          PUBLIC_GA4_ENABLED: ${{ vars.GA4_ENABLED }}
         run: |
           npm run build -- --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
 

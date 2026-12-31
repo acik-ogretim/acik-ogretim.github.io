@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Download, resume and delete against an in-memory Cache Storage and a fake network.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ONBELLEK, metaYolu } from "./anahtar";
@@ -118,6 +119,25 @@ describe("dersIndir", () => {
     expect(await sayfa?.text()).toContain("yeni");
   });
 
+  it("reuses unchanged unit JSON after a course update and fetches changed bytes only", async () => {
+    const base = "/ders/auzef/anatomi/";
+    const one = base + "unite/1.json", two = base + "unite/2.json";
+    const index = () => ag.set(base + "index.json", JSON.stringify({ v: 1, dosyalar: [one,two].map(path => ({
+      yol: path.slice(base.length), sha256: createHash("sha256").update(ag.get(path)!).digest("hex"),
+    })) }));
+    ag.set(two, '{"sorular":[{"text":"old"}]}');
+    index();
+    await dersIndir(hedef());
+    ag.set(two, '{"sorular":[{"text":"new"}]}');
+    index();
+    istekler = [];
+    const m = await dersIndir(hedef({ hash: "h2" }));
+    expect(m.durum).toBe("tamam");
+    expect(istekler).not.toContain(one);
+    expect(istekler).toContain(two);
+    expect(await (await depolar.get(ONBELLEK.ders)?.match(two))?.text()).toContain("new");
+  });
+
   it("stores the study room page, its manifest and every unit file with the course", async () => {
     ag.set(
       "/auzef/b/anatomi/calisma/",
@@ -148,6 +168,25 @@ describe("dersIndir", () => {
     kopacak = "/calisma/auzef/anatomi/unite-02.json";
     await expect(dersIndir(hedef({ hash: "h2" }))).rejects.toThrow();
     expect((await metaOku("auzef", "anatomi"))?.durum).toBe("yarim");
+  });
+
+  it("checks room unit hashes, fetching only changed content on update", async () => {
+    const base = "/calisma/auzef/anatomi/";
+    const one = base + "unite-01.json", two = base + "unite-02.json";
+    ag.set("/auzef/b/anatomi/calisma/", '<script id="co-veri" data-src="'+base+'manifest.json"></script>');
+    ag.set(one, '{"konular":[1]}');
+    ag.set(two, '{"konular":[2]}');
+    const index = () => ag.set(base + "manifest.json", JSON.stringify({ uniteler: [one,two].map(adres => ({
+      adres, sha256: createHash("sha256").update(ag.get(adres)!).digest("hex"),
+    })) }));
+    index();
+    await dersIndir(hedef());
+    ag.set(two, '{"konular":[3]}');
+    index();
+    istekler = [];
+    expect((await dersIndir(hedef({ hash: "h2" }))).durum).toBe("tamam");
+    expect(istekler).not.toContain(one);
+    expect(istekler).toContain(two);
   });
 
   it("downloads only the course's own marked interactive HTML", async () => {

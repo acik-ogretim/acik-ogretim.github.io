@@ -40,6 +40,7 @@ const SECENEKLER = [
       }
     </div>
     <p class="mt-3 text-[13px] text-ink-muted">Süzgeç açıksa yalnız gösterilen sorular yazdırılır. PDF için yazıcı olarak "PDF olarak kaydet"i seç.</p>
+    <p class="mt-2 text-sm text-ink-muted" data-yazdirma-bilgi role="status" aria-live="polite"></p>
     <div class="mt-4 flex justify-end gap-2">
       <button type="button" class="eylem-cip" data-yazdirma-kapat>Vazgeç</button>
       <button type="button" class="eylem-cip !bg-[var(--primary-color)] !text-[var(--primary-color-text)]" data-yazdirma-basla>Yazdır</button>
@@ -61,6 +62,17 @@ const SECENEKLER = [
     });
   };
 
+  const yazdirmaDurumu = () => {
+    const b = pencere?.querySelector<HTMLButtonElement>("[data-yazdirma-basla]");
+    const bilgi = pencere?.querySelector<HTMLElement>("[data-yazdirma-bilgi]");
+    const hazir = sorularHazirMi();
+    const hata = document.documentElement.dataset.soruYuklemeHata === "1";
+    if (b) b.disabled = !hazir || hata;
+    if (bilgi) bilgi.textContent = hata
+      ? "Bazı sorular alınamadı. Sayfayı yeniden yükleyip tekrar deneyin."
+      : hazir ? "Yazdırma penceresi açılmazsa tarayıcının Paylaş → Yazdır seçeneğini kullanabilirsiniz." : "Sorular hazırlanıyor; tamamlanınca Yazdır açılacak.";
+  };
+
   pencere?.addEventListener("click", (e) => {
     const hedef = (e.target as HTMLElement).closest<HTMLElement>("[data-baski-ayar],[data-yazdirma-kapat],[data-yazdirma-basla]");
     if (!hedef) return;
@@ -71,22 +83,24 @@ const SECENEKLER = [
     } else if (hedef.hasAttribute("data-yazdirma-kapat")) {
       pencere.close();
     } else {
+      if (!sorularHazirMi() || document.documentElement.dataset.soruYuklemeHata === "1") return;
       pencere.close();
-      // Let the dialog leave the screen before the print snapshot is taken
-      // The questions are drawn after load: print only once every unit is on the page
-      void sorularHazirSozu().then(() => requestAnimationFrame(() => setTimeout(() => window.print(), 50)));
+      // Keep the print call in the user's tap (mobile browsers may discard delayed activation).
+      window.print();
     }
   });
 
   (window as unknown as { yazdirmaAyarlariAc?: () => void }).yazdirmaAyarlariAc = () => {
     ayarlar = yazdirmaAyarlariniOku();
     isaretle();
+    yazdirmaDurumu();
     pencere?.showModal();
+    if (!sorularHazirMi()) void sorularHazirSozu().then(yazdirmaDurumu);
   };
 
   window.addEventListener("beforeprint", () => {
     // Ctrl+P while the units are still loading: the printout would miss questions
-    if (!sorularHazirMi()) alert("Sorular hâlâ yükleniyor; şimdi yazdırırsan eksik çıkar. Birkaç saniye sonra yeniden dene.");
+    if (!sorularHazirMi() || document.documentElement.dataset.soruYuklemeHata === "1") alert("Bazı sorular henüz hazır değil. Yazdırmadan önce yüklemeyi tamamlayın; hata varsa sayfayı yeniden yükleyin.");
     baskiyaHazirla(yazdirmaAyarlariniOku());
   });
   window.addEventListener("afterprint", baskidanSonra);

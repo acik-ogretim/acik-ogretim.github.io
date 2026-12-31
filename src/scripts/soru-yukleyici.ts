@@ -81,11 +81,11 @@ export async function sorulariYukle(alan: HTMLElement): Promise<void> {
   const sirali = hedef !== null && uniteler.includes(hedef) ? [hedef, ...uniteler.filter((u) => u !== hedef)] : uniteler;
 
   const dizinSozu = dizinGetir(uni, ders);
-  const ciz = async (unite: number): Promise<void> => {
+  const ciz = async (unite: number, veriSozu = uniteyiGetir(uni, ders, unite)): Promise<void> => {
     const kap = document.getElementById(`unite-${unite}`);
     if (!kap) return;
     try {
-      const [v, dizin] = await Promise.all([uniteyiGetir(uni, ders, unite), dizinSozu]);
+      const [v, dizin] = await Promise.all([veriSozu, dizinSozu]);
       const { sorular, html, baglam } = uniteKartlari(v, dizin, calismaYolu);
       sorular.forEach((q, i) => depoyaYaz(unite, i, { q, baglam, idx: i }));
       kap.querySelectorAll("[data-yukleniyor]").forEach((x) => x.remove());
@@ -95,6 +95,7 @@ export async function sorulariYukle(alan: HTMLElement): Promise<void> {
         kap.querySelectorAll(".ai-enrichment-controls").forEach((d) => d.classList.remove("hidden"));
       }
     } catch {
+      document.documentElement.dataset.soruYuklemeHata = "1";
       hataGoster(kap, () => location.reload());
     }
   };
@@ -102,7 +103,17 @@ export async function sorulariYukle(alan: HTMLElement): Promise<void> {
   // The unit the reader asked for first and alone, then the others together
   if (sirali[0] !== undefined) await ciz(sirali[0]);
   if (hedef !== null) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
-  await Promise.all(sirali.slice(1).map(ciz));
+  // Fetch in parallel, but yield to browser input/paint between unit insertions.
+  // The stable complete DOM is still needed by native Find, filters and print.
+  const kalan = sirali.slice(1).map(unite => {
+    const sonuc = uniteyiGetir(uni, ders, unite).then(veri => ({ veri }), hata => ({ hata }));
+    return { unite, sonuc };
+  });
+  for (const { unite, sonuc } of kalan) {
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
+    const veri = await sonuc;
+    await ciz(unite, "veri" in veri ? Promise.resolve(veri.veri) : Promise.reject(veri.hata));
+  }
   document.documentElement.dataset.sorularHazir = "1";
   window.dispatchEvent(new CustomEvent(SORULAR_HAZIR_OLAYI));
 }

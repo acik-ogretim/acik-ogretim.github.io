@@ -22,6 +22,13 @@ export type IndirmeSecenek = {
   hazir?: Map<string, Response>;
 };
 
+/** Compare decoded bytes, not HTTP length; old manifests without a hash keep legacy behavior. */
+async function icerikEslesiyor(r: Response, sha256: string): Promise<boolean> {
+  if (!globalThis.crypto?.subtle || !/^[a-f0-9]{64}$/.test(sha256)) return false;
+  const hash = await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer());
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("") === sha256;
+}
+
 const JSON_BASLIK = { "Content-Type": "application/json" };
 
 export async function metaOku(uni: string, ders: string): Promise<DersMeta | null> {
@@ -172,14 +179,20 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     const manifestYolu = /id="co-veri"[^>]*data-src="([^"]+)"/.exec(calismaHtml)?.[1];
     if (manifestYolu) {
       const m = await getir(manifestYolu, s, say);
-      const uniteler = ((await m.clone().json()) as { uniteler?: { adres?: unknown }[] }).uniteler ?? [];
+      const uniteler = ((await m.clone().json()) as { uniteler?: { adres?: unknown; sha256?: string }[] }).uniteler ?? [];
       await kaydet(manifestYolu, m);
       for (const u of uniteler) {
         if (typeof u.adres !== "string") continue;
-        let r = devam.has(u.adres) ? await c.match(u.adres) : undefined;
+        let r = (devam.has(u.adres) || u.sha256) ? await c.match(u.adres) : undefined;
+        if (r && u.sha256 && !(await icerikEslesiyor(r, u.sha256))) r = undefined;
         if (!r) {
           r = await getir(u.adres, s, say);
+          if (u.sha256 && globalThis.crypto?.subtle && !(await icerikEslesiyor(r, u.sha256))) {
+            throw new Error(`Çalışma odası paketi güncelleniyor, yeniden deneyin: ${u.adres}`);
+          }
           await kaydet(u.adres, r.clone());
+        } else if (!meta.dosyalar.includes(u.adres)) {
+          meta.dosyalar.push(u.adres);
         }
         calismaMetni.push(await r.text());
       }
@@ -195,16 +208,22 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     indeks = await getir(indeksYolu, s, say);
     await kaydet(indeksYolu, indeks.clone());
   }
-  const dosyaListesi = ((await indeks?.json()) as { dosyalar?: { yol?: string }[] } | undefined)?.dosyalar ?? [];
+  const dosyaListesi = ((await indeks?.json()) as { dosyalar?: { yol?: string; sha256?: string }[] } | undefined)?.dosyalar ?? [];
   const resimMetni: string[] = [html, ...calismaMetni];
   for (const d of dosyaListesi) {
     if (typeof d.yol !== "string") continue;
     const yol = paketDosyaYolu(h.uni, h.ders, d.yol);
     paketYollari.push(yol);
-    let r = devam.has(yol) ? await c.match(yol) : undefined;
+    let r = (devam.has(yol) || d.sha256) ? await c.match(yol) : undefined;
+    if (r && d.sha256 && !(await icerikEslesiyor(r, d.sha256))) r = undefined;
     if (!r) {
       r = await getir(yol, s, say);
+      if (d.sha256 && globalThis.crypto?.subtle && !(await icerikEslesiyor(r, d.sha256))) {
+        throw new Error(`Ünite paketi güncelleniyor, yeniden deneyin: ${d.yol}`);
+      }
       await kaydet(yol, r.clone());
+    } else if (!meta.dosyalar.includes(yol)) {
+      meta.dosyalar.push(yol);
     }
     resimMetni.push(await r.text());
   }

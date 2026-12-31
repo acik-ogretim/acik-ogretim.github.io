@@ -3,10 +3,12 @@
 import Layout from "../../layouts/Layout.astro";
 import Simge from "../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../lib/api";
-import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments, coursePath } from "../../lib/kanonik";
+import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments } from "../../lib/kanonik";
 
 const paketler = import.meta.glob<{ ders: string; uni: string; konuSayisi?: number; konular?: unknown[]; video?: unknown; videolar?: unknown[]; medyalar?: unknown[] }>("../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
+import { calismaOdalari } from "../../lib/calisma-odasi/odalar";
 const kanonik = await canonicalDepartments();
+const odalar = await calismaOdalari();
 const dersBolumleri = await courseDepartments();
 const universiteler = await getUniversities();
 type Kart = { ders: string; ad: string; kod: string; bolumId: string; bolum: string; ortak: number; yol: string; video: number; konu: number };
@@ -15,7 +17,8 @@ const gruplar = new Map<string, { ad: string; kartlar: Kart[] }>();
 for (const p of Object.values(paketler)) {
   const uni = universiteler.find((u) => u.id === p.uni);
   const bolum = kanonik.get(`${p.uni}/${p.ders}`);
-  if (!uni || !bolum) continue;
+  const yol = odalar.get(`${p.uni}/${p.ders}`);
+  if (!uni || !bolum || !yol) continue;
   const ders = (await getCourses(p.uni, bolum)).find((c) => c.id === p.ders);
   const grup = gruplar.get(p.uni) ?? { ad: uni.name, kartlar: [] };
   grup.kartlar.push({
@@ -25,7 +28,7 @@ for (const p of Object.values(paketler)) {
     bolumId: bolum,
     bolum: (uni.departments ?? []).find((d) => d.id === bolum)?.name ?? bolum,
     ortak: (dersBolumleri.get(`${p.uni}/${p.ders}`) ?? []).length,
-    yol: `${coursePath(p.uni, bolum, p.ders)}/calisma/`,
+    yol,
     video: p.medyalar ? p.medyalar.length : p.videolar ? p.videolar.length : p.video ? 1 : 0,
     konu: p.konuSayisi ?? p.konular?.length ?? 0,
   });

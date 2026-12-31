@@ -132,6 +132,52 @@ export async function cevrimdisiUret(kok: string, log: Pick<AstroIntegrationLogg
           boyut += Buffer.byteLength(icerik);
           paketMetni.push(icerik);
         }
+        // The downloader already includes this course's study room. Include exactly
+        // those deployed files in the revision and size (not all rooms or external media).
+        const odaSayfasi = path.join(bolumDizin, ders.name, "calisma", "index.html");
+        if (existsSync(odaSayfasi)) {
+          const odaHtml = await readFile(odaSayfasi, "utf8");
+          if (!yonlendirmeMi(odaHtml)) {
+            h.update(icerikIcinNormalle(odaHtml));
+            boyut += Buffer.byteLength(odaHtml);
+            paketMetni.push(odaHtml);
+            const oneK = `/calisma/${u.id}/${ders.name}/`;
+            const manifestRel = /id="co-veri"[^>]*data-src="([^"]+)"/.exec(odaHtml)?.[1];
+            if (manifestRel === oneK + "manifest.json") {
+              const manifestYolu = path.join(kok, manifestRel);
+              if (existsSync(manifestYolu)) {
+                const oda = JSON.parse(await readFile(manifestYolu, "utf8")) as { uniteler?: { adres?: unknown; sha256?: string; boyut?: number }[] };
+                for (const unit of oda.uniteler ?? []) {
+                  if (typeof unit.adres !== "string" || !unit.adres.startsWith(oneK) || !/^unite-\d+\.json$/.test(unit.adres.slice(oneK.length))) continue;
+                  const dosya = path.join(kok, unit.adres);
+                  if (!existsSync(dosya)) continue;
+                  const metin = await readFile(dosya, "utf8");
+                  unit.sha256 = createHash("sha256").update(metin).digest("hex");
+                  unit.boyut = Buffer.byteLength(metin);
+                  h.update(metin);
+                  boyut += unit.boyut;
+                  paketMetni.push(metin);
+                }
+                // Enrich only dist/, so old checked-in manifests also support selective downloads.
+                const odaMetni = JSON.stringify(oda);
+                await writeFile(manifestYolu, odaMetni);
+                h.update(odaMetni);
+                boyut += Buffer.byteLength(odaMetni);
+              }
+            }
+            const ekstra = new Set<string>();
+            for (const [, rel] of odaHtml.matchAll(/data-calisma-ek="([^"]+)"/g)) {
+              if (!rel.startsWith(oneK) || !/^[a-z0-9-]+\.html$/.test(rel.slice(oneK.length)) || ekstra.has(rel)) continue;
+              ekstra.add(rel);
+              const dosya = path.join(kok, rel);
+              if (!existsSync(dosya)) continue;
+              const metin = await readFile(dosya, "utf8");
+              h.update(icerikIcinNormalle(metin));
+              boyut += Buffer.byteLength(metin);
+              paketMetni.push(metin);
+            }
+          }
+        }
         for (const img of sayfaVarliklari(paketMetni.join("\n")).img) {
           h.update(img); // names are content hashes
           const p = path.join(kok, img);

@@ -190,9 +190,15 @@ test('5b. eski ders açıldığında kendiliğinden güncellenir', async ({ page
   await ekran(page, info, '5b-otomatik-guncellendi');
 });
 
-test('6. yeni sürüm: "Yeni sürüm hazır" ve Yenile', async ({ page }, info) => {
-  await page.goto('/');
+test('6. aktif çalışma: yeni sürüm için bilinçli Yenile', async ({ page }, info) => {
+  await page.goto(A.yol);
   await calisanHazir(page);
+  await page.waitForFunction(() => document.documentElement.dataset.sorularHazir === "1" && !!(window as unknown as { quizPlayer?: { calisma?: unknown } }).quizPlayer?.calisma);
+  await page.locator('[data-kip="cozme"]').click();
+  const kart = page.locator(".question-card").first();
+  await kart.locator(".option-item").first().click();
+  const anahtar = await kart.getAttribute("data-anahtar");
+  const once = await kart.locator(".option-item").evaluateAll(els => els.map(e => e.className));
   const ilk = await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL);
   expect(ilk).toContain('/sw.js');
   await test_('sw');
@@ -206,6 +212,8 @@ test('6. yeni sürüm: "Yeni sürüm hazır" ve Yenile', async ({ page }, info) 
   await expect(bant).toBeVisible();
   await Promise.all([page.waitForEvent('load'), bant.getByRole('button', { name: 'Yenile' }).click()]);
   await expect(page.locator('#surum-bandi')).toHaveCount(0);
+  await page.waitForFunction(() => document.documentElement.dataset.sorularHazir === "1" && !!(window as unknown as { quizPlayer?: { calisma?: unknown } }).quizPlayer?.calisma);
+  expect(await page.locator(`.question-card[data-anahtar="${anahtar}"] .option-item`).evaluateAll(els => els.map(e => e.className))).toEqual(once);
   const surum = await page.evaluate(
     () =>
       new Promise<string>((coz) => {
@@ -216,6 +224,54 @@ test('6. yeni sürüm: "Yeni sürüm hazır" ve Yenile', async ({ page }, info) 
   expect(surum).toContain('e2e');
   const kabuklar = await page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('ao-kabuk-')));
   expect(kabuklar).toHaveLength(1);
+});
+
+test('6b. boş katalogda yeni sürüm kendiliğinden etkinleşir, tekrar yenileme olmaz', async ({ page, context }) => {
+  await page.goto('/');
+  await calisanHazir(page);
+  await page.evaluate(() => localStorage.setItem('ao-e2e-ilerleme', 'koru'));
+  const yeni = page.waitForEvent('load');
+  await test_('sw');
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.update());
+  await yeni;
+  await expect(page.locator('#surum-bandi')).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('ao-son-otomatik-surum'))).toContain('e2e');
+  expect(await page.evaluate(() => localStorage.getItem('ao-e2e-ilerleme'))).toBe('koru');
+  await page.goto('/');
+  await expect(page.locator('#surum-bandi')).toHaveCount(0);
+  await context.setOffline(true);
+  await page.goto('/rehber/');
+  await expect(page.locator('h1').first()).toBeVisible();
+});
+
+test('6c. başka açık pencere varken katalog yeni sürümü zorlamaz', async ({ page, context }) => {
+  await page.goto('/');
+  await calisanHazir(page);
+  const diger = await context.newPage();
+  await diger.goto('/rehber/');
+  await calisanHazir(diger);
+  await test_('sw');
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.update());
+  await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting), null, { timeout: 60000 });
+  await page.waitForTimeout(1800);
+  expect(await page.evaluate(() => sessionStorage.getItem('ao-son-otomatik-surum'))).toBeNull();
+  await expect(diger.locator('h1').first()).toBeVisible();
+  await diger.close();
+});
+
+test('6d. Sonra seçilen aynı sürüm her girişte tekrar gösterilmez', async ({ page }) => {
+  await page.goto('/rehber/');
+  await calisanHazir(page);
+  await test_('sw');
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.update());
+  const bant = page.locator('#surum-bandi');
+  await expect(bant).toBeVisible({ timeout: 60000 });
+  await bant.getByRole('button', { name: 'Sonra' }).click();
+  expect(await page.evaluate(() => sessionStorage.getItem('ao-sonra-surum'))).toContain('e2e');
+  await page.goto('/rehber/');
+  await page.waitForTimeout(1800);
+  await expect(bant).toHaveCount(0);
+  expect(await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))).toBe(true);
 });
 
 test('7. yavaş ağ: 3 saniye sonra kayıtlı sayfa açılır', async ({ page }) => {

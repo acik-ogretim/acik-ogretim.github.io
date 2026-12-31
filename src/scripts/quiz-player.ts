@@ -1,3 +1,4 @@
+import { depodanBul } from "../lib/soru-deposu";
 import { sesSec } from "../lib/ses-sec";
 import type { OptionKey, PlayerQuestion, PlayerUI, QuizSettings, Source } from "../lib/types";
 import { VARSAYILAN_SUZGEC, suz, suzgecEtkin, suzgecYaz, toplamUniteOku } from "../lib/suzgec";
@@ -213,8 +214,9 @@ export class QuizPlayer {
       // Use innerHTML instead of innerText to preserve <ol>/<ul> tags for cleanText's new DOM parsing
       const text = textEl ? (textEl as HTMLElement).innerHTML : '';
 
-      const correctOption = el.querySelector('.correct-option');
-      const correctKeyText = (correctOption?.querySelector('.option-key') as HTMLElement)?.innerText;
+      const kayit = depodanBul(el.id)?.q;
+      const correctOption = kayit ? undefined : el.querySelector('.correct-option');
+      const correctKeyText = kayit?.correctAnswer ?? correctOption?.querySelector('.option-key')?.textContent;
       const rawKey = correctKeyText ? correctKeyText.replace('.', '').trim() : '';
       const normalizeKey = (k: string): OptionKey => {
         const up = k.toUpperCase();
@@ -231,7 +233,8 @@ export class QuizPlayer {
         }
       };
       const correctKey = normalizeKey(rawKey);
-      const correctAnswerText = (correctOption?.querySelector('.option-text') as HTMLElement)?.innerText || '';
+      // Raw option HTML is cleaned only when spoken, not read from rendered layout for every card.
+      const correctAnswerText = kayit?.options.find(o => o.key === correctKey)?.text ?? correctOption?.querySelector('.option-text')?.innerHTML ?? '';
 
       const expDiv = el.querySelector('.explanation-box') as HTMLElement;
       let explanation = '';
@@ -256,18 +259,8 @@ export class QuizPlayer {
         }
 
         if (!explanation) {
-          const contentSpan = (expDiv.querySelector('span[set\\:html]') || expDiv.querySelector('span')) as HTMLElement;
-          explanation = contentSpan ? contentSpan.innerText : expDiv.innerText.replace(/^\s*açıklama:?/i, '').trim();
-        } else {
-          // If explanation was set by AI above, we might want to strip HTML for clean text usage if needed elsewhere,
-          // but PlayerQuestion.explanation usually keeps the raw text/html for display?
-          // Actually looking at original logic, it takes .innerText.
-          // If we want TTS to read it nicely, we might need a clean text version.
-          // But existing code takes innerText.
-          // Let's create a temp div to get clean innerText from the HTML if we loaded AI content.
-          const temp = document.createElement('div');
-          temp.innerHTML = explanation;
-          explanation = temp.innerText;
+          const content = expDiv.querySelector('.explanation-content') ?? expDiv.querySelector('span');
+          explanation = kayit?.explanation ?? content?.innerHTML ?? expDiv.textContent?.replace(/^\s*açıklama:?/i, '').trim() ?? '';
         }
       }
 
@@ -275,12 +268,12 @@ export class QuizPlayer {
       const unitNumber = parseInt(unitText);
 
       // Get options
-      const options: { key: OptionKey; text: string }[] = [];
-      el.querySelectorAll('.option-item').forEach(optNode => {
-        const key = (optNode.querySelector('.option-key') as HTMLElement)?.innerText || '';
-        const optText = (optNode.querySelector('.option-text') as HTMLElement)?.innerText || '';
-        options.push({ key: normalizeKey(key.trim()), text: optText.trim() });
-      });
+      const options: { key: OptionKey; text: string }[] = kayit
+        ? kayit.options.map(o => ({ key: normalizeKey(o.key), text: o.text }))
+        : Array.from(el.querySelectorAll('.option-item'), optNode => ({
+          key: normalizeKey(optNode.querySelector('.option-key')?.textContent?.trim() ?? ''),
+          text: optNode.querySelector('.option-text')?.innerHTML ?? '',
+        }));
 
       const q: PlayerQuestion = {
         id,

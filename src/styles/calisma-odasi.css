@@ -1324,47 +1324,109 @@ dialog .co-arac[data-alt] {
     display: none !important;
   }
   html.co-baskida #co-baski {
-    display: block;
-    color: #000;
+    display: block !important;
+    color: #111;
     background: #fff;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 11.5pt;
-    line-height: 1.5;
+    font-size: 10.5pt;
+    line-height: 1.43;
+    width: auto;
+    max-width: 100%;
+    overflow: visible !important;
   }
-  #co-baski h1 {
-    font-size: 20pt;
-    margin: 0 0 12pt;
+  #co-baski h1 { font-size: 18pt; margin: 0 0 10pt; }
+  #co-baski h2 { font-size: 14pt; margin: 0 0 6pt; }
+  #co-baski h3, #co-baski .co-ak-h { font-size: 12pt; margin: 8pt 0 4pt; }
+  #co-baski h1, #co-baski h2, #co-baski h3, #co-baski h4, #co-baski h5 {
+    color: #111 !important;
+    break-after: avoid-page;
   }
-  #co-baski h2 {
-    font-size: 14pt;
-    margin: 0 0 6pt;
-  }
+  #co-baski p, #co-baski li { orphans: 3; widows: 3; overflow-wrap: anywhere; }
+  #co-baski p { margin: 0 0 4pt; }
   #co-baski .co-baski-konu {
     break-inside: auto;
-    margin: 0 0 16pt;
-    padding-top: 8pt;
-    border-top: 0.5pt solid #000;
+    margin: 0 0 11pt;
+    padding-top: 7pt;
+    border-top: .5pt solid #777;
   }
-  #co-baski .co-alt-baslik {
-    margin: 10pt 0 4pt;
-    font-size: 11pt;
-    color: #000;
+  #co-baski .co-alt-baslik { margin: 9pt 0 4pt; font-size: 11pt; color: #111; }
+  #co-baski .co-baski-gorsel {
+    margin: 6pt auto 8pt;
+    max-width: 100%;
+    break-inside: avoid-page;
+    text-align: center;
   }
+  #co-baski img {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 95mm;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  #co-baski figcaption { font-size: 9pt; margin-top: 3pt; }
+  #co-baski svg { max-width: 100%; height: auto; }
+  #co-baski table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 5pt 0 7pt;
+    font-size: 9pt;
+    overflow: visible !important;
+  }
+  #co-baski th, #co-baski td {
+    color: #111 !important;
+    background: #fff !important;
+    border: .5pt solid #777 !important;
+    padding: 3pt;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+    vertical-align: top;
+  }
+  #co-baski thead { display: table-header-group; }
+  #co-baski tr { break-inside: avoid-page; }
+  #co-baski pre, #co-baski code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    color: #111 !important;
+  }
+  #co-baski pre { border: .5pt solid #999; padding: 5pt; }
+  #co-baski blockquote, #co-baski .co-yokla, #co-baski .co-kontrol {
+    border: .5pt solid #999 !important;
+    background: none !important;
+    padding: 5pt 7pt;
+    margin: 5pt 0;
+  }
+  #co-baski .co-yokla-ac { display: none !important; }
+  #co-baski ul:not(.co-baski-secenekler) { list-style: disc; padding-left: 13pt; }
+  #co-baski ol:not(.co-baski-cevaplar) { list-style: decimal; padding-left: 13pt; }
   #co-baski .co-baski-soru {
-    break-inside: avoid;
-    margin: 0 0 8pt;
+    break-inside: avoid-page;
+    margin: 0 0 6pt;
   }
-  #co-baski .co-baski-soru p,
-  #co-baski ol {
+  #co-baski .co-baski-soru p { margin: 0 0 3pt; }
+  #co-baski .co-baski-secenekler, #co-baski .co-baski-cevaplar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  #co-baski .co-baski-secenekler li {
+    display: grid;
+    grid-template-columns: 16pt minmax(0, 1fr);
+    align-items: start;
+    gap: 2pt;
     margin: 0 0 2pt;
   }
-  #co-baski .co-baski-anahtar {
-    break-before: page;
-  }
-  #co-baski * {
-    color: #000 !important;
-    background: none !important;
-  }
+  #co-baski .co-baski-secenek-key { font-weight: 700; white-space: nowrap; }
+  #co-baski .co-baski-anahtar { break-before: page; }
+  #co-baski .co-baski-cevaplar li { margin: 0 0 3pt; }
+  #co-baski .co-tanimlar { margin: 4pt 0; }
+  #co-baski dt { font-weight: 700; color: #111 !important; }
+  #co-baski dd { margin: 0 0 4pt; }
+  #co-baski a { color: #111 !important; text-decoration: underline; }
 }
 
 /* ---- Medya: YouTube ya da ses, seçici bilgisi ---- */

@@ -1,0 +1,20 @@
+---
+import { getUniversities } from "../lib/api";
+const okullar = (await getUniversities()).filter((u) => !u.id.startsWith("test-"));
+---
+<details class="uni-tercih my-3" data-uni-tercih>
+  <summary class="text-sm font-semibold cursor-pointer">Favori üniversitelerim</summary>
+  <fieldset class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap mt-3">
+    <legend class="text-sm text-ink-muted mb-2">Birden fazla okul seçebilirsin. Seçtiklerin önce gösterilir, diğerleri görünmeye devam eder.</legend>
+    {okullar.map((u) => (
+      <label class="flex items-center gap-2 px-2 py-2 text-sm rounded-lg border border-line min-w-0">
+        <input type="checkbox" data-uni-favori={u.id} class="shrink-0" />
+        <span>{u.shortName}</span>
+      </label>
+    ))}
+  </fieldset>
+</details>
+<style>
+  .uni-tercih { border: 1px solid var(--line, #dedede); border-radius: .75rem; padding: .75rem; }
+  .uni-tercih summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

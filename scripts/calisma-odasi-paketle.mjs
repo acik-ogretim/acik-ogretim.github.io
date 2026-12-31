@@ -936,6 +936,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
       baslik: u.baslik,
       adres,
       boyut,
+      sha256: createHash("sha256").update(uniteJson).digest("hex"),
       sure,
       videoId: ilkMedya?.kaynak ?? veri.medyalar.find((m) => kapsar(m, u.no) && (!m.acikUnite || medyaUniteSatirlari.get(m.id)?.has(u.no)))?.kaynak ?? null,
       konular: u.konular,

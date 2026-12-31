@@ -1359,7 +1359,12 @@ export async function calismaOdasiBaslat(): Promise<void> {
       removeEventListener("afterprint", temizle);
     };
     addEventListener("afterprint", temizle);
-    setTimeout(() => print(), 50);
+    // Print snapshots need the on-screen topic figures decoded first, bounded if a file is unavailable.
+    await Promise.race([
+      Promise.allSettled([...kap.querySelectorAll("img")].map((img) => img.decode())),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 3000)),
+    ]);
+    if (kap.isConnected) print();
   }
 
   // ---------- Selection toolbar (Vurgula, Not ekle, Kopyala) ----------

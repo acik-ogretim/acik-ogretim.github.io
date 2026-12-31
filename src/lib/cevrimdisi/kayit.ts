@@ -1,5 +1,5 @@
 // Started on every page from Layout.astro: registers the service worker, shows "Yeni sürüm hazır" when a new
-// version waits (it activates only after the learner taps "Yenile"), marks the page while offline, dims links
+// version waits while a learner is working; unoccupied public navigation updates automatically, marks the page while offline, dims links
 // that will not open offline, warms department pages in the background and runs the download housekeeping.
 import { bildir } from "../bildirim";
 import { anahtarUrl, dersKimligi, dersYolu } from "./anahtar";
@@ -15,9 +15,39 @@ const bosta = (is: () => void) =>
 // ---- "Yeni sürüm hazır" ----
 
 let onayVerildi = false;
+let otomatikSurum: string | null = null;
+let etkilesimVar = false;
+const ATLANAN_SURUM = "ao-son-otomatik-surum";
+const SONRA_SURUM = "ao-sonra-surum";
 
-function surumBandi(bekleyen: ServiceWorker): void {
-  if (document.getElementById("surum-bandi")) return;
+function oturumOku(key: string): string | null {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+}
+function oturumYaz(key: string, value: string): boolean {
+  try { sessionStorage.setItem(key, value); return true; } catch { return false; }
+}
+
+/** Do not reload or auto-activate from a course, study room, settings or other work session. */
+function bosGezinme(): boolean {
+  const p = location.pathname.split("/").filter(Boolean);
+  return navigator.onLine && document.visibilityState === "visible" && !etkilesimVar
+    && p.length <= 2 && !location.hash && !location.search
+    && !document.querySelector("dialog[open], [contenteditable='true']:focus, input:focus, textarea:focus, select:focus")
+    && !document.querySelector("form:focus-within");
+}
+
+function workerSor<T>(worker: ServiceWorker, mesaj: object): Promise<T | null> {
+  return new Promise(resolve => {
+    const kanal = new MessageChannel();
+    const sure = setTimeout(() => { kanal.port1.close(); resolve(null); }, 1500);
+    kanal.port1.onmessage = e => { clearTimeout(sure); kanal.port1.close(); resolve(e.data as T); };
+    try { worker.postMessage(mesaj, [kanal.port2]); }
+    catch { clearTimeout(sure); kanal.port1.close(); resolve(null); }
+  });
+}
+
+function surumBandi(bekleyen: ServiceWorker, surum?: string): void {
+  if (document.getElementById("surum-bandi") || (surum && oturumOku(SONRA_SURUM) === surum)) return;
   const bant = document.createElement("div");
   bant.id = "surum-bandi";
   bant.className = "surum-bandi print:hidden";
@@ -40,28 +70,56 @@ function surumBandi(bekleyen: ServiceWorker): void {
   kapat.setAttribute("aria-label", "Sonra");
   kapat.innerHTML =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-  kapat.addEventListener("click", () => bant.remove());
+  kapat.addEventListener("click", () => {
+    if (surum) oturumYaz(SONRA_SURUM, surum);
+    bant.remove();
+  });
   bant.append(metin, yenile, kapat);
   document.body.append(bant);
 }
 
 function guncellemeyiIzle(kayit: ServiceWorkerRegistration): void {
+  const gorulen = new WeakSet<ServiceWorker>();
+  const uygunSurumuIsle = async (w: ServiceWorker) => {
+    const bilgi = await workerSor<{ surum?: string }>(w, { tur: "surum" });
+    const surum = bilgi?.surum;
+    if (surum && bosGezinme() && oturumOku(ATLANAN_SURUM) !== surum) {
+      otomatikSurum = surum;
+      // The waiting worker also checks its trusted client URL and all other windows.
+      const cevap = await workerSor<{ atlandi?: boolean; neden?: string }>(w, { tur: "otomatik-atla" });
+      if (cevap?.atlandi) return;
+      otomatikSurum = null;
+      // Other tabs may be mid-study. Wait naturally rather than nag every safe catalog entry.
+      if (cevap?.neden === "diger-pencere" && bosGezinme()) return;
+    }
+    surumBandi(w, surum);
+  };
   const izle = (w: ServiceWorker | null) => {
     if (!w) return;
     const bak = () => {
-      // An installed worker with a controller already present is an update, not the first install.
-      if (w.state === "installed" && navigator.serviceWorker.controller) surumBandi(w);
+      if (w.state === "installed" && navigator.serviceWorker.controller && !gorulen.has(w)) {
+        gorulen.add(w);
+        void uygunSurumuIsle(w);
+      }
     };
     bak();
     w.addEventListener("statechange", bak);
   };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    document.getElementById("surum-bandi")?.remove();
+    // Never reload a page that acquired learner input while the worker was installing.
+    if (onayVerildi) {
+      onayVerildi = false;
+      location.reload();
+    } else if (otomatikSurum && bosGezinme() && oturumYaz(ATLANAN_SURUM, otomatikSurum)) {
+      otomatikSurum = null;
+      location.reload();
+    }
+    otomatikSurum = null;
+  });
   izle(kayit.waiting);
   izle(kayit.installing);
   kayit.addEventListener("updatefound", () => izle(kayit.installing));
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    // Only the learner's tap reloads the page; the first install takes control silently.
-    if (onayVerildi) location.reload();
-  });
   // Long open tabs (a study session) look for a new version when they come back to the front.
   let son = Date.now();
   document.addEventListener("visibilitychange", () => {
@@ -159,6 +217,9 @@ function bakimZamani(): boolean {
 }
 
 export async function cevrimdisiBaslat({ kaydet = true }: { kaydet?: boolean } = {}): Promise<void> {
+  for (const olay of ["pointerdown", "keydown", "input", "submit"]) {
+    window.addEventListener(olay, () => { etkilesimVar = true; }, { capture: true, passive: true, once: true });
+  }
   baglantiDurumu();
   addEventListener("online", baglantiDurumu);
   addEventListener("offline", baglantiDurumu);

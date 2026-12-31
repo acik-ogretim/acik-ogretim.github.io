@@ -1,8 +1,9 @@
 ---
+import UniversityPreferences from "../../components/UniversityPreferences.astro";
 import Layout from "../../layouts/Layout.astro";
 import Simge from "../../components/Simge.astro";
 import { getUniversities } from "../../lib/api";
-import { AKADEMIK_YIL, TAKVIMLER, sureMetni, tarihAraligi } from "../../lib/takvim";
+import { AKADEMIK_YIL, TAKVIMLER, sureMetni, tarihAraligi, tarihRozeti } from "../../lib/takvim";
 
 export function getStaticPaths() {
   return TAKVIMLER.map((t) => ({ params: { university: t.uni } }));
@@ -22,10 +23,11 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
 
 <Layout title={`${okul} akademik takvimi ${AKADEMIK_YIL}`} description={`${okul} ${AKADEMIK_YIL} sınav, kayıt ve ders tarihleri, resmî sayfa bağlantılarıyla.`}>
   <div class="sekme-sayfa" id="takvim" data-uni={takvim.uni} data-okul-adi={okul}>
-    <nav class="mb-4 grid grid-cols-4 gap-1.5" aria-label="Üniversiteler">
+    <UniversityPreferences />
+    <nav data-uni-sirala class="mb-4 grid grid-cols-4 gap-1.5" aria-label="Üniversiteler">
       {
         TAKVIMLER.map((t) => (
-          <a href={`/takvim/${t.uni}/`} class:list={["eylem-cip justify-center !px-1 !text-[13px] no-underline", t.uni === takvim.uni && "ring-2 ring-accent"]} aria-current={t.uni === takvim.uni ? "page" : undefined}>
+          <a data-uni-sira={t.uni} href={`/takvim/${t.uni}/`} class:list={["eylem-cip justify-center !px-1 !text-[13px] no-underline", t.uni === takvim.uni && "ring-2 ring-accent"]} aria-current={t.uni === takvim.uni ? "page" : undefined}>
             {kisa.get(t.uni) ?? t.ad}
           </a>
         ))
@@ -55,8 +57,10 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
           <ol class="m-0 list-none p-0">
             {sira.map((i) => {
               const e = takvim.etkinlikler[i];
+              const rozet = tarihRozeti(e);
               return (
                 <li class="liste-satir" data-sira={i} data-tur={e.tur}>
+                  <span class="takvim-tarih-karo" aria-hidden="true"><strong>{rozet.gun}</strong><small>{rozet.ay}</small></span>
                   <div class="liste-satir-govde">
                     <div class="liste-baslik line-clamp-2">{e.ad}</div>
                     <div class="liste-meta !whitespace-normal line-clamp-2">
@@ -95,7 +99,7 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
 </Layout>
 
 <script>
-  import { TAKVIMLER, bugun, gunFarki, ics, kalanMetni, siradaki, sureMetni, tarihAraligi, type Etkinlik } from "../../lib/takvim";
+  import { TAKVIMLER, bugun, gunFarki, ics, kalanMetni, siradaki, sureMetni, tarihAraligi, tarihRozeti, type Etkinlik } from "../../lib/takvim";
 
   const kok = document.getElementById("takvim") as HTMLElement;
   const takvim = TAKVIMLER.find((t) => t.uni === kok.dataset.uni)!;
@@ -161,3 +165,10 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
     }),
   );
 </script>
+
+<style>
+.takvim-tarih-karo { flex:none; min-width:3.55rem; min-height:3.3rem; display:grid; place-content:center; text-align:center; border:1px solid currentColor; border-radius:.65rem; padding:.2rem .3rem; }
+.takvim-tarih-karo strong { font-size:1.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+.takvim-tarih-karo small { font-size:.75rem; font-weight:600; }
+@media(max-width:375px) { [data-sira] { flex-wrap:wrap; } [data-sira] .liste-satir-govde { flex:1 1 9rem; } }
+</style>

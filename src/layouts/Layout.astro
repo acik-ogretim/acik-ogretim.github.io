@@ -7,6 +7,7 @@ import AyarlarIcerik from "../components/AyarlarIcerik.astro";
 import SekmeCubugu from "../components/SekmeCubugu.astro";
 import Simge from "../components/Simge.astro";
 import SeoHead from "../components/SeoHead.astro";
+import GoogleAnalyticsConsent from "../components/GoogleAnalyticsConsent.astro";
 import { VARSAYILAN_ACIKLAMA } from "../lib/seo";
 import type { JsonLdGraf } from "../lib/yapisal-veri";
 
@@ -185,6 +186,7 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
 
     <script>
       import { startViewport } from "../lib/viewport";
+      import "../scripts/universite-tercih";
       import { katmanlariBagla } from "../lib/katman";
       startViewport();
       katmanlariBagla();
@@ -295,11 +297,11 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
           <a href="/durum/" class="katman-satir"><Simge ad="ListTree" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Durum</span></a>
           <a href="/cevrimdisi" class="katman-satir"><Simge ad="CloudDownload" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Çevrimdışı dersler</span></a>
         </nav>
-        <nav class="katman-liste" aria-label="Üniversiteler">
-          <a href="/anadolu-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Anadolu AÖF</span></a>
-          <a href="/ataturk-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">ATA-AÖF</span></a>
-          <a href="/auzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">AUZEF</span></a>
-          <a href="/ankuzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Ankara AÖF</span></a>
+        <nav data-uni-sirala class="katman-liste" aria-label="Üniversiteler">
+          <a data-uni-sira="anadolu-aof" href="/anadolu-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Anadolu AÖF</span></a>
+          <a data-uni-sira="ataturk-aof" href="/ataturk-aof" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">ATA-AÖF</span></a>
+          <a data-uni-sira="auzef" href="/auzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">AUZEF</span></a>
+          <a data-uni-sira="ankuzef" href="/ankuzef" class="katman-satir"><svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span class="katman-satir-ad">Ankara AÖF</span></a>
         </nav>
         <div class="grid grid-cols-4 gap-2" role="group" aria-label="Tema ve ayarlar">
           <button type="button" onclick="setTheme('light')" data-tema="light" class="tema-secim"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Aydınlık</span></button>
@@ -380,17 +382,17 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
           <!-- Universities -->
           <div>
             <h3 class="font-semibold text-ink mb-3">Üniversiteler</h3>
-            <ul class="space-y-2 text-sm">
-              <li>
+            <ul class="space-y-2 text-sm" data-uni-sirala>
+              <li data-uni-sira="anadolu-aof">
                 <a href="/anadolu-aof" class="footer-link">Anadolu AÖF</a>
               </li>
-              <li>
+              <li data-uni-sira="ataturk-aof">
                 <a href="/ataturk-aof" class="footer-link">Atatürk AÖF</a>
               </li>
-              <li>
+              <li data-uni-sira="auzef">
                 <a href="/auzef" class="footer-link">AUZEF</a>
               </li>
-              <li>
+              <li data-uni-sira="ankuzef">
                 <a href="/ankuzef" class="footer-link">Ankara AÖF</a>
               </li>
             </ul>
@@ -691,5 +693,6 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
       .tema-dongu[data-tema-dongu="dark"] .tema-ikon-dark,
       .tema-dongu[data-tema-dongu="sepia"] .tema-ikon-sepia { display: block; }
     </style>
+    <GoogleAnalyticsConsent />
   </body>
 </html>

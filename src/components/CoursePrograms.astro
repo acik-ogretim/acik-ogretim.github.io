@@ -1,0 +1,59 @@
+---
+import type { DersBolumu } from "../lib/kanonik";
+import { courseProgramLinks } from "../lib/course-programs";
+
+interface Props {
+  universityId: string;
+  programs: readonly DersBolumu[];
+}
+const { universityId, programs } = Astro.props;
+const links = courseProgramLinks(universityId, programs);
+---
+
+{links.length > 0 && (
+  <details class="course-programs">
+    <summary>
+      <span>Bu dersi okutan programlar</span>
+      <span class="course-programs-count">{links.length} program</span>
+    </summary>
+    <p>Portalın ders kataloğuyla eşleşen programlar. Aynı dersin çalışma içeriği ortak sayfada kalır.</p>
+    <ul>
+      {links.map((program) => <li><a href={program.href}>{program.name}</a></li>)}
+    </ul>
+  </details>
+)}
+<style>
+  .course-programs {
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: .75rem;
+    margin-block: .75rem;
+    padding: .65rem .85rem;
+    font-size: .875rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  summary:focus-visible, a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .course-programs-count {
+    margin-inline-start: .5rem;
+    font-weight: 400;
+    opacity: .8;
+    white-space: nowrap;
+  }
+  p { margin-block: .75rem; }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .4rem 1rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+  li, a { min-width: 0; overflow-wrap: anywhere; }
+  a { text-decoration: underline; text-underline-offset: .15em; }
+</style>

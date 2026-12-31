@@ -2,6 +2,7 @@
 import type { SimgeAdi } from "../lib/simge";
 import Simge from "../components/Simge.astro";
 import Layout from '../layouts/Layout.astro';
+import UniversityPreferences from "../components/UniversityPreferences.astro";
 import SiradakiTarihler from '../components/SiradakiTarihler.astro';
 import { calismaOdalari } from '../lib/calisma-odasi/odalar';
 import videos from '../data/youtube-videolar.json';
@@ -10,7 +11,10 @@ import { graf, organizasyon, webSitesi } from '../lib/yapisal-veri';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import type { Department, University } from '../lib/types';
+import type { Course, Department, University } from '../lib/types';
+import { soruluDersIdleri } from "../lib/api";
+import { ortakHedefler } from "../lib/kanonik";
+import { katalogSay, type KatalogKaydi } from "../lib/ana-sayfa-sayim";
 
 const videoCount = Object.values(videos.dersler).flat().length;
 const videoCourseCount = Object.keys(videos.dersler).length;
@@ -52,79 +56,48 @@ const universityData = allUniversitiesData.map((uni: University) => {
 }).filter(uni => uni.departments.length > 0)
   .sort((a, b) => a.order - b.order);
 
-// Calculate real stats from data directory
+// Only small course catalog records and the same non-empty question-file check used
+// by department navigation. No raw question bodies are loaded to count the homepage.
 async function getStats() {
-  let courseCount = 0;
-  let questionCount = 0;
-
-  // Use the already loaded data for department count
-  const departmentCount = allUniversitiesData.reduce(
-    (acc, uni) => acc + (uni.departments || []).filter((d) => d.id !== 'ortak').length,
-    0,
-  );
-
+  if (!allUniversitiesData.length) return null;
   try {
-    // Count Courses
-    const coursesDir = path.join(DATA_DIR, 'courses');
-    const uniDirs = await fs.readdir(coursesDir).catch(() => []);
-
-    for (const uni of uniDirs) {
-      if (uni.startsWith('.')) continue;
-      const uniPath = path.join(coursesDir, uni);
-      const deptFiles = await fs.readdir(uniPath).catch(() => []);
-
-      for (const file of deptFiles) {
-        if (!file.endsWith('.json') || file === 'ortak.json') continue;
-        try {
-          const content = await fs.readFile(path.join(uniPath, file), 'utf-8');
-          const courses = JSON.parse(content);
-          if (Array.isArray(courses)) {
-            courseCount += courses.length;
-          }
-        } catch {}
+    const ortak = new Map(await ortakHedefler());
+    const kayitlar: KatalogKaydi[] = [];
+    for (const uni of allUniversitiesData) {
+      const programlar = new Set((uni.departments ?? []).map(d => d.id));
+      const uniPath = path.join(DATA_DIR, "courses", uni.id);
+      const dosyalar = await fs.readdir(uniPath);
+      const gruplar: { bolum: string; dersler: Course[] }[] = [];
+      const tekil = new Map<string, Course>();
+      for (const dosya of dosyalar) {
+        if (!dosya.endsWith(".json") || !programlar.has(dosya.slice(0, -5))) continue;
+        const dersler = JSON.parse(await fs.readFile(path.join(uniPath, dosya), "utf-8")) as Course[];
+        if (!Array.isArray(dersler) || dersler.some(d => !d || typeof d.id !== "string" || !d.id)) throw new Error("Ders kataloğu okunamadı");
+        gruplar.push({ bolum: dosya.slice(0, -5), dersler });
+        for (const d of dersler) tekil.set(d.id, d);
+      }
+      // The actual ortak.json is part of this same full public catalog; preview mode can
+      // limit route generation, but the home still describes all public universities.
+      for (const d of gruplar.find(g => g.bolum === "ortak")?.dersler ?? []) {
+        ortak.set(`${uni.id}/${d.id}`, d.id);
+        for (const alias of d.aliases ?? []) ortak.set(`${uni.id}/${alias}`, d.id);
+      }
+      const dolu = await soruluDersIdleri(uni.id, [...tekil.values()], ortak);
+      for (const { bolum, dersler } of gruplar) for (const d of dersler) {
+        kayitlar.push({ uni: uni.id, bolum, id: d.id, soruVar: dolu.has(d.id) });
       }
     }
-
-    // Count Questions
-    const questionsDir = path.join(DATA_DIR, 'questions');
-    const qUniDirs = await fs.readdir(questionsDir).catch(() => []);
-
-    for (const uni of qUniDirs) {
-      if (uni.startsWith('.')) continue;
-      const uniPath = path.join(questionsDir, uni);
-      const courseFiles = await fs.readdir(uniPath).catch(() => []);
-
-      for (const file of courseFiles) {
-        if (!file.endsWith('.json')) continue;
-        try {
-          const content = await fs.readFile(path.join(uniPath, file), 'utf-8');
-          const questions = JSON.parse(content);
-          if (Array.isArray(questions)) {
-            questionCount += questions.length;
-          }
-        } catch {}
-      }
-    }
-  } catch (e) {
-    console.error('Error calculating stats:', e);
+    return {
+      universities: allUniversitiesData.length,
+      departments: allUniversitiesData.reduce((n, u) => n + (u.departments ?? []).filter(d => d.id !== "ortak").length, 0),
+      ...katalogSay(kayitlar, ortak),
+    };
+  } catch (error) {
+    console.error("Ana sayfa katalog sayımı okunamadı", error);
+    return null; // A partial or guessed number would be misleading.
   }
-
-  return { courseCount, questionCount, departmentCount };
 }
-
-// Optimization: Fetch real stats only in production or if requested.
-// Heavy filesystem scans in index.astro can cause dev mode timeouts.
-const calculatedStats = import.meta.env.DEV
-  ? { courseCount: 750, questionCount: 25000, departmentCount: 180 }
-  : await getStats();
-
-// Stats
-const stats = {
-  universities: allUniversitiesData.length,
-  departments: calculatedStats.departmentCount || 150,
-  courses: calculatedStats.courseCount || 150, // Fallback if 0
-  questions: calculatedStats.questionCount || 15000, // Fallback if 0
-};
+const stats = await getStats();
 
 // University icons and colors
 const uniStyles: Record<string, { icon: SimgeAdi }> = {
@@ -136,10 +109,10 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
 ---
 
 <Layout title="Ana Sayfa" jsonLd={graf(organizasyon(Astro.site), webSitesi(Astro.site))}>
-  <!-- "Bugün": shown only to a returning learner with a recorded position (kaldigin-yer, latest course) -->
+  <!-- "Bugün": independent continue, repeat and favorite-course states -->
   <section id="bugun" class="sekme-sayfa" aria-labelledby="bugun-baslik" hidden>
     <h1 id="bugun-baslik" class="text-[36px] leading-none font-semibold text-ink mb-4">Bugün</h1>
-    <div class="kaldigin-yer">
+    <div id="bugun-devam" hidden><div class="kaldigin-yer">
       <div class="min-w-0 flex-1">
         <span class="bilgi-cip">Kaldığın yer</span>
         <p id="ky-ad" class="mt-2 text-[20px] leading-tight font-semibold text-ink line-clamp-2"></p>
@@ -149,7 +122,7 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
       <a id="ky-devam" href="/" class="devam-dugme" aria-label="Kaldığın yerden devam et">
         <Simge ad="Play" size={24} />
       </a>
-    </div>
+    </div></div>
     <a id="bugun-tekrar" href="/ilerleme" class="liste-satir" hidden>
       <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-control text-ink-muted"><Simge ad="RotateCcw" size={20} /></span>
       <span class="liste-satir-govde">
@@ -207,96 +180,95 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
   </header>
 
   <div class="max-w-2xl mx-auto w-full px-4 mt-4">
-    <SiradakiTarihler kip="favori" baslik="Sıradaki tarihler">
-      <a slot="yok" href="/takvim" class="liste-satir no-underline">
-        <Simge ad="CalendarDays" size={22} class="shrink-0 text-accent-ink" />
-        <span class="liste-satir-govde"><span class="liste-baslik block">Akademik takvim</span><span class="liste-meta block">Dört okulun sınav ve kayıt tarihleri</span></span>
-        <Simge ad="ChevronRight" size={18} class="shrink-0 text-ink-muted" />
-      </a>
-    </SiradakiTarihler>
+    <UniversityPreferences />
+    <SiradakiTarihler kip="hepsi" baslik="Sıradaki tarihler" />
   </div>
 
   <script>
     import { devamBaglantisi, kaldiginYerOku, sonCalisilanlar, yerMetni } from "../lib/calisma-durumu";
     import { ilerlemeOzeti, olc } from "../lib/ilerleme";
     import { resolveFromRecords } from "../lib/eski-ilerleme";
+    import { bugunGoster } from "../lib/ana-sayfa-sayim";
 
     type FavoriDers = { id: string; name?: string; uniId: string; deptId: string };
     // Every course keeps its own position; the card shows the one studied last (Derslerim lists the rest)
     const son = sonCalisilanlar(kaldiginYerOku())[0]?.[1] ?? null;
+    const metin = (id: string, t: string) => {
+      const e = document.getElementById(id);
+      if (e) e.textContent = t;
+    };
     if (son) {
-      const metin = (id: string, t: string) => {
-        const e = document.getElementById(id);
-        if (e) e.textContent = t;
-      };
       metin("ky-ad", son.ad);
       metin("ky-konum", yerMetni(son));
       const oran = son.uniteToplam ? Math.round((son.sira / son.uniteToplam) * 100) : 0;
       (document.getElementById("ky-serit") as HTMLElement).style.width = `${oran}%`;
       document.querySelector("#bugun [role=progressbar]")?.setAttribute("aria-valuenow", String(oran));
       (document.getElementById("ky-devam") as HTMLAnchorElement).href = devamBaglantisi(son);
+      (document.getElementById("bugun-devam") as HTMLElement).hidden = false;
+    }
 
-      // Totals come only from quiz-progress-<course> records (the shared legacy record is matched to its courses first)
-      resolveFromRecords();
-      const kayitlar: { ders: string; veri: Record<string, unknown> }[] = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k?.startsWith("quiz-progress-")) continue;
-        try {
-          kayitlar.push({ ders: k.slice(14), veri: JSON.parse(localStorage.getItem(k) ?? "{}") });
-        } catch {
-          // Broken record: skipped.
-        }
-      }
-      const { toplam } = ilerlemeOzeti(kayitlar);
-      if (toplam.tekrar > 0) {
-        metin("bugun-tekrar-ad", `Tekrar gereken ${toplam.tekrar.toLocaleString("tr-TR")} soru`);
-        (document.getElementById("bugun-tekrar") as HTMLElement).hidden = false;
-      }
-
-      let favoriler: FavoriDers[] = [];
+    // Totals come only from quiz-progress-<course> records (the shared legacy record is matched to its courses first)
+    resolveFromRecords();
+    const kayitlar: { ders: string; veri: Record<string, unknown> }[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k?.startsWith("quiz-progress-")) continue;
       try {
-        favoriler = (JSON.parse(localStorage.getItem("favorite-courses") ?? "[]") as FavoriDers[]).filter((f) => f?.id && f.uniId && f.deptId);
+        kayitlar.push({ ders: k.slice(14), veri: JSON.parse(localStorage.getItem(k) ?? "{}") });
       } catch {
-        favoriler = [];
+        // Broken record: skipped.
       }
-      if (favoriler.length) {
-        const liste = document.getElementById("bugun-liste") as HTMLElement;
-        const yerler = kaldiginYerOku().dersler;
-        for (const f of favoriler.slice(0, 5)) {
-          let veri: Record<string, unknown> = {};
-          try {
-            veri = JSON.parse(localStorage.getItem(`quiz-progress-${f.uniId}-${f.id}`) ?? "{}");
-          } catch {
-            veri = {};
-          }
-          const o = olc(veri);
-          const a = document.createElement("a");
-          a.className = "liste-satir";
-          // A course with a recorded position opens at it
-          const yer = yerler[`${f.uniId}/${f.id}`];
-          a.href = yer ? devamBaglantisi(yer) : `/${f.uniId}/${f.deptId}/${f.id}`;
-          const govde = document.createElement("span");
-          govde.className = "liste-satir-govde";
-          const b = document.createElement("span");
-          b.className = "liste-baslik";
-          b.textContent = f.name || f.id;
-          const m = document.createElement("span");
-          m.className = "liste-meta block";
-          m.textContent = o.cozulen ? `${o.cozulen} soru çözüldü` : "Henüz çözüm yok";
-          govde.append(b, m);
-          a.append(govde);
-          if (o.cozulen) {
-            const y = document.createElement("span");
-            y.className = "liste-yuzde";
-            y.textContent = `%${o.oran}`;
-            y.title = "Son denemede doğru";
-            a.append(y);
-          }
-          liste.append(a);
+    }
+    const { toplam } = ilerlemeOzeti(kayitlar);
+    if (toplam.tekrar > 0) {
+      metin("bugun-tekrar-ad", `Tekrar gereken ${toplam.tekrar.toLocaleString("tr-TR")} soru`);
+      (document.getElementById("bugun-tekrar") as HTMLElement).hidden = false;
+    }
+
+    let favoriler: FavoriDers[] = [];
+    try {
+      favoriler = (JSON.parse(localStorage.getItem("favorite-courses") ?? "[]") as FavoriDers[]).filter((f) => f?.id && f.uniId && f.deptId);
+    } catch {
+      favoriler = [];
+    }
+    if (favoriler.length) {
+      const liste = document.getElementById("bugun-liste") as HTMLElement;
+      const yerler = kaldiginYerOku().dersler;
+      for (const f of favoriler.slice(0, 5)) {
+        let veri: Record<string, unknown> = {};
+        try {
+          veri = JSON.parse(localStorage.getItem(`quiz-progress-${f.uniId}-${f.id}`) ?? "{}");
+        } catch {
+          veri = {};
         }
-        (document.getElementById("bugun-dersler") as HTMLElement).hidden = false;
+        const o = olc(veri);
+        const a = document.createElement("a");
+        a.className = "liste-satir";
+        // A course with a recorded position opens at it
+        const yer = yerler[`${f.uniId}/${f.id}`];
+        a.href = yer ? devamBaglantisi(yer) : `/${f.uniId}/${f.deptId}/${f.id}`;
+        const govde = document.createElement("span");
+        govde.className = "liste-satir-govde";
+        const b = document.createElement("span");
+        b.className = "liste-baslik";
+        b.textContent = f.name || f.id;
+        const m = document.createElement("span");
+        m.className = "liste-meta block";
+        m.textContent = o.cozulen ? `${o.cozulen} soru çözüldü` : "Henüz çözüm yok";
+        govde.append(b, m);
+        a.append(govde);
+        if (o.cozulen) {
+          const y = document.createElement("span");
+          y.className = "liste-yuzde";
+          y.textContent = `%${o.oran}`;
+          y.title = "Son denemede doğru";
+          a.append(y);
+        }
+        liste.append(a);
       }
+      (document.getElementById("bugun-dersler") as HTMLElement).hidden = false;
+    }
+    if (bugunGoster(Boolean(son), toplam.tekrar, favoriler.length)) {
       (document.getElementById("bugun") as HTMLElement).hidden = false;
       (document.getElementById("tanitim") as HTMLElement).hidden = true;
     }
@@ -345,7 +317,7 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
   </script>
 
   <!-- Stats Section -->
-  <section class="py-12 border-y border-theme bg-theme/30" aria-label="Portal İstatistikleri">
+  {stats && <section class="py-12 border-y border-theme bg-theme/30" aria-label="Portal İstatistikleri">
     <div class="container-base">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         <div class="stat-card text-center px-3 md:px-4 lg:px-6" itemscope itemtype="https://schema.org/QuantitativeValue">
@@ -357,16 +329,17 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
           <div class="text-muted-theme text-sm" itemprop="unitText">Bölüm</div>
         </div>
         <div class="stat-card text-center px-3 md:px-4 lg:px-6" itemscope itemtype="https://schema.org/QuantitativeValue">
-          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.courses}+</div>
-          <div class="text-muted-theme text-sm" itemprop="unitText">Ders</div>
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.dersler.toLocaleString("tr-TR")}</div>
+          <div class="text-muted-theme text-sm" itemprop="unitText">Benzersiz ders</div>
+          <div class="text-[11px] text-ink-muted mt-1">{stats.eslesmeler.toLocaleString("tr-TR")} bölüm-ders eşleşmesi</div>
         </div>
         <div class="stat-card text-center px-3 md:px-4 lg:px-6" itemscope itemtype="https://schema.org/QuantitativeValue">
-          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.questions.toLocaleString('tr-TR')}</div>
-          <div class="text-muted-theme text-sm" itemprop="unitText">Soru</div>
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.sorulu.toLocaleString("tr-TR")}</div>
+          <div class="text-muted-theme text-sm" itemprop="unitText">Soru bulunan ders</div>
         </div>
       </div>
     </div>
-  </section>
+  </section>}
 
   <!-- YouTube channel -->
   <section class="section-base" aria-labelledby="youtube-heading">
@@ -401,13 +374,14 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-3 gap-6" data-uni-sirala>
         {universityData.map((uni) => {
           const style = uniStyles[uni.id] ?? { icon: 'Library' as const };
           return (
             <a
               href={`/${uni.id}`}
               class="group university-card"
+              data-uni-sira={uni.id}
               data-testid={`uni-card-${uni.id}`}
               itemscope
               itemtype="https://schema.org/CollegeOrUniversity"

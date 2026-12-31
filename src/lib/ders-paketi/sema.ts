@@ -61,7 +61,8 @@ export const DersDiziniSemasi = z.object({
   donem: z.number().int().optional(),
   /** Content hash of every file in the package; offline copies compare it. */
   surum: z.string(),
-  uretim: z.string(),
+  /** Optional legacy/source-backed date; never generated from the build clock. */
+  uretim: z.string().optional(),
   uniteler: z.array(
     z.object({ no: z.number().int().positive(), baslik: z.string(), konular: z.array(id), soruSayisi: z.number().int().nonnegative() }),
   ),
@@ -69,7 +70,7 @@ export const DersDiziniSemasi = z.object({
   konular: z.array(KonuOzetiSemasi),
   medyalar: z.array(MedyaSemasi),
   /** Every file of the package relative to the package root, with byte size (offline download list). */
-  dosyalar: z.array(z.object({ yol: z.string(), boyut: z.number().int().nonnegative() })),
+  dosyalar: z.array(z.object({ yol: z.string(), boyut: z.number().int().nonnegative(), sha256: z.string().regex(/^[a-f0-9]{64}$/).optional() })),
 });
 export type DersDizini = z.infer<typeof DersDiziniSemasi>;
 
