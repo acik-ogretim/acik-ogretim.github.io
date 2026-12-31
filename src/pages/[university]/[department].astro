@@ -113,8 +113,18 @@ const pageSections = [...semesterSections, ...poolSections];
               <Simge ad="CirclePause" size={14} /> Bu programa yeni öğrenci alınmıyor (pasif)
             </p>
           )}
-          {(department.programUrl || department.sourceUrl || department.curriculumUrl) && (
+          {(department.youtubePlaylistId || department.programUrl || department.sourceUrl || department.curriculumUrl) && (
             <div class="mt-3 flex flex-wrap gap-2 text-sm">
+              {department.youtubePlaylistId && (
+                <a href={`https://www.youtube.com/playlist?list=${department.youtubePlaylistId}`} target="_blank" rel="noopener" data-dis-baglanti class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme text-theme hover:text-accent-ink hover:border-line">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" class="shrink-0">
+                    <rect x="1" y="4" width="22" height="16" rx="4" fill="#FF0033" />
+                    <path d="m10 8 6 4-6 4z" fill="white" />
+                  </svg>
+                  YouTube oynatma listesi
+                  <Simge ad="ExternalLink" size={14} />
+                </a>
+              )}
               {department.programUrl && (
                 <a href={department.programUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme text-muted-theme hover:text-accent-ink hover:border-line">
                   <Simge ad="ExternalLink" size={14} /> Resmî program sayfası

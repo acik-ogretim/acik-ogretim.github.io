@@ -11,8 +11,38 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { refreshInventoryVideos } from "../durum-uret.mjs";
-import { connect, mergeVideo, videoExamSlot, videoId } from "../medya-bagla.mjs";
+import { connect, mergeVideo, syncProgramPlaylists, videoExamSlot, videoId } from "../medya-bagla.mjs";
 describe("published media connections", () => {
+  it("links only exact public program and shared playlists, then stays idempotent", () => {
+    const root = mkdtempSync(join(tmpdir(), "program-playlists-"));
+    try {
+      const registry = join(root, "data/yayin");
+      mkdirSync(registry, { recursive: true });
+      const universities = join(root, "data/universities.json");
+      writeFileSync(universities, JSON.stringify([{ id: "uni", departments: [
+        { id: "program", name: "Program" },
+        { id: "ortak" },
+        { id: "other", youtubePlaylistId: "stale" },
+      ] }, { id: "different", departments: [{ id: "program" }] }]));
+      writeFileSync(join(registry, "oynatma-listeleri.json"), JSON.stringify({ listeler: [
+        { kurum: "uni", tur: "bolum", bolum: "program", id: "PLprogram", mevcut: { gizlilik: "public" } },
+        { kurum: "uni", tur: "ortak", id: "PLcommon", mevcut: { gizlilik: "public" } },
+        { kurum: "uni", tur: "bolum", bolum: "other", id: "PLprivate", mevcut: { gizlilik: "private" } },
+      ] }));
+      expect(syncProgramPlaylists(root, root)).toBe(2);
+      const first = readFileSync(universities, "utf8");
+      expect(JSON.parse(first)).toEqual([{ id: "uni", departments: [
+        { id: "program", name: "Program", youtubePlaylistId: "PLprogram" },
+        { id: "ortak", youtubePlaylistId: "PLcommon" },
+        { id: "other" },
+      ] }, { id: "different", departments: [{ id: "program" }] }]);
+      expect(syncProgramPlaylists(root, root)).toBe(2);
+      expect(readFileSync(universities, "utf8")).toBe(first);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("recognizes existing ids and rejects invalid sources", () => {
     expect(videoId("https://youtu.be/wjR5nBMs6Jo")).toBe("wjR5nBMs6Jo");
     expect(videoId("https://youtu.be/invalid")).toBeNull();

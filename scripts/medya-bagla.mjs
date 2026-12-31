@@ -56,7 +56,44 @@ export function mergeVideo(media, video) {
     },
   ];
 }
+// Derive public program links from the canonical production playlist registry.
+export function syncProgramPlaylists(root, production) {
+  const path = join(root, "data/universities.json");
+  const registryPath = join(production, "data/yayin/oynatma-listeleri.json");
+  if (!existsSync(path) || !existsSync(registryPath)) return 0;
+  const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  if (!Array.isArray(registry.listeler)) throw new Error("Invalid playlist registry");
+  const links = new Map();
+  for (const entry of registry.listeler) {
+    if (entry?.mevcut?.gizlilik !== "public") continue;
+    const department = entry.tur === "ortak" ? "ortak" :
+      entry.tur === "bolum" ? entry.bolum : null;
+    if (!department || !entry.kurum || !/^[A-Za-z0-9_-]+$/.test(entry.id ?? "")) continue;
+    const key = `${entry.kurum}/${department}`;
+    if (links.has(key) && links.get(key) !== entry.id) throw new Error(`Duplicate playlist: ${key}`);
+    links.set(key, entry.id);
+  }
+  const raw = readFileSync(path, "utf8");
+  const universities = JSON.parse(raw);
+  let count = 0;
+  for (const university of universities) {
+    for (const department of university.departments ?? []) {
+      const id = links.get(`${university.id}/${department.id}`);
+      if (id) {
+        department.youtubePlaylistId = id;
+        count++;
+      } else {
+        delete department.youtubePlaylistId;
+      }
+    }
+  }
+  const next = JSON.stringify(universities, null, 4) + "\n";
+  if (next !== raw) writeFileSync(path, next);
+  return count;
+}
+
 export function connect(root, production, content) {
+  syncProgramPlaylists(root, production);
   const path = join(root, "src/data/youtube-videolar.json");
   const rawCatalog = readFileSync(path, "utf8");
   const catalogSpace = /^\{\r?\n "(?! )/u.test(rawCatalog) ? 1 : 2;

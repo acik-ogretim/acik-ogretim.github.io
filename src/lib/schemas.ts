@@ -57,6 +57,7 @@ export const departmentSchema = z.object({
     sourceUrl: z.string().optional(),
     curriculumUrl: z.string().optional(),
     programUrl: z.string().optional(),
+    youtubePlaylistId: z.string().regex(/^[A-Za-z0-9_-]+$/).optional(),
 });
 
 /**
