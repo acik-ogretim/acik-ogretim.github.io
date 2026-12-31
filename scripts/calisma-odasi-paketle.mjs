@@ -16,20 +16,8 @@ import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
 
 const kok = resolve(import.meta.dirname, "..");
 
-// Book PDFs print unit headings in capitals ("DİL TÜRLERİ"); show them in title case. Turkish casing
-// only when a Turkish capital is present, so foreign courses keep English rules (8 Dec 2026).
-const KUCUK_TR = new Set(["ve", "ile", "ya", "da", "de", "veya", "ki", "mi"]);
-const KUCUK_EN = new Set(["a", "an", "and", "the", "of", "in", "on", "for", "to", "with", "or", "at", "by"]);
-export function buyukHarfiDuzelt(metin) {
-  if (!metin || /\p{Ll}/u.test(metin)) return metin;
-  const tr = /[ÇĞİÖŞÜ]/u.test(metin);
-  const yer = tr ? "tr-TR" : "en-US";
-  const kucuk = tr ? KUCUK_TR : KUCUK_EN;
-  return metin.toLocaleLowerCase(yer).replace(/\p{L}+/gu, (w, i, s) =>
-    s[i - 1] === "’" || s[i - 1] === "'" || (i > 0 && kucuk.has(w)) ? w : w[0].toLocaleUpperCase(yer) + w.slice(1),
-  );
-}
-export const topicDisplayTitle = (title) => buyukHarfiDuzelt(title.replace(/^\d+\.\d+(?:\.\d+)*\.?\s+(?=\S)/, ""));
+import { buyukHarfiDuzelt, topicDisplayTitle, normalizeRoomTopics, eligibleLegacyRoomNarration, isRejectedRoomNarration } from "./lib/konu-normalize.mjs";
+export { buyukHarfiDuzelt, topicDisplayTitle };
 const kitapKok = resolve(kok, process.env.KITAP_DIZINI ?? "../ders-kitaplari");
 const cikti = process.env.CALISMA_CIKTI ? resolve(kok, process.env.CALISMA_CIKTI) : join(kok, "src", "data", "calisma-odasi");
 const TUM_UNIVERSITELER = ["ataturk-aof", "anadolu-aof", "auzef"];
@@ -48,8 +36,6 @@ let dokumKok = varsayilanDokumKoku(UNI);
 // the other universities, so an ATA file with the same course id is never read for another university.
 const ekKok = process.env.CALISMA_EK_DIZINI ? resolve(kok, process.env.CALISMA_EK_DIZINI) : join(kok, "data", "calisma-odasi");
 const ekVeriYolu = (tur, ders) => join(ekKok, tur, `${UNI === "ataturk-aof" ? ders : `${UNI}--${ders}`}.json`);
-const RED_ANLATIM_RE =
-  /^\s*(?:verilen|sağlanan|paylaşılan|bu görevi?|mevcut\s+(?:girdi|kaynak))[^\n]{0,260}(?:mümkün değildir|yerine getirileme|tamamlanamama|oluşturulamama|hazırlanamama|bulunmamakta|bulunmadığı|bulunmuyor|yeterli değildir|eksiksiz\s+öğrenebileceği)/i;
 const videoKaynak = JSON.parse(readFileSync(join(kok, "src", "data", "youtube-videolar.json"), "utf8"));
 const videoKaydi = videoKaynak.dersler ?? {};
 const calismaDisi = videoKaynak.calismaDisi ?? {};
@@ -550,16 +536,15 @@ async function paketle(ders) {
   }
   // Written topic explanations: data/calisma-odasi/anlatim/<ders>.json ({no: markdown}) from scripts/konu-anlatimi-uret.py.
   const anlatimYolu = ekVeriYolu("anlatim", ders);
-  if (existsSync(anlatimYolu)) {
-    const anlatimlar = oku(anlatimYolu);
+  const anlatimlar = existsSync(anlatimYolu) ? oku(anlatimYolu) : null;
+  if (anlatimlar) {
+    // Keep existing legacy behavior; source-bound entries are checked AFTER split heading normalization.
     for (const k of konuListesi) {
-      // Match the exact display title used by the packaged topic; PDFs may print it in all caps.
-      const result = writtenTopic(anlatimlar, { ...k, baslik: topicDisplayTitle(k.baslik) });
-      if (result.status === "stale" || result.status === "legacy-review")
+      const result = eligibleLegacyRoomNarration(anlatimlar, k, writtenTopic);
+      if (result.status === "legacy-review")
         console.warn(`[anlatim-kaynak] ${UNI}/${ders} ${k.no} ${k.baslik}: ${result.status}`);
-      if (result.text && !RED_ANLATIM_RE.test(result.text)) k.anlatim = result.text;
+      if (result.text && !isRejectedRoomNarration(result.text)) k.anlatim = result.text;
     }
-    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.anlatim).length} konuda yazılı konu anlatımı`);
   }
   // Topic drawings: data/calisma-odasi/gorsel/<ders>.json ({no: url}) written with the image files by auzeff-tui's
   // scripts/konu-gorseli-aktar.py into public/calisma/<ders>/gorsel/.
@@ -570,95 +555,22 @@ async function paketle(ders) {
     console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.gorsel).length} konuda görsel`);
   }
 
-  // Book headings split over multiple lines become separate topics ("1.2 ... VE" + "1.3 ANLAMAK" or 3+ parts);
-  // empty "Özet (devamı)" topics and textless leaf stubs (diagram/table/speaker labels from PDF extraction) carry nothing.
-  // Merge into the neighbour topic and drop the empty leaf stubs while keeping parent heading nodes (topics with children).
-  // Ids stay as they are (questions, transcripts and records are keyed by them); only printed number (goster) is renumbered.
-  const bosluk = (s) => (s ?? "").replace(/\s+/g, " ").trim();
-  const doluKonu = (k) => Boolean(bosluk(k.metin) || bosluk(k.html) || bosluk(k.anlatim) || k.gorsel);
-  const ustDal = (no) => (no.includes(".") ? no.slice(0, no.lastIndexOf(".")) : "");
-  const takma = new Map();
-  for (let i = 0; i < konuListesi.length; i++) {
-    const a = konuListesi[i];
-    const govde = bosluk(a.metin);
-    if (!a.calisma && !a.gorsel && govde) {
-      let eslesenSon = -1;
-      for (let j = i + 1; j < Math.min(konuListesi.length, i + 6); j++) {
-        if (konuListesi[j].unite !== a.unite) break;
-        const parcalar = konuListesi.slice(i, j + 1);
-        const araBos = parcalar.slice(1, -1).every((x) => !doluKonu(x) && !x.calisma);
-        if (!araBos) break;
-        if (govde === bosluk(parcalar.map((x) => x.baslik).join(" "))) {
-          eslesenSon = j;
-          break;
-        }
-      }
-      if (eslesenSon > i) {
-        const hedef = konuListesi[eslesenSon];
-        hedef.baslik = govde;
-        for (let k = i; k < eslesenSon; k++) takma.set(konuListesi[k].no, hedef.no);
-        i = eslesenSon;
-        continue;
-      }
-    }
-    if (!doluKonu(a) && !a.calisma && /^özet\s*\(?\s*devamı\s*\)?$/i.test(bosluk(a.baslik))) {
-      takma.set(a.no, konuListesi[i - 1]?.no ?? a.no);
-    }
-  }
-  let degisti = true;
-  while (degisti) {
-    degisti = false;
-    const aktif = konuListesi.filter((k) => !takma.has(k.no));
-    for (let idx = 0; idx < aktif.length; idx++) {
-      const a = aktif[idx];
-      if (doluKonu(a)) continue;
-      if (aktif.some((x) => x.no.startsWith(a.no + "."))) continue; // parent heading node: keep
-      const aDal = ustDal(a.no);
-      const ayniUnite = (x) => x.unite === a.unite && x.no !== a.no && doluKonu(x);
-      const sonrakiKardes = aktif.slice(idx + 1).find((x) => ayniUnite(x) && ustDal(x.no) === aDal);
-      const ebeveyn = aDal ? aktif.find((x) => ayniUnite(x) && x.no === aDal) : null;
-      const oncekiKardes = [...aktif.slice(0, idx)].reverse().find((x) => ayniUnite(x) && ustDal(x.no) === aDal);
-      const sonrakiDolu = aktif.slice(idx + 1).find(ayniUnite);
-      const oncekiDolu = [...aktif.slice(0, idx)].reverse().find(ayniUnite);
-      const hedef = sonrakiKardes ?? ebeveyn ?? oncekiKardes ?? sonrakiDolu ?? oncekiDolu;
-      if (!hedef) continue;
-      if (
-        hedef === sonrakiKardes &&
-        aktif[idx + 1] === sonrakiKardes &&
-        /^çeviri\b/i.test(bosluk(a.baslik)) &&
-        !tr(sonrakiKardes.baslik).includes("çeviri")
-      ) {
-        sonrakiKardes.baslik = `${bosluk(a.baslik)}: ${sonrakiKardes.baslik}`;
-      }
-      if (!hedef.calisma && a.calisma) hedef.calisma = a.calisma;
-      takma.set(a.no, hedef.no);
-      degisti = true;
-    }
-  }
-  for (const [k, v] of takma) {
-    let cur = v;
-    const goruldu = new Set([k]);
-    while (takma.has(cur) && !goruldu.has(cur)) {
-      goruldu.add(cur);
-      cur = takma.get(cur);
-    }
-    takma.set(k, cur);
-  }
-  for (let i = konuListesi.length - 1; i >= 0; i--) if (takma.has(konuListesi[i].no)) konuListesi.splice(i, 1);
+  const normalized = normalizeRoomTopics(konuListesi);
+  const takma = normalized.aliases;
+  konuListesi.splice(0, konuListesi.length, ...normalized.topics);
   for (const v of kavramlar.values()) if (takma.has(v.konu)) v.konu = takma.get(v.konu);
   for (const v of videolar) for (const s of v.satirlar) if (s.konu && takma.has(s.konu)) s.konu = takma.get(s.konu);
-  const sayac = new Map();
-  for (const k of konuListesi) {
-    k.baslik = topicDisplayTitle(k.baslik);
-    const derinlik = k.no.split(".").length;
-    const say = sayac.get(k.unite) ?? [];
-    say.length = Math.max(say.length, derinlik);
-    say[derinlik - 1] = (say[derinlik - 1] ?? 0) + 1;
-    for (let d = derinlik; d < say.length; d++) say[d] = 0;
-    sayac.set(k.unite, say);
-    k.goster = [k.unite, ...Array.from(say.slice(1, derinlik), (n) => n || 1)].join("."); // Array.from fills holes left by skipped levels
-  }
   if (takma.size) console.log(`[calisma-odasi] ${ders}: ${takma.size} bölünmüş başlık ya da boş konu birleştirildi (${[...takma.keys()].join(", ")})`);
+  if (anlatimlar) {
+    // Canonical topic identity includes all merged book text, not an intermediate PDF heading.
+    for (const k of konuListesi) {
+      if (!anlatimlar._provenance?.[k.no]) continue;
+      const result = writtenTopic(anlatimlar, k);
+      if (result.status === "stale") console.warn(`[anlatim-kaynak] ${UNI}/${ders} ${k.no} ${k.baslik}: ${result.status}`);
+      if (result.text && !isRejectedRoomNarration(result.text)) k.anlatim = result.text;
+    }
+    console.log(`[calisma-odasi] ${ders}: ${konuListesi.filter((k) => k.anlatim).length} konuda yazılı konu anlatımı`);
+  }
   // Proper names (people, civilizations, places, events, works...): data/calisma-odasi/adlar/<ders>.json from scripts/adlar-uret.py.
   // They become underlined terms like concepts, with tur set so the page can list them apart.
   const adlarYolu = ekVeriYolu("adlar", ders);
