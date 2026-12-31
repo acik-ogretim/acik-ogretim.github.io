@@ -32,4 +32,13 @@ describe("ders çevrimdışı paket sürümü", () => {
     expect(next.dosyalar[0].boyut).toBe(p.dosyalar[0].boyut);
     expect(next.dosyalar[0].sha256).not.toBe(p.dosyalar[0].sha256);
   });
+  it("lists the exact on-demand transcript bytes in the existing offline directory", () => {
+    const metin = JSON.stringify([{ sec:0, title:"Örnek" }]);
+    const p = paketDizini("ataturk-aof", course, baglam, [{ yol:"medya/youtube-ABCDEFGHIJK.json", metin }]);
+    expect(p.dosyalar.at(-1)).toEqual({
+      yol:"medya/youtube-ABCDEFGHIJK.json", boyut:Buffer.byteLength(metin),
+      sha256:createHash("sha256").update(metin).digest("hex"),
+    });
+    expect(p.surum).not.toBe(paket().surum);
+  });
 });

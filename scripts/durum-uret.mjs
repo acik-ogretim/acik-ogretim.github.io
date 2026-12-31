@@ -9,6 +9,7 @@ import {
 import { join, resolve, relative } from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { encodeInventory } from "../src/lib/durum-compact.mjs";
 
 /** @param {number} count @param {number|null} total @param {boolean} known */
 export const metric = (count, total = null, known = true) => ({
@@ -180,10 +181,27 @@ function dates(root, added = false) {
   }
   return result;
 }
-export function inventory(root, bookRoot, productionRoot) {
+/**
+ * @param {string} root
+ * @param {string} bookRoot
+ * @param {string} productionRoot
+ * @param {{courseIds?: string[], previous?: {sources: Record<string, boolean>, rows: {id: string}[]}, generated?: string}} [options]
+ */
+export function inventory(root, bookRoot, productionRoot, { courseIds, previous, generated = new Date().toISOString() } = {}) {
+  const only = courseIds ? new Set(courseIds) : null;
+  const hasSource = (path, dirs) => dirs.some(d => existsSync(join(path,d)));
+  const sourceFlags = {
+    site: true,
+    books: hasSource(bookRoot, ["anadolu-aof","ataturk-aof","auzef","ankuzef"]),
+    production: hasSource(productionRoot, ["data","projects"]),
+  };
+  if (only && (!previous || JSON.stringify(previous.sources) !== JSON.stringify(sourceFlags))) {
+    throw new Error("Kaynak kapsamı değişti; tam durum üretimi gerekli.");
+  }
   const universities = read(join(root, "data/universities.json"), []);
   const { dersler: videoRecords = {}, calismaDisi = {} } =
     read(join(root, "src/data/youtube-videolar.json"), {});
+  const publicationPolicy = read(join(root, "src/data/youtube-yayin-disi.json"), {});
   const history = dates(root),
     bookHistory = dates(bookRoot),
     productionHistory = dates(productionRoot);
@@ -237,6 +255,7 @@ export function inventory(root, bookRoot, productionRoot) {
   }
   const rows = [];
   for (const row of courses.values()) {
+    if (only && !only.has(row.id)) continue;
     const key = contractKey(row);
     const paths = [
       `data/questions/${row.id}.json`,
@@ -287,7 +306,8 @@ export function inventory(root, bookRoot, productionRoot) {
     for (const u of room?.uniteler ?? []) getUnit(u.no).title ||= u.baslik;
     for (const k of room?.konular ?? []) {
       const u = getUnit(k.unite);
-      u.book ||= Boolean(k.metin?.trim());
+      // An existing extracted book is authoritative; room-only text is not another extracted unit.
+      if (!bookUnits.length) u.book ||= Boolean(k.metin?.trim());
       u.workbook ||= Boolean(k.calisma && Object.keys(k.calisma).length);
       u.summary ||= Boolean(k.calisma?.ozet?.trim());
       u.text ||= Boolean(k.anlatim?.trim());
@@ -354,12 +374,14 @@ export function inventory(root, bookRoot, productionRoot) {
           )?.total_units
         : null;
     const total = contents.length || row.expected || configured || null;
-    const unitList = [...units.values()].sort((a, b) => a.no - b.no);
-    const count = (k) => unitList.filter((u) => u[k]).length;
+    const officialUnits = new Set(contents.map(u => u.no));
+    const unitList = [...units.values()].sort((a, b) => a.no - b.no).map(u =>
+      officialUnits.size && !officialUnits.has(u.no) ? { ...u, supplemental: true } : u);
+    const count = (k) => unitList.filter((u) => !u.supplemental && u[k]).length;
     const { videos, shortVideo, longVideo } = videoFields(
       videoRecords[row.id] ?? [],
       contract,
-      [...(read(join(root, "src/data/youtube-yayin-disi.json"), {})[row.id] ?? []), ...(calismaDisi[row.id] ?? [])],
+      [...(publicationPolicy[row.id] ?? []), ...(calismaDisi[row.id] ?? [])],
     );
     const dept = row.departments.find((d) => !d.pool) ?? row.departments[0];
     const page = ortakMap.has(row.id)
@@ -398,14 +420,14 @@ export function inventory(root, bookRoot, productionRoot) {
         book: metric(
           count("book"),
           total,
-          existsSync(bookRoot) || Boolean(room),
+          existsSync(join(bookRoot,row.university)) || Boolean(room),
         ),
         summary: metric(count("summary"), total),
         workbook: metric(count("workbook"), total),
         text: metric(
           count("text"),
           total,
-          Boolean(room) || existsSync(productionRoot),
+          Boolean(room) || sourceFlags.production,
         ),
         audio: metric(count("audio"), total),
         transcript: metric(count("transcript"), total),
@@ -414,7 +436,7 @@ export function inventory(root, bookRoot, productionRoot) {
         questions: metric(stats.count),
         explained: metric(stats.explained, stats.count),
       },
-      exams: stats,
+      exams: { ...stats, totalQuestions: questions.length },
       units: unitList,
       videos,
       studyUrl: room ? `${page}calisma/` : null,
@@ -423,14 +445,20 @@ export function inventory(root, bookRoot, productionRoot) {
   }
   return {
     version: 1,
-    generated: new Date().toISOString(),
-    sources: {
-      site: true,
-      books: existsSync(bookRoot),
-      production: existsSync(productionRoot),
-    },
-    rows,
+    generated,
+    sources: sourceFlags,
+    rows: only ? mergeInventoryRows(previous.rows, rows, only) : rows,
   };
+}
+function mergeInventoryRows(previous, rows, only) {
+  const updated = new Map(rows.map(r => [r.id,r]));
+  if ([...only].some(id => !updated.has(id) || !previous.some(r=>r.id===id))) throw new Error("Durum satırı değişti; tam durum üretimi gerekli.");
+  return previous.map(row=>updated.get(row.id) ?? row);
+}
+export function writeInventory(root, output) {
+  mkdirSync(join(root,"public"),{recursive:true});
+  writeFileSync(join(root,"public/durum.json"),JSON.stringify(output)+"\n");
+  writeFileSync(join(root,"public/durum-kompakt.json"),JSON.stringify(encodeInventory(output))+"\n");
 }
 if (
   process.argv[1] &&
@@ -439,20 +467,20 @@ if (
   const root = resolve(import.meta.dirname, "..");
   const target = join(root, "public/durum.json");
   const [mode, ...courses] = process.argv.slice(2);
-  if (mode && (mode !== "--yalniz-video" || !courses.length)) {
+  if (mode && (!["--yalniz-video","--ders"].includes(mode) || !courses.length)) {
     throw new Error(
-      "Kullanım: durum-uret.mjs [--yalniz-video <kurum/ders> ...]",
+      "Kullanım: durum-uret.mjs [--yalniz-video | --ders <kurum/ders> ...]",
     );
   }
-  const output = mode
+  const output = mode === "--yalniz-video"
     ? refreshInventoryVideos(root, read(target), courses)
     : inventory(
         root,
         resolve(root, process.env.KITAP_DIZINI ?? "../ders-kitaplari"),
         resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui"),
+        mode === "--ders" ? { courseIds: courses, previous: read(target) } : {},
       );
-  mkdirSync(join(root, "public"), { recursive: true });
-  writeFileSync(target, JSON.stringify(output) + "\n");
+  writeInventory(root, output);
   console.log(
     `Durum: ${output.rows.length} ders, kaynaklar: ${JSON.stringify(output.sources)}`,
   );

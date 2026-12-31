@@ -95,31 +95,10 @@ export function mergeMedia(summaries: unknown[], contract: unknown): CourseMedia
 
 const contracts = import.meta.glob("../../data/calisma-odasi-medya/*.json", { eager: true, import: "default" });
 
-const transcriptSources = import.meta.glob([
-  "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-JTEzQ7ke1cI.json",
-  "../../data/calisma-odasi-medya/sosyal-hizmet-bilimine-giris/youtube-cfO0B0mXRno.json",
-  "../../data/calisma-odasi-medya/oyun-ve-oyun-terapisi/youtube-eqnURHyGRWo.json",
-  "../../data/calisma-odasi-medya/kamu-yonetimi/youtube-sTfYZ1QXpbg.json",
-  "../../data/calisma-odasi-medya/iletisime-giris/youtube-tSGjfpnvTTk.json",
-  "../../data/calisma-odasi-medya/temel-sanat-ve-tasarim-egitimi/youtube-d25gCGnQd0I.json",
-  "../../data/calisma-odasi-medya/mitoloji-ve-din/youtube-vk6I1Xd4lxs.json",
-  "../../data/calisma-odasi-medya/gorsel-iletisim-ve-kuramlari/youtube-VCQMWEdCknI.json",
-  "../../data/calisma-odasi-medya/hareketli-grafik-tasarimi/youtube-LjSBAb2F5XU.json",
-  "../../data/calisma-odasi-medya/posthumanist-tasarim-yaklasimlari/youtube-of2H64q3g3I.json",
-  "../../data/calisma-odasi-medya/genel-sanat-tarihi/youtube-CLJDPFRhhIE.json",
-  "../../data/calisma-odasi-medya/temel-tasarim-i/youtube-adzTeuwwMjo.json",
-  "../../data/calisma-odasi-medya/grafik-tasarim-i/youtube-IQxqtHS9ApY.json",
-  "../../data/calisma-odasi-medya/reklam-analizleri/youtube-KA6oX9h2kCA.json",
-  "../../data/calisma-odasi-medya/sayisal-fotograf/youtube-aTzJ1UCMvdI.json",
-  "../../data/calisma-odasi-medya/tipografi/youtube-8Ct4IGM6iYQ.json",
-  "../../data/calisma-odasi-medya/web-tasariminin-temelleri/youtube-qYlf-SDc4uU.json",
-  "../../data/calisma-odasi-medya/gorsel-kimlik-ve-marka-tasarimi/youtube-kvDyJKKdd1M.json",
-  "../../data/calisma-odasi-medya/illustrasyon/youtube-1TQfwfZVxAE.json",
-  "../../data/calisma-odasi-medya/modern-felsefe-i/youtube-1250L9CD2Fg.json",
-  "../../data/calisma-odasi-medya/programlama-temelleri/youtube-UNd3pY-DVnE.json",
-  "../../data/calisma-odasi-medya/bilim-felsefesi-fel103u/youtube-oU841sgrcfA.json",
-  "../../data/calisma-odasi-medya/tarih-felsefesi-i/youtube-PmzMwee1iNI.json",
-], { eager: true, import: "default" });
+// Server-only lookup by actual sidecar name. No eager import or hand-maintained list.
+const transcriptSources = import.meta.glob("../../data/calisma-odasi-medya/*/youtube-*.json", { import: "default" });
+const transcriptCourseIds = new Set(Object.keys(transcriptSources).map(path => path.split("/").at(-2)));
+export const hasTranscriptCandidate = (course: string): boolean => transcriptCourseIds.has(course);
 const transcriptSchema = z.object({
   ders: z.string(), medya: z.string(), videoId: z.string(), sure: z.number().positive(),
   sahiplik: z.literal("birinci-taraf"), yayinaUygun: z.literal(true), konuEslemesi: z.literal("acik"),
@@ -164,11 +143,29 @@ export function courseMedia(uni: string, course: string, route?: { department: s
       })()
     : [];
   const merged = mergeMedia([...summaries, ...aliasSummaries], contracts[`../../data/calisma-odasi-medya/${key}.json`]);
-  const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id)).map((v) => {
-    if (!v.id) return v;
-    const key = "../../data/calisma-odasi-medya/" + course + "/youtube-" + v.id + ".json";
-    const transcript = ownedTranscript(transcriptSources[key], scope, v.id);
-    return transcript ? { ...v, transcript } : v;
-  });
+  const videos = merged.videos.filter((v) => !v.id || !excluded.has(v.id));
   return { ...merged, videos, empty: videos.length + merged.audios.length === 0 };
+}
+
+/** Server-side, only actual published media of this course may expose a validated sidecar.
+ * The room's same-slug files are not trusted without exact scoped ownership and duration checks.
+ */
+export async function courseMediaWithTranscripts(uni: string, course: string, route?: { department: string; code?: string }): Promise<CourseMedia> {
+  const media = courseMedia(uni, course, route);
+  const videos = await Promise.all(media.videos.map(async (v) => {
+    if (!v.id || !/^[\w-]{11}$/.test(v.id)) return v;
+    const loader = transcriptSources[`../../data/calisma-odasi-medya/${course}/youtube-${v.id}.json`];
+    if (!loader) return v;
+    const transcript = ownedTranscript(await loader(), `${uni}/${course}`, v.id);
+    return transcript ? { ...v, transcript } : v;
+  }));
+  return { ...media, videos };
+}
+/** The exact same byte projection feeds the public route and offline package directory.
+ * Only time point and spoken line, never raw sidecar metadata or unverified topic tags.
+ */
+export function transcriptFiles(media: CourseMedia): { mediaId: string; yol: string; metin: string }[] {
+  return media.videos.flatMap(v => v.id && v.transcript?.length
+    ? [{ mediaId: `youtube-${v.id}`, yol: `medya/youtube-${v.id}.json`, metin: JSON.stringify(v.transcript) }]
+    : []);
 }

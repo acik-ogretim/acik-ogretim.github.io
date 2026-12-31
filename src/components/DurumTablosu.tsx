@@ -28,6 +28,7 @@ import {
   type InventoryRow,
   type MetricKey,
 } from "../lib/durum";
+import { decodeInventory } from "../lib/durum-compact.mjs";
 import "../styles/durum.css";
 
 const features = tableFeatures({
@@ -140,6 +141,7 @@ function Detail({ row }: { row: InventoryRow }) {
         <strong>Çıkmış sorular:</strong> {row.exams.count} soru,{" "}
         {row.exams.explained} açıklama · Vize: {row.exams.midterm} · Final:{" "}
         {row.exams.final} · Yıllar: {row.exams.years.join(", ") || "veri yok"}
+      {row.exams.totalQuestions !== undefined && <span> · Tüm çalışma soruları: {row.exams.totalQuestions}</span>}
       </p>
       {row.videos.map((v) => (
         <a key={v.url} href={v.url} target="_blank" rel="noreferrer">
@@ -150,7 +152,7 @@ function Detail({ row }: { row: InventoryRow }) {
         {row.units.map((u) => (
           <article key={u.no}>
             <strong>
-              {u.no}. ünite {u.title}
+              {u.no}. ünite {u.title}{u.supplemental && " (kitap kapsamı dışında)"}
             </strong>
             <p>
               {(
@@ -194,12 +196,17 @@ export default function DurumTablosu() {
     [ready, setReady] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/durum.json", { signal: controller.signal })
+    fetch("/durum-kompakt.json", { signal: controller.signal })
+      .then(r => { if (!r.ok) throw new Error("Kompakt durum yok"); return r.json(); })
+      .then(decodeInventory)
+      .catch(e => {
+        if (e.name === "AbortError") throw e;
+        return fetch("/durum.json", { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error("İçerik durumu yüklenemedi.");
         return r.json();
       })
-      .then(setInventory)
+      }).then(setInventory)
       .catch((e) => {
         if (e.name !== "AbortError") setError(String(e.message));
       });

@@ -46,7 +46,7 @@ describe("published media connections", () => {
   it("accepts matching native receipt and package only, and imports a scoped link once", () => {
     const root = mkdtempSync(join(tmpdir(), "native-receipt-"));
     try {
-      const save = (name, data) => {
+      const save = (name: string, data: unknown) => {
         const file = join(root, name);
         mkdirSync(resolve(file, ".."), { recursive: true });
         writeFileSync(file, JSON.stringify(data));

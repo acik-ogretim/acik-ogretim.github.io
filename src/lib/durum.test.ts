@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { inventoryCsv } from "./durum";
+import { encodeInventory, decodeInventory } from "./durum-compact.mjs";
 import { metric, examStats, inventory } from "../../scripts/durum-uret.mjs";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -36,6 +37,26 @@ describe("inventory evidence", () => {
       final: 1,
     });
   });
+  it("keeps room-only supplemental units separate from official extracted book coverage", () => {
+    const root = mkdtempSync(join(tmpdir(), "inventory-supplemental-"));
+    const put = (path: string, data: unknown) => {
+      const full = join(root, path);
+      mkdirSync(full.slice(0, full.lastIndexOf("/")), { recursive: true });
+      writeFileSync(full, JSON.stringify(data));
+    };
+    try {
+      put("data/universities.json", [{id:"uni",shortName:"Uni",departments:[{id:"dept",name:"Dept"}]}]);
+      put("data/courses/uni/dept.json", [{id:"course",name:"Course",unitCount:1}]);
+      put("books/uni/course/kitap/icindekiler.json", {uniteler:[{no:1,baslik:"Official"}]});
+      writeFileSync(join(root,"books/uni/course/kitap/unite-01.mdx"),"Text");
+      put("src/data/calisma-odasi/uni--course.json", {uniteler:[{no:1,baslik:"Official"},{no:2,baslik:"Extra"}],konular:[{unite:2,baslik:"Extra",metin:"Supplement",anlatim:"Extra narration"}]});
+      const output=inventory(root,join(root,"books"),join(root,"production"));
+      expect(output.rows[0].metrics.book.count).toBe(1);
+      expect(output.rows[0].metrics.text.count).toBe(0);
+      expect(output.rows[0].units[1]).toMatchObject({supplemental:true,book:false,text:true});
+      expect(decodeInventory(encodeInventory(output))).toEqual(output);
+    } finally { rmSync(root,{recursive:true,force:true}); }
+  });
   it("derives units from files without treating catalog unit titles as extracted books", () => {
     const root = mkdtempSync(join(tmpdir(), "inventory-"));
     const put = (path: string, data: unknown) => {
@@ -70,6 +91,11 @@ describe("inventory evidence", () => {
         join(root, "missing-production"),
       );
       expect(output.rows).toHaveLength(1);
+      expect(decodeInventory(encodeInventory(output))).toEqual(output);
+      const next = inventory(root, join(root, "missing-books"), join(root, "missing-production"), { courseIds: ["uni/course"], previous: output, generated: output.generated });
+      expect(next).toEqual(output);
+      expect(() => inventory(root, join(root, "missing-books"), join(root, "missing-production"), { courseIds: ["uni/missing"], previous: output })).toThrow();
+
       expect(output.rows[0].metrics.book.status).toBe("veri yok");
       expect(output.rows[0].expected).toBe(8);
       expect(output.rows[0].units).toEqual([]);

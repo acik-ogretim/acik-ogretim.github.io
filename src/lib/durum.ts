@@ -34,6 +34,7 @@ export type InventoryRow = {
   examUrl: string | null;
   exams: {
     count: number;
+    totalQuestions?: number;
     explained: number;
     years: string[];
     midterm: number;
@@ -43,6 +44,7 @@ export type InventoryRow = {
   units: {
     no: number;
     title: string;
+    supplemental?: boolean;
     book: boolean;
     summary: boolean;
     workbook: boolean;

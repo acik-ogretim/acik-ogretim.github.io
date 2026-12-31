@@ -47,6 +47,18 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
         bolumler: lines,
       }),
     );
+    // A distinct test-only ID has no public sidecar, so the one-line legacy
+    // transcript must survive independently of the real first-party video.
+    const shortId = "aBcDeFgHiJ0";
+    writeFileSync(
+      join(transcripts, "hukukun-temel-kavramlari-kisa-final-fixture.json"),
+      JSON.stringify({
+        ders: "ataturk-aof/hukukun-temel-kavramlari",
+        video: `https://youtu.be/${shortId}`,
+        sure: 1,
+        bolumler: lines,
+      }),
+    );
     writeFileSync(
       join(transcripts, "temel-tasarim-i-kisa-vize.json"),
       JSON.stringify({
@@ -79,10 +91,19 @@ it("preserves short transcripts and keeps similarly named courses apart", () => 
     const law = JSON.parse(
       readFileSync(join(tmp, "output/hukukun-temel-kavramlari.json"), "utf8"),
     );
-    expect(
-      law.medyalar.find((m: { kaynak: string }) => m.kaynak === "EmxtszdvBbU")
-        .satirlar,
-    ).toHaveLength(1);
+    const published = JSON.parse(readFileSync(
+      "data/calisma-odasi-medya/hukukun-temel-kavramlari/youtube-EmxtszdvBbU.json", "utf8",
+    ));
+    expect(published.ders).toBe("ataturk-aof/hukukun-temel-kavramlari");
+    expect(published.videoId).toBe("EmxtszdvBbU");
+    expect(published.sahiplik).toBe("birinci-taraf");
+    const current = law.medyalar.filter((m: { kaynak: string }) => m.kaynak === published.videoId);
+    expect(current).toHaveLength(1);
+    expect(current[0].satirlar.map((r: { bas: number; bit: number; m: string }) => [r.bas, r.bit, r.m]))
+      .toEqual(published.satirlar.map((r: { bas: number; bit: number; metin: string }) => [r.bas, r.bit, r.metin]));
+    const short = law.medyalar.find((m: { kaynak: string }) => m.kaynak === shortId);
+    expect(short.satirlar).toHaveLength(1);
+    expect(short.satirlar[0].m).toBe(lines[0].metin);
     expect(law.uniteler.map((u: { no: number }) => u.no)).toEqual([1, 8]);
     expect(law.kitapOzeti).toMatch(/^[0-9a-f]{40}$/);
     const design = JSON.parse(

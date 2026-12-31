@@ -77,12 +77,13 @@ export function paketUnitesi(b: DersBaglami, unit: number): { v: 1; unite: numbe
 }
 
 /** index.json of the course package (the temporary producer: units and topics, no study material or media yet). */
-export function paketDizini(uni: string, course: Pick<Course, "id" | "name" | "code" | "semester">, b: DersBaglami) {
+export function paketDizini(uni: string, course: Pick<Course, "id" | "name" | "code" | "semester">, b: DersBaglami, mediaFiles: readonly { yol: string; metin: string }[] = []) {
   const dosyalar = b.units.map((unit) => {
     const yol = `unite/${unit}.json`;
     const metin = JSON.stringify(paketUnitesi(b, unit));
     return { yol, boyut: Buffer.byteLength(metin), metin };
   });
+  for (const { yol, metin } of mediaFiles) dosyalar.push({ yol, metin, boyut: Buffer.byteLength(metin) });
   const konular: Record<string, unknown>[] = [];
   const say = (unit: number, ust: string | undefined, k: KitapKonu) => {
     const soruSayisi = b.questions.filter((q) => q.unitNumber === unit && (q.section === k.no || q.section?.startsWith(`${k.no}.`))).length;

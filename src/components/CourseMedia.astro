@@ -6,11 +6,14 @@
 // Channel link: Zeki, 19 Nov 2026 (grow subscribers from the site); chapters: 22 Nov 2026.
 import Simge from "./Simge.astro";
 import type { CourseMedia } from "../lib/ders-medyasi";
+import { paketDosyalari } from "../lib/ders-paketi/sema";
 
 interface Props {
   media: CourseMedia;
+  uni: string;
+  course: string;
 }
-const { media } = Astro.props;
+const { media, uni, course } = Astro.props;
 const clock = (sec: number) => {
   const s = sec % 60;
   const m = Math.floor(sec / 60) % 60;
@@ -63,19 +66,13 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
                   </ol>
                 </details>
               )}
-              {v.transcript && (
-                <details class="mt-2">
+              {v.transcript && v.id && (
+                <details class="mt-2" data-transcript-src={paketDosyalari.medya(uni, course, `youtube-${v.id}`)} data-transcript-video={v.id} data-transcript-count={v.transcript.length}>
                   <summary class="cursor-pointer text-sm text-muted-theme">Zaman kodlu döküm ({v.transcript.length})</summary>
-                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto">
-                    {v.transcript.map((line) => (
-                      <li>
-                        <a href={v.url + "?t=" + Math.floor(line.sec)} target="_blank" rel="noopener" data-dis-baglanti class="flex gap-2 text-sm text-theme hover:underline">
-                          <span class="shrink-0 tabular-nums text-muted-theme">{clock(Math.floor(line.sec))}</span>
-                          <span>{line.title}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
+                  <p class="mt-2 text-sm text-ink-muted" data-transcript-status role="status" aria-live="polite">Dökümü açınca yüklenir.</p>
+                  <button type="button" class="btn-secondary mt-2 text-sm" data-transcript-retry hidden>Tekrar dene</button>
+                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto" data-transcript-list hidden></ol>
+                  <noscript><a href={v.url} target="_blank" rel="noopener">Videoyu YouTube'da aç</a></noscript>
                 </details>
               )}
             </li>
@@ -111,3 +108,9 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
     </section>
   )
 }
+
+<script>
+  import { bindCourseTranscripts } from "../lib/course-transcript-client";
+  bindCourseTranscripts();
+  document.addEventListener("astro:page-load", () => bindCourseTranscripts());
+</script>

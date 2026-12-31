@@ -3,6 +3,7 @@
 // package under public/ders/, delete this file and ./unite/[unit].json.ts together with it (the routes would clash).
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCourses, getUniversities } from "../../../../lib/api";
+import { courseMediaWithTranscripts, transcriptFiles } from "../../../../lib/ders-medyasi";
 import { dersBaglaminiAl, paketDizini, uniteNumaralari } from "../../../../lib/ders-baglami";
 
 export const getStaticPaths = (async () => {
@@ -24,5 +25,5 @@ export const getStaticPaths = (async () => {
 
 export const GET: APIRoute = async ({ props }) => {
   const { uni, course } = props as Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
-  return new Response(JSON.stringify(paketDizini(uni, course, await dersBaglaminiAl(uni, course))), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(paketDizini(uni, course, await dersBaglaminiAl(uni, course), transcriptFiles(await courseMediaWithTranscripts(uni, course.id)))), { headers: { "Content-Type": "application/json" } });
 };

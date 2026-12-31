@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { planTranscriptImports, applyTranscriptImports } from "./lib/medya-dokum-aktar.mjs";
 export const videoId = (url) =>
   /(?:youtu\.be\/|v=)([\w-]{11})(?:$|[?&#])/.exec(url ?? "")?.[1] ?? null;
 const isValidId = (id) => typeof id === "string" && /^[\w-]{11}$/.test(id);
@@ -420,9 +421,16 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const root = resolve(import.meta.dirname, "..");
-  connect(
-    root,
-    resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui"),
-    resolve(root, process.env.ICERIK_DIZINI ?? "../anadolu-aof-icerik"),
-  );
+  const production = resolve(root, process.env.URETIM_DIZINI ?? "../auzeff-tui");
+  const args = process.argv.slice(2);
+  if (args[0] === "--dokum-plan" || args[0] === "--dokum-uygula") {
+    if (args.length !== 2) throw new Error("Kullanım: medya-bagla.mjs --dokum-plan <doğrulanmış-envanter.json>");
+    const plan = planTranscriptImports(root, production, JSON.parse(readFileSync(resolve(args[1]), "utf8")), mergeVideo);
+    console.log(JSON.stringify(plan.report, null, 1));
+    if (args[0] === "--dokum-uygula") applyTranscriptImports(plan);
+    else if (plan.report.some(x => x.status === "bekle")) process.exitCode = 1;
+  } else {
+    if (args.length) throw new Error("Bilinmeyen medya-bagla seçeneği");
+    connect(root, production, resolve(root, process.env.ICERIK_DIZINI ?? "../anadolu-aof-icerik"));
+  }
 }

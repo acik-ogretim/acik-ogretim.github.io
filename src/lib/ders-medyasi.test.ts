@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseMedia, mergeMedia, ownedTranscript, youtubeId } from "./ders-medyasi";
+import { courseMedia, courseMediaWithTranscripts, transcriptFiles, mergeMedia, ownedTranscript, youtubeId } from "./ders-medyasi";
 
 const summaries = [
   {
@@ -51,22 +51,18 @@ describe("mergeMedia", () => {
 describe("ATA first-party final captions", () => {
   it.each([
     ["sosyal-hizmet-bilimine-giris", "JTEzQ7ke1cI", "cfO0B0mXRno", 168, 258],
-    ["kamu-yonetimi", "sTfYZ1QXpbg", "RgDXGzN5VMM", 172, null],
-  ] as const)("shows only owned captions and keeps both exam videos for %s", (slug, finalId, vizeId, count, vizeCount) => {
-    const { videos } = courseMedia("ataturk-aof", slug);
+    ["kamu-yonetimi", "sTfYZ1QXpbg", "RgDXGzN5VMM", 172, 300],
+  ] as const)("shows only owned captions and keeps both exam videos for %s", async (slug, finalId, vizeId, count, vizeCount) => {
+    const { videos } = await courseMediaWithTranscripts("ataturk-aof", slug);
     const final = videos.find((v) => v.id === finalId);
     const vize = videos.find((v) => v.id === vizeId);
     expect(videos.filter((v) => v.id === finalId)).toHaveLength(1);
     expect(final?.chapters).toHaveLength(29);
     expect(final?.transcript).toHaveLength(count);
     expect(videos.filter((v) => v.id === vizeId)).toHaveLength(1);
-    if (vizeCount === null) {
-      expect(vize?.transcript).toBeUndefined();
-    } else {
-      expect(vize?.chapters).toHaveLength(17);
-      expect(vize?.transcript).toHaveLength(vizeCount);
-      expect(vize?.transcript?.[0]).toMatchObject({sec:0, title:expect.stringContaining("vize kısa tekrar")});
-    }
+    expect(vize?.chapters).toHaveLength(17);
+    expect(vize?.transcript).toHaveLength(vizeCount);
+    expect(vize?.transcript?.[0]).toMatchObject({sec:0, title:expect.stringContaining("vize kısa tekrar")});
   });
   it("rejects mismatched or clipped captions", () => {
     const valid = {ders: "ataturk-aof/test", videoId: "JTEzQ7ke1cI", medya:"youtube-JTEzQ7ke1cI", sure:100, sahiplik:"birinci-taraf", yayinaUygun:true, konuEslemesi:"acik", satirlar:[{bas:0,bit:100,metin:"Tam kayıt"}]};
@@ -78,8 +74,8 @@ describe("ATA first-party final captions", () => {
 
 
 describe("ATA SOH1009 exact video crosswalk", () => {
-  it.each(["sosyal-hizmet", "sosyal-hizmetler"])("reuses verified chapters without transcript tags for %s", (department) => {
-    const videos = courseMedia("ataturk-aof", "sosyoloji", { department, code: "SOH1009" }).videos;
+  it.each(["sosyal-hizmet", "sosyal-hizmetler"])("reuses verified chapters without transcript tags for %s", async (department) => {
+    const videos = (await courseMediaWithTranscripts("ataturk-aof", "sosyoloji", { department, code: "SOH1009" })).videos;
     expect(videos.filter((v) => v.id === "1CsJ2AeNWws")).toHaveLength(1);
     const finals = videos.filter((v) => v.id === "WEfBq0Yt734");
     expect(finals).toHaveLength(1);
@@ -95,22 +91,26 @@ describe("ATA SOH1009 exact video crosswalk", () => {
 });
 
 describe("ATA İletişime Giriş exact Final", () => {
-  it("keeps one final and the vize, without changing vize captions", () => {
-    const videos = courseMedia("ataturk-aof", "iletisime-giris").videos;
+  it("keeps one final and one vize with their own verified captions", async () => {
+    const videos = (await courseMediaWithTranscripts("ataturk-aof", "iletisime-giris")).videos;
     const finals = videos.filter((v) => v.id === "tSGjfpnvTTk");
     expect(finals).toHaveLength(1);
     expect(finals[0]?.chapters).toHaveLength(40);
     expect(finals[0]?.transcript).toHaveLength(726);
     expect(videos.filter((v) => v.id === "-3GmS9PO9y4")).toHaveLength(1);
-    expect(videos.find((v) => v.id === "-3GmS9PO9y4")?.transcript).toBeUndefined();
+    const vize = videos.find((v) => v.id === "-3GmS9PO9y4");
+    expect(vize?.chapters).toHaveLength(12);
+    expect(vize?.transcript).toHaveLength(150);
+    expect(vize?.transcript?.[0]).toMatchObject({sec:0,title:expect.stringContaining("İletişime Giriş dersinin vize")});
+    expect(vize?.transcript?.at(-1)?.sec).toBe(1874.95);
     expect(courseMedia("anadolu-aof", "iletisime-giris").videos.some((v) => v.id === "tSGjfpnvTTk")).toBe(false);
   });
 });
 
 
 describe("AUZEF Oyun ve Oyun Terapisi verified final delivery", () => {
-  it("keeps the vize, serves the exact first-party final transcript and excludes the retired video", () => {
-    const videos = courseMedia("auzef", "oyun-ve-oyun-terapisi").videos;
+  it("keeps the vize, serves the exact first-party final transcript and excludes the retired video", async () => {
+    const videos = (await courseMediaWithTranscripts("auzef", "oyun-ve-oyun-terapisi")).videos;
     expect(videos.map(v => v.id)).toEqual(["QVJ8xLTjJ88", "eqnURHyGRWo"]);
     const final = videos.find(v => v.id === "eqnURHyGRWo");
     expect(final?.chapters).toHaveLength(36);
@@ -122,8 +122,8 @@ describe("AUZEF Oyun ve Oyun Terapisi verified final delivery", () => {
 });
 
 describe("AUZEF Türk Dili I video versions", () => {
-  it("lists only the playable exam summaries with their own chapter lists", () => {
-    const { videos } = courseMedia("auzef", "turk-dili-i");
+  it("lists only the playable exam summaries with their own chapter lists", async () => {
+    const { videos } = await courseMediaWithTranscripts("auzef", "turk-dili-i");
     expect(videos.map((v) => v.id)).toEqual(["TFtskl5QzXI", "B8aLT7OHYyg"]);
     expect(videos.map((v) => v.chapters?.length)).toEqual([23, 23]);
     expect(videos[0]?.transcript).toBeUndefined();
@@ -135,4 +135,15 @@ it("excludes the withdrawn Anne Baba Eğitimi video without losing the current s
   expect(ids).not.toContain("dNzbBi79gQg");
   expect(ids).toContain("0xcH9m9GsTY");
   expect(ids).toContain("dbAnXpA7MP0");
+});
+
+it("keeps lightweight catalog separate from exact lazy owned transcript file", async () => {
+  const basic = courseMedia("ataturk-aof", "sosyal-hizmet-bilimine-giris");
+  expect(basic.videos.every(v => !v.transcript)).toBe(true);
+  const full = await courseMediaWithTranscripts("ataturk-aof", "sosyal-hizmet-bilimine-giris");
+  const file = transcriptFiles(full).find(f => f.mediaId === "youtube-JTEzQ7ke1cI")!;
+  expect(file.yol).toBe("medya/youtube-JTEzQ7ke1cI.json");
+  expect(JSON.parse(file.metin)).toHaveLength(168);
+  expect(Object.keys(JSON.parse(file.metin)[0])).toEqual(["sec","title"]);
+  expect(transcriptFiles(await courseMediaWithTranscripts("anadolu-aof", "iletisime-giris")).some(f => f.mediaId === "youtube-tSGjfpnvTTk")).toBe(false);
 });
