@@ -46,9 +46,16 @@ export function scopeDigest(root,scope){
   if(!line)continue;
   const [left,path]=line.split("\t"),[mode,hash,stage]=left.split(" ");
   if(stage!=="0")throw Error("unmerged source "+path);
-  entries.set(path,hash);
+  if(mode==="100644"||mode==="100755")entries.set(path,hash);
  }
- const dirty=new Set(runGit(root,"diff","--name-only","-z","HEAD","--","data/universities.json","data/courses","data/questions").split("\0").filter(Boolean));
+ // Compare against the index whose blob IDs we use, not HEAD. An index edit
+ // followed by a worktree revert to HEAD must still hash the actual bytes.
+ const dirty=new Set(runGit(root,"diff","--no-ext-diff","--name-only","-z","--","data/universities.json","data/courses","data/questions").split("\0").filter(Boolean));
+ // Git intentionally ignores worktree edits under these index flags.
+ // Read any existing materialized file rather than trusting its index blob.
+ for(const line of runGit(root,"ls-files","-v","-z","--","data/universities.json","data/courses","data/questions").split("\0")){
+  if(line&&(line[0]==="S"||line[0]===line[0].toLowerCase()))dirty.add(line.slice(2));
+ }
  const algorithm=runGit(root,"rev-parse","--show-object-format").trim();
  const fileDigests=new Map();
  for(const path of scope.paths){

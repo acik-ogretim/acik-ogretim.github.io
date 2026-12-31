@@ -1344,7 +1344,8 @@ export default function CalismaOdasiUnite({
                                 {q.bookQuote && (
                                   <details className="co-ak-kitap"><summary>{q.bookReference ? bookReferenceLabel(q.bookReference) : "Kitaptan doğrulanan ifade"}</summary><p>{q.bookQuote}</p></details>
                                 )}
-                                {!q.bookQuote && supportingParagraph && (
+                                {!q.bookQuote && q.bookReference && <p className="co-ak-kitap">{bookReferenceLabel(q.bookReference)}</p>}
+                                {!q.bookQuote && !q.bookReference && supportingParagraph && (
                                   <details className="co-ak-kitap">
                                     <summary>
                                       <ChevronDown size={16} aria-hidden />

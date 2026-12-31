@@ -130,3 +130,8 @@ it("shows an exact book reference without interpreting the quoted HTML", () => {
   expect(html).toContain("Bellek &lt;veriyi&gt; tutar.");
   expect(html).not.toContain("<veriyi>");
 });
+
+it("shows a verified book reference even without a quote", () => {
+  const html = soruKartiHtml({ ...q, explanation: "Açıklama.", bookQuote: undefined, bookReference: { unit: 2, topic: "2.1", lineStart: 10, lineEnd: 12 } }, 4, baglam);
+  expect(html).toContain("Kitap · Ünite 2 · Konu 2.1 · Satır 10–12");
+});
