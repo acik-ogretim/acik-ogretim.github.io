@@ -4,7 +4,6 @@
 import Layout from "../layouts/Layout.astro";
 import { getUniversities } from "../lib/api";
 import Simge from "../components/Simge.astro";
-import SiradakiTarihler from "../components/SiradakiTarihler.astro";
 import { calismaOdalari } from "../lib/calisma-odasi/odalar";
 
 const universiteler = await getUniversities();
@@ -22,7 +21,7 @@ for (const u of universiteler)
       <h1 class="sekme-baslik min-w-0 flex-1">Derslerim</h1>
       <button type="button" id="duzenle" class="metin-dugme -mt-3" aria-pressed="false" hidden>Düzenle</button>
     </div>
-      <SiradakiTarihler kip="favori" baslik="Sıradaki tarihler" class="mb-3" />
+    <p class="sekme-alt">Yıldızladığın dersler, bölümler ve kaldığın yer.</p>
       <p class="mb-3 flex flex-wrap gap-2">
         <a href="/calisma" class="eylem-cip no-underline"><Simge ad="MonitorPlay" size={18} />Çalışma odaları</a>
         <a href="/takvim" class="eylem-cip no-underline"><Simge ad="CalendarDays" size={18} />Sınav takvimi</a>

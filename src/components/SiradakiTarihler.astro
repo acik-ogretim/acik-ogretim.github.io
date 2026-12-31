@@ -3,6 +3,7 @@
 // All schools remain visible; the shared university preference control sorts selected schools first.
 // "okul": one school · "hepsi": every school. Legacy "favori" remains compatible.
 import Simge from "./Simge.astro";
+import TakvimRozeti from "./TakvimRozeti.astro";
 import { getUniversities } from "../lib/api";
 import { TAKVIMLER } from "../lib/takvim";
 
@@ -30,7 +31,7 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
                 <span class="liste-baslik block">{kisa.get(t.uni) ?? t.ad}</span>
                 {(["sinav", "kayit"] as const).map((tur) => (
                   <span data-tur={tur} class="tarih-satiri">
-                    <span class="tarih-karo" aria-hidden="true"><strong data-gun></strong><small data-ay></small></span>
+                    <TakvimRozeti tur={tur} />
                     <span class="min-w-0"><span class="block text-sm text-ink" data-ad>{tur === "sinav" ? "Sınav tarihleri" : "Kayıt tarihleri"}</span><span class="block text-[13px] text-ink-muted" data-kalan></span></span>
                   </span>
                 ))}
@@ -49,13 +50,9 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
 <style>
   .tarih-satiri { display:flex; align-items:center; gap:.65rem; margin-top:.5rem; }
   .tarih-satiri[hidden] { display:none; }
-  .tarih-karo { flex:none; min-width:3.65rem; min-height:3.25rem; display:grid; place-content:center; text-align:center; padding:.2rem .35rem; border:1px solid currentColor; border-radius:.65rem; color:var(--color-accent-ink, currentColor); }
-  .tarih-karo strong { font-size:1.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
-  .tarih-karo small { font-size:.75rem; font-weight:600; }
-  [data-tur="kayit"] .tarih-karo { color:inherit; }
 </style>
 <script>
-  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi, tarihRozeti } from "../lib/takvim";
+  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi, tarihRozeti, TAKVIM_TUR_ADI } from "../lib/takvim";
   const gun = bugun();
   for (const kap of document.querySelectorAll<HTMLElement>("[data-siradaki]")) {
     for (const li of kap.querySelectorAll<HTMLElement>("[data-okul]")) {
@@ -69,7 +66,7 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
         const rozet = tarihRozeti(e);
         yer.querySelector("[data-gun]")!.textContent = rozet.gun;
         yer.querySelector("[data-ay]")!.textContent = rozet.ay;
-        yer.querySelector("[data-ad]")!.textContent = e.ad;
+        yer.querySelector("[data-ad]")!.textContent = `${TAKVIM_TUR_ADI[tur]} · ${e.ad}`;
         yer.querySelector("[data-kalan]")!.textContent = `${tarihAraligi(e)} · ${kalanMetni(e, gun)}`;
       }
     }

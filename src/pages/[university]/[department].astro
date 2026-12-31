@@ -154,7 +154,7 @@ const pageSections = [...semesterSections, ...poolSections];
           <input
             type="text"
             id="courseSearch"
-            placeholder="Ders veya kod ara..."
+            aria-label="Ders veya kod ara" placeholder="Ders veya kod ara..."
             class="block w-full pl-10 pr-3 py-3 border border-theme rounded-xl bg-card-theme text-theme placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary-theme focus:border-transparent transition-all"
           />
         </div>
@@ -163,7 +163,7 @@ const pageSections = [...semesterSections, ...poolSections];
       <!-- Flat Search Results Container -->
       <div
         id="searchResultsContainer"
-        class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-12"
+        class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-12"
       >
         <!-- Search results will be injected here -->
       </div>
@@ -183,7 +183,7 @@ const pageSections = [...semesterSections, ...poolSections];
         </div>
       </div>
 
-      <div class="space-y-16" id="semesterContainer">
+      <div class="space-y-8 sm:space-y-16" id="semesterContainer">
         {
           pageSections.map((section) => (
             <section
@@ -191,8 +191,8 @@ const pageSections = [...semesterSections, ...poolSections];
               data-semester={section.semester}
               data-kategori={section.kategori}
             >
-              <div class="flex items-center gap-4 mb-8">
-                <h2 class="text-2xl font-bold text-theme">
+              <div class="flex items-center gap-3 mb-3 sm:mb-8">
+                <h2 class="text-lg sm:text-2xl font-bold text-theme">
                   {section.title}
                 </h2>
                 <div class="flex-1 h-px bg-theme/50" />
@@ -201,7 +201,7 @@ const pageSections = [...semesterSections, ...poolSections];
                 </span>
               </div>
 
-              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 course-grid">
                 {section.courses.map((course) => {
                   const hasQuestions = soruluIdler.has(course.id);
                   const isSecmeli = course.kategori === "secmeli";
@@ -216,23 +216,24 @@ const pageSections = [...semesterSections, ...poolSections];
                       data-department-id={department.id}
                       data-kategori={course.kategori || "zorunlu"}
                       data-has-questions={hasQuestions ? "true" : "false"}
-                      aria-disabled={hasQuestions ? undefined : "true"}
+
                       data-testid={`course-card-${course.id}`}
                     >
                       {hasQuestions ? (
-                        <div class="relative glass p-2.5 sm:p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all h-full">
+                        <div class="relative glass p-2.5 sm:p-4 rounded-xl border border-theme bg-card-theme hover:border-line transition-all">
                           <button
                             type="button"
-                            class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
+                            aria-pressed="false"
+                            class="favorite-btn absolute top-1 right-1 w-11 h-11 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
                             title="Favorilere ekle"
-                            aria-label="Favorilere ekle"
+                            aria-label={`${course.name}: favori`}
                           >
-                            <Simge ad="Star" size={12} class="fav-icon" />
+                            <Simge ad="Star" size={20} class="fav-icon" />
                           </button>
 
                           <a
                             href={courseHref(course.id)}
-                            class="flex items-center gap-2 sm:gap-3 h-full"
+                            class="flex items-center gap-2 sm:gap-3 min-h-14 pr-11"
                           >
                             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-accent-soft flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:bg-accent/25">
                               <Simge ad={dersSimgesi(course.name)} />
@@ -254,7 +255,7 @@ const pageSections = [...semesterSections, ...poolSections];
                                 )}
                               </div>
                               <h3
-                                class:list={["text-xs sm:text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-2 leading-snug", oda && "pr-6"]}
+                                class="text-sm font-medium text-theme group-hover:text-accent-ink leading-snug break-words"
                                 data-name={course.name.toLowerCase()}
                               >
                                 {course.name}
@@ -264,22 +265,21 @@ const pageSections = [...semesterSections, ...poolSections];
                         </div>
                       ) : (
                         <div
-                          class="relative p-2.5 sm:p-4 rounded-xl border border-dashed border-theme bg-card-theme/60 h-full"
-                          aria-disabled="true"
+                          class="relative p-2.5 sm:p-4 rounded-xl border border-dashed border-theme bg-card-theme/60"
                         >
                           <a
                             href={ISSUE_CHOOSE_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="kaynak-gonder-link absolute top-2 right-2 w-6 h-6 rounded-full bg-control hover:bg-accent-soft text-muted-theme hover:text-accent-ink flex items-center justify-center z-10 transition-colors"
+                            class="kaynak-gonder-link absolute top-1 right-1 w-11 h-11 rounded-full bg-control hover:bg-accent-soft text-muted-theme hover:text-accent-ink flex items-center justify-center z-10 transition-colors"
                             title="Kaynak gönder"
                             aria-label="Kaynak gönder"
                           >
-                            <Simge ad="FilePlus2" size={12} />
+                            <Simge ad="FilePlus2" size={20} />
                           </a>
 
                           <div
-                            class="flex items-center gap-2 sm:gap-3 h-full opacity-65 select-none cursor-default"
+                            class="flex items-center gap-2 sm:gap-3 min-h-14 pr-11 opacity-65 select-none cursor-default"
                             aria-disabled="true"
                           >
                             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-control text-muted-theme flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
@@ -302,11 +302,12 @@ const pageSections = [...semesterSections, ...poolSections];
                                 )}
                               </div>
                               <h3
-                                class="text-xs sm:text-sm font-medium text-muted-theme line-clamp-2 leading-snug"
+                                class="text-sm font-medium text-muted-theme leading-snug break-words"
                                 data-name={course.name.toLowerCase()}
                               >
                                 {course.name}
                               </h3>
+                              <span class="text-xs text-ink-muted">Soru kaynağı henüz yok</span>
                             </div>
                           </div>
                         </div>
@@ -314,11 +315,11 @@ const pageSections = [...semesterSections, ...poolSections];
                       {oda && (
                         <a
                           href={oda}
-                          class="absolute bottom-1 right-1 z-10 grid size-8 place-items-center rounded-full text-accent-ink hover:bg-accent-soft"
+                          class="relative flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm font-medium text-accent-ink hover:bg-accent-soft mt-1"
                           title="Çalışma odası"
                           aria-label={`${course.name}: çalışma odası`}
                         >
-                          <Simge ad="MonitorPlay" size={16} />
+                          <Simge ad="MonitorPlay" size={18} /> Çalışma odası
                         </a>
                       )}
                     </div>
@@ -381,6 +382,7 @@ const pageSections = [...semesterSections, ...poolSections];
       const icon = card.querySelector(".fav-icon");
       const isFav = favs.some((f) => f.id === courseId && f.deptId === deptId);
 
+      card.querySelector(".favorite-btn")?.setAttribute("aria-pressed", String(isFav));
       if (icon) {
         if (isFav) {
           icon.setAttribute("fill", "currentColor");

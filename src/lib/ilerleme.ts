@@ -1,6 +1,26 @@
 // Progress figures computed from quiz-progress-<course> records only: each question keeps its last
 // two results (true = correct) and no date, so no streak or time series can be derived from them.
 
+import { YILDIZ_ONEKI, yildizAyristir } from "./calisma-odasi/yildiz";
+
+export type KavramYildizOzeti = { ders: string; sayi: number; url: string | null };
+
+/** Read existing university/course keys without splitting their hyphenated identifiers or rewriting storage. */
+export function kavramYildizOzetleri(depo: Pick<Storage, "length" | "key" | "getItem">, odalar: Readonly<Record<string, string>>): KavramYildizOzeti[] {
+  const ozet: KavramYildizOzeti[] = [];
+  for (let i = 0; i < depo.length; i++) {
+    const k = depo.key(i);
+    if (!k?.startsWith(YILDIZ_ONEKI)) continue;
+    const ders = k.slice(YILDIZ_ONEKI.length);
+    if (!ders) continue;
+    const sayi = yildizAyristir(depo.getItem(k)).length;
+    if (!sayi) continue;
+    const oda = Object.hasOwn(odalar, ders) ? odalar[ders] : undefined;
+    ozet.push({ ders, sayi, url: oda ? `${oda}?sekme=kavramlar` : null });
+  }
+  return ozet.sort((a, b) => b.sayi - a.sayi || a.ders.localeCompare(b.ders, "tr"));
+}
+
 export type Ilerleme = Record<string, unknown>;
 
 export type Olcu = {

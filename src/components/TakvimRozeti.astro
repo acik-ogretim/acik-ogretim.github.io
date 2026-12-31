@@ -1,0 +1,16 @@
+---
+import { tarihRozeti, type Etkinlik, type Tur } from "../lib/takvim";
+interface Props { tur: Tur; etkinlik?: Etkinlik }
+const { tur, etkinlik } = Astro.props;
+const rozet = etkinlik ? tarihRozeti(etkinlik) : {gun:"", ay:""};
+---
+<span class="tarih-karo" data-kategori={tur} aria-hidden="true">
+  <strong data-gun>{rozet.gun}</strong><small data-ay>{rozet.ay}</small>
+</span>
+<style>
+  .tarih-karo { flex:none; min-width:3.65rem; min-height:3.25rem; display:grid; place-content:center; text-align:center; padding:.2rem .35rem; border:1px solid currentColor; border-radius:.65rem; color:var(--color-ink); background:var(--color-control); }
+  .tarih-karo[data-kategori="sinav"] { color:var(--color-accent-ink); background:var(--color-accent-soft); }
+  .tarih-karo[data-kategori="kayit"] { color:var(--color-warn); background:var(--color-warn-soft); }
+  .tarih-karo strong { font-size:1.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .tarih-karo small { font-size:.75rem; font-weight:600; }
+</style>

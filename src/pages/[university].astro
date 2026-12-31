@@ -133,22 +133,22 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
   description={`${university.name} ${university.faculty ?? ""} öğrencileri için ${programCount} programın çıkmış soruları, ünite ünite alıştırmaları ve açıklamalı çözümleri. Ücretsiz ve üyeliksiz.`.replace(/\s+/g, " ")}
   jsonLd={graf(kirintiListesi(Astro.site, [{ ad: "Ana Sayfa", yol: "/" }, { ad: university.shortName, yol: `/${university.id}/` }]))}
 >
-  <div class="py-8">
+  <div class="py-4 sm:py-8">
     <div class="container-base">
       <!-- Breadcrumbs -->
-      <nav class="flex mb-6 text-sm text-muted-theme">
-        <a href="/" class="hover:text-accent-ink">Ana Sayfa</a>
+      <nav class="flex items-center mb-3 sm:mb-6 text-sm text-muted-theme" aria-label="Sayfa yolu">
+        <a href="/" class="inline-flex min-h-11 items-center hover:text-accent-ink">Ana Sayfa</a>
         <span class="mx-2">/</span>
         <span class="text-theme font-medium">{university.shortName}</span>
       </nav>
 
       <!-- Header Card -->
       <div
-        class={`glass p-6 rounded-2xl relative overflow-hidden mb-8 border-theme`}
+        class={`glass p-4 sm:p-6 rounded-2xl relative overflow-hidden mb-5 sm:mb-8 border-theme`}
       >
-        <div class="flex flex-col md:flex-row gap-6 items-center">
+        <div class="flex flex-wrap md:flex-nowrap gap-3 sm:gap-6 items-center">
           <div
-            class={`w-20 h-20 rounded-2xl flex items-center justify-center text-4xl bg-control border border-line text-ink overflow-hidden`}
+            class={`w-14 h-14 sm:w-20 sm:h-20 shrink-0 rounded-2xl flex items-center justify-center text-4xl bg-control border border-line text-ink overflow-hidden`}
           >
             {
               university.logo ? (
@@ -162,8 +162,8 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
               )
             }
           </div>
-          <div class="text-center md:text-left flex-1">
-            <h1 class="text-2xl md:text-3xl font-bold text-theme mb-1">
+          <div class="text-left flex-1 min-w-0">
+            <h1 class="text-xl md:text-3xl font-bold text-theme mb-1">
               {university.name}
             </h1>
             <p class="text-muted-theme">{university.faculty}</p>
@@ -171,9 +171,10 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
           <a
             href={university.website}
             target="_blank"
-            class="py-2 px-4 text-sm bg-button-theme hover:bg-button-hover-theme text-theme border border-theme rounded-lg"
+            rel="noopener"
+            class="inline-flex items-center min-h-11 py-2 px-4 text-sm bg-button-theme hover:bg-button-hover-theme text-theme border border-theme rounded-lg"
           >
-            Web Sitesi
+            Resmî web sitesi
           </a>
         </div>
       </div>
@@ -181,8 +182,8 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
       <SiradakiTarihler kip="okul" uni={university.id} baslik="Sıradaki tarihler" class="mb-8" />
 
       <!-- Search Box -->
-      <div class="mb-8">
-        <div class="relative mb-12">
+      <div class="mb-5 sm:mb-8">
+        <div class="relative mb-5 sm:mb-12">
           <div
             class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
           >
@@ -202,6 +203,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
           <input
             type="text"
             id="deptSearch"
+            aria-label="Bölüm ara"
             placeholder="Bölüm ara... (Örn: adalet, web tasarım, ilahiyat)"
             class="block w-full pl-10 pr-3 py-4 border border-theme rounded-2xl bg-card-theme text-theme placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary-theme focus:border-transparent transition-all shadow-sm text-lg"
           />
@@ -247,17 +249,20 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
                           data-uni-id={university.id}
                           data-testid={`dept-card-${dept.id}`}
                         >
-                          <div class="relative glass h-16 sm:h-24 px-4 flex items-center rounded-xl border border-theme bg-card-theme hover:border-line transition-all">
+                          <div class="relative glass min-h-16 sm:min-h-20 px-3 sm:px-4 flex items-center rounded-xl border border-theme bg-card-theme hover:border-line transition-all">
                             <button
-                              class="favorite-btn absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
+                              type="button"
+                              aria-label={`${dept.name}: favori`}
+                              aria-pressed="false"
+                              class="favorite-btn absolute top-1/2 -translate-y-1/2 right-1 w-11 h-11 rounded-full hover:bg-warn-soft flex items-center justify-center z-10"
                               title="Favorilere ekle"
                             >
-                              <Simge ad="Star" size={14} class="fav-icon" />
+                              <Simge ad="Star" size={20} class="fav-icon" />
                             </button>
                             <a
                               href={`/${university.id}/${dept.id}`}
                               title={dept.name}
-                              class="flex items-center gap-3 w-full min-w-0 pr-5"
+                              class="flex items-center gap-3 w-full min-w-0 pr-11 min-h-16 py-2"
                             >
                               {dept.icon ? (
                                 <img
@@ -269,7 +274,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
                                 <span class="text-2xl flex-shrink-0"><Simge ad="FolderOpen" /></span>
                               )}
                               <span class="flex flex-col min-w-0">
-                                <span class="text-sm font-medium text-theme group-hover:text-accent-ink line-clamp-1 sm:line-clamp-2 break-words hyphens-auto">
+                                <span class="text-sm font-medium text-theme group-hover:text-accent-ink break-words hyphens-auto">
                                   {dept.name}
                                 </span>
                                 <span class="text-[11px] text-muted-theme">{dereceAdi(dept.degree)}{dept.active === false && " · Pasif"}</span>
@@ -330,6 +335,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
           document.querySelectorAll(".dept-card").forEach((card) => {
             const deptId = card.getAttribute("data-dept-id");
             const icon = card.querySelector(".fav-icon");
+            card.querySelector(".favorite-btn")?.setAttribute("aria-pressed", String(!!deptId && bolumYildizliMi(favs, UNI_ID, deptId)));
             if (deptId && bolumYildizliMi(favs, UNI_ID, deptId)) {
               icon!.setAttribute("fill", "currentColor");
               icon!.classList.add("text-warn");

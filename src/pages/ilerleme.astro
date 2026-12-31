@@ -4,7 +4,6 @@
 // stamp the records do not have yet (UYUM.md §8), so they are not drawn.
 import Layout from "../layouts/Layout.astro";
 import Simge from "../components/Simge.astro";
-import SiradakiTarihler from "../components/SiradakiTarihler.astro";
 import { calismaOdalari } from "../lib/calisma-odasi/odalar";
 // Progress records are keyed "uni-course"
 const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => [k.replace("/", "-"), v]));
@@ -13,8 +12,7 @@ const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => 
 <Layout noindex title="İlerleme" description="Bu cihazdaki ve eşitlenen çözüm kayıtlarından ilerleme">
   <div class="sekme-sayfa">
     <h1 class="sekme-baslik">İlerleme</h1>
-    <p class="sekme-alt">Bu cihazdaki ve eşitlenen kayıtlar</p>
-      <SiradakiTarihler kip="favori" baslik="Sıradaki tarihler" class="mb-3" />
+    <p class="sekme-alt">Çözüm sonuçların, tekrarların ve yıldızladığın kavramlar.</p>
       <p class="mb-3 flex flex-wrap gap-2">
         <a href="/calisma" class="eylem-cip no-underline"><Simge ad="MonitorPlay" size={18} />Çalışma odaları</a>
         <a href="/takvim" class="eylem-cip no-underline"><Simge ad="CalendarDays" size={18} />Sınav takvimi</a>
@@ -38,7 +36,7 @@ const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => 
 </Layout>
 
 <script>
-  import { ilerlemeOzeti, type DersOzeti } from "../lib/ilerleme";
+  import { ilerlemeOzeti, kavramYildizOzetleri, type DersOzeti } from "../lib/ilerleme";
   import { odaSatiri } from "../lib/calisma-odasi/oda-satiri";
   import { OTHER_LABEL, isLegacySlug, resolveFromRecords } from "../lib/eski-ilerleme";
 
@@ -64,26 +62,17 @@ const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => 
     if (e) e.textContent = metin;
   };
 
-  // Çalışma odasında yıldızlanan kavramlar: yildizli-kavramlar-ataturk-aof-<ders>
-  const yildizli: { ders: string; sayi: number }[] = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    const onek = "yildizli-kavramlar-ataturk-aof-";
-    if (!k?.startsWith(onek)) continue;
-    try {
-      const l: unknown = JSON.parse(localStorage.getItem(k) ?? "[]");
-      if (Array.isArray(l) && l.length) yildizli.push({ ders: k.slice(onek.length), sayi: l.length });
-    } catch {
-      // Broken record: skipped.
-    }
-  }
+  // Exact room identity is the same university/course key used by stored progress.
+  const odaHaritasi = JSON.parse(document.getElementById("dersler")?.dataset.oda ?? "{}") as Record<string, string>;
+  const yildizli = kavramYildizOzetleri(localStorage, odaHaritasi);
   if (yildizli.length) {
     (document.getElementById("yildiz-baslik") as HTMLElement).hidden = false;
     const kap = document.getElementById("yildizlar") as HTMLElement;
-    for (const y of yildizli.sort((a, b) => b.sayi - a.sayi)) {
+    for (const y of yildizli) {
       const a = document.createElement("a");
       a.className = "liste-satir";
-      a.href = `/calisma/${y.ders}/?sekme=vurgular`;
+      a.href = y.url ?? "/calisma/";
+      a.dataset.kavramDers = y.ders;
       const g = document.createElement("div");
       g.className = "liste-satir-govde";
       const b = document.createElement("div");
@@ -91,7 +80,7 @@ const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => 
       b.textContent = y.ders.replace(/-/g, " ");
       const m = document.createElement("div");
       m.className = "liste-meta";
-      m.textContent = `${y.sayi} yıldızlı kavram`;
+      m.textContent = `${y.sayi} yıldızlı kavram${y.url ? "" : " · Oda bağlantısı bulunamadı"}`;
       g.append(b, m);
       a.append(g);
       kap.append(a);
@@ -100,8 +89,8 @@ const odalar = Object.fromEntries([...(await calismaOdalari())].map(([k, v]) => 
       .then((r) => r.json())
       .then((katalog: { key: string; name: string }[]) => {
         const ad = new Map(katalog.map((c) => [c.key.replace("/", "-"), c.name]));
-        kap.querySelectorAll<HTMLAnchorElement>("a").forEach((a, i) => {
-          const n = ad.get(`ataturk-aof-${yildizli[i]?.ders}`);
+        kap.querySelectorAll<HTMLAnchorElement>("a[data-kavram-ders]").forEach((a) => {
+          const n = ad.get(a.dataset.kavramDers ?? "");
           const b = a.querySelector(".liste-baslik");
           if (n && b) b.textContent = n;
         });

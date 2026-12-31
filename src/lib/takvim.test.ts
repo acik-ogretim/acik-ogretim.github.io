@@ -33,3 +33,21 @@ describe("takvim", () => {
     expect(metin).toContain("DTSTART;VALUE=DATE:20270109\r\nDTEND;VALUE=DATE:20270111");
   });
 });
+
+import { etkinlikDurumu, onemliEtkinlik } from "./takvim";
+it("takvim dönemi başlangıcı ve bitişi dahil doğru gruba ayrılır", () => {
+  const e = {bas:"2026-12-30", son:"2027-01-02"};
+  expect(etkinlikDurumu(e,"2026-12-29")).toBe("yaklasan");
+  expect(etkinlikDurumu(e,"2026-12-30")).toBe("devam");
+  expect(etkinlikDurumu(e,"2027-01-02")).toBe("devam");
+  expect(etkinlikDurumu(e,"2027-01-03")).toBe("gecmis");
+});
+
+it("önemli görünüm devam eden öğrencinin sınav ve dönem işlerini öne çıkarır", () => {
+  expect(onemliEtkinlik({ad:"Güz final",tur:"sinav"})).toBe(true);
+  expect(onemliEtkinlik({ad:"Güz kayıt yenileme (ekle-sil)",tur:"kayit"})).toBe(true);
+  expect(onemliEtkinlik({ad:"Güz dönem sonu sınavı merkez tercihi (son gün)",tur:"diger"})).toBe(true);
+  expect(onemliEtkinlik({ad:"Mezuniyet üç ders sınavı",tur:"sinav"})).toBe(false);
+  expect(onemliEtkinlik({ad:"İkinci üniversite kaydı",tur:"kayit"})).toBe(false);
+  expect(onemliEtkinlik({ad:"Yaz okulu ders seçimi",tur:"kayit"})).toBe(false);
+});

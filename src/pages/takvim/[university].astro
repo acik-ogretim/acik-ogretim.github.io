@@ -2,8 +2,9 @@
 import UniversityPreferences from "../../components/UniversityPreferences.astro";
 import Layout from "../../layouts/Layout.astro";
 import Simge from "../../components/Simge.astro";
+import TakvimRozeti from "../../components/TakvimRozeti.astro";
 import { getUniversities } from "../../lib/api";
-import { AKADEMIK_YIL, TAKVIMLER, sureMetni, tarihAraligi, tarihRozeti } from "../../lib/takvim";
+import { AKADEMIK_YIL, TAKVIMLER, sureMetni, tarihAraligi, bugun, etkinlikDurumu, TAKVIM_TUR_ADI, onemliEtkinlik } from "../../lib/takvim";
 
 export function getStaticPaths() {
   return TAKVIMLER.map((t) => ({ params: { university: t.uni } }));
@@ -11,12 +12,12 @@ export function getStaticPaths() {
 const takvim = TAKVIMLER.find((t) => t.uni === Astro.params.university)!;
 const kisa = new Map((await getUniversities()).map((u) => [u.id, u.shortName]));
 const okul = kisa.get(takvim.uni) ?? takvim.ad;
-const ayBicimi = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric", timeZone: "UTC" });
-const aylar = new Map<string, number[]>();
-takvim.etkinlikler.forEach((e, i) => {
-  const ay = ayBicimi.format(new Date(e.bas));
-  aylar.set(ay, [...(aylar.get(ay) ?? []), i]);
-});
+const gun = bugun();
+const gruplar = [
+  { id: "devam", ad: "Devam eden" },
+  { id: "yaklasan", ad: "Yaklaşan" },
+  { id: "gecmis", ad: "Geçmiş" },
+] as const;
 const alindi = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(takvim.alindi));
 const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["diger", "Diğer"]];
 ---
@@ -40,9 +41,13 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
       <p class="mt-2 text-[17px] font-bold text-ink" data-ad></p>
       <p class="text-sm text-ink-muted" data-tarih></p>
     </div>
-    <ul id="acik" class="m-0 mb-5 list-none p-0" aria-label="Şu an açık olanlar" hidden></ul>
 
-    <div class="ikili-secici" style="grid-template-columns: repeat(4, 1fr)" role="group" aria-label="Tarih türü">
+
+    <div class="ikili-secici takvim-gorunum-secici" role="group" aria-label="Takvim görünümü">
+      <button type="button" data-gorunum="onemli" aria-pressed="true">Önemli tarihler</button>
+      <button type="button" data-gorunum="tumu" aria-pressed="false">Tüm tarihler</button>
+    </div>
+    <div data-tur-suzgeci hidden class="ikili-secici mt-2" style="grid-template-columns: repeat(4, 1fr)" role="group" aria-label="Tarih türü">
       {suzgec.map(([tur, ad]) => <button type="button" data-suzgec={tur} aria-pressed={tur === "" ? "true" : "false"}>{ad}</button>)}
     </div>
     <div class="flex items-center justify-between gap-3">
@@ -51,20 +56,21 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
     </div>
 
     {
-      [...aylar].map(([ay, sira]) => (
-        <section class="mt-5" data-ay>
-          <h2 class="ayar-baslik mb-1">{ay}</h2>
-          <ol class="m-0 list-none p-0">
+      gruplar.map((grup) => {
+        const sira = takvim.etkinlikler.map((e, i) => ({e, i})).filter(({e}) => etkinlikDurumu(e, gun) === grup.id).map(({i}) => i);
+        return (
+        <details class="mt-4 takvim-zaman-grubu" data-zaman-grubu={grup.id} open={grup.id !== "gecmis"} hidden={!sira.length}>
+          <summary class="min-h-11 flex items-center justify-between gap-2 cursor-pointer ayar-baslik">{grup.ad}<span class="text-sm text-ink-muted font-normal" data-grup-adet>{sira.length}</span></summary>
+          <ol class="m-0 list-none p-0" data-grup-liste>
             {sira.map((i) => {
               const e = takvim.etkinlikler[i];
-              const rozet = tarihRozeti(e);
               return (
-                <li class="liste-satir" data-sira={i} data-tur={e.tur}>
-                  <span class="takvim-tarih-karo" aria-hidden="true"><strong>{rozet.gun}</strong><small>{rozet.ay}</small></span>
+                <li class="liste-satir" data-sira={i} data-tur={e.tur} data-onemli={String(onemliEtkinlik(e))}>
+                  <TakvimRozeti tur={e.tur} etkinlik={e} />
                   <div class="liste-satir-govde">
                     <div class="liste-baslik line-clamp-2">{e.ad}</div>
                     <div class="liste-meta !whitespace-normal line-clamp-2">
-                      <time datetime={e.bas}>{tarihAraligi(e)}</time> · {sureMetni(e)}
+                      {TAKVIM_TUR_ADI[e.tur]} · <time datetime={e.bas}>{tarihAraligi(e)}</time> · {sureMetni(e)}
                     </div>
                   </div>
                   <span class="bilgi-cip" data-rozet hidden />
@@ -75,8 +81,9 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
               );
             })}
           </ol>
-        </section>
-      ))
+        </details>
+        );
+      })
     }
 
     <h2 class="ayar-baslik mt-8 mb-1">Resmî sayfalar</h2>
@@ -99,7 +106,7 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
 </Layout>
 
 <script>
-  import { TAKVIMLER, bugun, gunFarki, ics, kalanMetni, siradaki, sureMetni, tarihAraligi, tarihRozeti, type Etkinlik } from "../../lib/takvim";
+  import { TAKVIMLER, bugun, gunFarki, ics, kalanMetni, siradaki, sureMetni, tarihAraligi, etkinlikDurumu, type Etkinlik } from "../../lib/takvim";
 
   const kok = document.getElementById("takvim") as HTMLElement;
   const takvim = TAKVIMLER.find((t) => t.uni === kok.dataset.uni)!;
@@ -112,40 +119,58 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
     const sayac = document.getElementById("sayac") as HTMLElement;
     const yaz = (secici: string, metin: string) => ((sayac.querySelector(secici) as HTMLElement).textContent = metin);
     const kalan = gunFarki(gun, yaklasan.bas);
-    yaz("[data-sayi]", kalan > 0 ? String(kalan) : "Bugün");
+    yaz("[data-sayi]", kalan > 0 ? String(kalan) : yaklasan.son > gun ? "Sürüyor" : "Bugün");
     yaz("[data-birim]", kalan > 0 ? "gün kaldı" : "");
     yaz("[data-ad]", yaklasan.ad);
     yaz("[data-tarih]", `${tarihAraligi(yaklasan)} · ${sureMetni(yaklasan)}`);
     sayac.hidden = false;
   }
 
-  const acikListe = document.getElementById("acik") as HTMLElement;
-  for (const e of takvim.etkinlikler.filter((x) => x.tur !== "sinav" && x.bas <= gun && x.son >= gun)) {
-    const li = document.createElement("li");
-    li.className = "text-sm text-ink line-clamp-2";
-    li.textContent = `${e.ad}: ${kalanMetni(e, gun).toLocaleLowerCase("tr")}`;
-    acikListe.append(li);
-    acikListe.hidden = false;
-  }
-
   const satirlar = [...kok.querySelectorAll<HTMLElement>("[data-sira]")];
-  for (const li of satirlar) {
+  for (const li of satirlar.sort((a,b) => Number(a.dataset.sira) - Number(b.dataset.sira))) {
     const e = takvim.etkinlikler[Number(li.dataset.sira)];
     const rozet = li.querySelector("[data-rozet]") as HTMLElement;
-    if (e.son < gun) li.classList.add("opacity-50");
+    const durum = etkinlikDurumu(e, gun);
+    kok.querySelector(`[data-zaman-grubu="${durum}"] [data-grup-liste]`)?.append(li);
     const metin = e === yaklasan ? "Sıradaki" : e.bas <= gun && e.son >= gun ? "Sürüyor" : "";
     rozet.textContent = metin;
     rozet.hidden = !metin;
   }
 
   const adet = kok.querySelector("[data-adet]") as HTMLElement;
+  const gruplariGuncelle = () => {
+    for (const grup of kok.querySelectorAll<HTMLElement>("[data-zaman-grubu]")) {
+      const n = grup.querySelectorAll("[data-sira]:not([hidden])").length;
+      grup.hidden = n === 0;
+      grup.querySelector("[data-grup-adet]")!.textContent = String(n);
+    }
+  };
+  let gorunum = "onemli";
+  let tur = "";
+  const filtrele = () => {
+    for (const li of satirlar) {
+      const e = takvim.etkinlikler[Number(li.dataset.sira)];
+      li.hidden = gorunum === "onemli"
+        ? li.dataset.onemli !== "true" || etkinlikDurumu(e, gun) === "gecmis"
+        : !!tur && li.dataset.tur !== tur;
+    }
+    adet.textContent = String(satirlar.filter((li) => !li.hidden).length);
+    gruplariGuncelle();
+  };
+  kok.querySelectorAll<HTMLButtonElement>("[data-gorunum]").forEach((dugme) =>
+    dugme.addEventListener("click", () => {
+      gorunum = dugme.dataset.gorunum ?? "onemli";
+      kok.querySelectorAll("[data-gorunum]").forEach((d) => d.setAttribute("aria-pressed", String(d === dugme)));
+      kok.querySelector<HTMLElement>("[data-tur-suzgeci]")!.hidden = gorunum !== "tumu";
+      filtrele();
+    }),
+  );
+  filtrele();
   kok.querySelectorAll<HTMLButtonElement>("[data-suzgec]").forEach((dugme) =>
     dugme.addEventListener("click", () => {
-      const tur = dugme.dataset.suzgec;
+      tur = dugme.dataset.suzgec ?? "";
       kok.querySelectorAll("[data-suzgec]").forEach((d) => d.setAttribute("aria-pressed", String(d === dugme)));
-      for (const li of satirlar) li.hidden = !!tur && li.dataset.tur !== tur;
-      adet.textContent = String(satirlar.filter((li) => !li.hidden).length);
-      kok.querySelectorAll<HTMLElement>("[data-ay]").forEach((ay) => (ay.hidden = !ay.querySelector("[data-sira]:not([hidden])")));
+      filtrele();
     }),
   );
 
@@ -167,8 +192,19 @@ const suzgec = [["", "Tümü"], ["sinav", "Sınav"], ["kayit", "Kayıt"], ["dige
 </script>
 
 <style>
-.takvim-tarih-karo { flex:none; min-width:3.55rem; min-height:3.3rem; display:grid; place-content:center; text-align:center; border:1px solid currentColor; border-radius:.65rem; padding:.2rem .3rem; }
-.takvim-tarih-karo strong { font-size:1.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
-.takvim-tarih-karo small { font-size:.75rem; font-weight:600; }
+/* Existing segmented control is the fallback; supported browsers move only the decorative pill. */
+@supports selector(:has(*)) {
+  .takvim-gorunum-secici { position:relative; isolation:isolate; }
+  .takvim-gorunum-secici::before { content:""; position:absolute; inset-block:3px; inset-inline-start:3px; width:calc((100% - 8px) / 2); border-radius:999px; background:var(--card-bg); box-shadow:0 0 0 1px var(--border-color); transition:transform .22s cubic-bezier(.2,0,0,1); pointer-events:none; }
+  .takvim-gorunum-secici:has([data-gorunum="tumu"][aria-pressed="true"])::before { transform:translateX(calc(100% + 2px)); }
+  .takvim-gorunum-secici button { position:relative; z-index:1; }
+  .takvim-gorunum-secici button[aria-pressed="true"] { background:transparent; box-shadow:none; }
+  @media (prefers-reduced-motion:reduce) { .takvim-gorunum-secici::before { transition:none; } }
+}
+[data-tur-suzgeci][hidden] { display:none; }
+.takvim-zaman-grubu > summary::before { content: "▸"; margin-inline-end: .15rem; }
+.takvim-zaman-grubu[open] > summary::before { content:"▾"; }
+.takvim-zaman-grubu > summary { justify-content:flex-start; }
+.takvim-zaman-grubu [data-grup-adet] { margin-inline-start:auto; }
 @media(max-width:375px) { [data-sira] { flex-wrap:wrap; } [data-sira] .liste-satir-govde { flex:1 1 9rem; } }
 </style>

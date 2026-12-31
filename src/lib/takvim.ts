@@ -2,6 +2,7 @@
 import veri from "../data/academic-calendar.json";
 
 export type Tur = "sinav" | "kayit" | "diger";
+export const TAKVIM_TUR_ADI: Record<Tur, string> = { sinav: "Sınav", kayit: "Kayıt", diger: "Diğer" };
 export interface Etkinlik {
   ad: string;
   bas: string;
@@ -45,6 +46,14 @@ export const bugun = (an = new Date()) => new Intl.DateTimeFormat("en-CA", { tim
 // The registration every enrolled student has to do; amnesty, transfer and new-admission rows stay in the list only
 const DONEM_KAYDI = /kayıt yenileme|ders kaydı|ders seçimi/i;
 
+/** Default view for continuing students. Special admission, summer school and graduation remain in the full calendar. */
+export const onemliEtkinlik = (e: Pick<Etkinlik, "ad" | "tur">): boolean => {
+  const ad = e.ad.toLocaleLowerCase("tr-TR");
+  if (/yaz okulu|mezuniyet|yatay geçiş|dikey geçiş|uluslararası|ikinci üniversite|af başvurusu|af kaydı/.test(ad)) return false;
+  return e.tur === "sinav" || DONEM_KAYDI.test(ad) ||
+    /sınav(?:ı)? (?:merkez(?:i)? tercihi|giriş belgesi|sonuç(?:ları)?|sonucu)/.test(ad);
+};
+
 /** The running or next event of a kind; an ongoing one sorts first because it started earlier. */
 export const siradaki = (etkinlikler: Etkinlik[], tur: Tur, gun: string) =>
   etkinlikler.find((e) => e.tur === tur && e.son >= gun && (tur !== "kayit" || DONEM_KAYDI.test(e.ad)));
@@ -53,6 +62,10 @@ const bicim = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", 
 const gunAdi = new Intl.DateTimeFormat("tr-TR", { weekday: "long", timeZone: "UTC" });
 export const tarihAraligi = (e: Etkinlik) =>
   e.son === e.bas ? bicim.format(tarih(e.bas)) : bicim.formatRange(tarih(e.bas), tarih(e.son));
+
+/** Calendar day is inclusive on both ends; a running range belongs to 'devam'. */
+export const etkinlikDurumu = (e: Pick<Etkinlik, "bas" | "son">, gun: string): "devam" | "yaklasan" | "gecmis" =>
+  e.son < gun ? "gecmis" : e.bas > gun ? "yaklasan" : "devam";
 
 /** Compact calendar tile; cross-month/year ranges retain both endpoints. */
 export function tarihRozeti(e: Pick<Etkinlik, "bas" | "son">): { gun: string; ay: string } {
