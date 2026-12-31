@@ -9,9 +9,9 @@ const id = configuredMeasurementId(enabled, import.meta.env.PUBLIC_GA4_MEASUREME
     role="region" aria-labelledby="analytics-choice-heading">
     <h2 id="analytics-choice-heading" class="font-semibold">İsteğe bağlı ziyaret analizi</h2>
     <p class="mt-1">İzin verirseniz Google Analytics, hangi derslerin açıldığını, aramadan seçildiğini, çözme kipinin başlatıldığını ve çevrimdışı indirmelerin tamamlandığını toplu olarak anlamamıza yardımcı olur. Arama metni ve soru cevapları gönderilmez. İzin vermeden de dersleri kullanabilirsiniz. <a class="underline text-theme" href="/gizlilik/#ziyaret-analizi">Ayrıntılar</a></p>
-    <div class="mt-3 flex flex-wrap gap-2">
-      <button type="button" data-analytics-allow class="btn-secondary">İzin ver</button>
-      <button type="button" data-analytics-deny class="btn-secondary">İzin verme</button>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      <button type="button" data-analytics-deny class="btn-secondary min-h-11 justify-center">İzin verme</button>
+      <button type="button" data-analytics-allow class="btn-primary min-h-11 justify-center">İzin ver</button>
     </div>
   </aside>
 )}

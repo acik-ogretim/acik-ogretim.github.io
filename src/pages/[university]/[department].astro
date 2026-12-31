@@ -1,5 +1,6 @@
 ---
 import { dereceAdi } from "../../lib/derece";
+import { programFamilyOf } from "../../lib/program-families";
 import Simge from "../../components/Simge.astro";
 import { calismaOdalari } from "../../lib/calisma-odasi/odalar";
 import Layout from "../../layouts/Layout.astro";
@@ -25,6 +26,7 @@ export async function getStaticPaths() {
 }
 
 const { university, department } = Astro.props;
+const programFamily = programFamilyOf(university.id, university.departments, department.id);
 const ortak = await ortakHedefler();
 const allCourses = await getCourses(university.id, department.id);
 const soruluIdler = await soruluDersIdleri(university.id, allCourses, ortak);
@@ -112,6 +114,20 @@ const pageSections = [...semesterSections, ...poolSections];
             <p class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-warn-soft text-warn text-sm font-semibold">
               <Simge ad="CirclePause" size={14} /> Bu programa yeni öğrenci alınmıyor (pasif)
             </p>
+          )}
+          {programFamily && programFamily.variants.length > 0 && (
+            <nav class="mt-4" aria-label="Müfredat seçimi">
+              <p class="text-sm text-muted-theme mb-2">Öğretim türüne göre dersler ve dönemler farklıdır.</p>
+              <div class="flex flex-wrap gap-2">
+                {programFamily.variants.map(v => (
+                  <a href={`/${university.id}/${v.department.id}/`}
+                    aria-current={v.department.id === department.id ? "page" : undefined}
+                    class:list={["inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-theme text-sm", v.department.id === department.id ? "font-semibold bg-button-theme text-theme" : "text-muted-theme hover:text-accent-ink"]}>
+                    {v.mode} · {v.department.code}{v.department.active === false && " · Pasif"}
+                  </a>
+                ))}
+              </div>
+            </nav>
           )}
           {(department.youtubePlaylistId || department.programUrl || department.sourceUrl || department.curriculumUrl) && (
             <div class="mt-3 flex flex-wrap gap-2 text-sm">

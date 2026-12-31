@@ -10,6 +10,20 @@
       "C": "En kısa sürede sonuç üretmesi",
       "D": "Bellek kullanımının minimum olması",
       "E": "Girdilerin her zaman kullanıcıdan okunması"
+    },
+    "explanation": "Kesinlik, algoritmanın her adımının açık, net ve tek anlamlı olmasıdır. Aynı talimat farklı şekillerde yorumlanmamalıdır. Çıktı üretme, hız ve bellek tüketimi algoritmanın diğer özellikleri veya performans ölçütleridir; kesinliği tanımlamaz.",
+    "bookQuote": "Algoritmanın her adımı programlama dilinde yazıldığında bilgisayar tarafından yürütülebilen açık bir talimat olmalıdır.",
+    "bookReference": {
+      "unit": 2,
+      "lineStart": 34,
+      "lineEnd": 34,
+      "topic": "2.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-02.mdx",
+      "sourceSha256": "f1d3c3865df34af44fd4bc54ab174c518aaa9368ebf135cf76eea479ccd2d727",
+      "questionSha256": "06e5ffa8ac2e243a10b2ad4f6bec01c21719d48cb4f149ff95bfe954abea112e",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -23,6 +37,20 @@
       "C": "Bellek yönetimini otomatik yapmak",
       "D": "Donanım sürücülerini doğrudan yönetmek",
       "E": "Derleyici optimizasyonlarını kontrol etmek"
+    },
+    "explanation": "Sözde kod algoritmanın çözüm mantığını belirli bir programlama dilinin yazım kurallarına bağlı kalmadan ifade eder. Böylece adımlar okunabilir, izlenebilir ve kod yazılmadan önce incelenebilir. Donanımı yönetmek veya derleyiciyi optimize etmek sözde kodun amacı değildir.",
+    "bookQuote": "Sözde kod, algoritmanın gerçek programlama diline geçmeden önce adım adım ve anlaşılır biçimde ifade edilmesini sağlayan bir taslak yapıdır.",
+    "bookReference": {
+      "unit": 2,
+      "lineStart": 122,
+      "lineEnd": 122,
+      "topic": "2.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-02.mdx",
+      "sourceSha256": "f1d3c3865df34af44fd4bc54ab174c518aaa9368ebf135cf76eea479ccd2d727",
+      "questionSha256": "22a1486f5ff537d78fc027bf6a265b6841bec262d9940fcec8027b1e7203b840",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -36,6 +64,20 @@
       "C": "Başla/Bitir (oval) → Alt süreç çağrısı",
       "D": "İşlem (dikdörtgen) → Atama/hesaplama adımları",
       "E": "Bağlayıcı (daire) → Ekrana yazdırma"
+    },
+    "explanation": "Dikdörtgen, akış diyagramında işlem veya hesaplama adımını gösterir. Örneğin bir toplam hesaplama veya bir değeri değişkene atama dikdörtgene yazılır. Elmas karar, paralelkenar giriş/çıkış, oval başlangıç/bitiş anlamındadır.",
+    "bookQuote": "Genel olarak dikdörtgen şekli işlem veya hesaplama adımlarını, baklava şekli karar noktalarını, paralelkenar şekli ise veri giriş ve çıkış işlemlerini ifade eder.",
+    "bookReference": {
+      "unit": 2,
+      "lineStart": 305,
+      "lineEnd": 305,
+      "topic": "2.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-02.mdx",
+      "sourceSha256": "f1d3c3865df34af44fd4bc54ab174c518aaa9368ebf135cf76eea479ccd2d727",
+      "questionSha256": "fe32466814ad8bc79d59b8a8ccb29e2d7fd44f5f92132b54f1f56f3a72f7abe1",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -62,6 +104,20 @@
       "C": "Derleyicinin ürettiği makine kodunu kısaltır.",
       "D": "Bellek sızıntılarını otomatik onarır.",
       "E": "Veritabanı normalizasyonunu garanti eder."
+    },
+    "explanation": "Akış diyagramı algoritmanın işlem, karar ve tekrar adımlarını görsel olarak izlemeyi sağlar. Bu sayede farklı koşul yolları görülebilir, örnek girdiler ve testler planlanabilir. Bir akış diyagramı kendi başına donanımı hızlandırmaz veya kod hatalarını otomatik onarmaz.",
+    "bookQuote": "Akış diyagramları, algoritmaların daha kolay anlaşılmasını, analiz edilmesini ve programlama aşamasına aktarılmasını sağlayan önemli bir araçtır.",
+    "bookReference": {
+      "unit": 2,
+      "lineStart": 305,
+      "lineEnd": 305,
+      "topic": "2.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-02.mdx",
+      "sourceSha256": "f1d3c3865df34af44fd4bc54ab174c518aaa9368ebf135cf76eea479ccd2d727",
+      "questionSha256": "c811c65035a913c47552a7220134b2267078e208cb1a022db004c81148b0d4c4",
+      "evidenceKind": "generalization-rule"
     }
   },
   {
@@ -75,6 +131,20 @@
       "C": "Isı eşiği sağlanana kadar sonraki adıma geçmemek için bekleme/koşul bloğu kullanmak",
       "D": "Sonsuz döngüyle süreçte beklemek",
       "E": "Paralel iki işi aynı kilidi paylaşmadan güncellemek"
+    },
+    "explanation": "Bir algoritmada adımların sırası ve sonraki adıma geçiş koşulu açıkça belirlenmelidir. Isı eşiğini kontrol edip henüz sağlanmamışsa beklemek, ön koşul tamamlanmadan sonraki işlemin başlamasını önler. Bu örnek, sıra ve koşul denetiminin birlikte kullanılmasını gösterir.",
+    "bookQuote": "while döngüsü, özellikle kullanıcıdan veri alma, belirli bir şart gerçekleşene kadar işlem yapma veya döngünün kaç kez çalışacağının önceden bilinmediği durumlarda etkili bir şekilde kullanılabilir.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 203,
+      "lineEnd": 203,
+      "topic": "6.6"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "bc2b45be718bda24215e31dfcc3ce513ae61d98dfd31866f846a579b05b6007e",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -166,6 +236,20 @@
       "C": "main fonksiyonunun dönüş tipi int yerine void olmalıdır.",
       "D": "cout yanlış yazılmıştır",
       "E": "Noktalı virgül (;) eksiktir."
+    },
+    "explanation": "C++’ta cout ile ekrana yazdırma deyiminin sonunda noktalı virgül bulunmalıdır. Verilen std::cout satırı ; ile bitmediği için derleyici hatası oluşur. int main() ve return 0 kullanımları doğrudur; eksik işaret eklenmelidir.",
+    "bookQuote": "C++’ta deyimlerin büyük bölümü noktalı virgül (;) ile sonlandırılır.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 75,
+      "lineEnd": 75,
+      "topic": "3.1.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "3b6b4874091c384e6fd8409706b5dd2b57f5c3b9fc5a86fab44fd230b2947e7e",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -218,6 +302,20 @@
       "C": "Yeni satıra geçer.",
       "D": "Tab boşluğı bırakır.",
       "E": "Kullanıcıdan veri alır."
+    },
+    "explanation": "endl, çıktı akışına bir satır sonu ekler ve akışı temizlemeyi (flush) ister. Bu nedenle sonraki yazı yeni satırdan devam eder. Programı bitirme, yorum yazma veya girdi alma görevi yoktur.",
+    "bookQuote": "endl satır sonu anlamındadır ve göstergeyi yeni satırın başına getirir",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 168,
+      "lineEnd": 168,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "d105265c6c44afbe59038cafc9edbce9adc4d7a4cff0d650b58ca7cc51dfd8cb",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -231,6 +329,20 @@
       "C": "Blokların sonunda noktalı virgül (;) bulunmalıdır.",
       "D": "Bloklar yalnızca if–else yapılarında kullanılabilir.",
       "E": "Bloklar derleyici tarafından yok sayılır."
+    },
+    "explanation": "Süslü parantezler birden fazla deyimi tek blok hâlinde gruplamak için kullanılır. Örneğin bir if ya da döngü içinde birden fazla komut aynı blokta yürütülebilir. Bu yapı yalnızca main fonksiyonuna özgü değildir.",
+    "bookQuote": "birden fazla satırdan oluşan bir kod bloğunun çalıştırılması isteniyorsa süslü parantezler “\\{…\\}” kullanılmalıdır.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 191,
+      "lineEnd": 191,
+      "topic": "5.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "7724b1026fcbf6c8ab72c87e9bf8442302f6e9e1dc9c7de6e24b0f0044ebaf36",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -270,7 +382,8 @@
       "C": "Kaynak Dosyası (Source File)",
       "D": "Kütüphane (Library)",
       "E": "Hata Ayıklayıcı (Debugger)"
-    }
+    },
+    "explanation": "Visual Studio’da çözüm (solution), ilgili bir veya daha fazla projeyi tek mantıksal kapsayıcı altında toplar. Çözüm Gezgini üzerinden projeler ve kaynak dosyalar düzenlenir. Proje, bu kapsayıcının içindeki uygulama veya kütüphane birimidir."
   },
   {
     "id": "415665",
@@ -283,6 +396,20 @@
       "C": ".sln",
       "D": ".cs",
       "E": ".cpp"
+    },
+    "explanation": "C++ kaynak kod dosyalarının yaygın uzantısı .cpp’dir. .h başlık dosyası, .sln Visual Studio çözüm dosyası, .exe çalıştırılabilir dosya, .cs ise C# kaynak dosyasıdır.",
+    "bookQuote": "Bir C++ kaynak dosyasının uzantısı .cpp’dir.",
+    "bookReference": {
+      "unit": 4,
+      "lineStart": 70,
+      "lineEnd": 70,
+      "topic": "4.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-04.mdx",
+      "sourceSha256": "356b9882ec9c2d44eaf6560aa4c7498ea93f7e93aa6e512af7a559744f8cb5e7",
+      "questionSha256": "9446c136d33c1a2b09ff6684821a35c976be87257644bd0427a810482c9beab7",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -296,6 +423,20 @@
       "C": "F10",
       "D": "Ctrl+F5",
       "E": "Ctrl+S"
+    },
+    "explanation": "Visual Studio’da Ctrl+F5, Hata Ayıklama Olmadan Başlat komutudur. Kitaptaki konsol projesi örneğinde çıktı penceresi sonuç görülebilsin diye program sonlandığında hemen kapanmaz. F5 ise hata ayıklayıcı ile başlatma kısayoludur.",
+    "bookQuote": "CTRL + F5 tuş birleşimi kullanılarak ta program çalıştırma işlemi gerçekleştirilebilir.",
+    "bookReference": {
+      "unit": 4,
+      "lineStart": 136,
+      "lineEnd": 136,
+      "topic": "4.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-04.mdx",
+      "sourceSha256": "356b9882ec9c2d44eaf6560aa4c7498ea93f7e93aa6e512af7a559744f8cb5e7",
+      "questionSha256": "9eb2f185f86487cfc032178e49de4434c71cd0cc6334920b24419c4298e844d3",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -309,6 +450,20 @@
       "C": "Bağlayıcı Hatası (Linker Error)",
       "D": "Sözdizimi Hatası (Syntax Error)",
       "E": "Anlamsal Hata (Semantic Error)"
+    },
+    "explanation": "Sözdizimi hatası, C++ dilinin yazım ve gramer kurallarının ihlal edilmesidir; örneğin eksik noktalı virgül. Derleyici bu hatayı derleme sırasında bildirir. Mantıksal ve çalışma zamanı hataları farklı aşamalarda ortaya çıkar.",
+    "bookQuote": "Derleyicinin bulduğu bu tür hatalar söz dizimi hataları olarak isimlendirilir.",
+    "bookReference": {
+      "unit": 4,
+      "lineStart": 160,
+      "lineEnd": 160,
+      "topic": "4.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-04.mdx",
+      "sourceSha256": "356b9882ec9c2d44eaf6560aa4c7498ea93f7e93aa6e512af7a559744f8cb5e7",
+      "questionSha256": "b230d2a9accc5fd49478504fbaaf61e1a338444bdd3e04a49e700d22e1942510",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -322,6 +477,20 @@
       "C": "Kesme Noktası (Breakpoint)",
       "D": "Adım Komutu",
       "E": "Sarı Ok"
+    },
+    "explanation": "Kesme noktası (breakpoint), hata ayıklayıcı ile programı belirli bir satıra ulaştığında geçici olarak durdurur. Böylece o andaki değişken değerleri ve yürütme akışı incelenebilir. Programı kalıcı olarak sonlandırmak değildir.",
+    "bookQuote": "Kesme noktası (breakpoint), program çalışırken ilgili satıra gelindiğinde çalışmanın durdurulmasını sağlar.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 325,
+      "lineEnd": 325,
+      "topic": "8.4.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "157818145d038170136df4e33be5a47bf50e2c6268cda3e20eccb19a606bfb5d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -335,6 +504,20 @@
       "C": "F11",
       "D": "Shift+F11",
       "E": "F10"
+    },
+    "explanation": "Step Over (Üzerinden Adımla) F10 tuşuyla çalıştırılır. Satır bir fonksiyon çağrısı içeriyorsa fonksiyonun içine adım adım girmeden çağrıyı çalıştırır ve sonraki satıra geçer. F11 ise Step Into komutudur.",
+    "bookQuote": "Step Over komutu F10 tuşuyla çalıştırılır; fonksiyonun içine girmeden, fonksiyon çağrısını tek adımda çalıştırıp sonraki satıra geçer.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 369,
+      "lineEnd": 369,
+      "topic": "8.4.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "413c1ed6b8bd6295d877ec61ff1c5ac3c2c2900a198595c0b2982bbf23c51797",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -361,6 +544,20 @@
       "C": "return",
       "D": "int main",
       "E": "std::cout"
+    },
+    "explanation": "std::cout C++’ta standart çıktı akışıdır. << akışa ekleme operatörüyle bir metin veya değişkenin değeri ekrana yazdırılır. std::cin tersine standart girdi akışıdır.",
+    "bookQuote": "cout ile ekrana veri yazdırma işleminin soldan sağa doğru ilerlediğine dikkat ediniz",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 168,
+      "lineEnd": 168,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "df30ec23c1658f3d5a94ef9589661fb2ff5fe896234899596d50700732edac6c",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -374,6 +571,20 @@
       "C": "Derleme (Compilation)",
       "D": "Hata Ayıklama (Debugging)",
       "E": "Yürütme (Execution)"
+    },
+    "explanation": "Derleme aşamasında kaynak kod denetlenir ve nesne dosyasına (.obj) çevrilir. Nesne dosyası yalnızca makine kodu değil başka derleme bilgileri de içerebilir. Bağlama aşaması nesne dosyaları ve kütüphaneleri birleştirerek çalıştırılabilir dosya oluşturur.",
+    "bookQuote": "Derleyiciler, kaynak dosyaları hedef ortam için uygun makine dili koduna çevirir.",
+    "bookReference": {
+      "unit": 4,
+      "lineStart": 70,
+      "lineEnd": 70,
+      "topic": "4.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-04.mdx",
+      "sourceSha256": "356b9882ec9c2d44eaf6560aa4c7498ea93f7e93aa6e512af7a559744f8cb5e7",
+      "questionSha256": "18b3cdbfbdccbe70feb65235680deebf6a6958a0351e6f6b183e0377ae729d6e",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -387,6 +598,20 @@
       "C": "int",
       "D": "double",
       "E": "long double"
+    },
+    "explanation": "int, C++ dilinin tam sayı veri türüdür ve kesirli kısmı olmayan değerleri saklar. float ve double ondalıklı sayılar, char ise karakterler için kullanılan temel veri türleridir.",
+    "bookQuote": "İki tam sayıyı toplayan C++ programında sadece tam sayı değişkenlere ihtiyaç duyulmuştur ve veri tipi olarak int kullanılmıştır.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 139,
+      "lineEnd": 139,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "efbe552f19cf16b231709c7508e3e44ba673a97fe8f2a8cb699ec63060fa8a84",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -400,6 +625,20 @@
       "C": "#const",
       "D": "#var",
       "E": "#static"
+    },
+    "explanation": "#define, ön işlemci yönergesidir ve main fonksiyonundan önce örneğin #define PI 3.14 biçiminde bir makro tanımlamak için kullanılabilir. Bu, türü olan const değişkeninden farklı bir yöntemdir; öteki #value, #const, #var ve #static yönergeleri C++’ta bu amaçla tanımlı değildir.",
+    "bookQuote": "#define makro tanımlanmasını",
+    "bookReference": {
+      "unit": 1,
+      "lineStart": 842,
+      "lineEnd": 842,
+      "topic": "1.6.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-01.mdx",
+      "sourceSha256": "207039915b2c2bbd8d3f1016b45addcd1a1f657dde7a7950374f7305cb2de3b0",
+      "questionSha256": "0a938531d62690caf40063268b00a23be67cf985d72122b68dde48f147397314",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -426,6 +665,20 @@
       "C": "Tam Sayı Sabiti",
       "D": "Boolean Sabiti",
       "E": "İlişkisel Sabit"
+    },
+    "explanation": "3.14 bir kesirli kısma sahip sayısal sabittir; tam sayı, karakter veya mantıksal sabit değildir. C++’ta son ek kullanılmadan yazılan bu gibi ondalıklı sayı literalleri varsayılan olarak double türündedir.",
+    "bookQuote": "Temel veri türleri genel olarak mantıksal, karakter, tam sayı ve ondalıklı sayı veri türleri şeklinde sınıflandırılabilir.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 143,
+      "lineEnd": 143,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "7c37b2d470ad5ef271e2112d7578a6f36b9fc781c48c9e1e83babcb771562d2f",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -439,6 +692,20 @@
       "C": "*",
       "D": "%",
       "E": "&amp;&amp;"
+    },
+    "explanation": "+, -, * ve % aritmetik operatörlerdir. % iki tam sayının bölümünden kalanı verir. && ise mantıksal VE operatörüdür; iki koşulu birleştirir, aritmetik hesaplama yapmaz.",
+    "bookQuote": "C++ programlama dilinde üç adet mantıksal operatör bulunmaktadır: VE (&&), VEYA (||) ve DEĞİL (!).",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 123,
+      "lineEnd": 123,
+      "topic": "5.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "63e5b717ae7b67a6db690269818c40ba4392ec8a59283e3d5315d1613f8e0e82",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -452,6 +719,20 @@
       "C": "Programın çalışması sırasında değeri değişmez.",
       "D": "Bellekte yer kaplamaz.",
       "E": "Sadece #define ile birlikte kullanılır."
+    },
+    "explanation": "const anahtar sözcüğüyle tanımlanan değişkenin değeri tanımlanmasından sonra normal atamayla değiştirilemez. const farklı veri türlerinde kullanılabilir ve #define ile birlikte kullanılması gerekmez.",
+    "bookQuote": "C++ programlama dilinde sabitler, programın çalışması sırasında değeri değişmeyen verileri ifade eder.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 131,
+      "lineEnd": 131,
+      "topic": "3.1.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "0d8cce2056267747f7915a615e07c4f4a69ccf8b0a4df33cae89926ff9c7a4d6",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -465,6 +746,20 @@
       "C": "toplamDeger",
       "D": "2sayi",
       "E": "sayi_2"
+    },
+    "explanation": "C++ değişken adları harf, rakam ve alt çizgi içerebilir; ancak rakamla başlayamaz. Bu nedenle 2sayi geçersizdir. sayi1, toplamDeger ve sayi_2 gibi adlar bu temel kurala uygundur; alt çizgili adlar için kapsam ve ayrılmış ad kuralları ayrıca gözetilir.",
+    "bookQuote": "Değişken isimleri harf, rakam ve alt çizgi karakterleri kullanılarak oluşturulur; ama bir değişkenin adı rakam ile başlayamaz.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 127,
+      "lineEnd": 127,
+      "topic": "3.1.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "b9e25b9e7154a63d2b76d27cbca3e2abc33f4ce6130d4dacc38477a38eaa76f0",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -491,6 +786,20 @@
       "C": "const anahtar sözcüğü ile tanımlanan bir değişkenin değeri değiştirilemez.",
       "D": "Operatörler sadece sayısal değerler üzerinde işlem yapar.",
       "E": "Veri türleri yalnızca değişkenler için tanımlanır, sabitler için gerek yoktur."
+    },
+    "explanation": "const ile tanımlanan değişkenin değeri programın çalışması sırasında değiştirilemez. Aritmetik operatörler yalnız tam sayılarla sınırlı değildir ve değişkenler bir tür, değer ve bellek konumuyla ilişkilidir. Diğer seçenekler bu kuralları yanlış genelleştirir.",
+    "bookQuote": "C++ programlama dilinde sabitler, programın çalışması sırasında değeri değişmeyen verileri ifade eder.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 131,
+      "lineEnd": 131,
+      "topic": "3.1.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "0dfd173f80ad1ddb236471a769a2f3c12041f6b029ec8312950140d7c30acfca",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -504,6 +813,20 @@
       "C": "Sadece mantıksal karşılaştırma yaparlar.",
       "D": "Yalnızca aritmetik hesaplamalarda kullanılırlar.",
       "E": "Veri türlerini belirlemek için kullanılırlar."
+    },
+    "explanation": "Operatörler değişken veya sabit gibi işlenenler üzerinde bir işlem gerçekleştirir. Toplama ve çıkarma aritmetik, == ilişkisel, && mantıksal operatöre örnektir. Operatörleri yalnızca matematik veya karşılaştırmayla sınırlamak doğru değildir.",
+    "bookQuote": "Örneğin, c-d şeklindeki C++ ifadesinde çıkarma operatörü ikilidir; c ve d olarak iki işleneni vardır.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 182,
+      "lineEnd": 182,
+      "topic": "3.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "99f9fa54edd4155c1d44b8972dcbc3698f8685c4bd94f11c8a4b652316a92b05",
+      "evidenceKind": "rule-example"
     }
   },
   {
@@ -517,6 +840,20 @@
       "C": "Değerlerin eşitliğini karşılaştırmak için",
       "D": "Değişkenin değerini değiştirmek için",
       "E": "Negasyon (olumsuzlama) yapmak için"
+    },
+    "explanation": "==, iki işlenenin değerinin eşit olup olmadığını karşılaştırır ve bir mantıksal sonuç üretir. Atama operatörü = ise karşılaştırma yapmaz, sağdaki değeri değişkene atar.",
+    "bookQuote": "Eşittir operatörü, karşılaştırılan iki sayı veya değişkenin değerlerinin birbirine eşit olup olmadığını kontrol eder.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 43,
+      "lineEnd": 43,
+      "topic": "5.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "961eff9369cdd65814b236cb4cba4ec4b53180870a234954f25db5c5859c6cc6",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -530,6 +867,20 @@
       "C": "&lt;",
       "D": "&lt;=",
       "E": "="
+    },
+    "explanation": "= atama operatörüdür; bir değişkene değer yükler. !=, >=, < ve <= karşılaştırma operatörleridir. Eşitliği karşılaştırmak için tek = değil, == yazılır.",
+    "bookQuote": "= operatörü ikili bir operatördür ve sağ işleneni sol işlenene atama işlemi için kullanılır.",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 166,
+      "lineEnd": 166,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "87758e50ea667888bb16aeb5cbdb9b7c9784f2a0083f499598345d487e698b1a",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -543,6 +894,20 @@
       "C": "!",
       "D": "==",
       "E": "!="
+    },
+    "explanation": "|| C++’ta mantıksal VEYA operatörüdür. Koşullardan en az biri doğru olduğunda birleşik ifade doğru olur. && mantıksal VE, ! ise mantıksal DEĞİL operatörüdür.",
+    "bookQuote": "| \\|\\| | VEYA | x < 5 \\|\\| y > 10 | x 5’den küçük veya y 10’dan büyük ise doğru |",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 130,
+      "lineEnd": 130,
+      "topic": "5.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "0aec041671d0408c5c60436c07699c4e8f4262873be3ce52d40c791faba070ed",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -621,6 +986,20 @@
       "C": "Mantıksal VE işlemi yapar.",
       "D": "Döngüyü sonlandırır.",
       "E": "Yeni bir değişken oluşturur."
+    },
+    "explanation": "switch kontrol değeri hiçbir case etiketiyle eşleşmezse varsa default etiketi altındaki komutlar çalıştırılır. default yazmak zorunlu değildir; eşleşme yoksa ve default yoksa switch bloğu geçilir.",
+    "bookQuote": "Eğer kontrol ifadesinin değeri hiçbir case etiketiyle eşleşmezse ve default etiketi tanımlanmışsa, default bloğundaki komutlar çalıştırılır.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 321,
+      "lineEnd": 321,
+      "topic": "5.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "627b7c93b72ff2e739e5635bf766a813fa9ecac82cef969274a29059f666c759",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -660,7 +1039,8 @@
       "C": "do-while",
       "D": "switch-case",
       "E": "if-else"
-    }
+    },
+    "explanation": "do-while döngüsü önce gövdeyi yürütür, ardından koşulu denetler. Koşul ilk denetimde yanlış olsa bile gövde bir kez çalışmıştır. for ve while koşulu başlangıçta denetleyebilir ve hiç çalışmayabilir."
   },
   {
     "id": "415695",
@@ -673,6 +1053,20 @@
       "C": "1 2",
       "D": "3 4 5",
       "E": "1 2 3"
+    },
+    "explanation": "i sırasıyla 1, 2, 3, 4 ve 5 değerlerini alır. i = 3 olduğunda continue, o yinelemedeki printf komutunu atlar ve sonraki yinelemeye geçer. Diğer değerler yazdırıldığı için çıktı 1 2 4 5 olur.",
+    "bookQuote": "yalnızca o anki iterasyonun sonlandırılması ve döngünün bir sonraki iterasyondan itibaren çalışmasına devam etmesi beklenir.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 257,
+      "lineEnd": 257,
+      "topic": "6.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "e91dc0ae7e374f2675243ed7d332715aca718545635f469536bf968259d615bb",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -686,6 +1080,20 @@
       "C": "Döngünün koşulunu değiştirir.",
       "D": "Döngüyü tersine çalıştırır.",
       "E": "Değişikliğe neden olmaz."
+    },
+    "explanation": "break deyimi içinde bulunulan en yakın döngüyü bitirir ve yürütmeyi döngüden sonraki komuta taşır. continue ise döngüyü bitirmek yerine yalnızca mevcut yinelemenin kalanını atlar.",
+    "bookQuote": "break deyimi, for veya while döngüsü içerisinde kullanıldığında, içinde bulunduğu döngüyü derhal sonlandırır.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 241,
+      "lineEnd": 241,
+      "topic": "6.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "0311e5f1279859c31602d8fa52a35854c61e948458af21ccf842f510031126e6",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -699,6 +1107,20 @@
       "C": "0 1 2 3",
       "D": "1 2 3 4",
       "E": "Sonsuz döngü oluşur."
+    },
+    "explanation": "i = 1 ile başlayan döngü, i < 4 olduğu sürece sayıyı yazdırır ve i değerini bir artırır. 1, 2 ve 3 yazdırılır; i = 4 olduğunda koşul yanlış olur. Çıktı 1 2 3’tür.",
+    "bookQuote": "Koşul yanlış olduğunda ise döngü sonlandırılır ve program akışı döngüden sonraki satırdan devam eder.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 193,
+      "lineEnd": 193,
+      "topic": "6.6"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "0dd502792a230ccc4334956ad570fb48cb8291c60a37a1dea4892ef66a130014",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -725,6 +1147,20 @@
       "C": "Aynı işlemleri tekrar ederler.",
       "D": "Sadece sayısal verilerle çalışabilirler.",
       "E": "Döngü değişkeni tanımlamak zorunludur."
+    },
+    "explanation": "Döngülerin ortak amacı bir işlem veya komut grubunu tekrarlamaktır. Koşulun ne zaman denetlendiği ve döngünün nasıl sonlandırıldığı for, while ve do-while arasında farklı olabilir. Her döngü için sayaç zorunlu değildir.",
+    "bookQuote": "Döngüler, programlama sürecinde tekrar eden işlemlerin daha kısa, düzenli ve etkili bir şekilde gerçekleştirilmesini sağlayan yapılardır.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 327,
+      "lineEnd": 327,
+      "topic": "6.8"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "47a67d7eb2ab7ff296503393fe859f06d95c204ef7c9454164a44e2dac483819",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -738,7 +1174,8 @@
       "C": "5 4",
       "D": "5",
       "E": "Sonsuz döngü oluşur."
-    }
+    },
+    "explanation": "do-while gövdesi i = 5 ile başlar; sayı yazdırıldıktan sonra i bir azaltılır. 5, 4, 3, 2 ve 1 yazdırılır. i sıfır olduğunda i > 0 yanlış olur ve döngü sonlanır."
   },
   {
     "id": "415701",
@@ -751,6 +1188,20 @@
       "C": "do-while döngüsü koşul ne olursa olsun en az bir kez çalışır.",
       "D": "break ifadesi sadece switch-case yapısında kullanılabilir.",
       "E": "continue ifadesi döngünün mevcut adımını atlayarak devam eder."
+    },
+    "explanation": "break yalnızca switch-case yapısına özgü değildir. for, while ve do-while döngülerinde de kullanılabilir ve en yakın döngüyü sonlandırır. Bu nedenle D yanlıştır; continue mevcut yinelemeyi atlayan farklı bir deyimdir.",
+    "bookQuote": "break deyimi, for veya while döngüsü içerisinde kullanıldığında, içinde bulunduğu döngüyü derhal sonlandırır.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 241,
+      "lineEnd": 241,
+      "topic": "6.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "d310a71c9770c86bd599eb64c97df4466c9704fb5292df188db4798b859f721c",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -764,6 +1215,20 @@
       "C": "Do-while döngüsü",
       "D": "İf-else",
       "E": "Switch-case"
+    },
+    "explanation": "Başlangıç, bitiş ve artış miktarı önceden belli olduğu için for döngüsü bu durum için uygundur. Örneğin i = 1 ile başlayıp i <= 100 koşulunu kullanarak her yinelemede i += 2 yapılırsa yalnızca tek sayılar sırayla yazdırılır. while da gerçekleştirilebilir ancak sayaç kontrollü yapı için for daha doğrudandır.",
+    "bookQuote": "Sayaç kontrollü bir döngünün bütün bileşenlerini for döngüsü ile tek bir satırda ifade etmek mümkündür.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 137,
+      "lineEnd": 137,
+      "topic": "6.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "cb2224aa064d00204d8138f0f50357e29a301ac62ceebe194d8d7598e9eb7b18",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -804,6 +1269,20 @@
       "C": "Söz dizim hatası",
       "D": "Mantık hatası",
       "E": "Yanlış kullanıcı girdisi hatası"
+    },
+    "explanation": "Söz dizimi (syntax) hatası, programlama dilinin yazım veya gramer kurallarına uyulmamasıyla oluşur. Örneğin C++ deyiminde noktalı virgülün unutulması derleyicinin hata vermesine neden olabilir. Mantık hatasında ise program çalışabilir ama beklenen sonucu üretmez.",
+    "bookQuote": "Söz dizim (syntax) hatası, programlama dilinin yazım ve gramer kurallarının ihlal edilmesidir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 44,
+      "lineEnd": 44,
+      "topic": "8.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "d1334c21dcd3c2c89af0828c9cee4a7185266bd628c7b2a74b2e74f0fa990bf5",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -817,6 +1296,20 @@
       "C": "Dahili test",
       "D": "Tümevarım",
       "E": "Program izleme"
+    },
+    "explanation": "Program izleme (program tracing), programın belirli noktalarına cout gibi ek çıktı komutları koyarak değişken değerlerini ve akışını takip etmektir. Bu yolla beklenen değer ile gerçekleşen değer karşılaştırılır ve hatanın hangi aşamada ortaya çıktığı araştırılır.",
+    "bookQuote": "değişken değerlerini izlemek ve program akışını takip etmek için programın bazı kilit noktalarına cout gibi ekrana çıktı veren ifadeler eklenir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 265,
+      "lineEnd": 265,
+      "topic": "8.3.10"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "b9643aedff1b85f493147ce27d9734f3efdf6503a6d440315d85fd013d9bcd99",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -830,6 +1323,20 @@
       "C": "int sonuc=1;&lt;br /&gt;\nfor(int i=10; i&gt;0; i--){&lt;br /&gt;\n   sonuc = i * i;&lt;br /&gt;\n}",
       "D": "int sonuc=1;&lt;br /&gt;\nfor(int i=0; i&lt;10; i++){&lt;br /&gt;\n   sonuc *= i;&lt;br /&gt;\n   i--;&lt;br /&gt;\n}",
       "E": "int sonuc=0;&lt;br /&gt;\nfor(int i=0; i&lt;10; i+=2)&lt;br /&gt;\n   sonuc= i * i;&lt;br /&gt;\ni--;"
+    },
+    "explanation": "D seçeneğinde i başlangıçta 0’dır. Döngü gövdesinde i-- ile azaltılır, for güncellemesinde i++ ile tekrar artırılır. Böylece i her yeni yinelemeye 0 ile başlar ve i < 10 sürekli doğru kalır. Bu, açık bir mantıksal akış hatasıdır; diğer bazı seçeneklerin amacı ayrıca verilmelidir.",
+    "bookQuote": "Döngünün koşul kısmında kullanılan şart ifadesinin yanlış yazılması veya beklenmeyen bir değişken değerinin oluşması durumunda sonsuz döngü oluşabilmektedir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 94,
+      "lineEnd": 94,
+      "topic": "8.2.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "ff911a2e060189caff6c7eabbb859adb2f8defb8c8ba91f53195db875e3620b2",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -843,6 +1350,20 @@
       "C": "Kesme Noktası",
       "D": "Hata Noktası",
       "E": "İstisnai Durum"
+    },
+    "explanation": "Kesme noktası (breakpoint), hata ayıklayıcı çalışırken belirli bir satıra gelindiğinde programı geçici olarak durdurur. Program sonlanmaz; değişkenlerin o andaki değerleri ve yürütme akışı incelenebilir. Bu nedenle doğru kavram kesme noktasıdır.",
+    "bookQuote": "Kesme noktası (breakpoint), program çalışırken ilgili satıra gelindiğinde çalışmanın durdurulmasını sağlar.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 325,
+      "lineEnd": 325,
+      "topic": "8.4.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "b8282b827f8c82cdebebe916a970c777c68c489368ad9d177a9698535a94debc",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -896,6 +1417,20 @@
       "C": "Ctrl + F9: tüm kesme noktalarını sil",
       "D": "Ctrl + F5: hata ayıkla",
       "E": "F5: hata ayıklamasız derle"
+    },
+    "explanation": "Visual Studio’da F9, seçili kod satırına kesme noktası ekleme veya mevcut noktayı kaldırma kısayoludur. F5 hata ayıklayıcıyla başlatır, Ctrl+F5 ise hata ayıklamadan çalıştırır. A seçeneği doğru eşleştirmedir.",
+    "bookQuote": "Visual Studio’da basit bir kesme noktası, kod satırının sol kenarındaki alana tıklanarak veya F9 tuşu kullanılarak eklenip kaldırılabilir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 325,
+      "lineEnd": 325,
+      "topic": "8.4.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "59b00739a911ae103e32d4635e6177aa308ba44466ba12d5f39390950122a83d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -909,6 +1444,20 @@
       "C": "Debug modda derlendiğinde hata ayıklama bilgisi yer alır.",
       "D": "Debug modda derlendiğinde performans yüksek olur.",
       "E": "Debug mod ile release mod farklı donanımlar için geliştirilmiştir."
+    },
+    "explanation": "Debug modu geliştirme ve test için kullanılır; program dosyalarına hata ayıklama bilgileri eklenir. Release modu son kullanıcıya yönelik sürümde genellikle optimizasyonları etkinleştirir. Release her zaman büyük dosya veya kapalı optimizasyon anlamına gelmez.",
+    "bookQuote": "Bu modda program dosyalarına hata ayıklama bilgileri eklenir",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 311,
+      "lineEnd": 311,
+      "topic": "8.4.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "db892e2e5c7aba996ce0b8d70a4046abfa914aa4f520c8f2898af4e1b8c2c3ec",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -922,6 +1471,20 @@
       "C": "Programın akışı takip edilebilmekte ve değişken değerleri anlık olarak takip edilebilmektedir.",
       "D": "Kesme noktasına koşul tanımlanarak ilgili koşul gerçekleştiğinde program duraklatılmaktadır.",
       "E": "Kesme noktası geçici olarak oluşturulabildiği için kaldırılma seçeneği bulunmamaktadır."
+    },
+    "explanation": "Kesme noktası programı incelenmek üzere durdurur, koşullu olarak ayarlanabilir ve değerlerin izlenmesine yardımcı olur. Noktalar kalıcı olarak bırakılmak zorunda değildir: Visual Studio’da satırın sol kenarından ya da F9 ile kaldırılabilir. Bu yüzden E yanlıştır.",
+    "bookQuote": "F9 tuşu kullanılarak eklenip kaldırılabilir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 325,
+      "lineEnd": 325,
+      "topic": "8.4.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "f267060bef2fcc1fe75651502086fb7f7df698b90ba0ba03162e7218934c6b17",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -935,6 +1498,20 @@
       "C": "program başarıyla derlenebildiği",
       "D": "programın gerçekten hatasız olduğu bilinemediği",
       "E": "program yeniden test edilmesi gerektiği"
+    },
+    "explanation": "Hata düzeltildiğinde bir başka hata ortaya çıkabilir veya belirtiler değişebilir. Bu nedenle programın yeniden denenmesi gerekir. Programın başarıyla derlenmesi tek başına hata ayıklamayı zorlaştıran bir neden değildir; derlenebilmek mantıksal doğruluğu da garanti etmez.",
+    "bookQuote": "Bir hata düzeltme işi sonrasında, hataların davranışının değişmesi, izlerinin kaybolması veya beklenmeyen hataların ortaya çıkması mümkündür.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 278,
+      "lineEnd": 278,
+      "topic": "8.3.11"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "de849723054f6c14d90cfe6d06b002fb3b61e86f4548c570ddbab2076525b96f",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -948,6 +1525,20 @@
       "C": "Dizi boyutunun aşılması",
       "D": "Değişkenin null değer referans etmesi",
       "E": "Koşul ifadesinde, atama operatörü kullanımı"
+    },
+    "explanation": "C++’ta bölme, çıkarmadan önce değerlendirilir. Bu nedenle 8 - 4/2 ifadesinde önce 4/2 = 2, ardından 8 - 2 = 6 bulunur. (8 - 4)/2 yazılırsa sonuç 2 olur. Fark, işlem önceliği ve parantez kullanımından kaynaklanır.",
+    "bookQuote": "Parantez operatöründen sonra öncelik sırası çarpma, bölme ve modül operatörlerindedir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 198,
+      "lineEnd": 198,
+      "topic": "3.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "c910a453c8b48ae8867c5cb3e8230268b864a930288a04b81de0a6a5b2a7c10d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1000,7 +1591,8 @@
       "C": "İleriye doğru hata ayıklama",
       "D": "Test ederek hata ayıklama",
       "E": "Tüme varım yöntemi"
-    }
+    },
+    "explanation": "Bu ünitede kaba kuvvet, tümevarım, tümdengelim, geriye doğru ve test ederek hata ayıklama gibi yöntemler ele alınır. “İleriye doğru hata ayıklama” kitapta bu adla ayrı bir yaklaşım olarak listelenmemiştir. Sorunun istediği, kitaptaki yaklaşım listesidir."
   },
   {
     "id": "303390",
@@ -1013,6 +1605,20 @@
       "C": "Tümden gelim yöntemi",
       "D": "Geriye doğru hata ayıklama",
       "E": "Test ederek hata ayıklama"
+    },
+    "explanation": "Sonucun hesaplandığı satırda paydanın sıfır olduğu görülüyorsa, a değişkenine önceki satırlarda hangi değerlerin atandığı geriye doğru izlenebilir. Kitap aynı tür sıfıra bölünme örneğini geriye doğru hata ayıklamayla açıklamaktadır. Formül C++ kodu olarak yazılacaksa 2c yerine 2*c gerekir.",
+    "bookQuote": "Bu yöntem, hataların izlerinden geriye doğru giderek hata ile ilişkili olan yerlerin kontrol edilmesi yöntemidir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 233,
+      "lineEnd": 233,
+      "topic": "8.3.8"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "08b0a7e8476d6cb6cec19266343a02a95f0a0c39d9f3bf194a483d57737c31ef",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1026,6 +1632,20 @@
       "C": "İmlecin bulunduğu konumdan sonrası çalıştırılır.",
       "D": "Koşullu kesme noktası oluşturulur.",
       "E": "Program adım adım çalıştırılır."
+    },
+    "explanation": "İmlece Git (Run to Cursor), programı seçilen kod satırına kadar çalıştırır ve o noktada durdurur. Böylece kalıcı kesme noktası eklemeden belirli bir konuma ulaşmak mümkündür. Sonraki satırları baştan sona çalıştırma anlamına gelmez.",
+    "bookQuote": "İmlece Git (Run to Cursor), programın geçici olarak seçilen satıra kadar çalıştırılmasını sağlar.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 399,
+      "lineEnd": 399,
+      "topic": "8.4.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "431c4f9ca082aa749af11dd6fafc4af77935c39e413421afb5b9ffe590f2d0b6",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1039,6 +1659,20 @@
       "C": "F10",
       "D": "F11",
       "E": "F12"
+    },
+    "explanation": "Üzerinden Adımla (Step Over), F10 tuşuyla uygulanır. Satırdaki fonksiyon çağrısı bir bütün olarak çalıştırılır ve fonksiyonun içine adım adım girilmeden sonraki satıra geçilir. F11 ise fonksiyonun içine adımlama komutudur.",
+    "bookQuote": "Step Over komutu F10 tuşuyla çalıştırılır; fonksiyonun içine girmeden, fonksiyon çağrısını tek adımda çalıştırıp sonraki satıra geçer.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 369,
+      "lineEnd": 369,
+      "topic": "8.4.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "d501a90e32154ddea7f9de7d1666b62a535bd051de6894d4197dbf0e533dcc78",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1052,6 +1686,20 @@
       "C": "Koşul sağlanınca ilgili fonksiyonun çalışması durdurulur.",
       "D": "Koşul sağlanınca ilgili fonksiyonun çalışması devam eder.",
       "E": "Koşul sağlanınca imlecin bulunduğu satırda çalışma durdurulur."
+    },
+    "explanation": "Koşullu kesme noktası, belirlenen kod satırına ulaşıldığında tanımlı koşul doğruysa programı durdurur. Örneğin bir döngü sayacı yalnız belirli bir değere ulaştığında inceleme yapılabilir. Koşul yanlışsa program yürümeye devam eder.",
+    "bookQuote": "Koşullu kesme noktası, programın yalnızca belirli bir koşul sağlandığında durdurulmasını sağlar.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 413,
+      "lineEnd": 413,
+      "topic": "8.4.6"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "d64dfc1d0a28dcf5f3ecff3a07637003e2bcaa1d2907f4fb8bce9edd163e2688",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1065,7 +1713,8 @@
       "C": "Program kod bloklarının en az 20 satır olması",
       "D": "Kodlamada bir seferde birden fazla değişiklik yapılması",
       "E": "Kod arasına açıklama satırlarının eklenmemesi"
-    }
+    },
+    "explanation": "Kapsamlı test veri kümeleri farklı girişleri, sınır değerleri ve beklenmeyen durumları denetlemeye yardımcı olur. Küçük izlenebilir değişiklikler, anlamlı adlar ve gerekli açıklamalar da hataların azaltılmasını sağlar. Testler hatasızlığı kesin olarak garanti etmese de verilen seçenekler arasında A doğru öneridir."
   },
   {
     "id": "303413",
@@ -1078,6 +1727,20 @@
       "C": "Yalnız III",
       "D": "I ve II",
       "E": "I ve III"
+    },
+    "explanation": "I, söz dizimi hatasının tanımıdır; II de doğrudur çünkü derleyici bu tür hataları teşhis eder. III ise söz dizimi değil, mantıksal hata örneğidir: uygulama çalışır ama yanlış sonucu üretir. Bu nedenle yalnız III yanlıştır.",
+    "bookQuote": "Ölümcül derleme hatası olarak da bilinen söz dizim hatası, derleyici tarafından tespit edilip işaretlenir.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 44,
+      "lineEnd": 44,
+      "topic": "8.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "51d0432e4947520012a24ecdadd597ca0e68bc43eab6040a4eef70a0958a9f44",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1104,6 +1767,20 @@
       "C": "Üzerinde Adımla",
       "D": "İmlece Git",
       "E": "Dışarı Adımla"
+    },
+    "explanation": "Kesme noktası, hata ayıklayıcı ile program yürütülürken işaretlenen satırda çalışmayı geçici olarak durdurur. Adımla ve Üzerinden Adımla komutları ise durdurulmuş programı kontrollü biçimde ilerletmek için kullanılır.",
+    "bookQuote": "Kesme noktası (breakpoint), program çalışırken ilgili satıra gelindiğinde çalışmanın durdurulmasını sağlar.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 325,
+      "lineEnd": 325,
+      "topic": "8.4.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "f173e63fd23c94f1f8be70a4f3c1a5aa6be95a2c5c214378dd4b4cea74f94128",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1117,6 +1794,20 @@
       "C": "Hata ayıklama",
       "D": "Anlam bilimsel hata ayıklama",
       "E": "Sözdizimsel hata ayıklama"
+    },
+    "explanation": "Hata ayıklama iki temel işlemi birleştirir: hatanın kaynağını teşhis etme ve hatayı düzeltme. Derleme veya yorumlama ise kodun yürütülebilir hâle gelmesiyle ilgilidir; hata ayıklama bunlardan farklı bir süreçtir.",
+    "bookQuote": "Hata ayıklama, teşhis algoritması (diagnosis algorithm) ve hata düzeltme algoritmalarının (bugcorrection algorithm) birleşiminden oluşur.",
+    "bookReference": {
+      "unit": 8,
+      "lineStart": 151,
+      "lineEnd": 151,
+      "topic": "8.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-08.mdx",
+      "sourceSha256": "ae1372c025bbd9fa92dadd9db1e2c73483bd24b3f623b87bfa4328e8adfac003",
+      "questionSha256": "4082e0432c8e8c797118f1784f3437efcb08ee2093cd76c7fa6a2964ec8eb0c8",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1156,6 +1847,20 @@
       "C": "Progr\\0lama",
       "D": "Progr0mlama",
       "E": "Progrmlama"
+    },
+    "explanation": "C-tipi karakter dizilerinde yazdırma ilk sonlandırıcıda durur. dizi[5] konumuna '\\0' atandığında 0–4 indisleri, yani Progr yazılır. Dizinin geri kalanı bellekte kalsa da cout onu göstermez.",
+    "bookQuote": "Aşağıdaki C++ programından ve Görsel 9.10 ile verilen ekran çıktısından da anlaşılacağı üzere cout fonksiyonu karakter dizisinin sonlandırma işaretine kadar olan kısmını ekrana yazdırmaktadır.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 220,
+      "lineEnd": 220,
+      "topic": "9.1.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "5fec8ca1c156b1cb04d1f83ef72b289b3bb8b4addd06121f32fd806af8df49e8",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1169,6 +1874,20 @@
       "C": "3,2,1,0,0",
       "D": "-1,3,5,5,5",
       "E": "-1,3,0,0,0"
+    },
+    "explanation": "Beş elemanlık tam sayı dizisinde ilk iki başlangıç değeri -1 ve 3'tür. Küme başlangıç listesinde belirtilmeyen diğer üç eleman sıfır ile başlatılır. Sıra -1, 3, 0, 0, 0 olur.",
+    "bookQuote": "int dizi[5] ; char dizi[5]; int dizi[5] = \\{ 1,2,3,4,5 \\}; int dizi[5] = \\{ 0 \\}; int dizi[5] = \\{\\}; int dizi[5] = \\{ 4,5 \\};",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 76,
+      "lineEnd": 76,
+      "topic": "9.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "de27addbc77d1f5a7fb74c5a11ca427f514bdd5607dc6f9e1413d9d3e9f3fed7",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1182,6 +1901,20 @@
       "C": "bul=Arama(dizi, 10, ara);",
       "D": "bul=Arama(dizi[], ara);",
       "E": "bul=Arama(dizi[10], 10, ara);"
+    },
+    "explanation": "Arama fonksiyonuna dizinin başlangıcı, eleman sayısı ve aranan değer gönderilir. Bu nedenle Arama(dizi, 10, ara) çağrısı doğrudur. dizi[10] geçerli bir indis değildir ve tek bir elemanı ifade etmeye çalışır.",
+    "bookQuote": "int dizi[10] = \\{ 0,13,5,2,9,10,12,8,15,4\\}; int bul; int ara; ara = 9; bul = LineerArama(dizi, 10, ara); if (bul != -1)",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 314,
+      "lineEnd": 314,
+      "topic": "9.1.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "01c12b7ce45583f65c74045ecff5ddbd66f2c11043e66a8a1b5abad52ec96394",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1222,6 +1955,20 @@
       "C": "int B[6]={1,2,3,4,5,6};",
       "D": "int B[3];",
       "E": "int B6[6]={0};"
+    },
+    "explanation": "int B[] = \"123456\" geçersizdir; çift tırnaklı metin bir karakter dizisidir, int dizisinin başlangıç listesi değildir. Tam sayı dizisi örneğin int B[] = {1,2,3,4,5,6}; biçiminde tanımlanır.",
+    "bookQuote": "Dizi tanımlanırken mutlaka eleman sayısı bilinmelidir. int a[]=\\{1,2,3,4\\} şeklinde ve ilk değer atama listesi formunda da dizi tanımlanabilir. Bu durumda eleman sayısı 4’tür.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 52,
+      "lineEnd": 52,
+      "topic": "9.1.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "9652fc9d42c50422d7924bfe0424e9c5d50f3bb56f0f6e0bfa3db6c8e4099a31",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1235,6 +1982,20 @@
       "C": "5",
       "D": "6",
       "E": "7"
+    },
+    "explanation": "C++'ta ilk indis 0'dır. 3, 4, 5, 6, 7 sırasındaki dizi[3] dördüncü elemandır ve 6 değerini verir.",
+    "bookQuote": "Görsel 9.4 ile verilen örnekteki dizi 5 elemanlıdır. Dizinin ilk elemanın indisi 0, son elemanın indisi de 4’tür. Dizinin x. elemanına ulaşmak için dizi[x-1] kullanılır. Yukarıdaki dizinin 3. elemanın",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 114,
+      "lineEnd": 114,
+      "topic": "9.1.1.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "329a0c6703b7a1bfb229178b99f215b3fa32c3f08bc23ef84f2497016eaac583",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1248,6 +2009,20 @@
       "C": "2",
       "D": "1",
       "E": "0"
+    },
+    "explanation": "Beş elemanlık diziye yalnız 0, 1, 2 başlangıç değerleri verilmiştir. Belirtilmeyen iki eleman sıfırla başlar; dizi[3] dördüncü elemandır ve değeri 0'dır.",
+    "bookQuote": "int dizi[5] ; char dizi[5]; int dizi[5] = \\{ 1,2,3,4,5 \\}; int dizi[5] = \\{ 0 \\}; int dizi[5] = \\{\\}; int dizi[5] = \\{ 4,5 \\};",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 76,
+      "lineEnd": 76,
+      "topic": "9.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "b0c22870014e3a37a2994010a7c0015c2e96d82017e63894b1b28b84c55b3213",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1261,6 +2036,20 @@
       "C": "14",
       "D": "12",
       "E": "10"
+    },
+    "explanation": "İndisler sıfırdan başlar: dizi1[3] = 4, dizi2[4] = 10. Toplama ifadesi iki değeri bir araya getirir ve 14 yazdırır.",
+    "bookQuote": "Görsel 9.4 ile verilen örnekteki dizi 5 elemanlıdır. Dizinin ilk elemanın indisi 0, son elemanın indisi de 4’tür. Dizinin x. elemanına ulaşmak için dizi[x-1] kullanılır. Yukarıdaki dizinin 3. elemanın",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 114,
+      "lineEnd": 114,
+      "topic": "9.1.1.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "940a1a3e8442149d10c1ceaba67574e5b2c84700daffebdb6484c4c65d6930a1",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1274,6 +2063,20 @@
       "C": "deneme",
       "D": "e",
       "E": "10"
+    },
+    "explanation": "Karakter dizisinde \"deneme\" metninden sonra otomatik sonlandırıcı bulunur. cout, dizinin başından sonlandırıcıya kadar olan karakterleri yazdırır: deneme.",
+    "bookQuote": "Aşağıdaki C++ programından ve Görsel 9.10 ile verilen ekran çıktısından da anlaşılacağı üzere cout fonksiyonu karakter dizisinin sonlandırma işaretine kadar olan kısmını ekrana yazdırmaktadır.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 220,
+      "lineEnd": 220,
+      "topic": "9.1.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "6a490b58ad9cff51f95773a381ee3ebd3d1e555d89af9cc622a8928e0579f5f6",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1287,6 +2090,20 @@
       "C": "Ekrana \"d\" yazar.",
       "D": "Ekrana dizinin adresini yazar.",
       "E": "Hata verir, çalışmaz."
+    },
+    "explanation": "dizi[4] konumuna sonlandırıcı '\\0' yazıldığından çıktı 0, 1, 2, 3 indislerindeki d, e, n, e karakterleriyle sınırlı kalır. Ekrana dene yazılır.",
+    "bookQuote": "Aşağıdaki C++ programından ve Görsel 9.10 ile verilen ekran çıktısından da anlaşılacağı üzere cout fonksiyonu karakter dizisinin sonlandırma işaretine kadar olan kısmını ekrana yazdırmaktadır.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 220,
+      "lineEnd": 220,
+      "topic": "9.1.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "1f68e90ad5e3f0b2a08fd04e21ab4f4f0136a6978e94076eacb5f0c7ed307731",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1300,6 +2117,20 @@
       "C": "int dizi[4] = {};",
       "D": "int dizi[4];",
       "E": "int dizi[] = {4,6,8,10};"
+    },
+    "explanation": "int dizi = {4,6,8,10}; tanımında köşeli parantez bulunmadığından dizi değil tek bir int değişkeni bildirilmiştir ve dört değerle başlatılamaz. Dizi için int dizi[4] ya da başlangıç listesiyle int dizi[] gerekir.",
+    "bookQuote": "Dizi tanımlanırken mutlaka eleman sayısı bilinmelidir. int a[]=\\{1,2,3,4\\} şeklinde ve ilk değer atama listesi formunda da dizi tanımlanabilir. Bu durumda eleman sayısı 4’tür.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 52,
+      "lineEnd": 52,
+      "topic": "9.1.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "02ecd27926d91283b78528c38626f13193e228b310f0e8974e7f8e4320a52bf1",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1313,6 +2144,20 @@
       "C": "float dizi3[4];",
       "D": "bool dizi[4];",
       "E": "char dizi1[4] = { a,b,c};"
+    },
+    "explanation": "Verilen bağımsız bildirimde a, b, c adları tanımlı değildir. Karakter sabitleri tek tırnakla yazılır: char dizi1[4] = {'a','b','c'};. Bu nedenle gösterilen char bildirimi hatalıdır.",
+    "bookQuote": "değeri çift tırnak içinde atanabilir. char karakterDizisi[20]=\"deneme\";",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 186,
+      "lineEnd": 186,
+      "topic": "9.1.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "24a0a8dcd6b6048ddddb3226cf8d156902e7705bda8d9cd6fa0460147ba3a83d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1326,6 +2171,20 @@
       "C": "2",
       "D": "3",
       "E": "Rastgele bir sayı"
+    },
+    "explanation": "int dizi[5] = {}; boş başlangıç listesi bütün tam sayı elemanlarını sıfırla başlatır. dizi[3] dördüncü eleman olduğundan 0 yazdırılır.",
+    "bookQuote": "int dizi[5] ; char dizi[5]; int dizi[5] = \\{ 1,2,3,4,5 \\}; int dizi[5] = \\{ 0 \\}; int dizi[5] = \\{\\}; int dizi[5] = \\{ 4,5 \\};",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 76,
+      "lineEnd": 76,
+      "topic": "9.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "84ee1bc4c8ca20c568a3b10c0e9ac161dd7858bca5f85572bd38b95601557114",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1339,6 +2198,20 @@
       "C": "3",
       "D": "4",
       "E": "Dizinin bellekteki adresi"
+    },
+    "explanation": "Bir int dizisinin adı cout ifadesinde ilk elemana işaret eden adrese dönüşür. Bu nedenle elemanların değerleri değil başlangıç adresi gösterilir; tüm değerleri görmek için indisli bir döngü gerekir.",
+    "bookQuote": "Yukarıdaki örnekte dizi isimli dizi değişkeninin değeri OF20’dir, yani dizinin adı aslında dizinin ilk elemanının adresidir. char ve bool diziler için 1 Byte artış, double değer saklayan diziler için ",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 60,
+      "lineEnd": 60,
+      "topic": "9.1.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "b4460eccf72ba52c8b624267af23c5339d899e4f72baf8a4edded9a4d611a223",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1352,6 +2225,20 @@
       "C": "4 5",
       "D": "1 2 3 4 5",
       "E": "3 4 5"
+    },
+    "explanation": "Sayaç 3 ile başlar, i < 5 koşuluyla sırasıyla 3 ve 4 değerlerini alır. Dizinin bu indislerindeki değerler 4 ve 5 olduğundan çıktı 4 5 olur.",
+    "bookQuote": "for döngüsü içerisinde her sayac artışında dizinin farklı bir indis değerine ulaşılmaktadır. sayac sırasıyla (0,1,2,3,4) değerlerini almaktadır.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 150,
+      "lineEnd": 150,
+      "topic": "9.1.1.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "908f6e58cee63e1d05a33b5a2efe5e1eacfcdc8f9c3aacb42cb2032af02d38f9",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1365,6 +2252,20 @@
       "C": "Dizinin adresini yazar.",
       "D": "k",
       "E": "111(Ascii(o))"
+    },
+    "explanation": "cout karakter dizisiyle kullanıldığında başlangıçtan sıfır değerli sonlandırıcıya kadar karakterleri yazdırır. \"ornek\" metninden sonra sonlandırıcı vardır, bu nedenle ornek görünür.",
+    "bookQuote": "Aşağıdaki C++ programından ve Görsel 9.10 ile verilen ekran çıktısından da anlaşılacağı üzere cout fonksiyonu karakter dizisinin sonlandırma işaretine kadar olan kısmını ekrana yazdırmaktadır.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 220,
+      "lineEnd": 220,
+      "topic": "9.1.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "ebfa257ece67c50588257ccb039241747470df447b6e087cc48278acdd0614da",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1378,6 +2279,20 @@
       "C": "Ekrana \"1234\" yazar.",
       "D": "Ekrana \"1\" yazar.",
       "E": "Hata verir, çalıştırılamaz."
+    },
+    "explanation": "\"deneme1234\" on görünür karakterden oluşur; C-tipi metin başlangıç değeri için ayrıca '\\0' sonlandırıcısı gerekir. char dizi[10] bu 11 elemanı alamaz. Standart C++ derleme hatası verir.",
+    "bookQuote": "Karakter dizilerinin sayısal tipteki dizilerden en önemli farkı, sonlandırma karakteri bulunmasıdır. Sonlandırma karakteri olarak '\\0' (NULL) kullanılmaktadır. Sonlandırma karakteri diziyi yazdırma ve",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 194,
+      "lineEnd": 194,
+      "topic": "9.1.2.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "973725feb8768a1c872fb773c6cd70b4271c41af26923b28859731da88f3acae",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1391,6 +2306,20 @@
       "C": "Ekrana \"12 4\" yazar.",
       "D": "Ekrana \"5 7 9\" yazar.",
       "E": "Ekrana \"12 5 7 4 9\" yazar."
+    },
+    "explanation": "Fonksiyon tüm beş elemanı gezer ve yalnız A[i] % 2 == 0 olduğunda sayacı artırır. 12 ve 4 çifttir, diğer üç sayı tektir. Fonksiyon 2 döndürür ve bu değer yazdırılır.",
+    "bookQuote": "Aşağıdaki C++ programında dizi içeriğini ekrana yazdırmak için kullanılan DiziyiYazdir isimli fonksiyon iki parametre almaktadır. fonksiyonDizi değişkeninin bir dizi olduğunu gösteren köşeli parantez ",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 256,
+      "lineEnd": 256,
+      "topic": "9.1.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "500f55796816d1bc7060a5be27206a003971d01debabf4405625c28d01733d14",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1404,6 +2333,20 @@
       "C": "Fonksiyon(dizi+2, 2);",
       "D": "Fonksiyon(dizi[1], 3);",
       "E": "Fonksiyon(&amp;dizi[3], 1);"
+    },
+    "explanation": "int *A parametresi bir int elemanının adresini bekler. dizi[1] ise adres değil int değerdir; bu yüzden Fonksiyon(dizi[1], 3) çağrısı tür açısından hatalıdır. Belirli elemandan başlayan adres dizi+1 veya &dizi[1] ile verilebilir.",
+    "bookQuote": "için tanımlanan *fonksiyonDizi değişkeni işaretçi olduğu için main içerisindeki dizi değişkenini başlangıç adresi olarak kullanır. fonksiyonDizi[] ve *fonksiyonDizi değişkenleri anlam bakımından birbi",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 272,
+      "lineEnd": 272,
+      "topic": "9.1.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "cfb521ddc87be01c622b2078e7a708e49004f0db70321138020d7a177a1446df",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1417,6 +2360,20 @@
       "C": "4 5 7 9 12",
       "D": "12",
       "E": "9"
+    },
+    "explanation": "İç döngü komşu iki elemanı karşılaştırır ve sol değer büyükse yer değiştirir. Bu işlem tekrarlanınca 12,5,7,4,9 dizisi küçükten büyüğe 4,5,7,9,12 olur. Bu kod komşu değiş tokuşlu kabarcık sıralamasıdır; seçmeli sıralamayla karıştırılmamalıdır.",
+    "bookQuote": "Bireysel Etkinlik • İkili arama (binary search) algoritmasını araştırınız ve bu algoritmayı bir C++ fonksiyonuna dönüştürmeye çalışınız. • Kabarcık sıralama (buble sort) algoritmasını araştırınız ve b",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 442,
+      "lineEnd": 442,
+      "topic": "9.1.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "363388125f953000527de37998454269537061aa190aebaf7c005b9b8907edde",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1430,6 +2387,20 @@
       "C": "İndis",
       "D": "Return",
       "E": "Char"
+    },
+    "explanation": "Dizide her kayıt alanının konumunu ifade eden sıra numarasına indis denir. C++ dizilerinde ilk kayıt 0 indisindedir.",
+    "bookQuote": "Diziler (arrays) aynı veri tipinde ve sayısı belli olan birbiri ile ilişkili bir grup veriyi bellekte art arda saklayan indisli değişkenlerdir. İndis, verilere sıralı erişim sağlamak amaçlı kullanılan",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 19,
+      "lineEnd": 19,
+      "topic": "9.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "07768308ac676de22857982460fcc6185a7fc925e9ffb70e6b53b567dfc95ef0",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1443,6 +2414,20 @@
       "C": "int dizi[5] = 0 ;",
       "D": "int dizi[5] = {};",
       "E": "int dizi[5] = {4,5};"
+    },
+    "explanation": "int dizi[5] = 0; biçiminde tek bir değerle yerleşik dizi başlatılamaz. Süslü parantezli başlangıç listesi kullanmak gerekir. Örneğin int dizi[5] = {0}; tüm elemanları sıfırla başlatır.",
+    "bookQuote": "int dizi[5] ; char dizi[5]; int dizi[5] = \\{ 1,2,3,4,5 \\}; int dizi[5] = \\{ 0 \\}; int dizi[5] = \\{\\}; int dizi[5] = \\{ 4,5 \\};",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 76,
+      "lineEnd": 76,
+      "topic": "9.1.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "f0a86ff61f1353b2241331e8a9d2a84b3da622f24b377c8df67b92d19278b177",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1483,6 +2468,20 @@
       "C": "Birleştirmeli sıralama",
       "D": "Eklemeli sıralama",
       "E": "Seçmeli sıralama"
+    },
+    "explanation": "Seçmeli sıralama, sıralanmamış bölümün en küçük elemanını bulup bölümün ilk elemanıyla yer değiştirir. İlk eleman doğru konuma geldikçe bölüm daralır; n eleman için n−1 dış tur yeterlidir.",
+    "bookQuote": "Seçmeli sıralama algoritması dizi listesindeki en küçük elemanı bularak listenin başındaki elemanla yer değiştirmek ile başlar ve bu adım eleman sayısı-1 adıma kadar devam eder.",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 362,
+      "lineEnd": 362,
+      "topic": "9.1.5.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "86185ad382310166c521657e9dba2b5cd46d673b0504528446676d8ee5771084",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1496,6 +2495,20 @@
       "C": "Int",
       "D": "Str",
       "E": "İterasyon"
+    },
+    "explanation": "Dizide bir elemana erişmek için kullanılan sıra numarası indistir. Örneğin dizi[2] üçüncü kaydı ifade eder; diğer seçenekler konum bilgisi değildir.",
+    "bookQuote": "Diziler (arrays) aynı veri tipinde ve sayısı belli olan birbiri ile ilişkili bir grup veriyi bellekte art arda saklayan indisli değişkenlerdir. İndis, verilere sıralı erişim sağlamak amaçlı kullanılan",
+    "bookReference": {
+      "unit": 9,
+      "lineStart": 19,
+      "lineEnd": 19,
+      "topic": "9.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-09.mdx",
+      "sourceSha256": "f8430c75ea87abd5171158f8320d6a349470e8bbbd98b7a1a7dd254f76b1b816",
+      "questionSha256": "84390c432c74b33cb22866dc274971beb1e5089c83c579cab3242e9312a3d9d5",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1509,6 +2522,20 @@
       "C": "8",
       "D": "10",
       "E": "13"
+    },
+    "explanation": "Düz başlangıç listesi önce ilk satırı doldurur: 2, 5, 8. İkinci satırın yazılmayan elemanları sıfırla başlar. a[0][1] = 5 ve a[1][1] = 0 olduğundan b = 5 olur.",
+    "bookQuote": "Her bir satırı birbirinden ayıran süslü parantezler kullanılmasa bile yine de atama işlemi gerçekleştirilebilir. Yukarıdaki atama işleminin süslü parantez kullanılmayan aynı işlevli formu aşağıdaki şe",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 72,
+      "lineEnd": 72,
+      "topic": "10.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "0afdeff32204b9f6ef5d4482ed5b038cb261cd2e0016f30e06ab8ff14a1073a4",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1522,6 +2549,20 @@
       "C": "DiziDoldur(dizi[3], 2);",
       "D": "DiziDoldur(dizi, 2);",
       "E": "DiziDoldur(dizi[][],6);"
+    },
+    "explanation": "Fonksiyon int d[][3] parametresiyle üç sütunlu diziyi ve int n ile satır sayısını bekler. dizi adı bu iki boyutlu diziye uygun başlangıç adresini temsil eder; 2 satır olduğundan DiziDoldur(dizi, 2) doğrudur.",
+    "bookQuote": "sayısının) eleman sayısı mutlaka yazılmalıdır. Derleyicinin bellekte ardışık olarak tutulan satırların uzunluğunu doğru hesaplayabilmesi için bu bilgi zorunludur.",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 275,
+      "lineEnd": 275,
+      "topic": "10.14"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "521557970d849fc1e6f35117ea03535c2e57c96968e9a0b55e43ec90809882c9",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1535,6 +2576,20 @@
       "C": "6",
       "D": "9",
       "E": "18"
+    },
+    "explanation": "Çok boyutlu dizinin eleman sayısı boyutların çarpımıdır. 2×3×3 = 18 eleman yer alır.",
+    "bookQuote": "Çok boyutlu diziler, iki boyutlu diziler ile sınırlı değildir. Boyutu gerektiği kadar fazla olan dizi üretilebilir. Boyut sayısı arttıkça dizinin toplam eleman sayısı ve buna bağlı olarak kullanılan b",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 293,
+      "lineEnd": 293,
+      "topic": "10.15"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "2babb0c8148a95069fe7b916e3f000cbf1dbd6f2bc5f2edf8d2bbdf14bcfba26",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1548,6 +2603,20 @@
       "C": "0,0,0,1,&lt;br /&gt;\n0,0,2,2,&lt;br /&gt;\n0,3,3,3,&lt;br /&gt;\n4,4,4,4,",
       "D": "1,1,1,1,&lt;br /&gt;\n2,2,2,&lt;br /&gt;\n3,3,&lt;br /&gt;\n4,",
       "E": "1,1,1,1,&lt;br /&gt;\n0,2,2,2,&lt;br /&gt;\n0,0,3,3,&lt;br /&gt;\n0,0,0,4,"
+    },
+    "explanation": "Başlangıçta bütün hücreler 0'dır. İç sayaç j=i'den başlayınca her satırda yalnız köşegen ve sağındaki hücreler i+1 değerini alır. Satırlar 1,1,1,1 / 0,2,2,2 / 0,0,3,3 / 0,0,0,4 olur.",
+    "bookQuote": "Çok boyutlu dizilerde dizi elemanlarına erişim genellikle iç içe for döngüleri ile sağlanır.",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 88,
+      "lineEnd": 88,
+      "topic": "10.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "9482f861225e08e032ef6cd3af6b5ad42c01cbe609c16edd1acebcc6c60bbaa9",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1561,6 +2630,20 @@
       "C": "4",
       "D": "6",
       "E": "7"
+    },
+    "explanation": "5 satırın her birinde 2 eleman bulunduğundan toplam 5×2 = 10 elemandır.",
+    "bookQuote": "Çok boyutlu diziler, iki boyutlu diziler ile sınırlı değildir. Boyutu gerektiği kadar fazla olan dizi üretilebilir. Boyut sayısı arttıkça dizinin toplam eleman sayısı ve buna bağlı olarak kullanılan b",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 293,
+      "lineEnd": 293,
+      "topic": "10.15"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "bbabbb5b4ba88faf1addc74655a2d974fc7e041adf886adb1fa859d531aa935d",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1614,6 +2697,20 @@
       "C": "Birinci boyut eleman sayısı iki ile çarpılır.",
       "D": "İkinci boyut eleman sayısı iki ile çarpılır.",
       "E": "Birinci boyut eleman sayısının karesi ile ikinci boyut eleman sayısının karesi toplanır."
+    },
+    "explanation": "İki boyutlu dizinin toplam eleman sayısı satır sayısı ile sütun sayısının çarpımıdır. Her satır aynı sayıda eleman içerdiğinden toplama değil çarpma kullanılır.",
+    "bookQuote": "Çok boyutlu diziler, iki boyutlu diziler ile sınırlı değildir. Boyutu gerektiği kadar fazla olan dizi üretilebilir. Boyut sayısı arttıkça dizinin toplam eleman sayısı ve buna bağlı olarak kullanılan b",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 293,
+      "lineEnd": 293,
+      "topic": "10.15"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "f94e43631de74a3ed46c73ced6c3b97a5ee3706df71032ba214d829f10229291",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1640,6 +2737,20 @@
       "C": "a dizisinin i adet satırındaki j adet elemana birinci boyut indisinin bir fazlası yazılır.",
       "D": "a dizisinin j adet satırındaki i adet elemana ikinci boyut indisinin bir fazlası yazılır.",
       "E": "a dizisinin i adet satırındaki j adet elemana ikinci boyut indisinin bir fazlası yazılır."
+    },
+    "explanation": "Dış döngü n=0'dan i−1'e kadar satırlarda, iç döngü m=0'dan j−1'e kadar sütunlarda ilerler. a[n][m]=n+1, her satırın tüm hücrelerine satır indisinin bir fazlasını yazar.",
+    "bookQuote": "Çok boyutlu dizilerde dizi elemanlarına erişim genellikle iç içe for döngüleri ile sağlanır.",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 88,
+      "lineEnd": 88,
+      "topic": "10.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "c5efb39d80112075f95187fcb1c663a66a143b5443e6112d227309cc95a7e600",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1653,6 +2764,20 @@
       "C": "Kullanıcının girdiği değerin test[i][j][k] elemanına yazılmasını sağlar.",
       "D": "test[i][j][k] elemanının değerini kullanıcıya gösterir.",
       "E": "test[i][j][k] elemanını siler."
+    },
+    "explanation": "cin >> ifadesi kullanıcıdan gelen değeri sağdaki değişkene aktarır. Burada hedef test dizisinin i, j, k indisleriyle seçilmiş tek hücresidir; ekrana yazdırma yapılmaz.",
+    "bookQuote": "cin >> test[i][j][k];",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 321,
+      "lineEnd": 321,
+      "topic": "10.16"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "f1e4d981085bedb5deeca9722f046cce2a2dc77f88c2baacc089a92ce20451e1",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1666,6 +2791,20 @@
       "C": "Dizinin boyut sayısı belirtilmeli ancak boyutlarının eleman sayısı belirtilmeksizin fonksiyona parametre olarak gönderilmelidir.",
       "D": "Dizinin iki boyutlu olduğu belirtilmeli ve ikinci boyutun eleman sayısı mutlaka belirtilmelidir.",
       "E": "Dizinin boyutları ve eleman sayıları belirtilmeden fonksiyona parametre olarak gönderilmelidir."
+    },
+    "explanation": "Yerleşik iki boyutlu dizinin fonksiyon parametresinde ikinci boyut, satır uzunluğunu hesaplamak için belirtilir. İlk boyut parametrede boş bırakılabilir; işlenecek satır sayısını ayrıca iletmek mümkündür.",
+    "bookQuote": "sayısının) eleman sayısı mutlaka yazılmalıdır. Derleyicinin bellekte ardışık olarak tutulan satırların uzunluğunu doğru hesaplayabilmesi için bu bilgi zorunludur.",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 275,
+      "lineEnd": 275,
+      "topic": "10.14"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "e0b7811eeb0d1d1f91ed972bfc9911796c57b9722c206c5d1dfa310d5113f111",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1706,6 +2845,20 @@
       "C": "Birinci dizinin satır sayısı ikinci dizinin sütün sayısına eşit olmalıdır.",
       "D": "Birinci dizinin sütun sayısı ikinci dizinin satır sayısına eşit olmalıdır.",
       "E": "Satır ve sütün sayıları eşit olmak zorunda değildir."
+    },
+    "explanation": "Klasik matris çarpımında ilk matrisin bir satırı ile ikincinin bir sütunundaki eşleşen elemanlar çarpılıp toplanır. Bu nedenle birincinin sütun sayısı ikincinin satır sayısına eşit olmalıdır.",
+    "bookQuote": "Matrislerin çarpımında, çarpılacak olan iki matristen birincisinin sütun sayısı ile ikincisinin satır sayısı birbirine eşit olmak zorundadır. Aksi takdirde çarpma işlemi gerçekleştirilemez.",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 221,
+      "lineEnd": 221,
+      "topic": "10.12"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "5da87f60959091dbced7c4d5ba1a78b87449fb25eec7a13437ce7bcff0db7416",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1719,6 +2872,20 @@
       "C": "Çok boyutlu diziler tanımlanırken boyutlar belirtilmek zorunda değildir.",
       "D": "Çok boyutlu diziler tanımlanırken en soldaki eleman 0 girilmelidir.",
       "E": "Çok boyutlu diziler tanımlanırken en soldaki boyutun eleman sayısı tanımlanmak zorundadır."
+    },
+    "explanation": "Yerleşik çok boyutlu dizi için sonraki boyutlar bellek yerleşiminin hesaplanmasını sağlar. İlk boyut fonksiyon parametresinde veya uygun başlangıç listesiyle yapılan bildirimde çıkarılabilir; sonraki boyutlar belirtilir.",
+    "bookQuote": "Buna karşın fonksiyon parametresinde veya ilk değer ataması yapılan tanımlamalarda ilk boyutun (satır sayısının) belirtilmesi zorunlu değildir. Bu durumu daha iyi anlamak için, ilk boyutun boş bırakıl",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 277,
+      "lineEnd": 277,
+      "topic": "10.14"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "c67e76d901ade25e05f56976f6d1ed4be6915f96aaf3c7a81b1b288f6102cb6c",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1745,6 +2912,20 @@
       "C": "3",
       "D": "4",
       "E": "5"
+    },
+    "explanation": "Bu derste matris, satır ve sütunlardan oluşan iki boyutlu dizi olarak ele alınır. Bir hücreyi belirtmek için iki indis gerekir.",
+    "bookQuote": "İki boyutlu bir dizi x adet satır ve y adet de sütun ihtiva eden bir tablo gibi",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 44,
+      "lineEnd": 44,
+      "topic": "10.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "ee15ba580560b6d4ba2a5ab5d7be0540733113355430cf0791037095f44f3897",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1758,6 +2939,20 @@
       "C": "x ve y birer pozitif tam sayıdır.",
       "D": "x ve y birer negatif tam sayıdır.",
       "E": "x ve y birer kompleks sayıdır."
+    },
+    "explanation": "Yerleşik C++ dizisinde satır ve sütun sayıları sıfırdan büyük tam sayılardır. Ondalık, negatif veya karmaşık sayılar dizi boyutu olarak kullanılmaz. Yalnız 'doğal sayı' demek sıfırı da içerebildiğinden pozitif tam sayı ifadesi daha kesindir.",
+    "bookQuote": "- düşünülebilir. x ve y sıfırdan büyük birer tam sayı olmalıdır. 3 satırlı ve 4 sütunlu iki boyutlu bir a dizisi aşağıdaki gibidir:",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 46,
+      "lineEnd": 46,
+      "topic": "10.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "537f48b58dda84487205aa509de9a819f7a5ec40f9fc903745b9377c10b9871d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1771,6 +2966,20 @@
       "C": "satır - sütun",
       "D": "x - y",
       "E": "başlangıç - bitiş"
+    },
+    "explanation": "İlk indis satırı, ikinci indis sütunu belirtir. Örneğin a[2][3] üçüncü satırdaki dördüncü sütuna erişir; iki indis de 0'dan başlar.",
+    "bookQuote": "- eşsiz olarak belirten satır ve sütun indisleridir. C++’ta hem satır hem de sütun indisleri 0 (sıfır)’dan başlamaktadır. Bu nedenle 3 satırlı bu örnek a dizisinin muhtemel satır indisi değerleri 0, 1",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 52,
+      "lineEnd": 52,
+      "topic": "10.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "551524c464c0e95ce08186389648efa964e432b0cfb6e44f848672d4a53fcdf2",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1784,6 +2993,20 @@
       "C": "x = 4, y = 2, z = 3",
       "D": "x = 2, y = 4, z = 3",
       "E": "x = 3, y = 4, z = 2"
+    },
+    "explanation": "Dıştaki iki grup ilk boyutun 2 olduğunu gösterir. Her grupta üç satır ve her satırda dört değer bulunduğundan boyutlar x=2, y=3, z=4 olur. Toplam 24 elemandır.",
+    "bookQuote": "Çok boyutlu dizilere örnek olarak üç boyutlu bir dizi oluşturalım. Öncelikle birinci boyutunda 2, ikinci boyutunda 3, üçüncü boyutunda ise 2 eleman barındıran, test isimli ve tam sayı tipinde değerler",
+    "bookReference": {
+      "unit": 10,
+      "lineStart": 319,
+      "lineEnd": 319,
+      "topic": "10.16"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-10.mdx",
+      "sourceSha256": "5bab78f8ea53186f57a9578445d92ff10e38ac34ca19402d4d47f00969cfe479",
+      "questionSha256": "740860f22ad5713f147d6866a4d0443c311b7dd9f15d0ba004e823a612a876a3",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1797,6 +3020,20 @@
       "C": "Beslen",
       "D": "Besle",
       "E": "Beslenme"
+    },
+    "explanation": "resize(6) stringin boyutunu altıya indirir ve ilk altı char elemanını saklar. İlk altı karakter B,e,s,l,e,n olduğundan çıktı Beslen olur.",
+    "bookQuote": "resize() fonksiyonu ise metnin mevcut boyutunun doğrudan değiştirilmesini sağlar. Fonksiyona parametre verilen sayı kadar metindeki içerikleri tutar. Örneğin, Görsel 11.7’deki program kodunda resize(1",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 149,
+      "lineEnd": 149,
+      "topic": "11.4.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "47383fbdd83a77a317fd82c85ada71761296c44aa9abec901c8f98d65ddf3efc",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1810,6 +3047,20 @@
       "C": "11",
       "D": "10",
       "E": "13"
+    },
+    "explanation": "size() stringdeki char elemanlarının sayısını verir. \"C++ Dersleri\" ifadesinde C++ üç eleman, boşluk bir ve Dersleri sekiz elemandır. Toplam 12'dir.",
+    "bookQuote": "için size() veya length() üye fonksiyonları kullanılır. Bu iki fonksiyon da geriye metnin karakter sayısını tam sayı olarak döndürür. Örneğin, Görsel 11.4’deki program kodunda stringBoyutu isimli deği",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 101,
+      "lineEnd": 101,
+      "topic": "11.4.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "4c08dad1d446ecc1cb2a0acc10f90119df32884db8f57798b7dda77df83530b2",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1836,6 +3087,20 @@
       "C": "1",
       "D": "X",
       "E": "XF300"
+    },
+    "explanation": "find() eşleşmenin başladığı sıfır tabanlı konumu döndürür. 14188XF300 metninde X'ten önce beş karakter vardır, dolayısıyla X'in indisi 5'tir.",
+    "bookQuote": "find() üye fonksiyonu ile metin içinde aranan bir kelimenin veya karakterin başladığı ilk indeks numarası geriye döndürülür.",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 347,
+      "lineEnd": 347,
+      "topic": "11.6.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "724f2efb244067a61359a1a422a87d8d62b889251821e815fdc6aca2d3a24cc5",
+      "evidenceKind": "code-trace-rule"
     }
   },
   {
@@ -1902,6 +3167,20 @@
       "C": "String sınıfı değişkenin başına başka bir string ifade eklemek için",
       "D": "String sınıfı değişkenin ortasına başka bir string ifade eklemek için",
       "E": "String sınıfı değişkeni silmek için"
+    },
+    "explanation": "append() mevcut stringin sonuna başka bir metin ekler. Örneğin s=\"Merhaba\" iken s.append(\" Deniz\") sonucu \"Merhaba Deniz\" olur. Metnin başına ya da ortasına eklemek için insert ayrıca kullanılabilir.",
+    "bookQuote": "Bir string değişkeninin sonuna yeni karakterler veya metinler eklemek için üç farklı yol izlenebilir: push_back() üye fonksiyonu ile metnin en sonuna sadece tek bir karakter eklenir. append() üye fonk",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 281,
+      "lineEnd": 281,
+      "topic": "11.6.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "27e2d82d526d2337abf103cac57e08158c0346e6d849bc1c24de72a6b73cb1bc",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1915,6 +3194,20 @@
       "C": "String sınıfı değişkenin başına değer eklemek için",
       "D": "String sınıfı değişkenin ortasına değer eklemek için",
       "E": "String sınıfı değişkeni silmek için"
+    },
+    "explanation": "assign() nesnenin mevcut içeriği yerine yeni bir metin atar. Örneğin s.assign(\"C++\") önceki metni kaldırır ve s değerini C++ yapar.",
+    "bookQuote": "Bir string değişkeninin içeriğini değiştirme, araya ekleme ve silme işlemleri için üç farklı üye fonksiyon kullanılabilir: assign() üye fonksiyonu ile değişkenin içindeki eski metin tamamen silinerek ",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 299,
+      "lineEnd": 299,
+      "topic": "11.6.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "ddc45759fb6f9830f0d93283aa243c36c07c06442ccf1b76aa4acf89ab5741ea",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1928,6 +3221,20 @@
       "C": "\\s",
       "D": "\\t",
       "E": "\\u"
+    },
+    "explanation": "\\t yatay sekme işaretidir. Ekranda metnin bir sonraki sekme konumuna kadar ilerlemesini sağlar; yeni satır için \\n kullanılır.",
+    "bookQuote": "- \\t (Yatay Sekme): Metin içinde bir \"Tab\" tuşu kadar boşluk bırakarak verilerin sütunlar halinde düzenli görünmesini sağlar.",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 448,
+      "lineEnd": 448,
+      "topic": "11.9"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "62fbba09a896870f6fba13fe480152c1fcb3aa16ccbea454b5d87b23973eda78",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1941,6 +3248,20 @@
       "C": "String sınıfı değişkenin başına değer eklemek için",
       "D": "String sınıfı değişkenin ortasına değer eklemek için",
       "E": "String sınıfı değişkenin boş olup olmadığını kontrol etmek için"
+    },
+    "explanation": "empty() stringde hiç char elemanı bulunup bulunmadığını sınar; boş ise true, en az bir eleman varsa false döndürür. Metni silmez; bu işlem için clear() kullanılır.",
+    "bookQuote": "Bir string değişkeninin içinde herhangi bir metin olup olmadığını kontrol etmek için empty() fonksiyonu kullanılır. Bu fonksiyon eğer değişkenin içi tamamen boşsa geriye true (1), içinde en az bir kar",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 165,
+      "lineEnd": 165,
+      "topic": "11.4.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "4585f879d8065daa20775577ba853d09e2fc4277dafe9a363d050be8a020826c",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1954,6 +3275,20 @@
       "C": "String sınıfı değişkenin başına 1 karakter eklemek için",
       "D": "String sınıfı değişkenin sonuna 1 karakter eklemek için",
       "E": "String sınıfı değişkenin boş olup olmadığını kontrol etmek için"
+    },
+    "explanation": "push_back() stringin sonuna tek bir char elemanı ekler. Örneğin s.push_back('!') mevcut metnin sonuna ünlem yerleştirir.",
+    "bookQuote": "Bir string değişkeninin sonuna yeni karakterler veya metinler eklemek için üç farklı yol izlenebilir: push_back() üye fonksiyonu ile metnin en sonuna sadece tek bir karakter eklenir. append() üye fonk",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 281,
+      "lineEnd": 281,
+      "topic": "11.6.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "b27b78d2714fe476e24a8973c285c834d48a8d389794355bd8e97a21f5559ade",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -1994,6 +3329,20 @@
       "C": "String sınıfı değişkendeki gereksiz karakterleri silmek için",
       "D": "String sınıfı değişkendeki özel karakterleri silmek için",
       "E": "String sınıfı değişkenin içeriğini silmek için"
+    },
+    "explanation": "clear() stringin tüm içeriğini kaldırır ve size değerini sıfıra getirir. Bu işlem yalnız boşlukları silmez veya ekranı temizlemez.",
+    "bookQuote": "Bir string değişkeninin içindeki tüm metni silip onu tamamen boş bir hale getirmek için clear() fonksiyonunu kullanılır. Görsel 11.9’daki program kodu ile örnek bir uygulama verilmiştir. clear fonksiy",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 177,
+      "lineEnd": 177,
+      "topic": "11.4.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "0a38836850180b4da6e164692193e2b291873dd13492c87566d557ba7a97f149",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2007,6 +3356,20 @@
       "C": "#include &lt;string&gt; &lt;string&gt;&lt;/string&gt;",
       "D": "string ornekString;",
       "E": "using namespace std;"
+    },
+    "explanation": "Standart string sınıfının kullanılması için gereken başlık #include <string> ifadesidir. iostream giriş ve çıkış, cstring ise C-tipi karakter dizisi fonksiyonları için kullanılır.",
+    "bookQuote": "#include &lt;string>",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 57,
+      "lineEnd": 57,
+      "topic": "11.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "df54a2ffe94c048e9a0089b8a2384f92ce233da60e813546e18925ab07cbd22d",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2020,6 +3383,20 @@
       "C": "İleri matematiksel işlemleri daha kolay yapabilmek",
       "D": "Görsel programlamayı daha kolay yapabilmek",
       "E": "Metinler üzerinde daha kolay işlem yapabilmek"
+    },
+    "explanation": "String sınıfı metinsel veriyi saklamayı ve metin üzerinde birleştirme, arama, düzenleme gibi işlemleri kolaylaştırmayı amaçlar.",
+    "bookQuote": "C++ dilinde string sınıfı, karakter dizilerini temsil eden ve metinler üzerinde güvenle çalışılmasını sağlayan nesnelerdir. Özünde, string, C++ dilindeki int veya char gibi temel (ilkel) bir veri türü",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 23,
+      "lineEnd": 23,
+      "topic": "11.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "98c8b91e07740efa35b3cd2c73c6d3d79a1945c1249e5e40548e2e28fdca90ef",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2046,6 +3423,20 @@
       "C": "length",
       "D": "reserve",
       "E": "capacity"
+    },
+    "explanation": "data() stringin sakladığı char elemanlarının başlangıç adresini verir; c_str() da C-tipi metinle uyumlu erişim sağlar. Diğer seçenekler silme, uzunluk veya kapasiteyle ilgilidir.",
+    "bookQuote": "c_str() ve data() fonksiyonları, modern bir string nesnesini geleneksel C dili standartlarındaki bir karakter dizisine (C-String) dönüştürerek, bu dizinin bellekteki ilk elemanının adresini (pointer) ",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 371,
+      "lineEnd": 371,
+      "topic": "11.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "fbf18ba732de76e152d2bb61bf52e04a60413987caaa3a0f1c1444e05937c14f",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2085,6 +3476,20 @@
       "C": "\\l",
       "D": "\\m",
       "E": "\\n"
+    },
+    "explanation": "\\n yeni satıra geçişi ifade eden kaçış dizisidir. Örneğin \"A\\nB\" yazdırıldığında A ve B farklı satırlarda görünür.",
+    "bookQuote": "- \\n (Yeni Satır): İmleci bir alt satıra kaydırarak metnin aşağıdan devam etmesini sağlar.",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 447,
+      "lineEnd": 447,
+      "topic": "11.9"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "c342be7f962e728645656a2bb885811e35df56b942c38a4ef6ef7dbc79071eb9",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2124,6 +3529,20 @@
       "C": "compare",
       "D": "substr",
       "E": "find"
+    },
+    "explanation": "compare() stringleri sözlük sırasına göre karşılaştırır; eşitlikte 0, önce geliyorsa negatif, sonra geliyorsa pozitif değer verir. Sonucun tam olarak -1 veya +1 olması garanti edilmez; önemli olan işaretidir. Yalnız uzunluk farkı da sonucu belirlemez.",
+    "bookQuote": "compare() üye fonksiyonu ile iki metin alfabetik sırasına göre karşılaştırılır.",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 349,
+      "lineEnd": 349,
+      "topic": "11.6.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "ad0ed72ca49d28cf09a932cb6f3117f884d48d648da13132320329bdb07dc619",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2137,6 +3556,20 @@
       "C": "append",
       "D": "clear",
       "E": "capacity"
+    },
+    "explanation": "Seçenekler arasında sona içerik ekleyen yöntem append()'dir. Bir karakterlik metni append(\"!\") ile ekleyebiliriz. Tek char eklemek için doğrudan kullanılan push_back('!') seçeneği ise burada verilmemiştir.",
+    "bookQuote": "Bir string değişkeninin sonuna yeni karakterler veya metinler eklemek için üç farklı yol izlenebilir: push_back() üye fonksiyonu ile metnin en sonuna sadece tek bir karakter eklenir. append() üye fonk",
+    "bookReference": {
+      "unit": 11,
+      "lineStart": 281,
+      "lineEnd": 281,
+      "topic": "11.6.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-11.mdx",
+      "sourceSha256": "b3505304433a27dc2ca09a285b9b240d21dc22e14b6944672fec73b204f08784",
+      "questionSha256": "5761d47c6fb7bbb52da2053e706a3bae6ba21aa96a0754b33f26c6f55ff74dc0",
+      "evidenceKind": "book-rule"
     }
   },
   {
@@ -2150,6 +3583,19 @@
       "C": "set",
       "D": "multiset",
       "E": "list"
+    },
+    "explanation": "set benzersiz eleman tutar. Aynı sayı tekrar eklense bile koleksiyonda bir kez bulunur; multiset ise tekrarları kabul eder.",
+    "bookQuote": "set, aynı değerden yalnızca bir tane saklayan ve değerleri sıralı tutan bir depodur.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 339,
+      "lineEnd": 359
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "756d95e5cdc6a90d1279f21cb5adf52e36b587ea6edf02eaf889ce91dbb35b54",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2163,7 +3609,8 @@
       "C": "depo yığınından 5 değerine sahip tüm elemanları silmek",
       "D": "depo yığınının en üstüne 5 adet eleman eklemek",
       "E": "depo yığınındaki son 5 elemanı listelemek"
-    }
+    },
+    "explanation": "stack yığınında push(5), 5 değerini en üstteki eleman yapar. pop() siler, top() üstteki elemanı okur."
   },
   {
     "id": "115471",
@@ -2176,7 +3623,8 @@
       "C": "10",
       "D": "21",
       "E": "20"
-    }
+    },
+    "explanation": "Vektör 10, 20, 30, 40, 50, 60 değerleriyle doldurulur. begin() ilk elemandadır (10); gosterici++ ikinci elemana ilerletir. *gosterici 20 değerini verir."
   },
   {
     "id": "115533",
@@ -2189,7 +3637,8 @@
       "C": "Depo yapısının sonuna 4 eleman ekler.",
       "D": "Depo yapısının başından 5 eleman siler.",
       "E": "Depo yapısının ilk değerine 4 değerini ekler."
-    }
+    },
+    "explanation": "deque'de begin() ilk öğeyi gösterir. İndis sıfırdan başladığı için begin()+4 beşinci öğedir; erase bu öğeyi siler."
   },
   {
     "id": "144403",
@@ -2202,7 +3651,8 @@
       "C": "add",
       "D": "push_back",
       "E": "set"
-    }
+    },
+    "explanation": "Yığına öğe eklemek için push() çağrılır. top() üstteki öğeyi gösterir, pop() onu kaldırır."
   },
   {
     "id": "159299",
@@ -2242,6 +3692,19 @@
       "C": "list",
       "D": "set",
       "E": "map"
+    },
+    "explanation": "map her benzersiz anahtarı bir değerle ilişkilendirir. Bir çiftte first anahtarı, second değeri gösterir.",
+    "bookQuote": "map, verileri anahtar-değer çifti şeklinde saklar.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 389,
+      "lineEnd": 405
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "a4202db22436cc7fe546ce2e7018612f2e1564741418193288aa4af15ee74642",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2255,7 +3718,8 @@
       "C": "queue",
       "D": "prority_queue",
       "E": "deque"
-    }
+    },
+    "explanation": "Varsayılan karşılaştırmayla set, sayıları küçükten büyüğe ve benzersiz biçimde saklar. Ekleme sırası belirleyici değildir."
   },
   {
     "id": "159305",
@@ -2268,6 +3732,19 @@
       "C": "map",
       "D": "set",
       "E": "vector"
+    },
+    "explanation": "queue yapısında ilk eklenen öğe ilk çıkar (FIFO). Örneğin 10, 20, 30 eklenirse bu sırayla çıkarılır.",
+    "bookQuote": "queue, kuyruk demektir ve ilk giren ilk çıkar mantığıyla çalışır.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 461,
+      "lineEnd": 483
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "51ef07410ae9b692ea7b5d66a186166f46ff5a2f61b81c5a8a237d9420c407a8",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2308,7 +3785,8 @@
       "C": "3",
       "D": "16",
       "E": "19"
-    }
+    },
+    "explanation": "Başa eklemeler sonucunda liste 10, 2, 1 olur; sona 6 eklenince 10, 2, 1, 6 elde edilir. front()=10, back()=6, toplam 16'dır."
   },
   {
     "id": "159309",
@@ -2334,6 +3812,19 @@
       "C": "set",
       "D": "map",
       "E": "stack"
+    },
+    "explanation": "stack yığınında son giren ilk çıkar. Bu nedenle ilk eklenen öğe diğerleri çıkarıldıktan sonra en son çıkar (LIFO).",
+    "bookQuote": "stack, son giren ilk çıkar mantığıyla çalışır.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 439,
+      "lineEnd": 457
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "74b56fde74de80eb9fb59f112441b54244cb7b4afbc2e64a5e5bebe02cc00813",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2347,7 +3838,8 @@
       "C": "4 5 6",
       "D": "5 6",
       "E": "4 5"
-    }
+    },
+    "explanation": "Önce 1–6 eklenir. erase(begin(),begin()+3) ilk üç öğeyi kaldırır: 4,5,6 kalır. Sonraki erase(begin()+2) 6'yı siler. Çıktı 4 5'tir."
   },
   {
     "id": "303494",
@@ -2360,6 +3852,19 @@
       "C": "map",
       "D": "queue",
       "E": "stack"
+    },
+    "explanation": "Yığın (stack) LIFO düzenindedir. İlk giren öğe altta kaldığından en son çıkar.",
+    "bookQuote": "stack, son giren ilk çıkar mantığıyla çalışır.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 439,
+      "lineEnd": 457
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "c553339a9dcc5efdfe97e9b89dcb115b926bc1d0b62447f5f3432384e4d36919",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2373,6 +3878,19 @@
       "C": "map",
       "D": "queue",
       "E": "stack"
+    },
+    "explanation": "map anahtar ile değeri eşleştirir; her anahtar tek bir kayda karşılık gelir. Bu çiftlerde first anahtar, second değerdir.",
+    "bookQuote": "map, verileri anahtar-değer çifti şeklinde saklar.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 389,
+      "lineEnd": 405
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "cb8845ba242f34faa894b646d85f0aebc87c41f55a633778761f01941929f28e",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2386,7 +3904,8 @@
       "C": "push_front",
       "D": "pop_font",
       "E": "add_back"
-    }
+    },
+    "explanation": "list yapısında push_front() yeni öğeyi listenin başına, push_back() ise sonuna ekler. Soruda başa ekleme istendiğinden push_front seçilir."
   },
   {
     "id": "303497",
@@ -2399,7 +3918,8 @@
       "C": "multimap",
       "D": "multiset",
       "E": "deque"
-    }
+    },
+    "explanation": "deque sıralı depolar arasındadır; öğeleri iki uçtan ekleme ve silmeye uygundur. set ve map gibi ilişkisel depolardan değildir."
   },
   {
     "id": "303498",
@@ -2412,6 +3932,19 @@
       "C": "3",
       "D": "4",
       "E": "Sayı limiti yoktur."
+    },
+    "explanation": "Bu ünitede C++ şablonlarının iki temel türü incelenir: fonksiyon şablonları ve sınıf şablonları. Modern C++'ta başka şablon türleri de vardır; soru kitap bağlamındadır.",
+    "bookQuote": "C++ dilinde hem fonksiyonlar hem de sınıflar için şablon tanımlanabilir.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 28,
+      "lineEnd": 30
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "1f61dceff204636cb71f8f6231f11281785585fd89180cf964ba53d92f36ebb2",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2425,6 +3958,19 @@
       "C": "deque",
       "D": "stack",
       "E": "map"
+    },
+    "explanation": "deque çift uçlu kuyruğunda pop_front() baştaki, pop_back() sondaki öğeyi kaldırabilir.",
+    "bookQuote": "Hem baştan hem sondan eleman ekleme ve silme işlemlerine uygundur.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 276,
+      "lineEnd": 278
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "6736decc43ab05003f98c5979e9223be6defb19b0a3133166762c8345a3b5a4a",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2477,6 +4023,19 @@
       "C": "Struct",
       "D": "Typedef",
       "E": "Define"
+    },
+    "explanation": "Tür parametresi tanımlarken template<class T> ve template<typename T> eşdeğerdir. Buradaki class, T'nin tür parametresi olduğunu belirtir.",
+    "bookQuote": "typename yerine class kelimesi de kullanılabilir:",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 86,
+      "lineEnd": 90
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "97c03454c0c91c88c2f8e315397c95b9313705126fa4b35b2cee5ceecbe1156e",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2490,6 +4049,19 @@
       "C": "*",
       "D": "+",
       "E": "!"
+    },
+    "explanation": "İteratör bir konumu gösterir. Önüne * konduğunda o konumdaki elemanın değerine erişilir; ++ ise bir sonrakine ilerletir.",
+    "bookQuote": "Burada \"*it\", iteratörün gösterdiği değere erişmek için kullanılmıştır.",
+    "bookReference": {
+      "unit": 12,
+      "lineStart": 533,
+      "lineEnd": 537
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-12.mdx",
+      "sourceSha256": "1d0b60b991e62a03cfcc12ff2465c7b3adabc79d5eea6a788050d87b6599d7eb",
+      "questionSha256": "24a2f1d45b3ddfecc195288ead57380edaa757d5fa1911d29ee03e50632c4cef",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2503,7 +4075,8 @@
       "C": "top",
       "D": "queue",
       "E": "size"
-    }
+    },
+    "explanation": "stack üye fonksiyonları arasında push, pop, top, empty ve size vardır. queue ise ayrı bir depo dönüştürücüsünün adıdır, stack üye fonksiyonu değildir."
   },
   {
     "id": "398959",
@@ -2542,7 +4115,8 @@
       "C": "ifstream dosya;&lt;br /&gt;\ndosya.open(\"sonuclar.txt\", ios::app);",
       "D": "ifstream dosya;&lt;br /&gt;\ndosya.open(\"sonuclar.txt\", ios::in);",
       "E": "ofstream dosya;&lt;br /&gt;\ndosya.open(\"sonuclar.txt\", ios::out);"
-    }
+    },
+    "explanation": "ofstream dosya; ardından dosya.open(\"sonuclar.txt\", ios::out) çağrısı, yazma amacıyla dosyayı açar; dosya yoksa oluşturur."
   },
   {
     "id": "115532",
@@ -2582,7 +4156,8 @@
       "C": "Çalıştırılabilir Dosya",
       "D": "Sıralı Erişimli Dosya",
       "E": "İkili Dosya"
-    }
+    },
+    "explanation": "Sıralı erişimde istenen kayda gelene kadar önceki veriler sırayla okunur. Rastgele erişimde belirli konuma doğrudan gidilebilir."
   },
   {
     "id": "144703",
@@ -2595,6 +4170,19 @@
       "C": "Akış, veri akışına genel olarak verilen kavramsal bir terimdir.",
       "D": "ifstream sınıfı, diskteki kaynak dosyalarından gelen veri akışını simgelemektedir.",
       "E": "cin ve cout bir tür akış nesnesidir."
+    },
+    "explanation": "C++'ta veri yönüne göre farklı akışlar kullanılır: cin giriş, cout çıkış, ifstream dosya girişi içindir. Dolayısıyla bütün veri akışlarının aynı akışla temsil edildiği iddiası yanlıştır.",
+    "bookQuote": "farklı türde veri akışlarını temsil etmek için farklı akışlardan faydalanılmaktadır.",
+    "bookReference": {
+      "unit": 13,
+      "lineStart": 35,
+      "lineEnd": 35
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-13.mdx",
+      "sourceSha256": "5d99643ee31cc04f0422403e59d71f30b563948cf6db0843dcbb50fda4ceaf4e",
+      "questionSha256": "93cf86d1751518d11576c48428002baa4c84fb106370f51071715867a11aefc5",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2608,7 +4196,8 @@
       "C": "Dosya istenilen özelliklerde formatlanır.",
       "D": "open() üye fonksiyonu çağrılarak dosya açılır.",
       "E": "“&lt;&lt;” akış sembolü kullanılarak yazma işlemi gerçekleştirilir."
-    }
+    },
+    "explanation": "Dosyaya yazma; fstream başlığını ekleme, ofstream nesnesi oluşturma, dosyayı açma, << ile yazma ve kapatma adımlarından oluşur. Dosyayı formatlamak zorunlu bir adım değildir."
   },
   {
     "id": "159381",
@@ -2621,7 +4210,8 @@
       "C": "Dosyaya veri yazma",
       "D": "Dosya gönderme",
       "E": "Var olan dosyanın kullanılmak üzere açılması"
-    }
+    },
+    "explanation": "Kitapta dosya oluşturma, açma, okuma/yazma ve sonlandırma işlemleri ele alınır. Dosya gönderme bu temel yerel dosya işlemlerinden biri değildir."
   },
   {
     "id": "159382",
@@ -2634,7 +4224,8 @@
       "C": "II, III ve IV",
       "D": "II ve IV",
       "E": "I ve III"
-    }
+    },
+    "explanation": "fstream hem okuma hem yazma yapar; I ve III doğrudur. Kitaptaki sınıf ayrımında ifstream istream, fstream iostream üzerinden giriş-çıkış davranışı sunar; II ve IV yanlıştır."
   },
   {
     "id": "159386",
@@ -2647,7 +4238,8 @@
       "C": "ios::app",
       "D": "ios::ate",
       "E": "ios::binary"
-    }
+    },
+    "explanation": "ios::trunc açılışta var olan dosyanın içeriğini sıfırlar, sonraki yazma baştan gerçekleşir. app ise mevcut içeriği koruyup sona ekler. Burada dosyanın fiziksel olarak silinmesi zorunlu değildir."
   },
   {
     "id": "159388",
@@ -2660,7 +4252,8 @@
       "C": "open() üye fonksiyonu çağrılarak dosya açılır.",
       "D": "ifstream sınıfına ait bir nesne oluşturulur.",
       "E": "Programın baş kısmına fstream kütüphanesi eklenir."
-    }
+    },
+    "explanation": "Dosyadan okuma için ifstream ve >> kullanılır. << çıkış yönünde olduğundan dosyadan okuma işleminin doğru adımı değildir."
   },
   {
     "id": "159390",
@@ -2686,7 +4279,8 @@
       "C": "SEEK_CUR",
       "D": "ios::end",
       "E": "SEEK_SET"
-    }
+    },
+    "explanation": "Mevcut konumu referans için ios::cur kullanılır; tabloda karşılığı SEEK_CUR olarak gösterilir. SEEK_SET başlangıcı, SEEK_END sonu ifade eder."
   },
   {
     "id": "159396",
@@ -2739,7 +4333,8 @@
       "C": "CD",
       "D": "Flash Disk",
       "E": "SSD Disk"
-    }
+    },
+    "explanation": "RAM'deki değişkenler ve veri yapıları geçici saklanır; program sona erdiğinde veriler kaybolabilir. Kalıcı saklama için SSD, sabit disk, USB gibi ikincil depolama kullanılır."
   },
   {
     "id": "303532",
@@ -2752,6 +4347,19 @@
       "C": "II ve III",
       "D": "I ve III",
       "E": "I, II ve III"
+    },
+    "explanation": "ofstream, ostream kökenli çıkış akışıdır ve dosyaya yazmak için kullanılır. II ve III doğru; dosyadan okuma I ise ifstream'in görevidir.",
+    "bookQuote": "Dosyaya yazma işlemlerinde kullanılmaktadır.",
+    "bookReference": {
+      "unit": 13,
+      "lineStart": 53,
+      "lineEnd": 53
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-13.mdx",
+      "sourceSha256": "5d99643ee31cc04f0422403e59d71f30b563948cf6db0843dcbb50fda4ceaf4e",
+      "questionSha256": "7c8b425819c27b6509342d0ff63fdb1c223e18f64c70c3a376ace8a75b29a928",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2765,7 +4373,8 @@
       "C": "Geçici (iç) dosya",
       "D": "Sıralı (sequential) erişimli dosya",
       "E": "Kalıcı (dış) dosya"
-    }
+    },
+    "explanation": "Kitap geçici/kalıcı, sıralı/rastgele erişimli ve metin/ikili dosya türlerini ayırır. Sekizli (oktal) sayı gösterimidir; bu sınıflandırmadaki bir dosya türü değildir."
   },
   {
     "id": "303534",
@@ -2778,7 +4387,8 @@
       "C": "ios::app",
       "D": "ios::noreplace",
       "E": "ios::in"
-    }
+    },
+    "explanation": "Kitaptaki noreplace modu, var olan dosyanın yeniden oluşturulmasını engeller. Eski derleyici kullanımına dikkat edin; modern C++23'te std::ios::noreplace ayrı bir standart moddur ve destek gerekir."
   },
   {
     "id": "303535",
@@ -2791,7 +4401,8 @@
       "C": "Çıkış modudur.",
       "D": "Verileri dosyaya yazmada görevlidir.",
       "E": "Eğer açılmak istenilen dosya mevcut değilse hata verir."
-    }
+    },
+    "explanation": "ios::out yazma amacıyla açılır. Uygun izinler varsa dosya bulunmadığında oluşturulabilir; dolayısıyla dosya mevcut değilse mutlaka hata verir ifadesi yanlıştır."
   },
   {
     "id": "303536",
@@ -2817,7 +4428,8 @@
       "C": "ios::beg",
       "D": "ios::end",
       "E": "SEEK_START"
-    }
+    },
+    "explanation": "Kitap tabloda başlangıç için ios::beg/SEEK_SET, mevcut konum için ios::cur/SEEK_CUR, son için ios::end/SEEK_END gösterir. SEEK_START geçerli konum adı değildir."
   },
   {
     "id": "303538",
@@ -2843,7 +4455,8 @@
       "C": "&gt;",
       "D": "&gt;&gt;",
       "E": "="
-    }
+    },
+    "explanation": "Dosyadan biçimlendirilmiş veri okurken >> giriş operatörü kullanılır. Örneğin dosyaNesnesi >> deger, okunan değeri değişkene aktarır."
   },
   {
     "id": "332986",
@@ -2856,7 +4469,8 @@
       "C": "&lt;ifstream&gt; başlık dosyası&lt;/ifstream&gt;",
       "D": "&lt;afstream&gt; başlık dosyası &lt;/afstream&gt;",
       "E": "&lt;ffstream&gt; başlık dosyası&lt;/ffstream&gt;"
-    }
+    },
+    "explanation": "Dosya akışlarını kullanmak için <fstream> başlık dosyası eklenir. Bu başlık ifstream, ofstream ve fstream ile ilgili bildirimleri sağlar."
   },
   {
     "id": "398706",
@@ -2869,7 +4483,8 @@
       "C": "Dosya İşleme Adımları",
       "D": "Dosya İşleminin Sonlandırılması",
       "E": "Dosya Okuma İşlemi"
-    }
+    },
+    "explanation": "Akış nesnesinin oluşturulması dosya işleme adımlarından biridir. Nesne oluşturulduktan sonra open() ile dosya bağlanır; dosya türü veya açma modu bunu tek başına gerçekleştirmez."
   },
   {
     "id": "398707",
@@ -2882,6 +4497,19 @@
       "C": "Dosya İşleme Adımları",
       "D": "Dosya İşleminin Sonlandırılması",
       "E": "Dosya Okuma İşlemi"
+    },
+    "explanation": "Dosya ile iş bittiğinde close() ile akışın bağlantısı sonlandırılır; ilgili kaynaklar serbest bırakılır. Bu nedenle dosya işleminin sonlandırılması adımıdır.",
+    "bookQuote": "Dosyanın sonlandırılması/kapatılması",
+    "bookReference": {
+      "unit": 13,
+      "lineStart": 26,
+      "lineEnd": 33
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-13.mdx",
+      "sourceSha256": "5d99643ee31cc04f0422403e59d71f30b563948cf6db0843dcbb50fda4ceaf4e",
+      "questionSha256": "0007d324f60f3619d6a828ce8a285beb8e7b455655e601bfa329170fa9f67120",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2921,7 +4549,8 @@
       "C": "p&gt;&gt;Yaz();",
       "D": "p.Yaz();",
       "E": "p_Yaz();"
-    }
+    },
+    "explanation": "p nesnesindeki public Yaz() fonksiyonunu çağırmak için p.Yaz(); yazılır. Nokta, ilgili nesnenin üyesini seçer."
   },
   {
     "id": "115670",
@@ -2934,6 +4563,19 @@
       "C": "Hacim isimli üye fonksiyonuna sınıfın nesneleri tarafından doğrudan erişilebilir.",
       "D": "boy isimli üye değişkenine sınıftaki bir üye fonksiyon içinden erişilemez.",
       "E": "agirlik isimli üye değişkeninin değeri sınıfın bir nesnesi tarafından doğrudan değiştirilebilir."
+    },
+    "explanation": "Koli'nin private boy üyesine sınıfın kendi Hacim() fonksiyonu erişebilir. Private, dışarıdaki sıradan kodun erişimini engeller; sınıf içindeki fonksiyonun erişimini engellemez.",
+    "bookQuote": "Üye fonksiyonlar ait olduğu nesnenin bütün elemanlarına erişebilirler.",
+    "bookReference": {
+      "unit": 14,
+      "lineStart": 143,
+      "lineEnd": 150
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-14.mdx",
+      "sourceSha256": "ea3ffe15aa6cff4fcfa692e31a5170aec6daaf01bf6611c569633709f4816cb9",
+      "questionSha256": "fb23ac3c0744777d7c1af3ce596160ef5f284e2b95ba0c5a3953802e3ea60a5b",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2947,7 +4589,8 @@
       "C": "Yaratılan tüm nesnelerin a üye değişkeni erişime kapatılır.",
       "D": "Yaratılan tüm nesnelerin a üye değişkeni silinir ve onun yerine b üye değişkeni kullanılır.",
       "E": "Yaratılan tüm nesnelerin a üye değişkeni public özelliği kazanır."
-    }
+    },
+    "explanation": "Ornek(int b) parametreli yapıcısı nesne oluşturulurken a=b atamasını yapar. Dolayısıyla her nesnenin a üyesi o oluşturma sırasında verilen b değerini alır."
   },
   {
     "id": "144674",
@@ -2973,6 +4616,19 @@
       "C": "class",
       "D": "include",
       "E": "namespace"
+    },
+    "explanation": "private olarak tanımlanan üyeye sınıfın kendi fonksiyonlarından erişilir; sınıfın dışındaki sıradan kod doğrudan erişemez. public daha genel erişim sağlar.",
+    "bookQuote": "private üyelere ise sadece sınıf içerisinden erişilebilir.",
+    "bookReference": {
+      "unit": 14,
+      "lineStart": 182,
+      "lineEnd": 182
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-14.mdx",
+      "sourceSha256": "ea3ffe15aa6cff4fcfa692e31a5170aec6daaf01bf6611c569633709f4816cb9",
+      "questionSha256": "80a6316a968673103ffbcb666fca628ccf74515764c8c6982f4322dd57501d60",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -2986,6 +4642,19 @@
       "C": "Kapsam çözünürlük operatörü",
       "D": "Kalıtım",
       "E": "Üye değişkenler"
+    },
+    "explanation": "Kalıtım, var olan bir sınıfın özellikleri ve metotlarından yararlanarak yeni sınıflar oluşturmayı sağlar. Bu yolla ortak kod tekrar yazılmaz.",
+    "bookQuote": "Kalıtım, bir sınıfın başka bir sınıfın metotlarını ve özelliklerini devralabilme yeteneğidir.",
+    "bookReference": {
+      "unit": 14,
+      "lineStart": 23,
+      "lineEnd": 23
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-14.mdx",
+      "sourceSha256": "ea3ffe15aa6cff4fcfa692e31a5170aec6daaf01bf6611c569633709f4816cb9",
+      "questionSha256": "91a0fc700cf064cdd026f92fdca79337899ba0b49bfaed04c8e2b37686ffd2a8",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -3052,7 +4721,8 @@
       "C": "Sınıf yapısı class anahtar kelimesi ile başlar.",
       "D": "Sınıf içerisinde üye değişkenler ve üye fonksiyonlar tanımlanır.",
       "E": "Nesneler arası ortak özellik ve metotlar olabilir."
-    }
+    },
+    "explanation": "Sınıf bir türdür, nesne bu türün örneğidir. Örnekte Ornek sınıfından o1 adlı nesne oluşturulur; iki adın aynı olması gerekli değildir."
   },
   {
     "id": "303558",
@@ -3065,7 +4735,8 @@
       "C": "yapıcı",
       "D": "public",
       "E": "iostream"
-    }
+    },
+    "explanation": "public üyeler sınıfın içinden ve dışından kullanılabilir. private üyeler dışarıdan doğrudan erişime kapalıdır."
   },
   {
     "id": "303559",
@@ -3078,6 +4749,19 @@
       "C": "Yapıcı fonksiyon parametre alabilir.",
       "D": "Yapıcı fonksiyon bir nesne oluştuğunda özelliklere ilk değer ataması için kullanılır.",
       "E": "Nesnenin oluşması sırasında ilk çalışan fonksiyon yapıcı fonksiyondur."
+    },
+    "explanation": "Yapıcı sınıf adıyla aynı ada sahiptir, parametre alabilir ve nesnenin durumunu başlatır. Dönüş türü yoktur; bir değer döndürebilmesi özelliği değildir.",
+    "bookQuote": "Geriye değer döndürmez.",
+    "bookReference": {
+      "unit": 14,
+      "lineStart": 206,
+      "lineEnd": 210
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-14.mdx",
+      "sourceSha256": "ea3ffe15aa6cff4fcfa692e31a5170aec6daaf01bf6611c569633709f4816cb9",
+      "questionSha256": "c60d8790c4961930accccb29aaa4bbb9871375a5c04537fe7a39e4de3916456f",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -3091,6 +4775,19 @@
       "C": "Yıkıcı fonksiyon geriye değer döndürmez.",
       "D": "Yıkıcı fonksiyon parametre alabilir.",
       "E": "Yıkıcı fonksiyon bellek alanını boşaltır."
+    },
+    "explanation": "Yıkıcı sınıf adının başına ~ eklenerek tanımlanır. Dönüş türü yoktur ve parametre almaz. Bu nedenle parametre alabildiği ifadesi yanlıştır.",
+    "bookQuote": "Parametre almaz.",
+    "bookReference": {
+      "unit": 14,
+      "lineStart": 290,
+      "lineEnd": 295
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-14.mdx",
+      "sourceSha256": "ea3ffe15aa6cff4fcfa692e31a5170aec6daaf01bf6611c569633709f4816cb9",
+      "questionSha256": "5687b56118f994a7685e345ead6872761cbee1beac263a79cb3cee26bbb853c2",
+      "evidenceKind": "actual-mdx"
     }
   },
   {
@@ -3104,7 +4801,8 @@
       "C": "7",
       "D": "8",
       "E": "Yaz"
-    }
+    },
+    "explanation": "sayi1 ve sayi2'ye yapılan atamalar kendiliğinden ekrana yazmaz. d1.Yaz() yalnız kendi cout ifadesindeki yazıyı gösterir: c++ ile programlama temelleri."
   },
   {
     "id": "303562",
@@ -3117,7 +4815,8 @@
       "C": "2000",
       "D": "ZamYap(1000)",
       "E": "Maas"
-    }
+    },
+    "explanation": "Calisan c1 oluşturulunca varsayılan yapıcı maas=1000 atar. ZamYap(1000), 1000 daha ekleyip maas değerini yazdırır: 2000. HTML gösterim etiketleri kodun parçası değildir."
   },
   {
     "id": "303563",
@@ -3130,7 +4829,8 @@
       "C": ".",
       "D": ";",
       "E": "::"
-    }
+    },
+    "explanation": "Bir üye fonksiyonunun gövdesi sınıf dışında tanımlanırken sınıf adı ve fonksiyon adı :: operatörüyle birleştirilir. Örneğin Programlama::Yaz()."
   },
   {
     "id": "303564",
@@ -3143,7 +4843,8 @@
       "C": "Sınıf",
       "D": "Nesne",
       "E": "Döngüler"
-    }
+    },
+    "explanation": "Kitapta OOP'nin önemli yapı taşları sınıf, nesne, kalıtım ve çok biçimlilik olarak verilir. Döngü genel bir kontrol yapısıdır, OOP'ye özgü temel yapı taşı değildir."
   },
   {
     "id": "332720",
@@ -3156,7 +4857,8 @@
       "C": "Virgül operatörü",
       "D": "Ünlem operatörü",
       "E": "Eşittir operatörü"
-    }
+    },
+    "explanation": "Bir nesne üzerinden erişilebilir üye değişken veya üye fonksiyonu seçmek için nokta (.) operatörü kullanılır. Örneğin p.Yaz()."
   },
   {
     "id": "332987",
@@ -3169,7 +4871,8 @@
       "C": "protected ve/veya private",
       "D": "protected",
       "E": "private"
-    }
+    },
+    "explanation": "Bu ünitede public ve private erişim belirteçleri öğretilir. public sınıf dışından erişilebilir, private sınıfın içinde korunur. C++'ta ayrıca protected da vardır; soru verilen seçenekler ve kitap kapsamındadır."
   },
   {
     "id": "398947",
@@ -3182,7 +4885,8 @@
       "C": "Destructor: Bellek alanını boşaltır.",
       "D": "Member Function: Üye fonksiyonları temsil eder.",
       "E": "Private: Nesneleri başlatır."
-    }
+    },
+    "explanation": "private bir erişim belirtecidir; nesne başlatma işi yapmaz. Nesne oluşturulduğunda ilk değerlerin atanması yapıcı (constructor) fonksiyonunun görevidir."
   },
   {
     "id": "398960",
@@ -3195,7 +4899,8 @@
       "C": "Nesneleri oluşturmak ve ilgili nesnenin üye değişkenlerine ilk değer atamak",
       "D": "Üye fonksiyonları tanımlamak ve kapsam çözünürlük operatörü kullanmak",
       "E": "Yıkıcı fonksiyonları tanımlamak ve geriye değer döndürmek"
-    }
+    },
+    "explanation": "Yapıcı, nesne oluşturulduğunda otomatik çağrılır ve üye değişkenlerine başlangıç değerlerini verir. Sınıf adıyla aynı ada sahiptir ve dönüş türü yoktur."
   },
   {
     "id": "s-dc21807b9af2",
@@ -3398,7 +5103,7 @@
       "E": "Baklava"
     },
     "correctAnswer": "B",
-    "explanation": "",
+    "explanation": "Akış diyagramında işlem, hesaplama veya bir değişkene değer atama dikdörtgen ile gösterilir. Örneğin toplam = a + b bir işlem kutusuna yazılır. Baklava karar, paralelkenar veri giriş/çıkış, elips başlangıç/bitiş, ok ise akış yönünü gösterir.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3407,7 +5112,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Genel olarak dikdörtgen şekli işlem veya hesaplama adımlarını, baklava şekli karar noktalarını, paralelkenar şekli ise veri giriş ve çıkış işlemlerini ifade eder.",
+    "bookReference": {
+      "unit": 2,
+      "lineStart": 305,
+      "lineEnd": 305,
+      "topic": "2.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-02.mdx",
+      "sourceSha256": "f1d3c3865df34af44fd4bc54ab174c518aaa9368ebf135cf76eea479ccd2d727",
+      "questionSha256": "ffc35316a6bea778afe8380ec89709f78a748eb6ea38dbeae455540fa1103ac6",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-cdc97a6ada62",
@@ -3444,7 +5162,7 @@
       "E": "10"
     },
     "correctAnswer": "B",
-    "explanation": "",
+    "explanation": "Y = 0 olduğunda Y < 0 yanlış olduğu için dış ELSE bölümüne geçilir. Y > 0 da yanlış olduğundan Z = Y - 1, yani -1 olur. Sonraki Z = Z * 2 işlemi sonucu -2 elde edilir; PRINT Z ekrana -2 yazar.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3453,7 +5171,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Koşul yanlış ise bu blok içerisindeki komutlar atlanır ve program akışı bloktan sonraki ilk satırdan devam eder.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 199,
+      "lineEnd": 199,
+      "topic": "5.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "8c84ba3128e659f4556e152b752489a8e2b10b14a206b07bd81d35a03fd1208d",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-695bdf625486",
@@ -3467,7 +5198,7 @@
       "E": "endl"
     },
     "correctAnswer": "C",
-    "explanation": "",
+    "explanation": "switch içinde bir case eşleştiğinde ilgili komutlar yürütülür. break deyimi switch bloğundan çıkılmasını sağlar ve sonraki case bölümüne istemsiz geçişi engeller. default eşleşme olmadığında kullanılan etikettir; continue döngü içindeki sonraki yinelemeye geçer.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3476,7 +5207,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "break deyimi çalıştığında program switch yapısından çıkar ve switch bloğundan sonra gelen ilk satırdan çalışmaya devam eder.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 321,
+      "lineEnd": 321,
+      "topic": "5.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "7b61a71ab58a815505eb33cf743114553def9ddcd5ba39a6f5799fcdccb9465f",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-a0513702cd1c",
@@ -3513,7 +5257,7 @@
       "E": "2"
     },
     "correctAnswer": "B",
-    "explanation": "",
+    "explanation": "Fonksiyona x = 2, y = 3 ve z = 4 gönderilir. İlk işlem x değerini 9 yapar. Ardından return y çalışır ve 3 geri döner. İlk return fonksiyonu bitirdiği için altındaki return x, return z ve return 5 hiç çalışmaz. cout ekrana 3 yazar.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3522,7 +5266,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "return çalıştıktan sonra daha alt satırlarda yer alan hiçbir deyim dikkate alınmaz.",
+    "bookReference": {
+      "unit": 7,
+      "lineStart": 142,
+      "lineEnd": 142,
+      "topic": "7.3.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-07.mdx",
+      "sourceSha256": "49f20b5126f73cdfc0007eb6c7afda25a6262fbdbbf9d1b88610e2984d733cea",
+      "questionSha256": "dbf9be37ab94ffeddb2fb506c9639a597d8ddde69b1b7b5e8229d12aa19409c2",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-aca3d94fdb93",
@@ -3536,7 +5293,7 @@
       "E": "Çalıştırılması istenen komut veya komut grubu gerçekleştirilir."
     },
     "correctAnswer": "C",
-    "explanation": "",
+    "explanation": "Sayaç kontrollü döngüde kontrol değişkeninin başlangıcı, bitiş koşulu ve güncellenmesi belirlenir. Her yinelemede koşul denetlenir ve sayaç amaca uygun şekilde değiştirilir. Sayaç hiç güncellenmezse döngü istenen sayıda bitmeyebilir. Bu yüzden C, gerekli kurallardan biri değildir.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3545,7 +5302,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Kontrol değişkeninin değeri döngünün amacına uygun şekilde güncellenir.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 120,
+      "lineEnd": 120,
+      "topic": "6.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "f93cd265b16704c33e4009092f2b986c942ef1c6c912175b51854b7f4617f173",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-3651ea808798",
@@ -3559,7 +5329,7 @@
       "E": "Bellek birimi"
     },
     "correctAnswer": "E",
-    "explanation": "",
+    "explanation": "Bellek birimi, işlemcinin işleyeceği komut ve verileri çalışma sırasında hızlı erişim için geçici olarak tutar. Kontrol birimi komutların yürütülmesini yönetir; giriş ve çıkış birimleri veri alışverişini sağlar; merkezi işlem birimi ise verileri işler. Kalıcı depolama, çalışma belleğinin görevinden farklıdır.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3568,7 +5338,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "ana bellek çalışma sırasında gereken verileri geçici olarak tutar",
+    "bookReference": {
+      "unit": 1,
+      "lineStart": 60,
+      "lineEnd": 60,
+      "topic": "1.2"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-01.mdx",
+      "sourceSha256": "207039915b2c2bbd8d3f1016b45addcd1a1f657dde7a7950374f7305cb2de3b0",
+      "questionSha256": "d74805a48490d1c26d5ee52b403aff0c15912c1a05400596dea84f07e8fa24e1",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-07d5c5e4b8fd",
@@ -3582,7 +5365,7 @@
       "E": "Ekrana \"5 4 12\" yazar."
     },
     "correctAnswer": "D",
-    "explanation": "",
+    "explanation": "Fonksiyona a, b ve c değişkenlerinin değerleri gönderildiği için fonksiyon içindeki parametreler main içindeki değişkenlerden ayrıdır. Fonksiyon kendi a, b, c değerlerini 5, 4, 3 yapar ve toplam 12 döndürür. main içindeki c bu dönüş değerine atanır, a ve b ise 1 ve 2 kalır. Ekran çıktısı 1 2 12 olur.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3591,7 +5374,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Fonksiyonlara değişken değil, değeri gönderilir.",
+    "bookReference": {
+      "unit": 7,
+      "lineStart": 295,
+      "lineEnd": 295,
+      "topic": "7.3.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-07.mdx",
+      "sourceSha256": "49f20b5126f73cdfc0007eb6c7afda25a6262fbdbbf9d1b88610e2984d733cea",
+      "questionSha256": "c532e8adb130572e70ff6164d53317f624b6552ab54efdde01c28d96f30f4b9d",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-32e69b7ef63f",
@@ -3605,7 +5401,7 @@
       "E": "(111)10"
     },
     "correctAnswer": "E",
-    "explanation": "",
+    "explanation": "Sekizlik (8 tabanlı) sayıda basamaklar sağdan sola 8’in 0, 1 ve 2. kuvvetleriyle çarpılır. 157₈ = 1 × 8² + 5 × 8¹ + 7 × 8⁰ = 64 + 40 + 7 = 111₁₀ olur.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3614,7 +5410,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Her basamak 8’in kuvveti ile çarpılır ve sonuçların toplamı onluk sayıyı verir.",
+    "bookReference": {
+      "unit": 1,
+      "lineStart": 310,
+      "lineEnd": 310,
+      "topic": "1.4.6"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-01.mdx",
+      "sourceSha256": "207039915b2c2bbd8d3f1016b45addcd1a1f657dde7a7950374f7305cb2de3b0",
+      "questionSha256": "373f625ae4a4c935ac4dd73ddb8963e450ba085e49eb49174737e101d7b33a84",
+      "evidenceKind": "calculation-rule"
+    }
   },
   {
     "id": "s-d360a733e748",
@@ -3628,7 +5437,7 @@
       "E": "VEYA"
     },
     "correctAnswer": "A",
-    "explanation": "",
+    "explanation": "Mantıksal DEĞİL operatörü C++ dilinde ! işaretiyle yazılır. Bir mantıksal değeri tersine çevirir: !true false, !false true sonucunu verir. Eşit değildir (!=) ise iki değeri karşılaştıran farklı bir operatördür.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3637,7 +5446,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "| ! | DEĞİL | ! (x < 5) | x değeri 5’den küçük değilse doğru |",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 131,
+      "lineEnd": 131,
+      "topic": "5.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "e242e655f35a8a46492eca167821058c224ad58f10d2ee25527492374bd09090",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-85bc2eefc2c3",
@@ -3651,7 +5473,7 @@
       "E": "0"
     },
     "correctAnswer": "D",
-    "explanation": "",
+    "explanation": "for döngüsünde i başlangıçta 0’dır ve i < 3 koşulu doğru olduğu sürece çalışır. i++, her çalışmadan sonra i değerini bir artırır. i = 0, 1, 2 için komut üç kez yürütülür; i = 3 olduğunda koşul yanlış olur.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3660,7 +5482,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Sayaç kontrollü bir döngünün bütün bileşenlerini for döngüsü ile tek bir satırda ifade etmek mümkündür.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 137,
+      "lineEnd": 137,
+      "topic": "6.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "c18534aa003201dbb9bceb9fdbde857fd3d1a45c76d5e44f27edba18775b1379",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-f50c217cb4d1",
@@ -3674,7 +5509,7 @@
       "E": "0"
     },
     "correctAnswer": "A",
-    "explanation": "",
+    "explanation": "&&, mantıksal VE operatörüdür. Birleştirdiği koşulların hepsi doğru olduğunda sonuç doğrudur. Verilen ifadede dört ayrı ilişkisel koşul bulunur; bunların dördü de doğru olmalıdır. Tek bir yanlış koşul bile bütün ifadeyi yanlış yapar.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3683,7 +5518,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Mantıksal VE operatörünün yalnızca her iki koşulun da doğru olduğu durumda doğru değer ürettiği görülmektedir.",
+    "bookReference": {
+      "unit": 5,
+      "lineStart": 133,
+      "lineEnd": 133,
+      "topic": "5.4"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-05.mdx",
+      "sourceSha256": "b4354fea9d80e990bdd41adac81a49b94ede3beaaa1caa234dcd75300dc38f2a",
+      "questionSha256": "ddbaab37053ca831c1440ddea0753818b9d7d32954fdba8de2f8215c2122a24e",
+      "evidenceKind": "generalization-rule"
+    }
   },
   {
     "id": "s-c2e07168cb99",
@@ -3697,7 +5545,7 @@
       "E": "Mantıksal Hata"
     },
     "correctAnswer": "E",
-    "explanation": "",
+    "explanation": "Mantıksal hata, programın çalışmasına rağmen yanlış algoritma, formül ya da koşul nedeniyle beklenen sonucu vermemesidir. Derleme zamanı hataları çalıştırılabilir programın oluşmasını engeller; çalışma zamanı hataları ise yürütme sırasında ortaya çıkar. Bu soruda uygulama çalışıyor ancak sonuç yanlış, dolayısıyla mantıksal hata vardır.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3706,7 +5554,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "| Mantık Hatası | Test veya kullanım | Yanlış formül, hatalı koşul |",
+    "bookReference": {
+      "unit": 1,
+      "lineStart": 925,
+      "lineEnd": 925,
+      "topic": "1.6.11"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-01.mdx",
+      "sourceSha256": "207039915b2c2bbd8d3f1016b45addcd1a1f657dde7a7950374f7305cb2de3b0",
+      "questionSha256": "89396355bba7b08d51fad31d20220a99dd308b23678f8ccc9f2c5142813c8e7e",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-cf7bd28374a0",
@@ -3720,7 +5581,7 @@
       "E": "c = a % b; cout&lt;&lt;a&lt;&lt; \" mod \" &lt;&lt;b&lt;&lt;\"=\"&lt;&lt;c&lt;&lt;endl;"
     },
     "correctAnswer": "D",
-    "explanation": "",
+    "explanation": "D seçeneğinde çarpma işlemi a * b biçiminde yazılması gerekirken axb tek bir değişken adı olarak yazılmıştır. Ayrıca cout ile çıktı aktarımında << kullanılmalıdır; verilen = << sıralaması geçerli değildir. Diğer seçeneklerde aritmetik işlem, atama ve ekrana çıktı verme biçimi geçerlidir.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3729,7 +5590,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "cout ile ekrana veri yazdırma işleminin soldan sağa doğru ilerlediğine dikkat ediniz",
+    "bookReference": {
+      "unit": 3,
+      "lineStart": 168,
+      "lineEnd": 168,
+      "topic": "3.1.5"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-03.mdx",
+      "sourceSha256": "1bf877d3befc41433599ed87ef64deee09695900dbf7ce69e1d0e8d219430181",
+      "questionSha256": "c0fd97c2210f3573c569d524cefe0e9748abc98694923a29d322cdc833f810f6",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-78b9a847fa08",
@@ -3743,7 +5617,7 @@
       "E": "Fonksiyonlar kendi başlarına birer programdır."
     },
     "correctAnswer": "C",
-    "explanation": "",
+    "explanation": "Alt programdaki sıradan yerel değişkenlerin yaşam süresi ilgili fonksiyon çağrısı boyunca devam eder; fonksiyon çalışmadığında bu otomatik değişkenler artık etkin değildir. Bu nedenle yerel değişkenlerin fonksiyon çalışmadığı sürece bellekte yer tuttuğunu söyleyen C yanlıştır. static olarak tanımlanan değişkenler farklı yaşam süresine sahiptir; soru sıradan yerel değişkeni esas alır.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3752,7 +5626,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "içerisinde tanımlı değişkenler de fonksiyon çalışmadığı sürece bellekte yer tutmazlar.",
+    "bookReference": {
+      "unit": 7,
+      "lineStart": 122,
+      "lineEnd": 122,
+      "topic": "7.3"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-07.mdx",
+      "sourceSha256": "49f20b5126f73cdfc0007eb6c7afda25a6262fbdbbf9d1b88610e2984d733cea",
+      "questionSha256": "3e1cbbcd9ac77f43a9e557e60ff3d4e431f6a06addb7e7b44c345ec38683a648",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-eacccbc0b1f6",
@@ -3789,7 +5676,7 @@
       "E": "Programın yazılması için kullanılan yazılım"
     },
     "correctAnswer": "B",
-    "explanation": "",
+    "explanation": "Bütünleşik Geliştirme Ortamı (BGO/IDE), bir programlama diliyle uygulama geliştirmek için gereken araçları tek yerde birleştiren yazılımdır. Kod düzenleme, derleme, çalıştırma, hata ayıklama ve test gibi işlerin birlikte yapılmasını sağlar. Diğer seçenekler yalnızca bu ortamın tek bir işlevini belirtir.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3798,7 +5685,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Bütünleşik Geliştirme Ortamları (BGO), programlama dilleri ile uygulama geliştirmeyi kolaylaştıran yazılımlardır.",
+    "bookReference": {
+      "unit": 4,
+      "lineStart": 18,
+      "lineEnd": 18,
+      "topic": "4.1"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-04.mdx",
+      "sourceSha256": "356b9882ec9c2d44eaf6560aa4c7498ea93f7e93aa6e512af7a559744f8cb5e7",
+      "questionSha256": "2b6c9c9f152015c9648def201dfda31b7f3c5de42855b5b9089c49869d8d3712",
+      "evidenceKind": "book-rule"
+    }
   },
   {
     "id": "s-77d5c11bdab2",
@@ -3812,7 +5712,7 @@
       "E": "continue"
     },
     "correctAnswer": "A",
-    "explanation": "",
+    "explanation": "kontrol başlangıçta true olduğu için while döngüsü çalışır. Her yinelemede i bir artar; i = 3 olduğunda kontrol değişkeni false yapılmalıdır. Bir sonraki koşul denetimi yanlış olur ve döngü biter. Böylece Merhaba üç kez yazılır.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3821,7 +5721,20 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Koşul yanlış olduğunda ise döngü sonlandırılır ve program akışı döngüden sonraki satırdan devam eder.",
+    "bookReference": {
+      "unit": 6,
+      "lineStart": 193,
+      "lineEnd": 193,
+      "topic": "6.6"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-06.mdx",
+      "sourceSha256": "f033c301ef2e673d9d054ad7e24f7b0af783ae3490deb1a0cac38b60a8339534",
+      "questionSha256": "c03601693831a699d889fcb0557c25e8a4dd270dffea26f4b2e755d192ca7d01",
+      "evidenceKind": "code-trace-rule"
+    }
   },
   {
     "id": "s-e543e997aed4",
@@ -3835,7 +5748,7 @@
       "E": "I-II-III"
     },
     "correctAnswer": "D",
-    "explanation": "",
+    "explanation": "Önce programın kaynak kod dosyaları oluşturulur (II). Derleyici bu dosyalardan nesne dosyaları üretir (I). Son olarak bağlayıcı nesne dosyalarını ve gerekli kütüphaneleri birleştirerek çalıştırılabilir dosya oluşturur (III). Doğru sıra II–I–III’tür.",
     "source": "cikmis-soru",
     "year": "2026-2027",
     "examType": "vize",
@@ -3844,6 +5757,19 @@
         "year": "2026-2027",
         "examType": "vize"
       }
-    ]
+    ],
+    "bookQuote": "Bağlayıcı, nesne dosyalarını ve gerekli kütüphaneleri bir araya getirerek çalıştırılabilir dosya veya bir kütüphane üretir.",
+    "bookReference": {
+      "unit": 1,
+      "lineStart": 864,
+      "lineEnd": 864,
+      "topic": "1.6.7"
+    },
+    "bookReferenceEvidence": {
+      "source": "ataturk-aof/programlama-temelleri/kitap/unite-01.mdx",
+      "sourceSha256": "207039915b2c2bbd8d3f1016b45addcd1a1f657dde7a7950374f7305cb2de3b0",
+      "questionSha256": "5e345e50f939eecd70b0cc3464082e31522f47564a969cd02a88599e2a1128e5",
+      "evidenceKind": "sequence-rule"
+    }
   }
 ]

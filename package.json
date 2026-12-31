@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run lint:escapes && node scripts/konu-parcala.mjs && astro build",
+    "build": "npm run lint:escapes && node --experimental-strip-types scripts/soru-sayimi-uret.mjs --write && node scripts/konu-parcala.mjs && astro build",
     "lint:escapes": "node scripts/check-escapes.mjs",
     "konu": "node scripts/konu-parcala.mjs",
     "calisma:paketle": "CALISMA_UNI=all node scripts/calisma-odasi-paketle.mjs && node scripts/calisma-odasi-denetle.mjs",

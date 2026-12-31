@@ -1,3 +1,4 @@
+import { bookReferenceSchema } from "./question-source-reference.ts";
 // What the browser reads from the course package (docs/veri-mimarisi.md): /ders/<uni>/<ders>/index.json for unit
 // and topic names and /ders/<uni>/<ders>/unite/<n>.json for the questions of one unit. The full Zod schemas live in
 // src/lib/ders-paketi/sema.ts, but that file pulls in schemas.ts (astro:content, server only), so browser code
@@ -13,6 +14,8 @@ export const soruKaydiSchema = z.object({
   options: z.array(z.object({ key: z.string(), text: z.string() })),
   correctAnswer: z.enum(["A", "B", "C", "D", "E", ""]),
   explanation: z.string().optional(),
+  bookQuote: z.string().optional(),
+  bookReference: bookReferenceSchema.optional(),
   section: z.string().optional(),
   source: z.enum(KAYNAKLAR).default("soru-bankasi"),
   year: z.union([z.string(), z.number()]).optional(),

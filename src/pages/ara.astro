@@ -4,10 +4,20 @@
 import Layout from "../layouts/Layout.astro";
 import Simge from "../components/Simge.astro";
 import { getUniversities } from "../lib/api";
+import { dereceAdi } from "../lib/derece";
+import { programFamilies } from "../lib/program-families";
 
 const universiteler = await getUniversities();
 const bolumler = universiteler.flatMap((u) =>
-  (u.departments ?? []).map((d) => ({ ad: d.name, uni: u.shortName, url: `/${u.id}/${d.id}`, pasif: d.active === false })),
+  programFamilies(u.id, u.departments ?? []).map((d) => ({
+    ad: d.name, uni: u.shortName, derece: d.degree ? dereceAdi(d.degree) : "",
+    url: `/${u.id}/${d.id}`, pasif: d.active === false,
+    arama: d.searchNames.join(" "),
+    varyantlar: d.variants.map(v => ({
+      ad: v.mode, url: `/${u.id}/${v.department.id}`, kod: v.department.code,
+      pasif: v.department.active === false,
+    })),
+  })),
 );
 ---
 
@@ -43,11 +53,12 @@ const bolumler = universiteler.flatMap((u) =>
 </Layout>
 
 <script>
-  import { normalizeTurkish } from "../lib/search";
+  import { normalizeCatalogSearch } from "../lib/search";
 
-  type Ders = { key: string; name: string; code: string; semester: number; universityShort: string; department: string; url: string };
-  type Bolum = { ad: string; uni: string; url: string; pasif: boolean };
-  type Satir = { baslik: string; meta: string; url: string; n: string };
+  import { courseCatalogSearchRows, type CourseCatalogEntry as Ders } from "../lib/course-catalog-search";
+  type Varyant = { ad: string; url: string; kod: string; pasif: boolean };
+  type Bolum = { ad: string; uni: string; url: string; pasif: boolean; derece?: string; arama?: string; varyantlar?: Varyant[] };
+  type Satir = { baslik: string; meta: string; url: string; n: string; varyantlar?: Varyant[] };
 
   const kok = document.getElementById("ara") as HTMLElement;
   const girdi = document.getElementById("ara-girdi") as HTMLInputElement;
@@ -57,9 +68,10 @@ const bolumler = universiteler.flatMap((u) =>
   const turSecici = document.getElementById("ara-tur") as HTMLElement;
   const bolumler: Satir[] = (JSON.parse(kok.dataset.bolumler ?? "[]") as Bolum[]).map((b) => ({
     baslik: b.ad,
-    meta: b.pasif ? `${b.uni} · Pasif program` : b.uni,
+    meta: [b.uni, b.derece, b.pasif ? "Pasif program" : ""].filter(Boolean).join(" · "),
     url: b.url,
-    n: normalizeTurkish(b.ad),
+    n: normalizeCatalogSearch([b.ad, b.uni, b.derece, b.arama].filter(Boolean).join(" ")),
+    varyantlar: b.varyantlar,
   }));
   let dersler: Satir[] | null = null;
   let yukleniyor: Promise<void> | null = null;
@@ -70,18 +82,7 @@ const bolumler = universiteler.flatMap((u) =>
     (yukleniyor ??= fetch("/veri/dersler.json")
       .then((r) => r.json() as Promise<Ders[]>)
       .then((liste) => {
-        const gorulen = new Set<string>();
-        dersler = [];
-        for (const d of liste) {
-          if (gorulen.has(d.key)) continue;
-          gorulen.add(d.key);
-          dersler.push({
-            baslik: d.name,
-            meta: [d.universityShort, d.department, d.semester ? `${d.semester}. dönem` : ""].filter(Boolean).join(" · "),
-            url: d.url,
-            n: normalizeTurkish(`${d.name} ${d.code}`),
-          });
-        }
+        dersler = courseCatalogSearchRows(liste);
       })
       .catch(() => {
         yukleniyor = null;
@@ -113,11 +114,27 @@ const bolumler = universiteler.flatMap((u) =>
       "beforeend",
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-ink-muted" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
     );
-    return a;
+    if (!s.varyantlar?.length) return a;
+    const aile = document.createElement("div");
+    aile.className = "pb-3 border-b border-theme";
+    a.classList.add("!border-b-0");
+    aile.append(a);
+    const secenekler = document.createElement("div");
+    secenekler.className = "flex flex-wrap gap-2";
+    for (const v of s.varyantlar) {
+      const link = document.createElement("a");
+      link.href = v.url;
+      link.className = "min-h-11 inline-flex items-center px-3 py-2 rounded-lg border border-theme text-sm text-theme hover:text-accent-ink break-words";
+      link.textContent = `${v.ad}${v.pasif ? " · Pasif" : ""}`;
+      link.setAttribute("aria-label", `${s.baslik}, ${v.ad}, program kodu ${v.kod}${v.pasif ? ", pasif" : ""}`);
+      secenekler.append(link);
+    }
+    aile.append(secenekler);
+    return aile;
   }
 
   async function ara() {
-    const q = normalizeTurkish(girdi.value);
+    const q = normalizeCatalogSearch(girdi.value);
     temizle.hidden = girdi.value.length === 0;
     if (q.length < 2) {
       turSecici.hidden = true;
@@ -129,7 +146,7 @@ const bolumler = universiteler.flatMap((u) =>
       durum.textContent = "Ders kataloğu yükleniyor";
       await katalog();
       if (!dersler) return;
-      if (normalizeTurkish(girdi.value) !== q) return;
+      if (normalizeCatalogSearch(girdi.value) !== q) return;
     }
     const d = bul(dersler, q);
     const b = bul(bolumler, q);

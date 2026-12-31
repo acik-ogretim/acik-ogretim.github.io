@@ -1,3 +1,4 @@
+import { bookReferenceLabel } from "../lib/question-source-reference";
 import { Combobox } from "@base-ui/react/combobox";
 import { Drawer } from "@base-ui/react/drawer";
 import { Tabs } from "@base-ui/react/tabs";
@@ -1340,7 +1341,10 @@ export default function CalismaOdasiUnite({
                                     {q.explanation}
                                   </p>
                                 )}
-                                {supportingParagraph && (
+                                {q.bookQuote && (
+                                  <details className="co-ak-kitap"><summary>{q.bookReference ? bookReferenceLabel(q.bookReference) : "Kitaptan doğrulanan ifade"}</summary><p>{q.bookQuote}</p></details>
+                                )}
+                                {!q.bookQuote && supportingParagraph && (
                                   <details className="co-ak-kitap">
                                     <summary>
                                       <ChevronDown size={16} aria-hidden />

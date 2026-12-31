@@ -1,5 +1,6 @@
 ---
 import { dereceAdi } from "../lib/derece";
+import { programFamilies } from "../lib/program-families";
 import type { SimgeAdi } from "../lib/simge";
 import Simge from "../components/Simge.astro";
 import SiradakiTarihler from "../components/SiradakiTarihler.astro";
@@ -54,8 +55,8 @@ function departmentHasQuestions(deptId: string): boolean {
 }
 
 // Filter departments that have questions
-const departmentsWithData = allDepartments.filter((dept) =>
-  departmentHasQuestions(dept.id),
+const departmentsWithData = programFamilies(university.id, allDepartments).filter((dept) =>
+  departmentHasQuestions(dept.id) || dept.variants.some(v => departmentHasQuestions(v.department.id)),
 );
 
 // Passive programs stay in their degree group (many students are still enrolled),
@@ -244,7 +245,8 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
                         <div
                           class="dept-card group"
                           data-dept-id={dept.id}
-                          data-dept-name={dept.name}
+                          data-dept-name={dept.searchNames.join(" ")}
+                          data-dept-variants={dept.variants.map(v => v.department.id).join("|")}
                           data-dept-icon={dept.icon || ""}
                           data-uni-id={university.id}
                           data-testid={`dept-card-${dept.id}`}
@@ -281,6 +283,15 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
                               </span>
                             </a>
                           </div>
+                          {dept.variants.length > 0 && (
+                            <div class="flex flex-wrap gap-2 mt-2" aria-label={`${dept.name} müfredat seçenekleri`}>
+                              {dept.variants.map(v => (
+                                <a href={`/${university.id}/${v.department.id}`} class="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-theme text-xs text-theme hover:text-accent-ink" aria-label={`${dept.name}, ${v.mode}, program kodu ${v.department.code}${v.department.active === false ? ", pasif" : ""}`}>
+                                  {v.mode}{v.department.active === false && " · Pasif"}
+                                </a>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -320,8 +331,19 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
         // Stars are per university ("<uni>/<department>", see lib/bolum-yildiz.ts)
         const UNI_ID = document.querySelector<HTMLElement>(".dept-card")?.dataset.uniId ?? "";
 
+        function favoriteIds(card: Element) {
+          const el = card as HTMLElement;
+          return [...new Set([el.dataset.deptId ?? "", ...(el.dataset.deptVariants ?? "").split("|")].filter(Boolean))];
+        }
+        function cardIsFavorite(card: Element, favs: ReturnType<typeof bolumYildizlari>) {
+          return favoriteIds(card).some(id => bolumYildizliMi(favs, UNI_ID, id));
+        }
         function toggleFavorite(deptId: string) {
-          bolumYildizDegistir(UNI_ID, deptId);
+          const original = Array.from(document.querySelectorAll<HTMLElement>(".dept-card")).find(card => card.dataset.deptId === deptId);
+          const favs = bolumYildizlari();
+          const existing = original ? favoriteIds(original).filter(id => bolumYildizliMi(favs, UNI_ID, id)) : [];
+          if (existing.length) for (const id of existing) bolumYildizDegistir(UNI_ID, id);
+          else bolumYildizDegistir(UNI_ID, deptId);
           updateUI();
         }
 
@@ -335,8 +357,8 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
           document.querySelectorAll(".dept-card").forEach((card) => {
             const deptId = card.getAttribute("data-dept-id");
             const icon = card.querySelector(".fav-icon");
-            card.querySelector(".favorite-btn")?.setAttribute("aria-pressed", String(!!deptId && bolumYildizliMi(favs, UNI_ID, deptId)));
-            if (deptId && bolumYildizliMi(favs, UNI_ID, deptId)) {
+            card.querySelector(".favorite-btn")?.setAttribute("aria-pressed", String(!!deptId && cardIsFavorite(card, favs)));
+            if (deptId && cardIsFavorite(card, favs)) {
               icon!.setAttribute("fill", "currentColor");
               icon!.classList.add("text-warn");
             } else {
@@ -353,7 +375,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
             favGrid.innerHTML = "";
             for (const original of asillar) {
               const favId = original.dataset.deptId ?? "";
-              if (!favId || eklenen.has(favId) || !bolumYildizliMi(favs, UNI_ID, favId)) continue;
+              if (!favId || eklenen.has(favId) || !cardIsFavorite(original, favs)) continue;
               eklenen.add(favId);
               const clone = original.cloneNode(true) as HTMLElement;
               clone.classList.remove("hidden");

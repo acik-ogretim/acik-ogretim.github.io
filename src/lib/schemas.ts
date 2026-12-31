@@ -1,3 +1,4 @@
+import { bookReferenceSchema } from "./question-source-reference.ts";
 import { z } from 'astro/zod';
 
 /**
@@ -127,6 +128,7 @@ export const questionSchema = z.object({
     section: z.any().transform(v => (v === undefined || v === null ? undefined : String(v))).optional(),
     // Direct verbatim quote from the official course textbook verifying the unit/section and answer
     bookQuote: z.string().optional(),
+    bookReference: bookReferenceSchema.optional(),
     source: SourceEnum.default('soru-bankasi'),
     year: z.union([z.number(), z.string()]).optional().default(''),
     examType: ExamTypeEnum.catch('genel'),

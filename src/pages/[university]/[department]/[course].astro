@@ -7,7 +7,7 @@ import Layout from "../../../layouts/Layout.astro";
 import "../../../styles/soru-karti.css";
 import CourseMedia from "../../../components/CourseMedia.astro";
 import CoursePrograms from "../../../components/CoursePrograms.astro";
-import { courseMediaWithTranscripts } from "../../../lib/ders-medyasi";
+import { courseMedia } from "../../../lib/ders-medyasi";
 import { Check, ChevronRight, MessageCircle, MessageSquare, TriangleAlert, Volume2, X } from "lucide-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -114,9 +114,11 @@ const sinavYillari = [...new Set(questions.flatMap((q) =>
     .map((s) => Number.parseInt(String(s.year), 10)).filter((y) => y > 1990)))].sort((a, b) => a - b);
 // Çalışma odası paketi olan derslerde "Ders anlatımı" düğmesi (paket: scripts/calisma-odasi-paketle.mjs)
 // Oda paketi ders kimliğiyle adlanır ama aynı kimlik başka üniversitelerde de var: paketin üniversitesi de eşleşmeli
-const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string }>("../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
+const calismaOdasiPaketi = Object.values(import.meta.glob<{ uni: string; ders: string; dersBilgisi?: string; uniteler?: { no: number; videoId?: string | null; sure?: number | null }[] }>("../../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" })).find((p) => p.ders === course.id && p.uni === university.id);
 const calismaYolu = (await calismaOdalari()).get(`${university.id}/${course.id}`);
 const calismaOdasiVar = Boolean(calismaYolu);
+const ilkMedyaUnitesi = calismaOdasiPaketi?.uniteler?.find(u => u.videoId || (u.sure ?? 0) > 0)?.no;
+const dokumYolu = calismaYolu ? `${calismaYolu}${ilkMedyaUnitesi ? `#unite-${String(ilkMedyaUnitesi).padStart(2, "0")}/dokum` : "?sekme=dokum"}` : undefined;
 const calismaKitabi = university.id === "anadolu-aof"
   ? ((anadoluMaterialsData as Record<string, { id?: string | number; title: string; url: string; type?: string }[]>)[course.id] ?? []).find(
       (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
@@ -126,7 +128,7 @@ const dersBilgisiHtml = calismaOdasiPaketi?.dersBilgisi ? mdHtml(calismaOdasiPak
 const yilMetni = sinavYillari.length === 0 ? "" : sinavYillari.length === 1
   ? `${sinavYillari[0]} sınavı`
   : `${sinavYillari[0]}-${sinavYillari[sinavYillari.length - 1]} · ${sinavYillari.length} yıl`;
-const media = await courseMediaWithTranscripts(university.id, course.id, { department: department.id, code: course.code });
+const media = courseMedia(university.id, course.id, { department: department.id, code: course.code });
 const videoVar = media.videos.length > 0;
 const auzefFinalBagi = university.id === "auzef" && media.videos.some(({ id }) => id === "Vh9VPG72yfo" || id === "Ag75qxUYCJg")
   ? media.videos.find(({ id }) => id === "zI43d-u-b_4")?.url
@@ -281,9 +283,9 @@ const dersJsonLd = graf(
         </aside>
       )}
       {!media.empty && (
-        <details id="video-ozet" open class="mt-4">
+        <details id="video-ozet" class="mt-4">
           <summary class="cursor-pointer font-semibold text-sm text-ink">
-            {videoVar ? "Ders videoları ve bölüm zamanları" : "Ders sesleri"}
+            {videoVar ? "Ders videoları" : "Ders sesleri"}
           </summary>
           {auzefFinalBagi && (
             <p class="mt-4 text-sm leading-relaxed text-theme">
@@ -292,7 +294,7 @@ const dersJsonLd = graf(
               {" "}<a href={auzefFinalBagi} class="underline">1–6. üniteleri {course.code === "ACCG4009" ? "yazılı konulardan" : "vize videosundan"} çalış</a>.
             </p>
           )}
-          <CourseMedia media={media} uni={university.id} course={course.id} />
+          <CourseMedia media={media} studyUrl={dokumYolu} />
         </details>
       )}
       {dersBilgisiHtml && (

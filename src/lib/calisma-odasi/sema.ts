@@ -1,3 +1,4 @@
+import { bookReferenceSchema } from "../question-source-reference.ts";
 // Bundle written by scripts/calisma-odasi-paketle.mjs (src/data/calisma-odasi/<ders>.json), validated once on load.
 import { z } from "zod";
 import { CalismaSemasi } from "../konu/calisma.ts";
@@ -163,6 +164,8 @@ export const UniteSorusuSemasi = z.object({
   options: z.record(z.string(), z.string()),
   answer: z.string(),
   explanation: z.string(),
+  bookQuote: z.string().optional(),
+  bookReference: bookReferenceSchema.optional(),
   sinav: z.string().optional(),
   sinavlar: z.string().optional(),
   konu: z.string().optional(),

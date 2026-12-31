@@ -13,6 +13,7 @@ import { decode } from "he";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
 import { writtenTopic } from "./lib/konu-anlatimi-kaynak.mjs";
 import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
+import { bookReferenceSchema } from "../src/lib/question-source-reference.ts";
 
 const kok = resolve(import.meta.dirname, "..");
 
@@ -632,7 +633,7 @@ async function paketle(ders) {
     ...(dersBilgisi ? { dersBilgisi } : {}),
     ...(kitapYayini ? { kitapYayini } : {}),
     medyalar,
-    uniteler: uniteler.map((u) => ({ no: u.unite, baslik: buyukHarfiDuzelt(u.baslik), konular: konuListesi.filter((k) => k.unite === u.unite).map((k) => k.no) })),
+    uniteler: uniteler.map((u) => ({ no: u.unite, baslik: anlatimlar?._unitDisplayTitles?.[u.unite]?.sourceTitle === u.baslik ? anlatimlar._unitDisplayTitles[u.unite].displayTitle : buyukHarfiDuzelt(u.baslik), konular: konuListesi.filter((k) => k.unite === u.unite).map((k) => k.no) })),
     konular: konuListesi.map(({ kitapKavramlari, ...k }) => {
       void kitapKavramlari;
       return k;
@@ -721,6 +722,9 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
     const dosyaAdi = `unite-${kod}.json`;
     const adres = `/calisma/${veri.uni}/${veri.ders}/${dosyaAdi}`;
     const uniteKonulari = veri.konular.filter((k) => k.unite === u.no);
+    // Preserve already-published book text if the underlying source text is unchanged. New packs remain compact.
+    const oncekiUniteYolu = join(dersDizini, dosyaAdi);
+    const oncekiKonular = new Map((existsSync(oncekiUniteYolu) ? oku(oncekiUniteYolu).konular ?? [] : []).map(k => [k.no,k]));
     const konuSeti = new Set(uniteKonulari.map((k) => k.no));
     const uniteKavramlari = veri.kavramlar
       .filter((kv) => konuSeti.has(kv.konu))
@@ -764,7 +768,8 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
         const sl = sinavSatiri(q);
         const konu = paketSoruKonusu(q, veri.uni, veri.ders, konuUnite, takma);
         const hamAciklama = toPlainText(q.explanation ?? "");
-        const aciklama = hamAciklama.length > 240 ? `${hamAciklama.slice(0, 237).replace(/\s+\S*$/, "")}...` : hamAciklama;
+        const aciklama = hamAciklama;
+        const bookReference = bookReferenceSchema.safeParse(q.bookReference);
         return {
           id: String(q.id),
           no: i + 1,
@@ -772,6 +777,8 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
           options: opts,
           answer: String(q.correctAnswer ?? q.answer),
           explanation: aciklama,
+          ...(q.bookQuote ? { bookQuote: toPlainText(q.bookQuote) } : {}),
+          ...(bookReference.success ? { bookReference: bookReference.data } : {}),
           sinav: soruKunyeOzeti(q),
           ...(sl ? { sinavlar: sl } : {}),
           ...(konu ? { konu } : {}),
@@ -820,7 +827,7 @@ async function unitePaketleriniYaz(hamVeri, takma = new Map()) {
         ...(k.anlatim ? { anlatim: k.anlatim } : {}),
         ...(calisma ? { calisma } : {}),
         ...(k.gorsel ? { gorsel: k.gorsel } : {}),
-        ...(!anlatimVar || kipTamMetin ? { metin: k.metin } : {}),
+        ...(!anlatimVar || kipTamMetin || oncekiKonular.get(k.no)?.metin === k.metin ? { metin: k.metin } : {}),
       };
     });
 

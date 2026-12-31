@@ -65,6 +65,8 @@ export function paketUnitesi(b: DersBaglami, unit: number): { v: 1; unite: numbe
         options: q.options,
         correctAnswer: q.correctAnswer,
         ...(q.explanation ? { explanation: q.explanation } : {}),
+        ...(q.bookQuote ? { bookQuote: q.bookQuote } : {}),
+        ...(q.bookReference ? { bookReference: q.bookReference } : {}),
         ...(q.section ? { section: q.section, konu: q.section } : {}),
         source: q.source,
         ...(q.year ? { year: String(q.year) } : {}),

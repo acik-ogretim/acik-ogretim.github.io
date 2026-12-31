@@ -123,3 +123,10 @@ it("kanıtlı güncel konuyu aynı kart ve anlatım bağlantısında gösterir",
   expect(html).not.toContain('<span class="soru-kunye-parca"></span>');
   expect(kunyeAyrintiHtml(verified, baglam)).toContain('href="/calisma/hukuk/?konu=1.2.5"');
 });
+
+it("shows an exact book reference without interpreting the quoted HTML", () => {
+  const html = soruKartiHtml({ ...q, explanation: "Bellek veriyi tutar.", bookQuote: "Bellek <veriyi> tutar.", bookReference: { unit: 1, topic: "1.2", lineStart: 60, lineEnd: 60 } }, 4, baglam);
+  expect(html).toContain("Kitap · Ünite 1 · Konu 1.2 · Satır 60");
+  expect(html).toContain("Bellek &lt;veriyi&gt; tutar.");
+  expect(html).not.toContain("<veriyi>");
+});

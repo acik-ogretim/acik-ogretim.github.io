@@ -39,6 +39,8 @@ export const GET: APIRoute = async ({ props }) => {
       options: Object.fromEntries(q.options.map((o) => [o.key, toPlainText(o.text)])),
       answer: q.correctAnswer,
       explanation: toPlainText(q.explanation),
+            ...(q.bookQuote ? { bookQuote: toPlainText(q.bookQuote) } : {}),
+            ...(q.bookReference ? { bookReference: q.bookReference } : {}),
       source: q.source,
       year: q.year || undefined,
       sinavlar: q.sinavlar?.length ? q.sinavlar : undefined,

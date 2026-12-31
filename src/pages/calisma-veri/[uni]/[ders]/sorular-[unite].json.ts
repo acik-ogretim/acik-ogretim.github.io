@@ -30,6 +30,8 @@ export const getStaticPaths = (async () => {
             options: Object.fromEntries(q.options.map((o) => [o.key, toPlainText(o.text)])),
             answer: q.correctAnswer,
             explanation: toPlainText(q.explanation),
+            ...(q.bookQuote ? { bookQuote: toPlainText(q.bookQuote) } : {}),
+            ...(q.bookReference ? { bookReference: q.bookReference } : {}),
             sinav: kunyeOzeti(q as unknown as Alan), // ders sayfasının künye biçimi: "2025-2026 Bütünleme +5"
             sinavlar: examLine(q as unknown as Alan) || undefined,
             konu: q.section || undefined,

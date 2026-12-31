@@ -3,6 +3,7 @@
 // run them in Node. Class names, ids and data attributes are what the player, filters, discussion, topic drawer
 // and print styles (src/styles/print.css) rely on: change them together.
 import type { SoruKaydi } from "./unite-verisi";
+import { bookReferenceLabel } from "./question-source-reference.ts";
 
 export interface KartBaglam {
   unit: number;
@@ -138,8 +139,9 @@ export function soruKartiHtml(q: SoruKaydi, idx: number, k: KartBaglam): string 
     )
     .join("");
   const cid = icerikKimligi(u, idx);
+  const dayanak = q.bookQuote ? `<details class="mt-2 text-sm"><summary class="cursor-pointer text-theme">${q.bookReference ? esc(bookReferenceLabel(q.bookReference)) : "Kitaptan doğrulanan ifade"}</summary><p class="mt-2">${esc(q.bookQuote)}</p></details>` : "";
   const aciklama = q.explanation
-    ? `<div class="explanation-card explanation-box text-ink-muted text-sm leading-relaxed relative" data-explanation-id="exp-${u}-${idx}">${ACIKLAMA_UST}<div class="explanation-content" id="${cid}">${q.explanation}</div></div>`
+    ? `<div class="explanation-card explanation-box text-ink-muted text-sm leading-relaxed relative" data-explanation-id="exp-${u}-${idx}">${ACIKLAMA_UST}<div class="explanation-content" id="${cid}">${q.explanation}${dayanak}</div></div>`
     : `<div class="explanation-card explanation-box aciklama-yok relative" data-explanation-id="exp-${u}-${idx}"><div class="explanation-content" id="${cid}"><button type="button" class="aciklama-yok-satir" data-ai="regenerate"><svg aria-hidden="true"><use href="#i-sohbet"/></svg><span>Açıklama yok · <b>Yapay zekâ ile açıkla</b></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button></div></div>`;
   const attrs = [
     `class="question-card"`,

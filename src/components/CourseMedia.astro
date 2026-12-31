@@ -6,21 +6,12 @@
 // Channel link: Zeki, 19 Nov 2026 (grow subscribers from the site); chapters: 22 Nov 2026.
 import Simge from "./Simge.astro";
 import type { CourseMedia } from "../lib/ders-medyasi";
-import { paketDosyalari } from "../lib/ders-paketi/sema";
 
 interface Props {
   media: CourseMedia;
-  uni: string;
-  course: string;
+  studyUrl?: string;
 }
-const { media, uni, course } = Astro.props;
-const clock = (sec: number) => {
-  const s = sec % 60;
-  const m = Math.floor(sec / 60) % 60;
-  const h = Math.floor(sec / 3600);
-  const two = (n: number) => String(n).padStart(2, "0");
-  return h ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`;
-};
+const { media, studyUrl } = Astro.props;
 const playlist = media.videos.find((v) => v.playlist)?.playlist;
 ---
 
@@ -51,30 +42,6 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
                 )}
                 <span class="line-clamp-2 text-sm text-theme group-hover:underline">{v.title}</span>
               </a>
-              {v.chapters && v.chapters.length > 1 && (
-                <details class="mt-2">
-                  <summary class="cursor-pointer text-sm text-muted-theme">Bölümler ({v.chapters.length})</summary>
-                  <ol class="mt-2 grid gap-1">
-                    {v.chapters.map((c) => (
-                      <li>
-                        <a href={`${v.url}?t=${c.sec}`} target="_blank" rel="noopener" data-dis-baglanti class="flex gap-2 text-sm text-theme hover:underline">
-                          <span class="shrink-0 tabular-nums text-muted-theme">{clock(c.sec)}</span>
-                          <span class="line-clamp-2">{c.title}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </details>
-              )}
-              {v.transcript && v.id && (
-                <details class="mt-2" data-transcript-src={paketDosyalari.medya(uni, course, `youtube-${v.id}`)} data-transcript-video={v.id} data-transcript-count={v.transcript.length}>
-                  <summary class="cursor-pointer text-sm text-muted-theme">Video dökümü ({v.transcript.length})</summary>
-                  <p class="mt-2 text-sm text-ink-muted" data-transcript-status role="status" aria-live="polite">Dökümü açınca yüklenir.</p>
-                  <button type="button" class="btn-secondary mt-2 text-sm" data-transcript-retry hidden>Tekrar dene</button>
-                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto" data-transcript-list hidden></ol>
-                  <noscript><a href={v.url} target="_blank" rel="noopener">Videoyu YouTube'da aç</a></noscript>
-                </details>
-              )}
             </li>
           ))}
         </ul>
@@ -89,18 +56,11 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
                 </span>
                 <span class="line-clamp-2">{a.title}</span>
               </a>
-              {a.transcriptId && a.transcript && (
-                <details class="mt-2" data-transcript-src={paketDosyalari.medya(uni, course, a.transcriptId)} data-transcript-audio-id={a.transcriptId} data-transcript-audio={a.src} data-transcript-count={a.transcript.length}>
-                  <summary class="cursor-pointer text-sm text-muted-theme">Ses dökümü ({a.transcript.length})</summary>
-                  <p class="mt-2 text-sm text-ink-muted" data-transcript-status role="status" aria-live="polite">Dökümü açınca yüklenir.</p>
-                  <button type="button" class="btn-secondary mt-2 text-sm" data-transcript-retry hidden>Tekrar dene</button>
-                  <ol class="mt-2 grid max-h-80 gap-2 overflow-y-auto" data-transcript-list hidden></ol>
-                </details>
-              )}
             </li>
           ))}
         </ul>
       )}
+      {studyUrl && <a href={studyUrl} class="btn-secondary mt-3">Dökümler ve bölüm zamanları: çalışma odası</a>}
       {media.videos.some((v) => v.id) && (
         <div class="mt-4 flex flex-wrap gap-2">
           <a href={media.channel} target="_blank" rel="noopener" data-dis-baglanti class="btn-secondary">
@@ -116,9 +76,3 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
     </section>
   )
 }
-
-<script>
-  import { bindCourseTranscripts } from "../lib/course-transcript-client";
-  bindCourseTranscripts();
-  document.addEventListener("astro:page-load", () => bindCourseTranscripts());
-</script>

@@ -11,10 +11,9 @@ import { graf, organizasyon, webSitesi } from '../lib/yapisal-veri';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import type { Course, Department, University } from '../lib/types';
-import { soruluDersIdleri } from "../lib/api";
-import { ortakHedefler } from "../lib/kanonik";
-import { katalogSay, type KatalogKaydi } from "../lib/ana-sayfa-sayim";
+import type { Department, University } from '../lib/types';
+import soruSayimi from "../../data/soru-sayimi.json";
+import { programFamilies } from "../lib/program-families";
 
 const videoCount = Object.values(videos.dersler).flat().length;
 const videoCourseCount = Object.keys(videos.dersler).length;
@@ -56,48 +55,14 @@ const universityData = allUniversitiesData.map((uni: University) => {
 }).filter(uni => uni.departments.length > 0)
   .sort((a, b) => a.order - b.order);
 
-// Only small course catalog records and the same non-empty question-file check used
-// by department navigation. No raw question bodies are loaded to count the homepage.
-async function getStats() {
-  if (!allUniversitiesData.length) return null;
-  try {
-    const ortak = new Map(await ortakHedefler());
-    const kayitlar: KatalogKaydi[] = [];
-    for (const uni of allUniversitiesData) {
-      const programlar = new Set((uni.departments ?? []).map(d => d.id));
-      const uniPath = path.join(DATA_DIR, "courses", uni.id);
-      const dosyalar = await fs.readdir(uniPath);
-      const gruplar: { bolum: string; dersler: Course[] }[] = [];
-      const tekil = new Map<string, Course>();
-      for (const dosya of dosyalar) {
-        if (!dosya.endsWith(".json") || !programlar.has(dosya.slice(0, -5))) continue;
-        const dersler = JSON.parse(await fs.readFile(path.join(uniPath, dosya), "utf-8")) as Course[];
-        if (!Array.isArray(dersler) || dersler.some(d => !d || typeof d.id !== "string" || !d.id)) throw new Error("Ders kataloğu okunamadı");
-        gruplar.push({ bolum: dosya.slice(0, -5), dersler });
-        for (const d of dersler) tekil.set(d.id, d);
-      }
-      // The actual ortak.json is part of this same full public catalog; preview mode can
-      // limit route generation, but the home still describes all public universities.
-      for (const d of gruplar.find(g => g.bolum === "ortak")?.dersler ?? []) {
-        ortak.set(`${uni.id}/${d.id}`, d.id);
-        for (const alias of d.aliases ?? []) ortak.set(`${uni.id}/${alias}`, d.id);
-      }
-      const dolu = await soruluDersIdleri(uni.id, [...tekil.values()], ortak);
-      for (const { bolum, dersler } of gruplar) for (const d of dersler) {
-        kayitlar.push({ uni: uni.id, bolum, id: d.id, soruVar: dolu.has(d.id) });
-      }
-    }
-    return {
-      universities: allUniversitiesData.length,
-      departments: allUniversitiesData.reduce((n, u) => n + (u.departments ?? []).filter(d => d.id !== "ortak").length, 0),
-      ...katalogSay(kayitlar, ortak),
-    };
-  } catch (error) {
-    console.error("Ana sayfa katalog sayımı okunamadı", error);
-    return null; // A partial or guessed number would be misleading.
-  }
-}
-const stats = await getStats();
+// Deterministic source-verified aggregate: never parse question bodies in the homepage.
+const stats = allUniversitiesData.length ? {
+  universities: allUniversitiesData.length,
+  departments: allUniversitiesData.reduce((n,u)=>n+programFamilies(u.id,u.departments??[]).filter(d=>d.id!=="ortak").length,0),
+  courses: soruSayimi.courses,
+  questions: soruSayimi.questions,
+} : null;
+
 
 // University icons and colors
 const uniStyles: Record<string, { icon: SimgeAdi }> = {
@@ -329,13 +294,12 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
           <div class="text-muted-theme text-sm" itemprop="unitText">Bölüm</div>
         </div>
         <div class="stat-card text-center px-3 md:px-4 lg:px-6" itemscope itemtype="https://schema.org/QuantitativeValue">
-          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.dersler.toLocaleString("tr-TR")}</div>
-          <div class="text-muted-theme text-sm" itemprop="unitText">Benzersiz ders</div>
-          <div class="text-[11px] text-ink-muted mt-1">{stats.eslesmeler.toLocaleString("tr-TR")} bölüm-ders eşleşmesi</div>
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" title={`${stats.courses.toLocaleString("tr-TR")} ders`}><meta itemprop="value" content={String(stats.courses)} />{(Math.floor(stats.courses / 100) * 100).toLocaleString("tr-TR")}+</div>
+          <div class="text-muted-theme text-sm" itemprop="unitText">Ders</div>
         </div>
         <div class="stat-card text-center px-3 md:px-4 lg:px-6" itemscope itemtype="https://schema.org/QuantitativeValue">
-          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" itemprop="value">{stats.sorulu.toLocaleString("tr-TR")}</div>
-          <div class="text-muted-theme text-sm" itemprop="unitText">Soru bulunan ders</div>
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" title={`${stats.questions.toLocaleString("tr-TR")} soru`}><meta itemprop="value" content={String(stats.questions)} />{(Math.floor(stats.questions / 10000) * 10000).toLocaleString("tr-TR")}+</div>
+          <div class="text-muted-theme text-sm" itemprop="unitText">Soru</div>
         </div>
       </div>
     </div>

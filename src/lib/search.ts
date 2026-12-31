@@ -12,6 +12,15 @@ const STOP_WORDS = [
  * Also strips common stop words.
  */
 export function normalizeTurkish(text: string): string {
+    return normalizeSearchText(text, true);
+}
+
+// Department degree labels contain “ön”, which normalizes to the English stopword “on”.
+export function normalizeCatalogSearch(text: string): string {
+    return normalizeSearchText(text, false);
+}
+
+function normalizeSearchText(text: string, removeStopWords: boolean): string {
     let normalized = text
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "") // Remove generic diacritics
@@ -22,7 +31,7 @@ export function normalizeTurkish(text: string): string {
 
     // Remove stopwords safely
     // Using u flag for unicode-aware matching if supported environment
-    STOP_WORDS.forEach((word) => {
+    if (removeStopWords) STOP_WORDS.forEach((word) => {
         // Regex matches word surrounded by whitespace or string start/end
         // We use a capture group for the prefix to preserve it if needed, or just replace with space
         const regex = new RegExp(`(^|\\s)${word}(?=\\s|$)`, "giu");
