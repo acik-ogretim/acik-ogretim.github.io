@@ -1,3 +1,4 @@
+import { DOWNLOAD_COMPLETE_EVENT } from "../analytics-course-events";
 // Download chip on the course card (#cevrimdisi-indir) and its progress bar. The menu action "cevrimdisi"
 // (eylemler.ts) clicks the same chip, so both always show one state.
 import { bildir } from "../bildirim";
@@ -79,9 +80,14 @@ export function dersDugmesiniBagla(): void {
       bildir({ metin: "İndirmek için bağlantı gerekiyor. Bağlanınca yeniden dene." });
       return;
     }
+    // User-requested first download/resume only, not automatic or manual version refresh.
+    const ilkIndirme = simdiki === "yok" || simdiki === "yarim";
     try {
       const m = await indir(uni, ders, ad);
-      if (m?.durum === "tamam") bildir({ metin: `${m.ad} bu cihazda. İnternet olmadan da açılır.` });
+      if (m?.durum === "tamam") {
+        bildir({ metin: `${m.ad} bu cihazda. İnternet olmadan da açılır.` });
+        if (ilkIndirme) window.dispatchEvent(new CustomEvent(DOWNLOAD_COMPLETE_EVENT, { detail: { uni, ders } }));
+      }
     } catch (hata) {
       bildir({ metin: hata instanceof Error && hata.name !== "AbortError" ? `İndirme durdu: ${hata.message}` : "İndirme durdu." });
     } finally {
