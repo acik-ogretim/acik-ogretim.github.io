@@ -10,6 +10,8 @@ jobs:
   unsigned-pilot:
     runs-on: macos-15
     timeout-minutes: 150
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,6 +23,18 @@ jobs:
         run: |
           node --test native/exact-pilot/prepare.test.mjs
           node native/exact-pilot/prepare.mjs
+      - name: Verify pinned Apple toolchain
+        run: |
+          set -euo pipefail
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version | grep -Fx 'Xcode 26.3'
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun swiftc --version
+          probe="$(mktemp -d)"
+          printf '#include <stdint.h>\nstatic inline int32_t exact_probe(void) { return 7; }\n' > "$probe/Bridge.h"
+          printf 'public func verifyBridge() -> Int32 { exact_probe() }\n' > "$probe/Probe.swift"
+          xcrun --sdk iphoneos swiftc -parse-as-library -whole-module-optimization -swift-version 5 -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" -import-objc-header "$probe/Bridge.h" -emit-object "$probe/Probe.swift" -o "$probe/Probe.o"
+          test -s "$probe/Probe.o"
       - name: Check out pinned upstream compiler
         uses: actions/checkout@v4
         with:
@@ -45,6 +59,11 @@ jobs:
           test -x "$CARGO_TARGET_DIR/release/exact"
           test -x "$CARGO_TARGET_DIR/release/exact-apple-tool"
           echo "$CARGO_TARGET_DIR/release" >> "$GITHUB_PATH"
+      - name: Build pinned unsigned device host pack
+        working-directory: .exact-source
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/exact-target"
           "$CARGO_TARGET_DIR/release/exact-apple-tool" pack-dev-device "$RUNNER_TEMP/ios-host-device"
       - name: Native compiler and unsigned iOS build
         working-directory: native/exact-pilot/.generated

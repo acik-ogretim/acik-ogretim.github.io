@@ -31,3 +31,13 @@ test('manual unsigned CI binds both binaries to the same pinned target and allow
   assert.doesNotMatch(workflow, /cargo install|cargo run/);
   assert.match(workflow, /exact build ios --profile app-drop --unsigned --host-pack/);
 });
+
+test('pinned Xcode and bridge probe precede expensive compiler and device-pack steps', async () => {
+  const workflow = await readFile(resolve(root, '.github/workflows/native-exact-pilot.yml'), 'utf8');
+  assert.ok(workflow.includes('DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer'));
+  assert.ok(workflow.includes("grep -Fx 'Xcode 26.3'"));
+  assert.ok(workflow.includes('-import-objc-header "$probe/Bridge.h"'));
+  assert.ok(workflow.includes('test -s "$probe/Probe.o"'));
+  const ordered = ['Verify pinned Apple toolchain', 'Bootstrap pinned compiler', 'Build pinned unsigned device host pack', 'Native compiler and unsigned iOS build'].map(name => workflow.indexOf(name));
+  assert.ok(ordered.every((index, i) => index >= 0 && (i === 0 || index > ordered[i - 1])));
+});
