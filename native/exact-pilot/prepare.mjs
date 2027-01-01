@@ -61,7 +61,7 @@ export function compilePilot(unit) {
     '            text "Ünite okuma örneği • İlk iki konu" color="-exact-secondary-label"',
   ];
   for(const t of unit.konular.slice(0,2)) lines.push('            text '+literal(t.baslik)+' role="heading" aria-level=3','            text '+literal(t.metin));
-  lines.push('            button "11 çalışma sorusuna geç" press=startQuiz buttonStyle="filled" testId="start"'.replace('11',String(n)),
+  lines.push(`            button "${n} çalışma sorusuna geç" press=startQuiz buttonStyle="filled" testId="start"`,
     '          if studying:',
     '            button "Okuma örneği" press=readLesson testId="reading"',
     '            progress value=questionIndex max='+n+' testId="progress"',

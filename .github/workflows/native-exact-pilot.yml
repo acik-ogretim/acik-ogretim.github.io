@@ -73,6 +73,8 @@ jobs:
           bun install --frozen-lockfile
           rustup target add --toolchain 1.100.1 aarch64-apple-ios
           rustc -V | grep -F 'rustc 1.100.1 '
+          # The device host pack builds offline; populate the pinned iOS target cache first.
+          cargo fetch --locked --target aarch64-apple-ios
           export CARGO_TARGET_DIR="$RUNNER_TEMP/exact-target"
           cargo build --locked --release -p exact-cli -p exact-apple-tool --bin exact --bin exact-apple-tool
           test -x "$CARGO_TARGET_DIR/release/exact"
@@ -92,6 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           export CARGO_TARGET_DIR="$RUNNER_TEMP/exact-target"
+          cargo fetch --locked --offline --target aarch64-apple-ios
           "$CARGO_TARGET_DIR/release/exact-apple-tool" pack-dev-device "$RUNNER_TEMP/ios-host-device"
       - name: Native compiler and unsigned iOS build
         working-directory: native/exact-pilot/.generated
