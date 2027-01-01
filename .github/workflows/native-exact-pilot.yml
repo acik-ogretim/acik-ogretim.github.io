@@ -8,10 +8,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unsigned-pilot:
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 150
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,14 +27,33 @@ jobs:
         run: |
           set -euo pipefail
           test -d "$DEVELOPER_DIR"
-          xcodebuild -version | grep -Fx 'Xcode 26.3'
-          xcrun --sdk iphoneos --show-sdk-version
+          xcodebuild -version | grep -Fx 'Xcode 27.2'
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = '27.2'
           xcrun swiftc --version
           probe="$(mktemp -d)"
           printf '#include <stdint.h>\nstatic inline int32_t exact_probe(void) { return 7; }\n' > "$probe/Bridge.h"
           printf 'public func verifyBridge() -> Int32 { exact_probe() }\n' > "$probe/Probe.swift"
           xcrun --sdk iphoneos swiftc -parse-as-library -whole-module-optimization -swift-version 5 -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" -import-objc-header "$probe/Bridge.h" -emit-object "$probe/Probe.swift" -o "$probe/Probe.o"
           test -s "$probe/Probe.o"
+          cat > "$probe/UIKitProbe.swift" <<'SWIFT'
+          import UIKit
+          @available(iOS 18.0, *)
+          @MainActor public func verifyExactUIKit(
+            group: UITabGroup, tabs: UITabBarController,
+            sheet: UISheetPresentationController, item: UIBarButtonItem
+          ) {
+            if #available(iOS 27.1, *) {
+              _ = group.isCollapsedByDefault
+              _ = tabs.prominentTabIdentifier
+              _ = sheet.preferredPlacement
+              _ = item.visibilityPriority
+              _ = item.axisBehavior
+            }
+          }
+          SWIFT
+          xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 5 -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" -emit-object "$probe/UIKitProbe.swift" -o "$probe/UIKitProbe.o"
+          test -s "$probe/UIKitProbe.o"
+
       - name: Check out pinned upstream compiler
         uses: actions/checkout@v4
         with:
@@ -59,6 +78,15 @@ jobs:
           test -x "$CARGO_TARGET_DIR/release/exact"
           test -x "$CARGO_TARGET_DIR/release/exact-apple-tool"
           echo "$CARGO_TARGET_DIR/release" >> "$GITHUB_PATH"
+      - name: Native contract preflight
+        working-directory: native/exact-pilot/.generated
+        run: |
+          set -euo pipefail
+          exact --version
+          exact check ios
+          exact test
+          exact verify
+          exact build ios --profile app-drop --plan --json > build-plan.json
       - name: Build pinned unsigned device host pack
         working-directory: .exact-source
         run: |
@@ -69,11 +97,6 @@ jobs:
         working-directory: native/exact-pilot/.generated
         run: |
           set -euo pipefail
-          exact --version
-          exact check ios
-          exact test
-          exact verify
-          exact build ios --profile app-drop --plan --json > build-plan.json
           exact build ios --profile app-drop --unsigned --host-pack "$RUNNER_TEMP/ios-host-device"
           find .exact/build/ios/device -type f -name '*.ipa' -size +0c -print -quit | grep -q .
           find .exact/build/ios/device -type f -name '*.ipa' -exec shasum -a 256 {} \; > unsigned-ipa-sha256.txt

@@ -21,7 +21,7 @@ test('missing explanations are reported honestly, not invented',()=>{const missi
 test('manual unsigned CI binds both binaries to the same pinned target and allows cold compilation', async () => {
   const workflow = await readFile(resolve(root, '.github/workflows/native-exact-pilot.yml'), 'utf8');
   assert.match(workflow, /on:\n  workflow_dispatch:/);
-  assert.match(workflow, /runs-on: macos-15/);
+  assert.match(workflow, /runs-on: xcode-27/);
   assert.match(workflow, /timeout-minutes: 150/);
   assert.match(workflow, /ref: 842725f1227875679d93fb16b789c4bc42624f7a/);
   assert.match(workflow, /rustup target add --toolchain 1\.100\.1 aarch64-apple-ios/);
@@ -34,10 +34,21 @@ test('manual unsigned CI binds both binaries to the same pinned target and allow
 
 test('pinned Xcode and bridge probe precede expensive compiler and device-pack steps', async () => {
   const workflow = await readFile(resolve(root, '.github/workflows/native-exact-pilot.yml'), 'utf8');
-  assert.ok(workflow.includes('DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer'));
-  assert.ok(workflow.includes("grep -Fx 'Xcode 26.3'"));
+  assert.ok(workflow.includes('DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer'));
+  assert.ok(workflow.includes("grep -Fx 'Xcode 27.2'"));
   assert.ok(workflow.includes('-import-objc-header "$probe/Bridge.h"'));
   assert.ok(workflow.includes('test -s "$probe/Probe.o"'));
-  const ordered = ['Verify pinned Apple toolchain', 'Bootstrap pinned compiler', 'Build pinned unsigned device host pack', 'Native compiler and unsigned iOS build'].map(name => workflow.indexOf(name));
+  const ordered = ['Verify pinned Apple toolchain', 'Bootstrap pinned compiler', 'Native contract preflight', 'Build pinned unsigned device host pack', 'Native compiler and unsigned iOS build'].map(name => workflow.indexOf(name));
   assert.ok(ordered.every((index, i) => index >= 0 && (i === 0 || index > ordered[i - 1])));
+});
+
+test('UIKit SDK preflight checks the actual API members that broke the prior host pack', async () => {
+  const workflow = await readFile(resolve(root, '.github/workflows/native-exact-pilot.yml'), 'utf8');
+  for (const member of ['isCollapsedByDefault', 'prominentTabIdentifier', 'preferredPlacement', 'visibilityPriority', 'axisBehavior']) {
+    assert.ok(workflow.includes(member), member);
+  }
+  assert.ok(workflow.includes("= '27.2'"));
+  assert.ok(workflow.includes('test -s "$probe/UIKitProbe.o"'));
+  assert.ok(workflow.indexOf('UIKitProbe.o') < workflow.indexOf('Bootstrap pinned compiler'));
+  assert.doesNotMatch(workflow, /xcode-27-xlarge|xcode-install|xcodes install/);
 });
