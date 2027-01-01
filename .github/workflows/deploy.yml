@@ -7,6 +7,10 @@ on:
     # Agent workflow notes are not part of the site and must not cancel a pending content deploy.
     paths-ignore:
       - AGENTS.md
+      # Native-only builds have their own workflow; shared src/ and data/ still deploy the site.
+      - "native/**"
+      - ".github/workflows/native-exact-pilot.yml"
+      - ".github/workflows/native-hybrid.yml"
   workflow_dispatch:
 
 permissions:

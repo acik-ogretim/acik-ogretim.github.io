@@ -106,6 +106,16 @@ describe("üç yollu eşitleme (silinen geri gelmez)", () => {
     expect(Object.keys(JSON.parse(d.getItem("cevaplar-u-d") ?? "{}")).sort()).toEqual(["s1", "s3"]);
   });
 
+  it("sürümlü kaldığın yer zarfını koruyarak iki cihazın farklı derslerdeki ilerlemesini birleştirir", () => {
+    const k = "kaldigin-yer";
+    const yer = (ders: string,zaman: number) => ({ yol: "/auzef/b/"+ders, ad: ders, soru: "q", unite: 1, sira: 1, uniteToplam: 10, kip: "okuma", zaman });
+    const zarf = (dersler: Record<string, ReturnType<typeof yer>>) => JSON.stringify({ surum: 2, dersler });
+    const taban = yedek({ [k]: zarf({"auzef/a":yer("a",1), "auzef/b":yer("b",1)}) });
+    const d = depo({[k]:zarf({"auzef/a":yer("a",8),"auzef/c":yer("c",2)})});
+    yukle(yedek({ [k]:zarf({"auzef/a":yer("a",5),"auzef/b":yer("b",1),"auzef/d":yer("d",3)}) }),d,taban);
+    expect(JSON.parse(d.getItem(k)!)).toEqual({surum:2,dersler:{"auzef/a":yer("a",8),"auzef/c":yer("c",2),"auzef/d":yer("d",3)}});
+  });
+
   it("taban yoksa eski davranış: yalnız ekler", () => {
     const d = depo({});
     yukle(yedek({ "favorite-x": '["a"]' }), d);

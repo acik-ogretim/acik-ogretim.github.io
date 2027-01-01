@@ -77,6 +77,33 @@ function ucYollu(k: string, taban: string | null, yerel: string | null, gelen: s
   if (gelen === taban) return yerel; // only this device changed (or deleted) it
   if (yerel === null || gelen === null) return yerel ?? gelen; // edited on one side, deleted on the other: keep the edit
   const [t, a, b] = [json<unknown>(taban, null), json<unknown>(yerel, null), json<unknown>(gelen, null)];
+  // These records are envelopes, not plain maps. Merge per course/question while retaining
+  // the version expected by the existing timestamp-aware domain merge functions.
+  const alan = k === KALDIGIN_YER_ANAHTARI ? "dersler" : k.startsWith("cevaplar-") ? "cevaplar" : null;
+  const surum = k === KALDIGIN_YER_ANAHTARI ? 2 : 1;
+  const zarf = (x: unknown): Record<string, unknown> | null => {
+    if (!alan || !x || typeof x !== "object" || Array.isArray(x)) return null;
+    const o = x as Record<string, unknown>;
+    const liste = o[alan];
+    return o.surum === surum && !!liste && typeof liste === "object" && !Array.isArray(liste) ? liste as Record<string, unknown> : null;
+  };
+  const za = zarf(a), zb = zarf(b), zt = zarf(t) ?? {};
+  if (alan && za && zb) {
+    const sonuc: Record<string, unknown> = Object.create(null);
+    for (const id of new Set([...Object.keys(za), ...Object.keys(zb), ...Object.keys(zt)])) {
+      const deger = (o: Record<string, unknown>) => Object.hasOwn(o, id) ? JSON.stringify(o[id]) : null;
+      const eski = deger(zt), yer = deger(za), uzak = deger(zb);
+      if (yer !== null && uzak !== null && yer !== uzak && yer !== eski && uzak !== eski) {
+        const paket = (v: string) => JSON.stringify({ surum, [alan]: { [id]: JSON.parse(v) } });
+        const birlesik = zarf(json(birlestir(k, paket(yer), paket(uzak)), null));
+        if (birlesik && Object.hasOwn(birlesik, id)) sonuc[id] = birlesik[id];
+      } else {
+        const secilen = ucYollu(k + "#girdi", eski, yer, uzak);
+        if (secilen !== null) sonuc[id] = JSON.parse(secilen);
+      }
+    }
+    return JSON.stringify({ surum, [alan]: sonuc });
+  }
   if (Array.isArray(a) && Array.isArray(b)) {
     const ta = new Set((Array.isArray(t) ? t : []).map((x) => JSON.stringify(x)));
     const [sa, sb] = [new Set(a.map((x) => JSON.stringify(x))), new Set(b.map((x) => JSON.stringify(x)))];
