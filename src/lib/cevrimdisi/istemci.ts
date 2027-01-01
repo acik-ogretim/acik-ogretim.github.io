@@ -4,6 +4,8 @@ import { KOK_SURUM_YOLU, dersDosyalari, dersKimligi, uniSurumYolu } from "./anah
 import { dersIndir, dersSil, metaOku, metalariListele, metaYaz, type Ilerleme } from "./paket";
 import { kokSurumSemasi, uniSurumSemasi, type DersHedefi, type DersMeta, type KokSurum, type UniSurum } from "./sema";
 
+import { yerelDepolama, yerelIndir, yerelListe, yerelPort, yerelUygulama } from "./native-port";
+
 export const CEVRIMDISI_OLAYI = "cevrimdisi:degisti";
 export const ILERLEME_OLAYI = "cevrimdisi:ilerleme";
 /** "1" forces downloads to run in the page even where Background Fetch exists (tests, and after a failed one). */
@@ -13,7 +15,10 @@ export const YILDIZLI_ANAHTARI = "cevrimdisi-yildizli";
 export type IlerlemeOlayi = Ilerleme & { kimlik: string; arkaPlan: boolean };
 export type DersDurumu = "yok" | "iniyor" | "yarim" | "hazir" | "guncelleme";
 
-export const destekVar = (): boolean => typeof caches !== "undefined" && "serviceWorker" in navigator;
+export const destekVar = (): boolean => yerelUygulama() ? yerelPort() !== null : typeof caches !== "undefined" && "serviceWorker" in navigator;
+/** Native v1 has no delete or persistence prompt operation; only hide unsupported controls. */
+export const silmeDestegi = (): boolean => !yerelUygulama();
+export const tarayiciDepolamasi = (): boolean => !yerelUygulama();
 
 const yay = () => window.dispatchEvent(new CustomEvent(CEVRIMDISI_OLAYI));
 const ilerlemeYay = (d: IlerlemeOlayi) => window.dispatchEvent(new CustomEvent<IlerlemeOlayi>(ILERLEME_OLAYI, { detail: d }));
@@ -76,7 +81,7 @@ export function surumleriUnut(): void {
 export async function hedefBul(uni: string, ders: string, ad?: string): Promise<DersHedefi | null> {
   const [kok, u] = await Promise.all([kokSurum(), uniSurum(uni)]);
   const satir = u?.dersler[ders];
-  if (!kok || !satir) return null;
+  if (!kok || !satir || (yerelUygulama() && u?.uni !== uni)) return null;
   return { uni, ders, yol: satir[0], hash: satir[1], boyut: satir[2], kabuk: kok.kabuk, ad, uniAd: kok.uniler[uni]?.ad };
 }
 
@@ -174,6 +179,11 @@ export function indir(uni: string, ders: string, ad?: string, secenek: { otomati
     if (!h) throw new Error("Bu ders şu an indirilemiyor. Bağlantını denetleyip yeniden dene.");
     ilerlemeYay({ kimlik, alinan: 0, toplam: h.boyut, arkaPlan: false });
     if (secenek.guvenli && !(await secenek.guvenli())) return null;
+    if (yerelUygulama()) {
+      const p = yerelPort();
+      if (!p) throw new Error("Uygulamanın çevrimdışı desteği henüz hazır değil.");
+      return yerelIndir(p, h);
+    }
     // Automatic refreshes are guarded foreground operations; explicit downloads may use Background Fetch.
     const bg = !secenek.otomatik && h.boyut >= ARKA_PLAN_ESIGI ? await arkaPlanYoneticisi().catch(() => null) : null;
     if (bg) {
@@ -190,7 +200,7 @@ export function indir(uni: string, ders: string, ad?: string, secenek: { otomati
     suren.delete(kimlik);
     yay();
     // Assets of older builds that no download needs any more can go now.
-    navigator.serviceWorker?.controller?.postMessage({ tur: "buda" });
+    if (!yerelUygulama()) navigator.serviceWorker?.controller?.postMessage({ tur: "buda" });
   });
   suren.set(kimlik, izle);
   yay();
@@ -209,8 +219,19 @@ export async function hepsiniSil(): Promise<void> {
   yay();
 }
 
-export const listele = async (): Promise<DersMeta[]> =>
-  destekVar() ? (await metalariListele()).sort((a, b) => a.ad.localeCompare(b.ad, "tr")) : [];
+export const listele = async (): Promise<DersMeta[]> => {
+  const p = yerelPort();
+  const kayitlar = p ? await yerelListe(p) : destekVar() ? await metalariListele() : [];
+  return kayitlar.sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+};
+export async function dersMetaOku(uni: string, ders: string): Promise<DersMeta | null> {
+  if (yerelUygulama()) {
+    const p = yerelPort();
+    if (!p) throw new Error("Uygulamanın çevrimdışı desteği henüz hazır değil.");
+    return (await yerelListe(p)).find(m => m.uni === uni && m.ders === ders) ?? null;
+  }
+  return metaOku(uni, ders);
+}
 
 /** State of one stored course against the current manifest ("guncelleme" needs the network). */
 export async function durum(m: DersMeta | null, uni: string, ders: string): Promise<DersDurumu> {
@@ -270,7 +291,7 @@ export async function acilinceGuncelle(uni: string, ders: string, ad?: string, g
   const anahtar = OTO_ANAHTARI + dersKimligi(uni, ders);
   try {
     if (sessionStorage.getItem(anahtar)) return false;
-    const m = await metaOku(uni, ders);
+    const m = await dersMetaOku(uni, ders);
     if ((await durum(m, uni, ders)) !== "guncelleme") return false;
     sessionStorage.setItem(anahtar, "1");
   } catch {
@@ -314,11 +335,11 @@ export async function yildizlilariTut(guvenli?: () => Promise<boolean>): Promise
   for (const f of favoriler) {
     if (guvenli && !(await guvenli())) break;
     if (typeof f.id !== "string" || typeof f.uniId !== "string") continue;
-    const m = await metaOku(f.uniId, f.id);
+    const m = await dersMetaOku(f.uniId, f.id);
     const d = await durum(m, f.uniId, f.id);
     if (d === "yok" || d === "yarim" || d === "guncelleme") {
       const sonuc = await indir(f.uniId, f.id, typeof f.name === "string" ? f.name : undefined, guvenli ? { otomatik: true, guvenli } : {}).catch(() => null);
-      if (sonuc) sayi++;
+      if (sonuc?.durum === "tamam") sayi++;
     }
   }
   return sayi;
@@ -329,6 +350,11 @@ export async function yildizlilariTut(guvenli?: () => Promise<boolean>): Promise
 export type Alan = { kullanilan: number; kota: number; kalici: boolean | null };
 
 export async function alan(): Promise<Alan> {
+  if (yerelUygulama()) {
+    const p = yerelPort();
+    if (!p) throw new Error("Uygulamanın çevrimdışı desteği henüz hazır değil.");
+    return yerelDepolama(p);
+  }
   const st = navigator.storage;
   const tahmin = st?.estimate ? await st.estimate().catch(() => ({}) as StorageEstimate) : ({} as StorageEstimate);
   const kalici = st?.persisted ? await st.persisted().catch(() => null) : null;

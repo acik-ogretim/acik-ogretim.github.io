@@ -16,7 +16,26 @@ import { metaCoz, type DersHedefi, type DersMeta } from "./sema";
 
 export type Ilerleme = { alinan: number; toplam: number };
 
+/** Small storage contract shared by CacheStorage and the native file adapter.
+ * Cache names isolate the course, build assets and temporary update/rollback records.
+ * Keys are absolute Request URLs, and match must return an independently readable response.
+ */
+export interface PaketOnbellek {
+  match(yol: string | Request): Promise<Response | undefined>;
+  put(yol: string, yanit: Response): Promise<void>;
+  delete(yol: string): Promise<boolean>;
+  keys(): Promise<readonly Request[]>;
+}
+export interface PaketDeposu {
+  open(ad: string): Promise<PaketOnbellek>;
+  delete(ad: string): Promise<boolean>;
+}
+export type PaketAg = (yol: string, secenek?: RequestInit) => Promise<Response>;
+
 export type IndirmeSecenek = {
+  /** The existing algorithm works against either browser storage or a host-owned persistent file port. */
+  depo?: PaketDeposu;
+  ag?: PaketAg;
   ilerleme?: (i: Ilerleme) => void;
   sinyal?: AbortSignal;
   /** Responses already fetched elsewhere (Background Fetch records), keyed by path. */
@@ -36,8 +55,8 @@ async function icerikEslesiyor(r: Response, sha256: string): Promise<boolean> {
 
 const JSON_BASLIK = { "Content-Type": "application/json" };
 
-export async function metaOku(uni: string, ders: string): Promise<DersMeta | null> {
-  const c = await caches.open(ONBELLEK.ders);
+export async function metaOku(uni: string, ders: string, depo: PaketDeposu = caches): Promise<DersMeta | null> {
+  const c = await depo.open(ONBELLEK.ders);
   const r = await c.match(metaYolu(uni, ders));
   if (!r) return null;
   try {
@@ -47,8 +66,8 @@ export async function metaOku(uni: string, ders: string): Promise<DersMeta | nul
   }
 }
 
-export async function metaYaz(meta: DersMeta): Promise<void> {
-  const c = await caches.open(ONBELLEK.ders);
+export async function metaYaz(meta: DersMeta, depo: PaketDeposu = caches): Promise<void> {
+  const c = await depo.open(ONBELLEK.ders);
   await c.put(metaYolu(meta.uni, meta.ders), new Response(JSON.stringify(meta), { headers: JSON_BASLIK }));
 }
 
@@ -77,14 +96,14 @@ async function sayarakOku(yanit: Response, say: (n: number) => void, sinyal?: Ab
 
 async function getir(yol: string, s: IndirmeSecenek, say: (n: number) => void): Promise<Response> {
   const hazir = s.hazir?.get(yol);
-  const yanit = hazir ?? (await fetch(yol, { cache: "no-cache", signal: s.sinyal, headers: { [PAKET_AG_BASLIGI]: "1" } }));
+  const yanit = hazir ?? (await (s.ag ?? fetch)(yol, { cache: "no-cache", signal: s.sinyal, headers: { [PAKET_AG_BASLIGI]: "1" } }));
   if (!yanit.ok) throw new Error(`${yol}: ${yanit.status}`);
   return sayarakOku(yanit, say, s.sinyal);
 }
 
 /** Every /_astro/ file the page needs: the ones its HTML names plus their relative imports, read from cache or network. */
 async function varliklariTopla(baslangic: string[], s: IndirmeSecenek): Promise<string[]> {
-  const varlik = await caches.open(ONBELLEK.varlik);
+  const varlik = await (s.depo ?? caches).open(ONBELLEK.varlik);
   const gorulen = new Set<string>();
   const sira = [...baslangic];
   while (sira.length) {
@@ -93,7 +112,7 @@ async function varliklariTopla(baslangic: string[], s: IndirmeSecenek): Promise<
     gorulen.add(yol);
     let r = await varlik.match(yol);
     if (!r) {
-      const ag = await fetch(yol, { signal: s.sinyal });
+      const ag = await (s.ag ?? fetch)(yol, { signal: s.sinyal });
       if (!ag.ok) throw new Error(`${yol}: ${ag.status}`);
       await varlik.put(yol, ag.clone());
       r = ag;
@@ -108,16 +127,17 @@ async function varliklariTopla(baslangic: string[], s: IndirmeSecenek): Promise<
  * so the percentage reaches 100 when the last file is in.
  */
 export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<DersMeta> {
-  const c = await caches.open(ONBELLEK.ders);
+  const depo = s.depo ?? caches;
+  const c = await depo.open(ONBELLEK.ders);
   const dosya = dersDosyalari(h.yol, h.uni, h.ders);
-  const onceki = await metaOku(h.uni, h.ders);
+  const onceki = await metaOku(h.uni, h.ders, depo);
   // Same content as a stopped download: keep what is stored. A new hash starts from the page again.
   const devam = onceki && onceki.hash === h.hash ? new Set(onceki.dosyalar) : new Set<string>();
   // A temporary cache is not a second content store: it holds only changed responses until commit.
   // No existing metadata or ready files are changed if a network/hash check fails.
   const geciciAd = s.oncekiKoru && onceki?.durum === "tamam"
     ? `ao-gecici-ders-${h.uni}-${h.ders}-${Date.now()}-${Math.random().toString(36).slice(2)}` : null;
-  const gecici = geciciAd ? await caches.open(geciciAd) : null;
+  const gecici = geciciAd ? await depo.open(geciciAd) : null;
   const degisenler = new Set<string>();
   const meta: DersMeta = {
     v: 1,
@@ -145,11 +165,11 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     await (gecici ?? c).put(yol, r);
     if (!meta.dosyalar.includes(yol)) meta.dosyalar.push(yol);
     if (gecici) degisenler.add(yol);
-    else await metaYaz(meta);
+    else await metaYaz(meta, depo);
   };
   try {
   // Manual / partial downloads retain the existing resumable behavior.
-  if (!gecici) await metaYaz(meta);
+  if (!gecici) await metaYaz(meta, depo);
 
   // 1. The page: always fetched (it names the images and the scripts of this build).
   const sayfa = await getir(dosya.sayfa, s, say);
@@ -269,34 +289,34 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     const yazilan: string[] = [];
     try {
       // If the browser is terminated during publication, the existing partial-state recovery remains honest.
-      await metaYaz({ ...meta, durum: "yarim" });
+      await metaYaz({ ...meta, durum: "yarim" }, depo);
       for (const yol of degisenler) {
         const yanit = await gecici.match(yol);
         if (!yanit) throw new Error(`Geçici güncelleme dosyası bulunamadı: ${yol}`);
         await c.put(yol, yanit);
         yazilan.push(yol);
       }
-      await metaYaz(meta);
+      await metaYaz(meta, depo);
     } catch (hata) {
       for (const yol of yazilan) {
         const eski = eskiVar.has(yol) ? await gecici.match(yedekYol(yol)) : undefined;
         if (eski) await c.put(yol, eski);
         else await c.delete(yol);
       }
-      await metaYaz(onceki);
+      await metaYaz(onceki, depo);
       throw hata;
     }
-  } else await metaYaz(meta);
+  } else await metaYaz(meta, depo);
   s.ilerleme?.({ alinan: toplam, toplam });
   return meta;
   } finally {
-    if (geciciAd) await caches.delete(geciciAd).catch((hata) => console.warn("Geçici paket temizlenemedi", hata));
+    if (geciciAd) await depo.delete(geciciAd).catch((hata) => console.warn("Geçici paket temizlenemedi", hata));
   }
 }
 
 /** Every metadata record in the course cache. */
-export async function metalariListele(): Promise<DersMeta[]> {
-  const c = await caches.open(ONBELLEK.ders);
+export async function metalariListele(depo: PaketDeposu = caches): Promise<DersMeta[]> {
+  const c = await depo.open(ONBELLEK.ders);
   const sonuc: DersMeta[] = [];
   for (const istek of await c.keys()) {
     if (!new URL(istek.url).pathname.startsWith("/__cevrimdisi__/")) continue;

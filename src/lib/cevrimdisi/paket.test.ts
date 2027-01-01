@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 // Download, resume and delete against an in-memory Cache Storage and a fake network.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ONBELLEK, PAKET_AG_BASLIGI, metaYolu } from "./anahtar";
-import { dersIndir, dersSil, metaOku, metalariListele } from "./paket";
+import { dersIndir, dersSil, metaOku, metalariListele, type PaketDeposu, type PaketAg } from "./paket";
 import type { DersHedefi } from "./sema";
 
 const TABAN = "https://site.test";
@@ -280,6 +280,73 @@ describe("dersIndir", () => {
     const m = await dersIndir(hedef());
     expect(m.durum).toBe("tamam");
     expect(m.dosyalar).not.toContain("/auzef/b/anatomi/materyaller/");
+  });
+});
+
+describe("native-compatible injected package ports", () => {
+  function port() {
+    const dosyalar = new Map<string, BellekOnbellek>();
+    const depo: PaketDeposu = {
+      open: async ad => {
+        let bag = dosyalar.get(ad);
+        if (!bag) dosyalar.set(ad, bag = new BellekOnbellek());
+        return bag;
+      },
+      delete: async ad => dosyalar.delete(ad),
+    };
+    const yollar: string[] = [];
+    const network: PaketAg = async (u, init) => {
+      const yol = new URL(u, TABAN).pathname;
+      yollar.push(yol);
+      if (yol.startsWith("/ders/")) expect(new Headers(init?.headers).get(PAKET_AG_BASLIGI)).toBe("1");
+      const govde = ag.get(yol);
+      return govde === undefined ? new Response("yok", {status:404}) : new Response(govde);
+    };
+    // Native has no browser CacheStorage; neither global dependency may be consulted.
+    vi.stubGlobal("caches", undefined);
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("Global fetch must not be used"); }));
+    return { depo, dosyalar, yollar, ag: network };
+  }
+  it("uses one injected algorithm for course metadata, assets, hash-based update and course listing", async () => {
+    const p = port();
+    const base = "/ders/auzef/anatomi/", one=base+"unite/1.json", two=base+"unite/2.json";
+    ag.set(two,'{"sorular":[{"id":2}]}');
+    const index = () => ag.set(base+"index.json",JSON.stringify({ v:1, dosyalar:[one,two].map(path=>({yol:path.slice(base.length),sha256:createHash("sha256").update(ag.get(path)!).digest("hex")})) }));
+    index();
+    const s={depo:p.depo,ag:p.ag};
+    const m=await dersIndir(hedef(),s);
+    expect(m.durum).toBe("tamam");
+    expect((await metalariListele(p.depo)).map(c=>c.ders)).toEqual(["anatomi"]);
+    expect(await p.dosyalar.get(ONBELLEK.varlik)?.match("/_astro/ortak.B.js")).toBeTruthy();
+    expect(await p.dosyalar.get(ONBELLEK.ders)?.match("/_img/unite.png")).toBeTruthy();
+    p.yollar.length=0;
+    ag.set(two,'{"sorular":[{"id":3}]}');index();
+    const yeni=await dersIndir(hedef({hash:"h2"}),{...s,oncekiKoru:true,guvenli:async()=>true});
+    expect(yeni).toMatchObject({hash:"h2",durum:"tamam"});
+    expect(p.yollar).not.toContain(one);expect(p.yollar).toContain(two);
+    expect(await (await p.dosyalar.get(ONBELLEK.ders)?.match(two))?.text()).toContain('"id":3');
+    expect(await metaOku("auzef","anatomi",p.depo)).toMatchObject({hash:"h2",durum:"tamam"});
+    expect([...p.dosyalar.keys()].some(x=>x.startsWith("ao-gecici-ders-"))).toBe(false);
+    expect(depolar.size).toBe(0);expect(fetch).not.toHaveBeenCalled();
+  });
+  it("rejects wrong bytes and rolls back native storage failure without touching prior ready package", async () => {
+    const p=port(),s={depo:p.depo,ag:p.ag};
+    const base="/ders/auzef/anatomi/", one=base+"unite/1.json";
+    const eski=ag.get(one)!;
+    const index=(body:string)=>ag.set(base+"index.json",JSON.stringify({v:1,dosyalar:[{yol:"unite/1.json",sha256:createHash("sha256").update(body).digest("hex")}]}));
+    index(eski); await dersIndir(hedef(),s);
+    const c=p.dosyalar.get(ONBELLEK.ders)!;
+    index("expected-new"); ag.set(one,"wrong-new");
+    await expect(dersIndir(hedef({hash:"h2"}),{...s,oncekiKoru:true,guvenli:async()=>true})).rejects.toThrow();
+    expect(await metaOku("auzef","anatomi",p.depo)).toMatchObject({hash:"h1",durum:"tamam"});
+    expect(await (await c.match(one))?.text()).toBe(eski);
+    ag.set(one,"expected-new");
+    let fail=true;const put=c.put.bind(c);
+    c.put=async (path,response)=>{if(path===one&&fail){fail=false;throw Error("native write failed");}await put(path,response);};
+    await expect(dersIndir(hedef({hash:"h2"}),{...s,oncekiKoru:true,guvenli:async()=>true})).rejects.toThrow("native write failed");
+    expect(await metaOku("auzef","anatomi",p.depo)).toMatchObject({hash:"h1",durum:"tamam"});
+    expect(await (await c.match(one))?.text()).toBe(eski);
+    expect([...p.dosyalar.keys()].some(x=>x.startsWith("ao-gecici-ders-"))).toBe(false);
   });
 });
 

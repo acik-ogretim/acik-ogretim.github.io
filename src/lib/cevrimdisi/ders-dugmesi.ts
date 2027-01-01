@@ -4,8 +4,7 @@ import { DOWNLOAD_COMPLETE_EVENT } from "../analytics-course-events";
 import { bildir } from "../bildirim";
 import { EYLEM_DURUM_OLAYI } from "../eylemler";
 import { boyutMetni, dersKimligi } from "./anahtar";
-import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, destekVar, durum, indir, type DersDurumu, type IlerlemeOlayi } from "./istemci";
-import { metaOku } from "./paket";
+import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, destekVar, dersMetaOku, durum, indir, type DersDurumu, type IlerlemeOlayi } from "./istemci";
 
 const ETIKET: Record<DersDurumu, string> = {
   yok: "Çevrimdışı için indir",
@@ -42,13 +41,18 @@ export function dersDugmesiniBagla(): void {
   };
 
   const yenile = async () => {
-    const m = await metaOku(uni, ders);
+    try {
+    const m = await dersMetaOku(uni, ders);
     const d = await durum(m, uni, ders);
     if (d === "iniyor") return;
     ciz(d);
     if (bilgi) {
       bilgi.hidden = !m;
       if (m) bilgi.textContent = m.durum === "tamam" ? `Bu cihazda · ${boyutMetni(m.boyut)} · ${tarihMetni(m.tarih)}` : "İndirme yarım kaldı; sürdürünce kaldığı yerden devam eder.";
+    }
+    } catch {
+      ciz("yok");
+      if (bilgi) { bilgi.hidden = false; bilgi.textContent = "İndirilen ders doğrulanamadı. Yeniden dene."; }
     }
   };
 

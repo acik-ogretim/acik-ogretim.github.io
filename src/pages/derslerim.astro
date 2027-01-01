@@ -240,9 +240,18 @@ for (const u of universiteler)
   // Offline: which starred courses are stored on this device, and the "keep starred courses offline" switch
   import { CEVRIMDISI_OLAYI, YILDIZLI_ANAHTARI, destekVar, listele, yildizlilariTut } from "../lib/cevrimdisi/istemci";
   import { bildir } from "../lib/bildirim";
-  const cihazdakileriOku = async () => {
-    cihazdakiler = new Set((await listele()).map((m) => `${m.uni}/${m.ders}`));
+  let cihazListesiIstek = 0;
+  const cihazdakileriOku = async (): Promise<boolean> => {
+    const istek = ++cihazListesiIstek;
+    const liste = await listele().catch(() => null);
+    if (istek !== cihazListesiIstek) return false;
+    cihazdakiler = new Set((liste ?? []).filter(m => m.durum === "tamam").map(m => `${m.uni}/${m.ders}`));
     ciz();
+    if (!liste) {
+      const bilgi = document.getElementById("cevrimdisi-yildizli-not");
+      if (bilgi) bilgi.textContent = "İndirilen dersler doğrulanamadı. Bağlantını denetleyip yeniden dene.";
+    }
+    return liste !== null;
   };
   if (destekVar()) {
     const kart = document.getElementById("cevrimdisi-kart") as HTMLElement;
@@ -256,8 +265,15 @@ for (const u of universiteler)
         return;
       }
       yNot.textContent = "Yıldızlı dersler iniyor";
-      const sayi = await yildizlilariTut().catch(() => 0);
-      yNot.textContent = sayi ? `${sayi} ders indirildi; bağlantı varken güncel kalır` : "Yıldızlı derslerin hepsi bu cihazda";
+      const sayi = await yildizlilariTut().catch(() => null);
+      const dogrulandi = await cihazdakileriOku();
+      if (!dogrulandi || sayi === null) {
+        yNot.textContent = "İndirilen dersler doğrulanamadı. Bağlantını denetleyip yeniden dene.";
+        return;
+      }
+      const favoriler = oku<FavoriteCourse>("favorite-courses").filter(f => f?.uniId && f.id);
+      const eksik = favoriler.filter(f => !cihazdakiler.has(`${f.uniId}/${f.id}`)).length;
+      yNot.textContent = eksik ? `${eksik} yıldızlı dersin indirmesi tamamlanmadı.` : sayi ? `${sayi} ders indirildi; bağlantı varken güncel kalır` : "Yıldızlı derslerin hepsi bu cihazda";
     };
     kutu.addEventListener("change", () => {
       localStorage.setItem(YILDIZLI_ANAHTARI, kutu.checked ? "1" : "0");

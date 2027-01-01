@@ -1,7 +1,7 @@
 // List of downloaded courses, drawn on /cevrimdisi/ (with update and delete) and on /offline/ (links only).
 import { bildir } from "../bildirim";
 import { boyutMetni } from "./anahtar";
-import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, durum, indir, listele, sil, type DersDurumu, type IlerlemeOlayi } from "./istemci";
+import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, durum, indir, listele, sil, silmeDestegi, type DersDurumu, type IlerlemeOlayi } from "./istemci";
 import type { DersMeta } from "./sema";
 
 const SIL_SVG =
@@ -57,14 +57,15 @@ export function indirilenListesi(kok: HTMLElement, s: ListeSecenek): { ciz: () =
         g.disabled = true;
         g.textContent = "İndiriliyor";
         try {
-          await indir(m.uni, m.ders, m.ad);
-          bildir({ metin: `${m.ad} güncellendi.` });
+          const sonuc = await indir(m.uni, m.ders, m.ad);
+          bildir({ metin: sonuc?.durum === "tamam" ? `${m.ad} güncellendi.` : "İndirme henüz tamamlanmadı." });
         } catch {
           bildir({ metin: "Güncelleme durdu. Bağlantını denetleyip yeniden dene." });
         }
       });
       kutu.append(g);
     }
+    if (!silmeDestegi()) return kutu;
     const x = el("button", "q-ikon text-bad shrink-0") as HTMLButtonElement;
     x.type = "button";
     x.dataset.eylem = "sil";
@@ -78,7 +79,12 @@ export function indirilenListesi(kok: HTMLElement, s: ListeSecenek): { ciz: () =
     return kutu;
   };
   const ciz = async () => {
-    son = await listele();
+    try { son = await listele(); }
+    catch {
+      son = [];
+      kok.replaceChildren(el("div", "bos-durum", "İndirilen dersler doğrulanamadı. Yeniden dene."));
+      return son;
+    }
     if (!son.length) {
       const b = el("div", "bos-durum");
       b.append(el("strong", "", "Henüz indirilen ders yok"), el("span", "", s.bos));

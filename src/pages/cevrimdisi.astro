@@ -110,7 +110,7 @@ import Simge from "../components/Simge.astro";
 <script>
   import { bildir } from "../lib/bildirim";
   import { ONBELLEK, boyutMetni } from "../lib/cevrimdisi/anahtar";
-  import { alan, destekVar, guncellikDenetle, hepsiniGuncelle, hepsiniSil, kaliciIste, surumleriUnut } from "../lib/cevrimdisi/istemci";
+  import { alan, destekVar, guncellikDenetle, hepsiniGuncelle, hepsiniSil, kaliciIste, surumleriUnut, silmeDestegi, tarayiciDepolamasi } from "../lib/cevrimdisi/istemci";
   import { indirilenListesi } from "../lib/cevrimdisi/liste";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -125,7 +125,7 @@ import Simge from "../components/Simge.astro";
 
   async function listeyiCiz() {
     const dersler = await liste.ciz();
-    hepsiniSilDugme.hidden = dersler.length < 2;
+    hepsiniSilDugme.hidden = !silmeDestegi() || dersler.length < 2;
     // "Tümünü güncelle" shows only while some stored course is behind the site.
     const eski = $("cd-liste").querySelectorAll('[data-durum="guncelleme"]').length;
     if (!topluCalisiyor) {
@@ -136,8 +136,10 @@ import Simge from "../components/Simge.astro";
   }
 
   async function alaniCiz() {
-    const a = await alan();
     const metin = $("cd-alan-metin");
+    const a = await alan().catch(() => null);
+    if (!tarayiciDepolamasi()) $<HTMLButtonElement>("cd-kalici").hidden = true;
+    if (!a) { metin.textContent = "Depolama bilgisi alınamadı."; return; }
     const serit = $("cd-alan-serit");
     if (!a.kota) {
       metin.textContent = a.kullanilan ? `${boyutMetni(a.kullanilan)} kullanılıyor` : "Tarayıcı alan bilgisini vermiyor";
@@ -149,7 +151,10 @@ import Simge from "../components/Simge.astro";
     (serit.firstElementChild as HTMLElement).style.width = `${Math.max(1, oran)}%`;
     const kalici = $<HTMLButtonElement>("cd-kalici");
     const not = $("cd-kalici-not");
-    if (a.kalici) {
+    if (!tarayiciDepolamasi()) {
+      kalici.hidden = true;
+      not.textContent = "Dosyalar uygulamanın yerel depolama alanında tutulur.";
+    } else if (a.kalici) {
       kalici.hidden = true;
       not.textContent = "Açık: tarayıcı yer daralsa da bu sitenin verisini silmez";
     } else if (a.kalici === null) {
@@ -158,8 +163,9 @@ import Simge from "../components/Simge.astro";
     }
   }
 
+  if (!tarayiciDepolamasi()) $<HTMLButtonElement>("cd-kalici").hidden = true;
   if (!destekVar()) {
-    $("cd-liste").textContent = "Bu tarayıcı çevrimdışı kaydı desteklemiyor.";
+    $("cd-liste").textContent = tarayiciDepolamasi() ? "Bu tarayıcı çevrimdışı kaydı desteklemiyor." : "Uygulamanın çevrimdışı desteği henüz hazır değil.";
   } else {
     void listeyiCiz();
     window.addEventListener("cevrimdisi:degisti", () => void alaniCiz());
@@ -167,8 +173,10 @@ import Simge from "../components/Simge.astro";
 
   $("cd-denetle").addEventListener("click", async () => {
     if (!navigator.onLine) return bildir({ metin: "Güncellemeleri görmek için bağlantı gerekiyor." });
+    if (!destekVar()) return bildir({ metin: "Çevrimdışı kayıt henüz desteklenmiyor." });
     surumleriUnut();
-    const g = await guncellikDenetle();
+    const g = await guncellikDenetle().catch(() => null);
+    if (!g) return bildir({ metin: "İndirilen derslerin güncelliği doğrulanamadı." });
     await listeyiCiz();
     const metinler = [];
     if (g.guncellemeler.size) metinler.push(`${g.guncellemeler.size} derste güncelleme var.`);
