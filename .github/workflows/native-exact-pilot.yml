@@ -1,0 +1,68 @@
+name: Native Exact iOS pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-exact-pilot
+  cancel-in-progress: false
+jobs:
+  unsigned-pilot:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and generate pilot
+        run: |
+          node --test native/exact-pilot/prepare.test.mjs
+          node native/exact-pilot/prepare.mjs
+      - name: Check out pinned upstream compiler
+        uses: actions/checkout@v4
+        with:
+          repository: expo/exact
+          ref: 842725f1227875679d93fb16b789c4bc42624f7a
+          path: .exact-source
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Bootstrap pinned compiler
+        working-directory: .exact-source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '842725f1227875679d93fb16b789c4bc42624f7a'
+          xcodebuild -version
+          bun install --frozen-lockfile
+          rustup target add aarch64-apple-ios
+          cargo install --locked --path cli --root "$RUNNER_TEMP/exact-cli"
+          echo "$RUNNER_TEMP/exact-cli/bin" >> "$GITHUB_PATH"
+          cargo run --locked --release -p exact-apple-tool -- pack-dev-device "$RUNNER_TEMP/ios-host-device"
+      - name: Native compiler and unsigned iOS build
+        working-directory: native/exact-pilot/.generated
+        run: |
+          set -euo pipefail
+          exact --version
+          exact check ios
+          exact test
+          exact verify
+          exact build ios --profile app-drop --plan --json > build-plan.json
+          exact build ios --profile app-drop --unsigned --host-pack "$RUNNER_TEMP/ios-host-device"
+          find .exact/build/ios/device -type f -name '*.ipa' -size +0c -print -quit | grep -q .
+          find .exact/build/ios/device -type f -name '*.ipa' -exec shasum -a 256 {} \; > unsigned-ipa-sha256.txt
+      - name: Upload only unsigned pilot and receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-exact-unsigned-pilot
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            native/exact-pilot/.generated/source-receipt.json
+            native/exact-pilot/.generated/build-plan.json
+            native/exact-pilot/.generated/unsigned-ipa-sha256.txt
+            native/exact-pilot/.generated/.exact/build/ios/device/*.ipa
+          include-hidden-files: true
