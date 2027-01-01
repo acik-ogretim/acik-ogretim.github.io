@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { dersAciklamasi, jsonLdMetni, kanonikYol, kisalt, mutlakUrl } from "./seo";
 import { robotsMetni, YZ_TARAYICILARI } from "./robots";
-import { sitemapDiziniXml, sitemapXml } from "./site-haritasi";
+import { sitemapDiziniXml, sitemapXml, STATIK_SAYFALAR } from "./site-haritasi";
+import { STATIK_KARTLAR } from "./og/veri";
+import { GET as sitemapIndex } from "../pages/sitemap-index.xml";
+import { GET as sitemapAlias } from "../pages/sitemap.xml";
+import { llmsMetni } from "./llms";
 
 const SITE = "https://acik-ogretim.github.io/";
 
@@ -53,6 +57,21 @@ describe("jsonLdMetni", () => {
 });
 
 describe("site haritası ve robots.txt", () => {
+  it("dizinlenebilir bütün statik sayfalar bir paylaşım kartına sahip", () => {
+    for (const yol of STATIK_SAYFALAR.filter((y) => y !== "/")) {
+      expect(STATIK_KARTLAR[yol.replace(/^\/|\/$/g, "")], yol).toBeDefined();
+    }
+  });
+  it("standart sitemap.xml aynı index üreticisini kullanır", () => {
+    expect(sitemapAlias).toBe(sitemapIndex);
+  });
+  it("ajan metni isteğe bağlı GA4 ile çerezsiz sayacı ayırır", () => {
+    const metin = llmsMetni(SITE, [], []);
+    expect(metin).toContain("çerezsiz");
+    expect(metin).toContain("Google Analytics");
+    expect(metin).toContain("rıza");
+    expect(metin).not.toContain("hesap ve çerez yoktur");
+  });
   it("urlset ve dizin biçimi, & kaçışlı", () => {
     const x = sitemapXml(SITE, ["/", "/a&b/"]);
     expect(x).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>/);

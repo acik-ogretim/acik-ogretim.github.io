@@ -16,6 +16,11 @@ export const bin = (n: number) => sayi.format(n);
 export const STATIK_KARTLAR: Record<string, { baslik: string; baglam: string }> = {
   ara: { baslik: "Ders ve soru ara", baglam: "Tüm üniversitelerde arama" },
   rehber: { baslik: "Kullanım rehberi", baglam: "Portalı nasıl kullanırsın" },
+  takvim: { baslik: "Sınav ve akademik takvim", baglam: "Dört üniversite için tarihler" },
+  "takvim/anadolu-aof": { baslik: "Anadolu AÖF akademik takvimi", baglam: "Sınav ve dönem tarihleri" },
+  "takvim/ataturk-aof": { baslik: "ATA-AÖF akademik takvimi", baglam: "Sınav ve dönem tarihleri" },
+  "takvim/auzef": { baslik: "AUZEF akademik takvimi", baglam: "Sınav ve dönem tarihleri" },
+  "takvim/ankuzef": { baslik: "ANKUZEF akademik takvimi", baglam: "Sınav ve dönem tarihleri" },
   sohbet: { baslik: "Derse sor: yapay zekâ sohbeti", baglam: "Kendi anahtarınla, tarayıcında" },
   derslerim: { baslik: "Derslerim", baglam: "Kaldığın yerden devam et" },
   ilerleme: { baslik: "İlerleme", baglam: "Çalışma geçmişin" },

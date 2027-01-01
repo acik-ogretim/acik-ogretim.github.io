@@ -22,7 +22,7 @@ export function llmsMetni(site: Site, unis: KatalogUniversitesi[], araclar: Arac
     "",
     `> Türkiye'deki dört açık ve uzaktan öğretim fakültesinin (Anadolu AÖF, Atatürk AÖF, İstanbul AUZEF, Ankara ANKUZEF) öğrencileri için ücretsiz, üyeliksiz ve ticari olmayan çalışma portalı. ${toplamDers} dersin çıkmış sınav soruları ve alıştırmaları ünite ünite, doğru cevap ve açıklamayla yayımlanır.`,
     "",
-    "Site statik dosyalardan oluşur; hesap ve çerez yoktur, ziyaretler kişiyi tanımayan çerezsiz bir sayaçla sayılır. Öğrencinin çözüm kayıtları yalnız kendi tarayıcısında durur.",
+    "Site statik dosyalardan oluşur; üyelik gerekmez. Ziyaretler çerezsiz sayaçla ölçülür; isteğe bağlı Google Analytics yalnız açık rıza ile yüklenebilir ve analitik çerez kullanabilir. Öğrencinin çözüm kayıtları yalnız kendi tarayıcısında durur.",
     "",
     "Her üniversitenin dersleri kendi adres alanındadır (`/<üniversite>/<bölüm>/<ders>/`). Aynı adı taşıyan iki ders farklı üniversitelerdeyse içerikleri de ayrıdır; birinin sorularını ötekine bağlamayın. Birden çok bölümde okutulan ders tek sayfada, asıl bölümünün altında durur.",
     "",

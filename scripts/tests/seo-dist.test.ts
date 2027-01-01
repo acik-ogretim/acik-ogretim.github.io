@@ -45,6 +45,8 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
 
   it("site haritası dizinindeki her harita var; her adres 200 dönecek kanonik ve dizinlenebilir bir sayfa", () => {
     const dizin = oku(path.join(KOK, "sitemap-index.xml"));
+    expect(oku(path.join(KOK, "sitemap.xml"))).toBe(dizin);
+    expect(oku(path.join(KOK, "index.html"))).toContain('href="/sitemap.xml"');
     const haritalar = [...dizin.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(haritalar.length).toBeGreaterThan(1);
     let adres = 0;
@@ -107,6 +109,9 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
 
   it("llms.txt biçimi: H1, özet, bağlantılı listeler; llms-full.txt bütün özetlere bağlanır", () => {
     const l = oku(path.join(KOK, "llms.txt"));
+    expect(l).toContain("Google Analytics");
+    expect(l).toContain("rıza");
+    expect(l).not.toContain("hesap ve çerez yoktur");
     expect(l).toMatch(/^# .+\n\n> .+/);
     expect(l).toContain(`(${SITE}/llms-full.txt)`);
     expect(l).toMatch(/^## Optional$/m);
