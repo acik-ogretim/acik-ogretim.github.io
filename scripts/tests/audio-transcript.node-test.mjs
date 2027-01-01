@@ -26,3 +26,22 @@ test("no inferred ownership or invented audio SHA",async()=>{
   media.dokumKaniti.sesSha256="a".repeat(64);assert.equal((await ownedAudioTranscript(raw,scope,media)).length,2);
   media.dokumKaniti.yontem="eslesen-uretim-dokumu";assert.equal(await ownedAudioTranscript(raw,scope,media),undefined);
 });
+
+test("coalesces only zero-length lines sharing a real following interval without inventing times",async()=>{
+  const {groupZeroDurationTranscriptRows}=await import("../../src/lib/media-transcript.mjs");
+  const input=[{bas:0,bit:2,metin:"A"},{bas:2,bit:2,metin:"B",konusmaci:"Can"},{bas:2,bit:2,metin:"C",konusmaci:"Ayşe"},{bas:2,bit:10,metin:"D",konusmaci:"Can"}];
+  const out=groupZeroDurationTranscriptRows(input);
+  assert.deepEqual(out.rows.map(({bas,bit,metin})=>({bas,bit,metin})),[{bas:0,bit:2,metin:"A"},{bas:2,bit:10,metin:"B\nC\nD"}]);
+  assert.equal(out.rows[1].konusmaci,"");assert.deepEqual(out.groups[0].speakers,["Can","Ayşe","Can"]);
+  assert.deepEqual(timedTranscriptRows(out.rows,10,2),[{sec:0,title:"A"},{sec:2,title:"B\nC\nD"}]);
+  assert.equal(groupZeroDurationTranscriptRows(input.slice(0,3)),undefined);
+  assert.equal(groupZeroDurationTranscriptRows([...input.slice(0,3),{...input[3],bas:3}]),undefined);
+  assert.equal(groupZeroDurationTranscriptRows([{bas:1,bit:0,metin:"bad"}]),undefined);
+});
+
+test("audio-only alternate uses the same exact first-party scoped source boundary",async()=>{
+  const {scopedPublicAudioSource}=await import("../../src/lib/media-transcript.mjs");
+  const url="https://medya.zeki.website/ata-aof/psikoloji/uzun/unite-01.mp3";
+  assert.equal(scopedPublicAudioSource("ataturk-aof/psikoloji",url),true);
+  for(const other of [url+"?token=a",url.replace("/psikoloji/","/sosyoloji/"),url.replace("medya.zeki.website","evil.example"),url.replace(".mp3",".mp4")])assert.equal(scopedPublicAudioSource("ataturk-aof/psikoloji",other),false);
+});

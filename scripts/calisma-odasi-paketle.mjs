@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url";
 import { decode } from "he";
 import { konuyaEsle as hizalaKonu } from "./lib/konu-esle.mjs";
 import { writtenTopic } from "./lib/konu-anlatimi-kaynak.mjs";
+import { ownedAudioTranscript, scopedPublicAudioSource } from "../src/lib/media-transcript.mjs";
 import { soruTanitiminiTemizle } from "../src/lib/soru-tanitimi.ts";
 import { bookReferenceSchema } from "../src/lib/question-source-reference.ts";
 
@@ -481,8 +482,13 @@ async function paketle(ders) {
         hizalaKonu(satirlar, adayKonular(x, konuListesi), {});
       }
       sesSatirlari.set(x.id, { sure: x.sure ?? 0, satirlar });
-      if (videoParcasi.has(x.id)) continue;
-      videolar.push({ kod: x.id, ortam: "ses", tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: x.kaynak, sure: x.sure ?? null, unite: x.unite, kapak: x.kapak, satirlar });
+      // Keep the existing combined video and its transcript; the exact public audio
+      // is also a listening alternative. Do not give that audio unverified captions.
+      const alternatif = videoParcasi.has(x.id);
+      if (alternatif && !scopedPublicAudioSource(UNI + "/" + ders, x.kaynak)) continue;
+      const sesDokumu = alternatif && !(await ownedAudioTranscript(d, UNI + "/" + ders, x)) ? [] : satirlar;
+      videolar.push({ kod: x.id, ortam: "ses", tur: x.cesit ?? "uzun-anlatim", baslik: x.baslik, yt: x.kaynak, url: x.kaynak, sure: x.sure ?? null, unite: x.unite, kapak: x.kapak, satirlar: sesDokumu,
+        ...(d?.sourceEvidence?.unitBinding === "unresolved" ? { acikUnite: true } : {}) });
     }
     for (const x of kayitlarM) {
       if (x.tur !== "youtube" || !x.kaynak || dislananVideo(UNI, ders, x.kaynak)) continue;

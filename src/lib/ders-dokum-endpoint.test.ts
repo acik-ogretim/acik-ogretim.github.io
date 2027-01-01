@@ -63,3 +63,11 @@ it("reuses exact owned legacy transcript pointers without duplicate files", asyn
   expect(paths.some(p => p.params.media === "youtube--kGcQMR_SB8")).toBe(true);
   expect(paths.some(p => p.params.media === "youtube-RWIiYVSh4H0")).toBe(true);
 });
+
+it("publishes recovered exact production transcripts but retains the bad duration hold", async () => {
+  const paths = new Set((await getStaticPaths()).map(p => `${p.params.university}/${p.params.course}/${p.params.media}`));
+  for (const id of ["02", "04", "05", "07"]) expect(paths.has(`ataturk-aof/psikoloji/ses-uzun-unite-${id}`)).toBe(true);
+  expect(paths.has("ataturk-aof/psikoloji/ses-uzun-unite-01")).toBe(false);
+  expect(paths.has("ataturk-aof/hukukun-temel-kavramlari/ses-uzun-unite-07")).toBe(true);
+  expect(paths.has("auzef/anne-baba-egitimi/ses-e7a79308c07e-unite-01-05-ozel-ozet-podcast")).toBe(true);
+});
