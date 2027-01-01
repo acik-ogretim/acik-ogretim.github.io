@@ -1,4 +1,5 @@
 ---
+import PageDataLinks from "../../components/PageDataLinks.astro";
 import { dereceAdi } from "../../lib/derece";
 import { programFamilyOf } from "../../lib/program-families";
 import Simge from "../../components/Simge.astro";
@@ -71,6 +72,7 @@ const pageSections = [...semesterSections, ...poolSections];
 ---
 
 <Layout
+  markdown={`/${university.id}/${department.id}/llms.txt`}
   title={`${department.name} (${dereceAdi(department.degree)}) - ${university.shortName}`}
   description={`${university.name} ${department.name} (${dereceAdi(department.degree)}) programının ${allCourses.length} dersi için dönem dönem çıkmış sorular, alıştırmalar ve açıklamalı çözümler. Ücretsiz çalışma portalı.`}
   noindex={soruluIdler.size === 0}
@@ -361,6 +363,7 @@ const pageSections = [...semesterSections, ...poolSections];
       <div id="noResults" hidden></div>
     </div>
   </div>
+<div class="container-base px-4"><PageDataLinks links={[{ href: `/${university.id}/${department.id}/llms.txt`, label: "Metin dizini", type: "text/markdown" }, { href: `/ajan/${university.id}/${department.id}/index.json`, label: "Program verileri (JSON)" }]} /></div>
 </Layout>
 
 <script>

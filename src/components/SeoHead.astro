@@ -53,8 +53,8 @@ const gorselAlt = kart ? await ogAlt(kart) : `${SITE_ADI} logosu`;
 <meta name="twitter:description" content={metin} />
 <meta name="twitter:image" content={gorsel} />
 <meta name="twitter:image:alt" content={gorselAlt} />
-<link rel="describedby" href="/llms.txt" type="text/plain" />
-{markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Ders özeti (Markdown)" />}
+<link rel="describedby" href={markdown ?? "/llms.txt"} type="text/markdown" />
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Sayfanın metin ve veri dizini (Markdown)" />}
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 {jsonLd && <script type="application/ld+json" set:html={jsonLdMetni(jsonLd)} />}
 

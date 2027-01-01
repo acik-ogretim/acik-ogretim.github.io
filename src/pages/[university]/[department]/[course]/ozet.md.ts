@@ -4,17 +4,20 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { getDersIcerik, getKitapKonulari, getKitapUniteAdlari, getQuestions } from "../../../../lib/api";
 import { dereceAdi } from "../../../../lib/derece";
 import { dersOzetiMetni, type OzetUnitesi } from "../../../../lib/ders-ozeti";
-import { courseDepartments } from "../../../../lib/kanonik";
+import { ORTAK_BOLUM_ID, courseDepartments } from "../../../../lib/kanonik";
+import { calismaOdalari } from "../../../../lib/calisma-odasi/odalar";
 import { katalog, metinYaniti, type KatalogDersi } from "../../../../lib/site-haritasi";
 import { uniteBasligi } from "../../../../lib/unite-basligi";
 
-export const getStaticPaths = (async () =>
-  (await katalog()).flatMap((k) =>
-    k.dersler.map((d) => ({ params: { university: d.uni.id, department: d.bolum.id, course: d.ders.id }, props: { d } })),
-  )) satisfies GetStaticPaths;
+export const getStaticPaths = (async () => {
+  const odalar = await calismaOdalari();
+  return (await katalog()).flatMap((k) =>
+    k.dersler.map((d) => ({ params: { university: d.uni.id, department: d.bolum.id, course: d.ders.id }, props: { d, calismaYolu: odalar.get(`${d.uni.id}/${d.ders.id}`) } })),
+  );
+}) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ site, props }) => {
-  const { d } = props as { d: KatalogDersi };
+  const { d, calismaYolu } = props as { d: KatalogDersi; calismaYolu?: string };
   const { uni, bolum, ders } = d;
   const [sorular, icerik, kitap, kitapAdlari, bolumler] = await Promise.all([
     getQuestions(uni.id, ders.id),
@@ -49,7 +52,10 @@ export const GET: APIRoute = async ({ site, props }) => {
     donem: ders.semester,
     universite: uni.name,
     fakulte: uni.faculty,
-    bolumler: (bolumler.get(`${uni.id}/${ders.id}`) ?? [{ id: bolum.id, ad: bolum.name }]).map((b) => b.ad),
+    bolumler: (bolumler.get(`${uni.id}/${ders.id}`) ?? (bolum.id === ORTAK_BOLUM_ID ? [] : [{ id: bolum.id, ad: bolum.name }])).map((b) => b.ad),
+    ortakMi: bolum.id === ORTAK_BOLUM_ID,
+    ...(sorular.length ? { veriDizini: `/ders/${uni.id}/${ders.id}/index.json` } : {}),
+    ...(calismaYolu ? { calismaYolu, calismaPaket: `/calisma-veri/${uni.id}/${ders.id}/paket.json` } : {}),
     derece: dereceAdi(bolum.degree),
     amac: icerik?.amac,
     resmiSayfa: icerik?.url,

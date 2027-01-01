@@ -33,7 +33,7 @@ export const YZ_TARAYICILARI = [
 export const KAPALI_YOLLAR = ["/veri/"] as const;
 
 export function robotsMetni(site: URL | string | undefined): string {
-  const kurallar = ["Allow: /", ...KAPALI_YOLLAR.map((y) => `Disallow: ${y}`)];
+  const kurallar = ["Allow: /", ...KAPALI_YOLLAR.map((y) => `Disallow: ${y}`), "Allow: /veri/dersler.json$"];
   return [
     "# Açık Öğretim Portal: ücretsiz ve ticari olmayan bir çalışma sitesi.",
     "# Arama motorları ve yapay zekâ tarayıcıları siteyi tarayabilir. Ders özetleri için /llms.txt dosyasına bakın.",

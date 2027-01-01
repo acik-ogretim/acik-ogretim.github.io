@@ -43,6 +43,25 @@ describe("ders özeti", () => {
     expect(sinavYillari(sorular)).toEqual([2019, 2021, 2023]);
   });
 
+  it("ortak dersin ilk programına yanlış aidiyet vermez, program listesini altıyla sınırlar", () => {
+    const m = dersOzetiMetni("https://acik-ogretim.github.io", {
+      yol: "/anadolu-aof/ortak/gorsel-kultur/", dersAdi: "Görsel Kültür", donem: 4,
+      universite: "Anadolu Üniversitesi", fakulte: "Açıköğretim Fakültesi",
+      bolumler: ["Emlak Yönetimi", "A", "B", "C", "D", "E", "F"], derece: "Ön Lisans", ortakMi: true,
+      veriDizini: "/ders/anadolu-aof/gorsel-kultur/index.json",
+      calismaYolu: "/anadolu-aof/ortak/gorsel-kultur/calisma/",
+      calismaPaket: "/calisma-veri/anadolu-aof/gorsel-kultur/paket.json",
+      uniteler: [], sorular: [],
+    });
+    expect(m).toContain("> Anadolu Üniversitesi Görsel Kültür dersi");
+    expect(m).not.toContain("Emlak Yönetimi programının");
+    expect(m).toContain("7 program (Emlak Yönetimi, A, B, C, D, E; tüm programlar ders sayfasında)");
+    expect(m).not.toContain("Ön Lisans");
+    expect(m).not.toContain("zorunlu");
+    expect(m).toContain("https://acik-ogretim.github.io/ders/anadolu-aof/gorsel-kultur/index.json");
+    expect(m).toContain("https://acik-ogretim.github.io/calisma-veri/anadolu-aof/gorsel-kultur/paket.json");
+  });
+
   it("metin künye, üniteler, en çok üç örnek ve atıf içerir; bütün soruları içermez", () => {
     const m = dersOzetiMetni("https://acik-ogretim.github.io", {
       yol: "/auzef/bolum/ders/",

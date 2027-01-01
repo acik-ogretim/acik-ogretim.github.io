@@ -40,6 +40,7 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
     const r = oku(path.join(KOK, "robots.txt"));
     expect(r).toMatch(/^Sitemap: https:\/\/\S+\/sitemap-index\.xml$/m);
     expect(r).toContain("User-agent: *\nAllow: /\nDisallow: /veri/");
+    expect(r).toContain("Allow: /veri/dersler.json$");
     expect(r).not.toMatch(/Disallow: \/\s*$/m);
   });
 
@@ -142,6 +143,39 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
     const ozetler = [...tam.matchAll(/\[özet\]\(([^)]+)\)/g)].map((m) => m[1]);
     expect(ozetler.length).toBeGreaterThan(0);
     for (const u of ozetler) expect(fs.existsSync(urldenDosya(u)), u).toBe(true);
+    const metinler = [...tam.matchAll(/\[metin dizini\]\(([^)]+)\)/g)].map(m => m[1]);
+    expect(metinler).toHaveLength(ozetler.length);
+    for (const u of metinler) expect(fs.existsSync(urldenDosya(u)), u).toBe(true);
+    const dizinler = [...tam.matchAll(/\[JSON\]\(([^)]+)\)/g)].map((m) => m[1]);
+    expect(dizinler.length).toBeGreaterThan(0);
+    for (const u of dizinler) expect(fs.existsSync(urldenDosya(u)), u).toBe(true);
+    for (const u of ozetler) {
+      const md = oku(urldenDosya(u));
+      for (const [, adres] of md.matchAll(/^- (?:Ders|Çalışma odası) veri dizini \(JSON\): (https:\/\/[^\s]+)$/gm))
+        expect(fs.existsSync(urldenDosya(adres)), adres).toBe(true);
+    }
+  });
+
+  it("sayfaya özel görünür JSON bağlantıları gerçek dosyalardır, kişisel sayfada yoktur", () => {
+    let dersler = 0;
+    let odalar = 0;
+    for (const f of htmller) {
+      const html = oku(f);
+      const links = html.match(/<nav[^>]*aria-label="Ajanlar için veri"[^>]*>[\s\S]*?<\/nav>/g) ?? [];
+      for (const nav of links) {
+        const hedefler = [...nav.matchAll(/<a[^>]*href="([^"]+)"[^>]*>/g)].map(m => m[1]);
+        expect(hedefler.length, f).toBeGreaterThan(0);
+        for (const href of hedefler) expect(fs.existsSync(urldenDosya(new URL(href, SITE).href)), f + " " + href).toBe(true);
+        if (nav.includes("Ders verileri (JSON)")) dersler++;
+        if (nav.includes("Çalışma odası verileri (JSON)")) odalar++;
+      }
+    }
+    expect(dersler).toBeGreaterThan(0);
+    if (htmller.some(f => f.includes("/calisma/") && oku(f).includes('id="co"'))) expect(odalar).toBeGreaterThan(0);
+    for (const p of ["derslerim", "ayarlar", "yedek"]) {
+      const f = path.join(KOK, p, "index.html");
+      if (fs.existsSync(f)) expect(oku(f)).not.toContain('aria-label="Ajanlar için veri"');
+    }
   });
 
   it("ders özetleri en çok üç örnek soru taşır; üretilen metinde uzun ve orta çizgi yok", () => {

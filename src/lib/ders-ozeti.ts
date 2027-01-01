@@ -25,7 +25,11 @@ export type DersOzetiGirdisi = {
   universite: string;
   fakulte: string;
   bolumler: string[];
+  ortakMi?: boolean;
   derece: string;
+  veriDizini?: string;
+  calismaYolu?: string;
+  calismaPaket?: string;
   amac?: string;
   resmiSayfa?: string;
   guncel?: boolean;
@@ -77,16 +81,27 @@ export function dersOzetiMetni(site: Site, d: DersOzetiGirdisi): string {
   const sayac = new Map<number, number>();
   for (const q of d.sorular) sayac.set(q.unitNumber, (sayac.get(q.unitNumber) ?? 0) + 1);
 
+  const ortak = d.ortakMi || d.bolumler.length > 1;
+  const programSayisi = d.bolumler.length;
+  const programlar = [...new Set(d.bolumler)].slice(0, 6);
+  const programSatiri = ortak
+    ? programSayisi > 0
+      ? `- Bu dersi okutan programlar: ${programSayisi} program (${programlar.join(", ")}${programSayisi > programlar.length ? "; tüm programlar ders sayfasında" : ""})`
+      : "- Ortak ders; program eşleşmeleri doğrulanmadı"
+    : d.bolumler.length ? `- Bölüm: ${d.bolumler[0]} (${d.derece})` : null;
   const kunye = [
     `- Üniversite: ${d.universite} ${d.fakulte}`,
-    `- Bölüm: ${d.bolumler.join(", ")} (${d.derece})`,
+    programSatiri,
     d.kod ? `- Ders kodu: ${d.kod}` : null,
-    `- Dönem: ${d.donem}`,
+    ortak ? `- Katalogdaki dönem: ${d.donem} (programlara göre değişebilir)` : `- Dönem: ${d.donem}`,
     `- Soru: ${d.sorular.length} (${cikmis} çıkmış soru, ${d.sorular.length - cikmis} alıştırma)`,
     yillar.length ? `- Sınav yılları: ${yillar[0]}${yillar.length > 1 ? `-${yillar[yillar.length - 1]}` : ""}` : null,
     d.guncel === false ? "- Not: ders güncel müfredatta yer almıyor" : null,
     `- Ders sayfası: ${url}`,
     `- Materyaller: ${url}materyaller/`,
+    d.veriDizini ? `- Ders veri dizini (JSON): ${mutlakUrl(site, d.veriDizini)}` : null,
+    d.calismaYolu ? `- Çalışma odası: ${mutlakUrl(site, d.calismaYolu)}` : null,
+    d.calismaPaket ? `- Çalışma odası veri dizini (JSON): ${mutlakUrl(site, d.calismaPaket)}` : null,
     d.resmiSayfa ? `- Resmî ders sayfası: ${d.resmiSayfa}` : null,
   ].filter((x): x is string => x !== null);
 
@@ -118,7 +133,7 @@ export function dersOzetiMetni(site: Site, d: DersOzetiGirdisi): string {
   return [
     `# ${d.dersAdi}`,
     "",
-    `> ${d.universite} ${d.bolumler[0] ?? ""} programının ${d.dersAdi} dersi için ${SITE_ADI} çalışma sayfasının özeti. Bütün sorular, doğru cevaplar ve açıklamalar ders sayfasındadır.`,
+    `> ${d.universite}${!ortak && d.bolumler[0] ? ` ${d.bolumler[0]} programının` : ""} ${d.dersAdi} dersi için ${SITE_ADI} çalışma sayfasının özeti. Bütün sorular, doğru cevaplar ve açıklamalar ders sayfasındadır.`,
     "",
     ...kunye,
     "",

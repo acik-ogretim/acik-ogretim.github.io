@@ -1,6 +1,7 @@
 // llms.txt (llmstxt.org): a short Markdown map of the site for language models and agents, and
 // llms-full.txt with every course link. Built from the same catalog as the sitemaps.
 import { dereceAdi } from "./derece";
+import { ORTAK_BOLUM_ID } from "./kanonik";
 import { SITE_ADI, mutlakUrl } from "./seo";
 import { SITEMAP_DIZINI, type KatalogUniversitesi } from "./site-haritasi";
 
@@ -32,7 +33,9 @@ export function llmsMetni(site: Site, unis: KatalogUniversitesi[], araclar: Arac
     "- Üniversite sayfası `/<üniversite>/`: lisans, ön lisans ve diğer programlar.",
     "- Bölüm sayfası `/<üniversite>/<bölüm>/`: dönem dönem dersler.",
     "- Ders sayfası `/<üniversite>/<bölüm>/<ders>/`: dersin bütün soruları ünite sırasıyla. `#unite-3` üçüncü üniteye, `#question-3-0` o ünitenin ilk sorusuna gider.",
-    "- Ders özeti `/<üniversite>/<bölüm>/<ders>/ozet.md`: ünite başlıkları, kitap konuları, soru sayıları ve birkaç örnek soru (Markdown).",
+    "- Ders özeti `/<üniversite>/<bölüm>/<ders>/ozet.md`: ünite başlıkları, kitap konuları, soru sayıları, birkaç örnek soru ve mevcut veri dizinlerine bağlantı (Markdown).",
+    "- Ders veri dizini `/ders/<üniversite>/<ders>/index.json`: ünite, medya ve dosya adresleri; yalnız mevcut paketlerde. İhtiyaç duyulan üniteyi açın, bütün soru bankasını toplu kopyalamayın.",
+    `- [Çalışma odaları](${u("/calisma/")}): yayınlanmış odaların listesi. Ders özetindeki varsa oda veri dizini (JSON) mevcut manifest ve ünite dosyalarına işaret eder.`,
     "- Video izleme sayfası `/video/<video-kimliği>/`: doğrulanmış video bilgisi, oynatıcı ve ilgili ders bağlantısı.",
     "- Materyaller `/<üniversite>/<bölüm>/<ders>/materyaller/`: üniversitenin resmî kitap, özet ve video bağlantıları.",
     `- [Arama](${u("/ara/")}): \`?q=\` ile ders ve bölüm arar.`,
@@ -43,11 +46,13 @@ export function llmsMetni(site: Site, unis: KatalogUniversitesi[], araclar: Arac
     "",
     "## Üniversiteler",
     "",
-    ...unis.map((k) => `- [${k.uni.name} ${k.uni.faculty}](${u(k.yol)}): ${k.bolumler.length} program, ${k.dersler.length} ders`),
+    ...unis.map((k) => `- [${k.uni.name} ${k.uni.faculty}](${u(`${k.yol}llms.txt`)}): ${k.bolumler.length} program, ${k.dersler.length} ders · [sayfa](${u(k.yol)})`),
     "",
     "## Ders listesi",
     "",
-    `- [Bütün dersler](${u("/llms-full.txt")}): her dersin sayfası ve Markdown özeti, üniversite ve bölüme göre`,
+    `- [Portal veri hiyerarşisi (JSON)](${u("/ajan/index.json")}): üniversite, program ve mevcut ders veri dizinlerine sayfa sayfa ilerleyin.`,
+    `- [Bütün dersler](${u("/llms-full.txt")}): her kanonik dersin sayfası, Markdown özeti ve mevcut JSON veri dizini, üniversite ve bölüme göre`,
+    `- [Ders arama kataloğu (JSON)](${u("/veri/dersler.json")}): isteğe bağlı daha büyük dosya; program-ders eşleşme satırları, aynı ders birden fazla listede yer alabilir. Soru metni içermez.`,
     "",
     "## Tarayıcı içi ajan araçları (deneysel)",
     "",
@@ -65,12 +70,12 @@ export function llmsMetni(site: Site, unis: KatalogUniversitesi[], araclar: Arac
   ].join("\n");
 }
 
-export function llmsTamMetni(site: Site, unis: KatalogUniversitesi[]): string {
+export function llmsTamMetni(site: Site, unis: KatalogUniversitesi[], paketler: ReadonlySet<string> = new Set()): string {
   const u = (y: string) => mutlakUrl(site, y);
   const satirlar = [
     `# ${SITE_ADI}: bütün dersler`,
     "",
-    "> Her satır bir ders sayfasıdır; satır sonundaki “özet” bağlantısı aynı dersin Markdown özetidir (ünite başlıkları, soru sayıları, örnek sorular). Dersler üniversiteye ve bölüme göre gruplanır; her üniversitenin dersi yalnız kendi başlığı altındadır.",
+    "> Her satır bir ders sayfasıdır; satırdaki “JSON” varsa aynı dersin tam veri dizinidir; ünite, soru, anlatım ve medya dosyalarına işaret eder. “Özet” mevcut Markdown önizlemesidir. Dersler üniversiteye ve bölüme göre gruplanır; her üniversitenin dersi yalnız kendi başlığı altındadır.",
     "",
     ATIF,
     "",
@@ -83,10 +88,13 @@ export function llmsTamMetni(site: Site, unis: KatalogUniversitesi[]): string {
         (x, y) => x.ders.semester - y.ders.semester || x.ders.name.localeCompare(y.ders.name, "tr"),
       );
       if (dersler.length === 0) continue;
-      satirlar.push(`### ${b.bolum.name} (${dereceAdi(b.bolum.degree)})`, "");
+      satirlar.push(b.bolum.id === ORTAK_BOLUM_ID ? "### Ortak dersler" : `### ${b.bolum.name} (${dereceAdi(b.bolum.degree)})`, "");
       for (const d of dersler) {
         const kod = d.ders.code ? `${d.ders.code}, ` : "";
-        satirlar.push(`- [${d.ders.name}](${u(d.yol)}): ${kod}${d.ders.semester}. dönem · [özet](${u(`${d.yol}ozet.md`)})`);
+        const id = `${k.uni.id}/${d.ders.id}`;
+        const donem = b.bolum.id === ORTAK_BOLUM_ID ? "ortak ders" : `${d.ders.semester}. dönem`;
+        const dizin = paketler.has(id) ? ` · [JSON](${u(`/ders/${id}/index.json`)})` : "";
+        satirlar.push(`- [${d.ders.name}](${u(d.yol)}): ${kod}${donem}${dizin} · [metin dizini](${u(`${d.yol}llms.txt`)}) · [özet](${u(`${d.yol}ozet.md`)})`);
       }
       satirlar.push("");
     }

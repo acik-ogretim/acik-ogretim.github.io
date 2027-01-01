@@ -1,4 +1,5 @@
 ---
+import PageDataLinks from "../components/PageDataLinks.astro";
 import type { SimgeAdi } from "../lib/simge";
 import Simge from "../components/Simge.astro";
 import Layout from '../layouts/Layout.astro';
@@ -548,6 +549,7 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
       </div>
     </div>
   </section>
+  <div class="container-base px-4"><PageDataLinks links={[{ href: "/llms.txt", label: "Metin dizini", type: "text/markdown" }, { href: "/ajan/index.json", label: "Portal verileri (JSON)" }]} /></div>
 </Layout>
 
 

@@ -7,6 +7,7 @@ import Layout from "../../../layouts/Layout.astro";
 import "../../../styles/soru-karti.css";
 import CourseMedia from "../../../components/CourseMedia.astro";
 import CoursePrograms from "../../../components/CoursePrograms.astro";
+import PageDataLinks from "../../../components/PageDataLinks.astro";
 import { courseMedia } from "../../../lib/ders-medyasi";
 import { Check, ChevronRight, MessageCircle, MessageSquare, TriangleAlert, Volume2, X } from "lucide-react";
 import { createElement } from "react";
@@ -180,7 +181,7 @@ const dersJsonLd = graf(
   description={sayfaAciklamasi}
   noindex={questions.length === 0}
   jsonLd={dersJsonLd}
-  markdown={questions.length > 0 ? `${coursePath(university.id, primaryDept, course.id)}/ozet.md` : undefined}
+  markdown={questions.length > 0 ? `${coursePath(university.id, primaryDept, course.id)}/llms.txt` : undefined}
   sekmeler={false}
 >
   <Fragment set:html={iconSprite} />
@@ -373,6 +374,8 @@ const dersJsonLd = graf(
           })
         }
       </article>
+
+      <PageDataLinks links={questions.length > 0 ? [{ href: `${coursePath(university.id, primaryDept, course.id)}/llms.txt`, label: "Metin dizini", type: "text/markdown" }, { href: `/ders/${university.id}/${course.id}/index.json`, label: "Ders verileri (JSON)" }] : []} />
 
       <div
         class="hidden print-footer mt-8 text-center border-t border-line pt-4 text-xs text-ink-muted break-inside-avoid"

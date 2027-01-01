@@ -1,4 +1,5 @@
 ---
+import PageDataLinks from "../components/PageDataLinks.astro";
 import { dereceAdi } from "../lib/derece";
 import { programFamilies } from "../lib/program-families";
 import type { SimgeAdi } from "../lib/simge";
@@ -131,6 +132,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
 ---
 
 <Layout
+  markdown={`/${university.id}/llms.txt`}
   title={university.name}
   description={`${university.name} ${university.faculty ?? ""} öğrencileri için ${programCount} programın çıkmış soruları, ünite ünite alıştırmaları ve açıklamalı çözümleri. Ücretsiz ve üyeliksiz.`.replace(/\s+/g, " ")}
   jsonLd={graf(kirintiListesi(Astro.site, [{ ad: "Ana Sayfa", yol: "/" }, { ad: university.shortName, yol: `/${university.id}/` }]))}
@@ -492,5 +494,6 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
         );
       </script>
     </div>
-  </div></Layout
+  </div><div class="container-base px-4"><PageDataLinks links={[{ href: `/${university.id}/llms.txt`, label: "Metin dizini", type: "text/markdown" }, { href: `/ajan/${university.id}/index.json`, label: "Üniversite verileri (JSON)" }]} /></div>
+</Layout
 >

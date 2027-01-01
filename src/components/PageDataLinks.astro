@@ -1,0 +1,21 @@
+---
+interface Props {
+  links: readonly { href: string; label: string; type?: "text/markdown" | "application/json" }[];
+}
+const { links } = Astro.props;
+---
+{links.length > 0 && (
+  <nav class="page-data-links" aria-label="Ajanlar için veri">
+    <span>Ajanlar için veri</span>
+    <ul>
+      {links.map(({ href, label, type = "application/json" }) => <li><a href={href} type={type}>{label}</a></li>)}
+    </ul>
+  </nav>
+)}
+<style>
+  .page-data-links { margin-top: 24px; border-top: 1px solid var(--border-color); padding: 10px 0 12px; color: var(--text-color-muted); font-size: .8rem; line-height: 1.5; }
+  .page-data-links > span { font-weight: 600; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0; margin: 0; }
+  a { display:inline-flex; min-height:44px; align-items:center; color: var(--primary-color); text-decoration: underline; text-underline-offset: .18em; }
+  @media print { .page-data-links { display:none; } }
+</style>

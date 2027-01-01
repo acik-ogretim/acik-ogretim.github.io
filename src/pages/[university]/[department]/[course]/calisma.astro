@@ -4,6 +4,7 @@
 // Veri: public/calisma/<uni>/<ders>/manifest.json + unite-NN.json (scripts/calisma-odasi-paketle.mjs).
 // Davranış: src/scripts/calisma-odasi.ts ve src/components/CalismaOdasiUnite.tsx.
 import Layout from "../../../../layouts/Layout.astro";
+import PageDataLinks from "../../../../components/PageDataLinks.astro";
 import Simge from "../../../../components/Simge.astro";
 import { git411uLateRecordings } from "../../../../lib/git411u-live";
 import { eskiCalismaOdasi, getCourses, getUniversities } from "../../../../lib/api";
@@ -95,6 +96,8 @@ const calismaKitabi = manifest.uni === "anadolu-aof"
       (m) => String(m.id ?? "").startsWith("acik-ogretim") || m.url.startsWith("/indir/"),
     )
   : undefined;
+const kanonikOdaBolum = (await canonicalDepartments()).get(`${manifest.uni}/${manifest.ders}`) ?? bolumId;
+const odaMetni = `${coursePath(manifest.uni, kanonikOdaBolum, manifest.ders)}/calisma/llms.txt`;
 const veriAdresi = `/calisma/${manifest.uni}/${manifest.ders}/manifest.json`;
 // Ders bilgisi (ders-kitaplari canli/ders-bilgisi.md): GİT411U'da kitabın "Bu Dersin Değerlendirmesi" bölümüyle aynı metin.
 // İlk başlık özet satırına çıkar, gövde açılır kutuda; dış bağlantılar yeni sekmede açılır.
@@ -134,7 +137,7 @@ const dersBilgisiHtml = dersBilgisiMd
 const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter", "Trash2", "Check", "X", "ChevronLeft", "ChevronRight", "ArrowRight", "WifiOff", "Play", "Link", "ExternalLink", "ListChecks", "Star", "Copy", "StickyNote", "Search", "Printer", "ArrowDown", "ChevronDown", "Headphones", "Pause", "RotateCcw", "RotateCw", "AudioLines", "Square", "Maximize2", "Minimize2", "PictureInPicture2"];
 ---
 
-<Layout noindex sekmeler={false} title={`${dersAdi} (${dersKodu}) çalışma odası · ${uniAdi}`} description={`${uniAdi} ${bolumAdi} ${dersAdi} (${dersKodu}) dersi için özet video, zaman kodlu döküm ve konu anlatımı.`}>
+<Layout noindex markdown={odaMetni} sekmeler={false} title={`${dersAdi} (${dersKodu}) çalışma odası · ${uniAdi}`} description={`${uniAdi} ${bolumAdi} ${dersAdi} (${dersKodu}) dersi için özet video, zaman kodlu döküm ve konu anlatımı.`}>
   <div class={`co${manifest.medyalar.length ? "" : " co-videosuz"}`} id="co" data-ders={manifest.ders} data-ders-adi={dersAdi} data-uni={manifest.uni} data-ders-yolu={dersYolu} data-kitap-indir={calismaKitabi?.url} data-kitap-baslik={calismaKitabi?.title}>
     <header class="co-ust">
       <a href={dersYolu} class="co-geri" aria-label="Ders sayfasına dön"><Simge ad="ChevronLeft" size={22} /></a>
@@ -221,6 +224,11 @@ const simgeler: SimgeAdi[] = ["BookOpen", "CircleHelp", "FileText", "Highlighter
 
       <div class="co-sag">
         <div id="co-unite-kok" class="co-unite-kok"></div>
+        <PageDataLinks links={[
+          { href: odaMetni, label: "Metin dizini", type: "text/markdown" },
+          { href: veriAdresi, label: "Çalışma odası verileri (JSON)" },
+          { href: `/calisma-veri/${manifest.uni}/${manifest.ders}/paket.json`, label: "Ünite dosyaları (JSON)" },
+        ]} />
       </div>
     </div>
 
