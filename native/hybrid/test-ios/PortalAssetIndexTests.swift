@@ -46,6 +46,16 @@ import CryptoKit
         let recoveredData = try Data(contentsOf: recovered)
         require(recoveredData == served, "corrupt cache repaired from signed route")
         require(store.localFile("foreign/index.html") == nil, "unknown path rejected")
-        print("Swift native path + exact raw/served SHA + local compressed route PASS (no network)")
+        let cache = PortalPackageCache(store:store)
+        try cache.put(namespace:"ao-ders-v1",key:"/auzef/cocuk-gelisimi/real/",asset:"/auzef/cocuk-gelisimi/real/",metadata:nil)
+        let meta = #"{"v":1,"uni":"auzef","ders":"real","durum":"tamam"}"#
+        try cache.put(namespace:"ao-ders-v1",key:"/__cevrimdisi__/auzef/real.json",asset:nil,metadata:meta)
+        let reopened=PortalPackageCache(store:store)
+        require(reopened.keys(namespace:"ao-ders-v1").count == 2, "native membership persists on reopen")
+        require(reopened.row(namespace:"ao-ders-v1", key:"/__cevrimdisi__/auzef/real.json")?.metadata == meta, "metadata persists")
+        do { _ = try reopened.removeBinding(namespace:"ao-ders-v1",key:"/__cevrimdisi__/auzef/real.json"); fatalError("metadata deletion allowed") } catch {}
+        do { try reopened.put(namespace:"ao-ders-v1",key:"/__cevrimdisi__/auzef/real.json",asset:nil,metadata:#"{"v":1,"uni":"auzef","ders":"real","password":"private"}"#);fatalError("arbitrary private data accepted") } catch {}
+        require(reopened.row(namespace:"ao-ders-v1", key:"/__cevrimdisi__/auzef/real.json")?.metadata == meta, "old state preserved")
+        print("Swift native path + exact raw/served SHA + local compressed route and package membership PASS (no network)")
     }
 }

@@ -43,7 +43,7 @@ final class PortalAssetStore: @unchecked Sendable {
         let entry = try index.entry(path)
         if let local = localFile(path) { return local }
         // A corrupt bundled asset cannot be silently replaced by network bytes.
-        guard !entry.bundled, !path.hasSuffix(".html"), let origin = URL(string: index.origin) else { throw PortalAssetError.corrupt }
+        guard !entry.bundled, path.range(of: #"\.(html|m?js|css|wasm)$"#, options: [.regularExpression,.caseInsensitive]) == nil, let origin = URL(string: index.origin) else { throw PortalAssetError.corrupt }
         let url = origin.appendingPathComponent(path)
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.httpMethod = "GET"

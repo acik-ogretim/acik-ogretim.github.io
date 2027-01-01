@@ -36,7 +36,7 @@ function eligible(rel) {
 }
 function shell(rel, universities) {
   const parts = rel.split("/");
-  return CORE.has(rel) || rel.startsWith("_astro/") || rel.startsWith("cevrimdisi-surum/") ||
+  return CORE.has(rel) || /\.(?:m?js|css|wasm)$/i.test(rel) || rel.startsWith("_astro/") || rel.startsWith("cevrimdisi-surum/") ||
     (parts.length === 1 && !rel.endsWith(".json") && !rel.endsWith(".js") && !rel.endsWith(".mjs") && !rel.endsWith(".html")) ||
     (parts.at(-1) === "index.html" && (parts.length <= 2 || (parts.length === 3 && (universities.has(parts[0]) || parts[0] === "takvim"))));
 }

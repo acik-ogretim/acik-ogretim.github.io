@@ -3,6 +3,7 @@ import { App } from "@capacitor/app";
 import { Haptics, NotificationType } from "@capacitor/haptics";
 import { Network } from "@capacitor/network";
 import { Share } from "@capacitor/share";
+import { packagePort } from "./package-port.js";
 const nativeStore = registerPlugin("PortalStore");
 /* Loaded at document start only inside the installed app; ordinary web and PWA builds are unchanged. */
 (() => {
@@ -45,6 +46,7 @@ const nativeStore = registerPlugin("PortalStore");
   // Shared UI calls these explicit capabilities; nothing vibrates or shares without user interaction.
   window.AONative = Object.freeze({
     isNative: () => Capacitor.isNativePlatform(),
+    offline: packagePort(nativeStore, detail=>window.dispatchEvent(new CustomEvent("cevrimdisi:ilerleme",{detail})),()=>document.visibilityState==="visible"),
     setHaptics: enabled => localStorage.setItem("ao-native-haptics",enabled ? "1" : "0"),
     haptic: async correct => { if(localStorage.getItem("ao-native-haptics")==="1") await Haptics.notification({type:correct ? NotificationType.Success : NotificationType.Error}); },
     networkStatus: () => Network.getStatus(),

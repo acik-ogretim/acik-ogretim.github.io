@@ -84,8 +84,9 @@ jobs:
           mv package-input/hybrid-www www
           npm ci --no-audit --no-fund
           npm test
+          npm run test:package
           npm run bridge
-          swiftc ios-src/PortalAssetIndex.swift ios-src/PortalAssetStore.swift test-ios/PortalAssetIndexTests.swift -o "$RUNNER_TEMP/native-index-test"
+          swiftc ios-src/PortalAssetIndex.swift ios-src/PortalAssetStore.swift ios-src/PortalPackageCache.swift test-ios/PortalAssetIndexTests.swift -o "$RUNNER_TEMP/native-index-test"
           "$RUNNER_TEMP/native-index-test"
           npm run ios
           xcodebuild -version | grep -Fx 'Xcode 27.2'
@@ -97,6 +98,7 @@ jobs:
           app="$RUNNER_TEMP/hybrid-derived/Build/Products/Release-iphoneos/App.app"
           test -d "$app/public"
           test -f "$app/public/portal-assets.json"
+          test -s "$app/public/native-pages.bin"
           test -f "$app/public/native-bridge.js"
           test -f "$app/public/derslerim/index.html"
           mkdir -p "$RUNNER_TEMP/hybrid-package/Payload"
