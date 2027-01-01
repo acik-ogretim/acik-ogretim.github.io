@@ -210,7 +210,14 @@ describe("dersIndir", () => {
     ag.set("/calisma/auzef/anatomi/unite-01.json", '{"konular":[]}');
     ag.set("/calisma/auzef/anatomi/unite-02.json", '{"konular":[{"html":"<img src=\\"/_img/konu.png\\">"}]}');
     ag.set("/_img/konu.png", "PNG3");
+    const gorsel = `/medya/gorsel/${"c".repeat(64)}.webp`;
+    ag.set("/calisma/auzef/anatomi/unite-01.json", JSON.stringify({ konular: [{ html: `<img src="${gorsel}"><img src="${gorsel}">`, ses: "https://example.org/track.mp3" }] }));
+    ag.set(gorsel, "WEBP");
     const m = await dersIndir(hedef());
+    expect(m.dosyalar.filter(yol => yol === gorsel)).toHaveLength(1);
+    expect(await (await depolar.get(ONBELLEK.ders)?.match(gorsel))?.text()).toBe("WEBP");
+    expect(istekler.filter(yol => yol === gorsel)).toHaveLength(1);
+    expect(istekler.some(yol => yol.includes("track.mp3"))).toBe(false);
     expect(m.durum).toBe("tamam");
     expect(m.dosyalar).toEqual(
       expect.arrayContaining([

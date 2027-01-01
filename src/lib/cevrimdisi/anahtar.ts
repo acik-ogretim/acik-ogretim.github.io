@@ -111,12 +111,12 @@ export const paketDosyaYolu = (uni: string, ders: string, yol: string): string =
 
 /**
  * Same-origin build files a page refers to: /_astro/* (scripts, styles, island components) and /_img/*
- * (question images moved out of the HTML after the build). Unique, in order of first appearance.
+ * (legacy question images), plus immutable /medya/gorsel/<sha256>.webp. Unique, in order of first appearance.
  */
 export function sayfaVarliklari(html: string): { astro: string[]; img: string[] } {
   const astro = new Set<string>();
   const img = new Set<string>();
-  for (const m of html.matchAll(/["'(=\s](\/_(astro|img)\/[^"'()\s?#<>\\]+)/g)) {
+  for (const m of html.matchAll(/["'(=\s](\/_(astro|img)\/[^"'()\s?#<>\\]+|\/medya\/gorsel\/[a-f0-9]{64}\.webp(?=["'()\s?#<>\\]|$))/g)) {
     const yol = m[1] as string;
     (m[2] === "astro" ? astro : img).add(yol);
   }

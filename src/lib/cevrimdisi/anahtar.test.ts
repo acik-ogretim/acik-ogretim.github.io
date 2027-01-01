@@ -82,6 +82,13 @@ describe("sayfaVarliklari and parcaBagimliliklari", () => {
       img: ["/_img/abc.png"],
     });
   });
+  it("finds canonical immutable images in HTML and JSON, without remote images or audio", () => {
+    const gorsel = `/medya/gorsel/${"a".repeat(64)}.webp`;
+    const baska = `/medya/gorsel/${"b".repeat(64)}.webp`;
+    const icerik = JSON.stringify({ html: `<img src="${gorsel}"><img src="${gorsel}">`, image: baska, audio: "/medya/ses/foo.mp3" });
+    expect(sayfaVarliklari(icerik + ` <img src="https://example.org${gorsel}"><img src="/medya/gorsel/not-a-hash.webp"><img src="${baska}x"> <img src="/_img/eski.png">`).img)
+      .toEqual([gorsel, baska, "/_img/eski.png"]);
+  });
   it("follows relative chunk imports", () => {
     const js = `import{a as b}from"./index.Q3.js";const s=()=>import("./Sohbet.Y.js");import"./x.css";`;
     expect(parcaBagimliliklari(js)).toEqual(["/_astro/index.Q3.js", "/_astro/Sohbet.Y.js", "/_astro/x.css"]);

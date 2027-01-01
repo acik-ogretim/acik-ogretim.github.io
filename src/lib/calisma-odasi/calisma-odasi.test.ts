@@ -195,6 +195,13 @@ describe("konu konu akışı", () => {
     expect(html.indexOf("Cevap anahtarı")).toBeGreaterThan(html.indexOf("Çıkmış sorular"));
     const unsafe = uniteBaskiHtml(1, "Ünite", [{ ...k, gorsel: "javascript:alert(1)" }], [], new Map(), "anlatim");
     expect(unsafe).not.toContain("javascript:");
+    const relocated = "/medya/gorsel/" + "a".repeat(64) + ".webp";
+    const yeni = uniteBaskiHtml(1, "Ünite", [{ ...k, gorsel: relocated }], [], new Map(), "anlatim");
+    expect(yeni).toContain(`src="${relocated}"`);
+    for (const invalid of ["/medya/gorsel/abc.webp", "https://other.example" + relocated, relocated + "?x=1", "/medya/gorsel/../" + "a".repeat(64) + ".webp"]) {
+      const blocked = uniteBaskiHtml(1, "Ünite", [{ ...k, gorsel: invalid }], [], new Map(), "anlatim");
+      expect(blocked).not.toContain("co-baski-gorsel");
+    }
   });
   it("konu anlatımı sekmesinden yazdırınca anlatımın tamamını basar, özeti basmaz", () => {
     const k = { no: "1.1", baslik: "Giriş", unite: 1, sayfa: 1, html: "", metin: "kitap", video: {}, anlatim: "**Uzun** anlatım metni", calisma: { ozet: "Kısa özet cümlesi" } };

@@ -218,8 +218,9 @@ export function uniteBaskiHtml(unite: number, baslik: string, konular: CalismaKo
       const kav = kavramlar.filter((v) => v.konu === k.no);
       const sor = sorular.get(k.no) ?? [];
       const icerik = bolum === "anlatim" ? dersAnlatimiHtml(k) : konuOzetiHtml(k);
-      // The same packaged topic image shown on screen; only local study-room assets.
-      const gorsel = k.gorsel && /^\/calisma\/[a-z0-9-]+\/[a-z0-9-]+\/gorsel\/[a-z0-9.-]+\.(?:webp|png|jpe?g)$/i.test(k.gorsel)
+      // Same-origin topic images; new content-addressed media remains on the same host.
+      const gorsel = k.gorsel && (/^\/calisma\/[a-z0-9-]+\/[a-z0-9-]+\/gorsel\/[a-z0-9.-]+\.(?:webp|png|jpe?g)$/i.test(k.gorsel) ||
+        /^\/medya\/gorsel\/[a-f0-9]{64}\.webp$/.test(k.gorsel))
         ? `<figure class="co-baski-gorsel"><img src="${escape(k.gorsel)}" alt="${escape(k.baslik)}"><figcaption>${escape(k.baslik)}</figcaption></figure>`
         : "";
       return (
