@@ -1,0 +1,19 @@
+# Açıköğretim native hybrid iOS
+
+This is the installable app source, not the old Exact pilot or another recreated quiz. The existing portal is the single UI and curriculum source. The 1 January user decision is recorded in MOBIL-HIBRIT-0101 and PR 37. iOS first; Android remains a separate deliverable.
+
+## Build contract
+
+The successful Pages run 53111735496 / e19694f10d4fcad822ef4731fac1ac26e05e2d7a is the first real web build to package. The earlier actual Pages receipt measured 3,157,170,542 decoded bytes (1,099,461,019 HTML, 1,865,878,376 JSON). Do not package this entire output into the IPA. The manual workflow downloads the exact public Pages artifact on Ubuntu, validates its run/SHA, and copies a bounded 80 MiB local shell (root pages, universities, programs, shared assets and small catalog). All other supported assets are indexed by file SHA-256 and byte length without copying them into the IPA. A local source test is not a native device build.
+
+`prepare.mjs <actual-dist> <fresh-webDir> <40-char Pages SHA>` does not overwrite existing output. App-specific CSP restricts executable remote scripts; the manifest records both original and transformed HTML hashes. No remote `server.url`, no custom external URL proxy, no embedded account keys. Standard WKWebView cannot assume Safari PWA Service Worker behavior; `PortalRouter` preserves the real Astro multi-page path instead of the default SPA fallback. It serves only release-manifest paths from the bundled or private hash-verified local directory. Native requests are anonymous HTTPS GETs to the fixed public portal, never to a university login or arbitrary address. A changed/missing file fails closed without replacing its previous verified bytes. Updating a pinned executable/UI release requires a new verified bundle; data-only changed-package update is a separate shared contract. Current adapter exposes opt-in haptics, native share-course, connectivity and lifecycle via `AONative`. Do not mark those UI flows accepted until connected to shared controls and tested on the device.
+
+## Work remaining / acceptance
+
+- Native package cache adapter integrated with existing `cevrimdisi` package contract (resumable file hashes, selected lesson content only, no copied question bank) and actual university → program → course → room → quiz.
+- Preserve existing study state and local backup merge; guest-first, optional progress-only account sync through authorized auth owner; no automatic student data upload or paid service. Real app cold start/airplane/answer/kill/relaunch/reconnect.
+- Opt-in haptics settings, native backup picker/share, optional exam local notification, native background audio/lock controls using original URLs, safe insets, back/deep links. Contribution flow: official university browser link, explicit authorized document selection, course identity / SHA / rights review, private staging only. Do not proxy credentials, bypass university auth, or auto-publish unverified materials.
+- Actual iOS device compile, unsigned IPA SHA, local signing with existing authorized identity, installation and independent real user/device acceptance. Do not overwrite the old `website.zeki.acikogretim.pilot` app/data. Android parity/build later.
+- References: [Capacitor configuration](https://capacitorjs.com/docs/v8/config), [iOS](https://capacitorjs.com/docs/v8/ios), [native view controller](https://capacitorjs.com/docs/ios/viewcontroller), [storage](https://capacitorjs.com/docs/v8/guides/storage). Pinned Capacitor 8.7.2 npm source Router and SPM template inspected directly.
+
+Run `npm ci` then `npm test` in this folder; `npm run bridge` after generating www; `npm run ios` generates and configures the pinned SPM template. The manual GitHub workflow builds an unsigned iPhone device IPA, not an App Store submission or a simulator download.

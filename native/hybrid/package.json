@@ -1,0 +1,23 @@
+{
+  "name": "acikogretim-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test prepare.test.mjs",
+    "bridge": "esbuild native-bridge.js --bundle --format=iife --outfile=www/native-bridge.js",
+    "ios": "cap add ios --packagemanager SPM && cap sync ios && node configure-ios.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/haptics": "8.0.3",
+    "@capacitor/network": "8.0.2",
+    "@capacitor/share": "8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2",
+    "esbuild": "0.28.2"
+  }
+}

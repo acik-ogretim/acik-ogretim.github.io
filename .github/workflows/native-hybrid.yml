@@ -1,0 +1,113 @@
+name: Native hybrid iOS (unsigned)
+on:
+  workflow_dispatch:
+    inputs:
+      pages_run:
+        description: Successful exact public Pages run containing the source web build
+        required: true
+        type: string
+      source_sha:
+        description: Exact 40-character Pages commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: native-hybrid-ios
+  cancel-in-progress: false
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify exact successful public Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.pages_run }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq '[.head_sha,.conclusion,.name] | @tsv' > "$RUNNER_TEMP/pages-receipt"
+          IFS=$'\t' read -r sha conclusion name < "$RUNNER_TEMP/pages-receipt"
+          test "$sha" = "$SOURCE_SHA" && test "$conclusion" = success && test "$name" = "Deploy to GitHub Pages"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.pages_run }}
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+      - name: Extract actual existing Pages build and package local shell
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/dist"
+          tar -tf "$RUNNER_TEMP/pages/artifact.tar" | awk '/(^|\/)\.\.(\/|$)|^\// {bad=1} END {exit bad?1:0}'
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C "$RUNNER_TEMP/dist" --no-same-owner
+          node --test native/hybrid/prepare.test.mjs
+          node native/hybrid/prepare.mjs "$RUNNER_TEMP/dist" "$RUNNER_TEMP/hybrid-www" "$SOURCE_SHA" | tee "$RUNNER_TEMP/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-webdir
+          path: |
+            ${{ runner.temp }}/hybrid-www
+            ${{ runner.temp }}/receipt.json
+          retention-days: 1
+  ios:
+    needs: shell
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: native/hybrid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: native/hybrid/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: hybrid-webdir
+          path: native/hybrid/package-input
+      - name: Prepare Capacitor local content and platform
+        run: |
+          set -euo pipefail
+          mv package-input/hybrid-www www
+          npm ci --no-audit --no-fund
+          npm test
+          npm run bridge
+          swiftc ios-src/PortalAssetIndex.swift ios-src/PortalAssetStore.swift test-ios/PortalAssetIndexTests.swift -o "$RUNNER_TEMP/native-index-test"
+          "$RUNNER_TEMP/native-index-test"
+          npm run ios
+          xcodebuild -version | grep -Fx 'Xcode 27.2'
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Compile real iPhone device target without signing secrets
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/hybrid-derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/hybrid-derived/Build/Products/Release-iphoneos/App.app"
+          test -d "$app/public"
+          test -f "$app/public/portal-assets.json"
+          test -f "$app/public/native-bridge.js"
+          test -f "$app/public/derslerim/index.html"
+          mkdir -p "$RUNNER_TEMP/hybrid-package/Payload"
+          cp -R "$app" "$RUNNER_TEMP/hybrid-package/Payload/"
+          (cd "$RUNNER_TEMP/hybrid-package" && zip -q -r "$RUNNER_TEMP/acikogretim-hybrid-unsigned.ipa" Payload)
+          shasum -a 256 "$RUNNER_TEMP/acikogretim-hybrid-unsigned.ipa" | tee "$RUNNER_TEMP/hybrid-ipa.sha256"
+          du -sh "$RUNNER_TEMP/acikogretim-hybrid-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acikogretim-hybrid-unsigned-ios
+          path: |
+            ${{ runner.temp }}/acikogretim-hybrid-unsigned.ipa
+            ${{ runner.temp }}/hybrid-ipa.sha256
+          retention-days: 1
