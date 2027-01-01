@@ -42,10 +42,14 @@ async function jsonGetir<T>(yol: string, coz: (v: unknown) => T | null): Promise
 }
 
 export function kokSurum(): Promise<KokSurum | null> {
-  kokSozu ??= jsonGetir(KOK_SURUM_YOLU, (v) => {
-    const s = kokSurumSemasi.safeParse(v);
-    return s.success ? s.data : null;
-  });
+  if (!kokSozu) {
+    const yeni = jsonGetir(KOK_SURUM_YOLU, (v) => {
+      const s = kokSurumSemasi.safeParse(v);
+      return s.success ? s.data : null;
+    });
+    kokSozu = yeni;
+    void yeni.then((v) => { if (!v && kokSozu === yeni) kokSozu = null; });
+  }
   return kokSozu;
 }
 
@@ -57,6 +61,8 @@ export function uniSurum(uni: string): Promise<UniSurum | null> {
       return p.success ? p.data : null;
     });
     uniSozleri.set(uni, s);
+    const yeni = s;
+    void yeni.then((v) => { if (!v && uniSozleri.get(uni) === yeni) uniSozleri.delete(uni); });
   }
   return s;
 }
@@ -159,7 +165,7 @@ const ARKA_PLAN_BEKLEME_MS = 10_000;
  * Downloads a course (or resumes / updates it). Uses Background Fetch where the browser has it, so the
  * download survives closing the page; otherwise downloads in the page and resumes on the next call.
  */
-export function indir(uni: string, ders: string, ad?: string): Promise<DersMeta | null> {
+export function indir(uni: string, ders: string, ad?: string, secenek: { otomatik?: boolean; guvenli?: () => Promise<boolean> } = {}): Promise<DersMeta | null> {
   const kimlik = dersKimligi(uni, ders);
   const var_ = suren.get(kimlik);
   if (var_) return var_;
@@ -167,7 +173,9 @@ export function indir(uni: string, ders: string, ad?: string): Promise<DersMeta 
     const h = await hedefBul(uni, ders, ad);
     if (!h) throw new Error("Bu ders şu an indirilemiyor. Bağlantını denetleyip yeniden dene.");
     ilerlemeYay({ kimlik, alinan: 0, toplam: h.boyut, arkaPlan: false });
-    const bg = h.boyut >= ARKA_PLAN_ESIGI ? await arkaPlanYoneticisi().catch(() => null) : null;
+    if (secenek.guvenli && !(await secenek.guvenli())) return null;
+    // Automatic refreshes are guarded foreground operations; explicit downloads may use Background Fetch.
+    const bg = !secenek.otomatik && h.boyut >= ARKA_PLAN_ESIGI ? await arkaPlanYoneticisi().catch(() => null) : null;
     if (bg) {
       try {
         const m = await arkaPlandaIndir(h, bg);
@@ -176,7 +184,7 @@ export function indir(uni: string, ders: string, ad?: string): Promise<DersMeta 
         // Background Fetch refused (quota, permission): continue in the page below
       }
     }
-    return dersIndir(h, { ilerleme: (i) => ilerlemeYay({ kimlik, ...i, arkaPlan: false }) });
+    return dersIndir(h, { ilerleme: (i) => ilerlemeYay({ kimlik, ...i, arkaPlan: false }), oncekiKoru: secenek.otomatik, guvenli: secenek.guvenli });
   })();
   const izle = is.finally(() => {
     suren.delete(kimlik);
@@ -215,10 +223,21 @@ export async function durum(m: DersMeta | null, uni: string, ders: string): Prom
 }
 
 /** Stored courses whose content changed on the site. */
-export async function guncellemeler(): Promise<Set<string>> {
+export async function guncellikDenetle(): Promise<{ guncellemeler: Set<string>; dogrulanamayan: number; eksik: number }> {
   const sonuc = new Set<string>();
-  for (const m of await listele()) if ((await durum(m, m.uni, m.ders)) === "guncelleme") sonuc.add(dersKimligi(m.uni, m.ders));
-  return sonuc;
+  let dogrulanamayan = 0, eksik = 0;
+  const denetlenen = new Map<string, Promise<UniSurum | null>>();
+  for (const m of await listele()) {
+    if (m.durum === "yarim" || indiriliyorMu(m.uni, m.ders)) { eksik++; continue; }
+    if (!denetlenen.has(m.uni)) denetlenen.set(m.uni, uniSurum(m.uni));
+    const satir = (await denetlenen.get(m.uni))?.dersler[m.ders];
+    if (!satir) dogrulanamayan++;
+    else if (satir[1] !== m.hash) sonuc.add(dersKimligi(m.uni, m.ders));
+  }
+  return { guncellemeler: sonuc, dogrulanamayan, eksik };
+}
+export async function guncellemeler(): Promise<Set<string>> {
+  return (await guncellikDenetle()).guncellemeler;
 }
 
 export type TopluIlerleme = { yapilan: number; toplam: number; ad: string };
@@ -246,8 +265,8 @@ const OTO_ANAHTARI = "cevrimdisi-oto-";
  * background. Tried once per session per course so a failing download does not loop on every visit.
  * Resolves true when the copy was refreshed.
  */
-export async function acilinceGuncelle(uni: string, ders: string, ad?: string): Promise<boolean> {
-  if (!destekVar() || !navigator.onLine || indiriliyorMu(uni, ders)) return false;
+export async function acilinceGuncelle(uni: string, ders: string, ad?: string, guvenli?: () => Promise<boolean>): Promise<boolean> {
+  if (!guvenli || !(await guvenli()) || !destekVar() || !navigator.onLine || indiriliyorMu(uni, ders)) return false;
   const anahtar = OTO_ANAHTARI + dersKimligi(uni, ders);
   try {
     if (sessionStorage.getItem(anahtar)) return false;
@@ -257,7 +276,7 @@ export async function acilinceGuncelle(uni: string, ders: string, ad?: string): 
   } catch {
     return false;
   }
-  const bitti = await indir(uni, ders, ad).catch(() => null);
+  const bitti = await indir(uni, ders, ad, { otomatik: true, guvenli }).catch(() => null);
   return bitti?.durum === "tamam";
 }
 
@@ -265,23 +284,25 @@ export async function acilinceGuncelle(uni: string, ders: string, ad?: string): 
  * Housekeeping while online: resumes unfinished downloads, quietly refreshes courses whose content is the
  * same but whose scripts belong to an older build, and keeps starred courses stored when the learner asked for it.
  */
-export async function bakim(): Promise<void> {
-  if (!destekVar() || !navigator.onLine) return;
+export async function bakim(guvenli: () => Promise<boolean>): Promise<void> {
+  if (!destekVar() || !navigator.onLine || !(await guvenli())) return;
   const kok = await kokSurum();
   if (!kok) return;
   for (const m of await listele()) {
+    if (!(await guvenli())) return;
     const satir = (await uniSurum(m.uni))?.dersler[m.ders];
     if (!satir) continue;
-    const ayni = satir[1] === m.hash;
-    if (m.durum === "yarim" || (ayni && m.kabuk !== kok.kabuk)) await indir(m.uni, m.ders, m.ad).catch(() => null);
+    if (m.durum === "yarim" || satir[1] !== m.hash || m.kabuk !== kok.kabuk) {
+      await indir(m.uni, m.ders, m.ad, { otomatik: true, guvenli }).catch(() => null);
+    }
   }
-  if (depoOku(YILDIZLI_ANAHTARI) === "1") await yildizlilariTut().catch(() => null);
+  if (depoOku(YILDIZLI_ANAHTARI) === "1" && await guvenli()) await yildizlilariTut(guvenli).catch(() => null);
 }
 
 type Favori = { id?: unknown; uniId?: unknown; name?: unknown };
 
 /** Downloads every starred course that is missing, unfinished or changed. */
-export async function yildizlilariTut(): Promise<number> {
+export async function yildizlilariTut(guvenli?: () => Promise<boolean>): Promise<number> {
   let favoriler: Favori[] = [];
   try {
     const v = JSON.parse(depoOku("favorite-courses") ?? "[]") as unknown;
@@ -291,11 +312,12 @@ export async function yildizlilariTut(): Promise<number> {
   }
   let sayi = 0;
   for (const f of favoriler) {
+    if (guvenli && !(await guvenli())) break;
     if (typeof f.id !== "string" || typeof f.uniId !== "string") continue;
     const m = await metaOku(f.uniId, f.id);
     const d = await durum(m, f.uniId, f.id);
     if (d === "yok" || d === "yarim" || d === "guncelleme") {
-      const sonuc = await indir(f.uniId, f.id, typeof f.name === "string" ? f.name : undefined).catch(() => null);
+      const sonuc = await indir(f.uniId, f.id, typeof f.name === "string" ? f.name : undefined, guvenli ? { otomatik: true, guvenli } : {}).catch(() => null);
       if (sonuc) sayi++;
     }
   }

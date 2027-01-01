@@ -4,7 +4,7 @@ import { DOWNLOAD_COMPLETE_EVENT } from "../analytics-course-events";
 import { bildir } from "../bildirim";
 import { EYLEM_DURUM_OLAYI } from "../eylemler";
 import { boyutMetni, dersKimligi } from "./anahtar";
-import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, acilinceGuncelle, destekVar, durum, indir, type DersDurumu, type IlerlemeOlayi } from "./istemci";
+import { CEVRIMDISI_OLAYI, ILERLEME_OLAYI, destekVar, durum, indir, type DersDurumu, type IlerlemeOlayi } from "./istemci";
 import { metaOku } from "./paket";
 
 const ETIKET: Record<DersDurumu, string> = {
@@ -96,13 +96,9 @@ export function dersDugmesiniBagla(): void {
   });
 
   dugme.hidden = false;
-  void yenile().then(async () => {
-    // A stored copy older than the site's version refreshes itself while the learner reads.
-    if (simdiki !== "guncelleme") return;
-    const guncellendi = await acilinceGuncelle(uni, ders, ad);
-    await yenile();
-    if (guncellendi) bildir({ metin: "Ders güncellendi." });
-  });
+  // Check the current badge, not the cache contents while a learner may be answering questions.
+  // Safe foreground/catalog maintenance refreshes changed packages automatically.
+  void yenile();
 }
 
 /** Label of the menu action, the chip's current text. */

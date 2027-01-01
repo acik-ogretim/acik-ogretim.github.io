@@ -110,7 +110,7 @@ import Simge from "../components/Simge.astro";
 <script>
   import { bildir } from "../lib/bildirim";
   import { ONBELLEK, boyutMetni } from "../lib/cevrimdisi/anahtar";
-  import { alan, destekVar, guncellemeler, hepsiniGuncelle, hepsiniSil, kaliciIste, surumleriUnut } from "../lib/cevrimdisi/istemci";
+  import { alan, destekVar, guncellikDenetle, hepsiniGuncelle, hepsiniSil, kaliciIste, surumleriUnut } from "../lib/cevrimdisi/istemci";
   import { indirilenListesi } from "../lib/cevrimdisi/liste";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -168,9 +168,13 @@ import Simge from "../components/Simge.astro";
   $("cd-denetle").addEventListener("click", async () => {
     if (!navigator.onLine) return bildir({ metin: "Güncellemeleri görmek için bağlantı gerekiyor." });
     surumleriUnut();
-    const g = await guncellemeler();
+    const g = await guncellikDenetle();
     await listeyiCiz();
-    bildir({ metin: g.size ? `${g.size} derste güncelleme var.` : "Bütün dersler güncel." });
+    const metinler = [];
+    if (g.guncellemeler.size) metinler.push(`${g.guncellemeler.size} derste güncelleme var.`);
+    if (g.dogrulanamayan) metinler.push(`${g.dogrulanamayan} dersin güncelliği doğrulanamadı.`);
+    if (g.eksik) metinler.push(`${g.eksik} indirme henüz tamamlanmadı.`);
+    bildir({ metin: metinler.join(" ") || "Bütün indirilen dersler güncel." });
   });
 
   topluDugme.addEventListener("click", async () => {

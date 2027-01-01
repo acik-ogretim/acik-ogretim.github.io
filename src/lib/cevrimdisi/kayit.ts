@@ -2,8 +2,9 @@
 // version waits while a learner is working; unoccupied public navigation updates automatically, marks the page while offline, dims links
 // that will not open offline, warms department pages in the background and runs the download housekeeping.
 import { bildir } from "../bildirim";
+import { bakimPlanlayici } from "./on-plan-bakim";
 import { anahtarUrl, dersKimligi, dersYolu } from "./anahtar";
-import { CEVRIMDISI_OLAYI, bakim, destekVar, indirmeSuruyor, listele } from "./istemci";
+import { CEVRIMDISI_OLAYI, bakim, destekVar, indirmeSuruyor, listele, surumleriUnut } from "./istemci";
 
 const ISINMA_ANAHTARI = "cevrimdisi-bolumler";
 const BAKIM_ANAHTARI = "cevrimdisi-son-bakim";
@@ -225,8 +226,22 @@ function bolumleriIsit(kayit: ServiceWorkerRegistration): void {
 }
 
 function bakimZamani(): boolean {
-  const son = Number(localStorage.getItem(BAKIM_ANAHTARI) ?? 0);
-  return Date.now() - son > BAKIM_ARALIGI;
+  try {
+    const son = Number(localStorage.getItem(BAKIM_ANAHTARI) ?? 0);
+    return Date.now() - son > BAKIM_ARALIGI;
+  } catch { return true; }
+}
+
+/** No course/quiz, dialog, focused form or other browser window may be active during automatic refresh. */
+async function icerikBakimiGuvenli(): Promise<boolean> {
+  const p = location.pathname.split("/").filter(Boolean);
+  const baglanti = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (!navigator.onLine || document.visibilityState !== "visible" || baglanti?.saveData || p.length > 2 || p[0] === "calisma" || location.hash || location.search ||
+      document.querySelector("dialog[open], [contenteditable='true']:focus, input:focus, textarea:focus, select:focus, form:focus-within")) return false;
+  const worker = navigator.serviceWorker.controller;
+  if (!worker) return false;
+  const yanit = await workerSor<{ izin?: boolean }>(worker, { tur: "bakim-izin" });
+  return yanit?.izin === true;
 }
 
 export async function cevrimdisiBaslat({ kaydet = true }: { kaydet?: boolean } = {}): Promise<void> {
@@ -246,10 +261,23 @@ export async function cevrimdisiBaslat({ kaydet = true }: { kaydet?: boolean } =
   }
   guncellemeyiIzle(kayit);
   await navigator.serviceWorker.ready;
-  if (!navigator.onLine) return;
-  bolumleriIsit(kayit);
-  if (bakimZamani()) {
-    localStorage.setItem(BAKIM_ANAHTARI, String(Date.now()));
-    bosta(() => void bakim().catch(() => undefined));
-  }
+  if (navigator.onLine) bolumleriIsit(kayit);
+  const plan = bakimPlanlayici({
+    uygun: () => navigator.onLine && document.visibilityState === "visible",
+    zamani: bakimZamani,
+    unut: () => { surumleriUnut(); window.dispatchEvent(new CustomEvent(CEVRIMDISI_OLAYI)); },
+    bosta,
+    guvenli: icerikBakimiGuvenli,
+    basladi: () => { try { localStorage.setItem(BAKIM_ANAHTARI, String(Date.now())); } catch { /* private mode */ } },
+    calis: () => bakim(icerikBakimiGuvenli),
+    hata: (hata) => console.warn("Çevrimdışı bakım tamamlanamadı", hata),
+  });
+  // Safari/iOS has no reliable background sync: the next foreground/reconnect is the retry point.
+  addEventListener("online", () => {
+    // If the learner reconnects mid-quiz, the next safe navigation must still get the pending check.
+    try { localStorage.removeItem(BAKIM_ANAHTARI); } catch { /* private mode */ }
+    plan(true);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") plan(false); });
+  plan(false);
 }

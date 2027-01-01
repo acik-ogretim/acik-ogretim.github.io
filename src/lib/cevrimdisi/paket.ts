@@ -3,6 +3,7 @@
 // as "yarim" first and lists every stored file, so a later call with the same hash skips what is already there.
 import {
   ONBELLEK,
+  PAKET_AG_BASLIGI,
   dersDosyalari,
   dersYolu,
   metaYolu,
@@ -20,6 +21,10 @@ export type IndirmeSecenek = {
   sinyal?: AbortSignal;
   /** Responses already fetched elsewhere (Background Fetch records), keyed by path. */
   hazir?: Map<string, Response>;
+  /** Automatic refresh only: keep a complete old package until all new files are verified. */
+  oncekiKoru?: boolean;
+  /** Re-check the foreground / other-window guard before publishing an automatic update. */
+  guvenli?: () => Promise<boolean>;
 };
 
 /** Compare decoded bytes, not HTTP length; old manifests without a hash keep legacy behavior. */
@@ -72,7 +77,7 @@ async function sayarakOku(yanit: Response, say: (n: number) => void, sinyal?: Ab
 
 async function getir(yol: string, s: IndirmeSecenek, say: (n: number) => void): Promise<Response> {
   const hazir = s.hazir?.get(yol);
-  const yanit = hazir ?? (await fetch(yol, { cache: "no-cache", signal: s.sinyal }));
+  const yanit = hazir ?? (await fetch(yol, { cache: "no-cache", signal: s.sinyal, headers: { [PAKET_AG_BASLIGI]: "1" } }));
   if (!yanit.ok) throw new Error(`${yol}: ${yanit.status}`);
   return sayarakOku(yanit, say, s.sinyal);
 }
@@ -108,6 +113,12 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
   const onceki = await metaOku(h.uni, h.ders);
   // Same content as a stopped download: keep what is stored. A new hash starts from the page again.
   const devam = onceki && onceki.hash === h.hash ? new Set(onceki.dosyalar) : new Set<string>();
+  // A temporary cache is not a second content store: it holds only changed responses until commit.
+  // No existing metadata or ready files are changed if a network/hash check fails.
+  const geciciAd = s.oncekiKoru && onceki?.durum === "tamam"
+    ? `ao-gecici-ders-${h.uni}-${h.ders}-${Date.now()}-${Math.random().toString(36).slice(2)}` : null;
+  const gecici = geciciAd ? await caches.open(geciciAd) : null;
+  const degisenler = new Set<string>();
   const meta: DersMeta = {
     v: 1,
     uni: h.uni,
@@ -121,8 +132,8 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     tarih: new Date().toISOString(),
     durum: "yarim",
     // Files already in the cache stay listed (an update overwrites them one by one), so deleting finds them all.
-    dosyalar: onceki?.dosyalar ?? [],
-    varliklar: onceki?.varliklar ?? [],
+    dosyalar: [...(onceki?.dosyalar ?? [])],
+    varliklar: [...(onceki?.varliklar ?? [])],
   };
   let alinan = 0;
   const toplam = Math.max(1, h.boyut);
@@ -131,13 +142,14 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
     s.ilerleme?.({ alinan: Math.min(alinan, toplam), toplam });
   };
   const kaydet = async (yol: string, r: Response) => {
-    await c.put(yol, r);
+    await (gecici ?? c).put(yol, r);
     if (!meta.dosyalar.includes(yol)) meta.dosyalar.push(yol);
-    await metaYaz(meta);
+    if (gecici) degisenler.add(yol);
+    else await metaYaz(meta);
   };
-  // Earlier copies stay readable until the new ones replace them: an interrupted update still opens offline
-  // and is listed as unfinished, so the next tap resumes it.
-  await metaYaz(meta);
+  try {
+  // Manual / partial downloads retain the existing resumable behavior.
+  if (!gecici) await metaYaz(meta);
 
   // 1. The page: always fetched (it names the images and the scripts of this build).
   const sayfa = await getir(dosya.sayfa, s, say);
@@ -244,9 +256,42 @@ export async function dersIndir(h: DersHedefi, s: IndirmeSecenek = {}): Promise<
   meta.durum = "tamam";
   meta.tarih = new Date().toISOString();
   meta.boyut = Math.max(h.boyut, alinan);
-  await metaYaz(meta);
+  if (s.guvenli && !(await s.guvenli())) throw new Error("Çalışma sırasında otomatik güncelleme ertelendi.");
+  if (gecici && onceki) {
+    // Preserve original responses before touching a ready cache. If the final write fails, restore them.
+    const yedekYol = (yol: string) => `/__ao-gecici-eski__/${encodeURIComponent(yol)}`;
+    const eskiVar = new Set<string>();
+    for (const yol of degisenler) {
+      const eski = await c.match(yol);
+      if (eski) { await gecici.put(yedekYol(yol), eski); eskiVar.add(yol); }
+    }
+    if (s.guvenli && !(await s.guvenli())) throw new Error("Çalışma sırasında otomatik güncelleme ertelendi.");
+    const yazilan: string[] = [];
+    try {
+      // If the browser is terminated during publication, the existing partial-state recovery remains honest.
+      await metaYaz({ ...meta, durum: "yarim" });
+      for (const yol of degisenler) {
+        const yanit = await gecici.match(yol);
+        if (!yanit) throw new Error(`Geçici güncelleme dosyası bulunamadı: ${yol}`);
+        await c.put(yol, yanit);
+        yazilan.push(yol);
+      }
+      await metaYaz(meta);
+    } catch (hata) {
+      for (const yol of yazilan) {
+        const eski = eskiVar.has(yol) ? await gecici.match(yedekYol(yol)) : undefined;
+        if (eski) await c.put(yol, eski);
+        else await c.delete(yol);
+      }
+      await metaYaz(onceki);
+      throw hata;
+    }
+  } else await metaYaz(meta);
   s.ilerleme?.({ alinan: toplam, toplam });
   return meta;
+  } finally {
+    if (geciciAd) await caches.delete(geciciAd).catch((hata) => console.warn("Geçici paket temizlenemedi", hata));
+  }
 }
 
 /** Every metadata record in the course cache. */

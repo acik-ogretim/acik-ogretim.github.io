@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 // Download, resume and delete against an in-memory Cache Storage and a fake network.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ONBELLEK, metaYolu } from "./anahtar";
+import { ONBELLEK, PAKET_AG_BASLIGI, metaYolu } from "./anahtar";
 import { dersIndir, dersSil, metaOku, metalariListele } from "./paket";
 import type { DersHedefi } from "./sema";
 
@@ -28,6 +28,7 @@ class BellekOnbellek {
 const depolar = new Map<string, BellekOnbellek>();
 const ag = new Map<string, string>();
 let istekler: string[] = [];
+let agBasliklari: string[] = [];
 let kopacak: string | null = null;
 
 const SAYFA = (ek = "") =>
@@ -36,6 +37,7 @@ const SAYFA = (ek = "") =>
 beforeEach(() => {
   depolar.clear();
   istekler = [];
+  agBasliklari = [];
   kopacak = null;
   ag.clear();
   ag.set("/auzef/b/anatomi/", SAYFA());
@@ -53,10 +55,12 @@ beforeEach(() => {
       if (!c) depolar.set(ad, (c = new BellekOnbellek()));
       return c;
     },
+    delete: async (ad: string) => depolar.delete(ad),
   });
-  vi.stubGlobal("fetch", async (u: string) => {
+  vi.stubGlobal("fetch", async (u: string, init?: RequestInit) => {
     const yol = new URL(u, TABAN).pathname;
     istekler.push(yol);
+    if (new Headers(init?.headers).get(PAKET_AG_BASLIGI) === "1") agBasliklari.push(yol);
     if (yol === kopacak) throw new TypeError("Failed to fetch");
     const govde = ag.get(yol);
     return govde === undefined ? new Response("yok", { status: 404 }) : new Response(govde, { status: 200 });
@@ -136,6 +140,60 @@ describe("dersIndir", () => {
     expect(istekler).not.toContain(one);
     expect(istekler).toContain(two);
     expect(await (await depolar.get(ONBELLEK.ders)?.match(two))?.text()).toContain("new");
+  });
+
+  it("automatic refresh keeps the ready old package if the new network read fails", async () => {
+    await dersIndir(hedef());
+    const c = depolar.get(ONBELLEK.ders)!;
+    const eski = await (await c.match("/auzef/b/anatomi/"))?.text();
+    ag.set("/auzef/b/anatomi/", SAYFA("<p>yeni</p>"));
+    kopacak = "/ders/auzef/anatomi/unite/1.json";
+    await expect(dersIndir(hedef({ hash: "h2" }), { oncekiKoru: true, guvenli: async () => true })).rejects.toThrow();
+    expect(await metaOku("auzef", "anatomi")).toMatchObject({ hash: "h1", durum: "tamam" });
+    expect(await (await c.match("/auzef/b/anatomi/"))?.text()).toBe(eski);
+    expect([...depolar.keys()].some(k => k.startsWith("ao-gecici-ders-"))).toBe(false);
+  });
+
+  it("automatic refresh refuses to publish if the learner starts working before commit", async () => {
+    await dersIndir(hedef());
+    const c = depolar.get(ONBELLEK.ders)!;
+    const eski = await (await c.match("/auzef/b/anatomi/"))?.text();
+    ag.set("/auzef/b/anatomi/", SAYFA("<p>yeni</p>"));
+    await expect(dersIndir(hedef({ hash: "h2" }), { oncekiKoru: true, guvenli: async () => false })).rejects.toThrow();
+    expect(await metaOku("auzef", "anatomi")).toMatchObject({ hash: "h1", durum: "tamam" });
+    expect(await (await c.match("/auzef/b/anatomi/"))?.text()).toBe(eski);
+  });
+
+  it("automatic refresh rolls back already written files if final cache publication fails", async () => {
+    await dersIndir(hedef());
+    const c = depolar.get(ONBELLEK.ders)!;
+    const eski = await (await c.match("/auzef/b/anatomi/"))?.text();
+    ag.set("/auzef/b/anatomi/", SAYFA("<p>yeni</p>"));
+    const put = c.put.bind(c);
+    let fail = true;
+    c.put = async (key, response) => {
+      if (key === "/veri/auzef/anatomi.json" && fail) { fail = false; throw new Error("storage write failed"); }
+      return put(key, response);
+    };
+    await expect(dersIndir(hedef({ hash: "h2" }), { oncekiKoru: true, guvenli: async () => true })).rejects.toThrow("storage write failed");
+    expect(await metaOku("auzef", "anatomi")).toMatchObject({ hash: "h1", durum: "tamam" });
+    expect(await (await c.match("/auzef/b/anatomi/"))?.text()).toBe(eski);
+    expect([...depolar.keys()].some(k => k.startsWith("ao-gecici-ders-"))).toBe(false);
+  });
+
+  it("automatic refresh stages only changed hashed files and commits a verified package", async () => {
+    const base = "/ders/auzef/anatomi/", one = base + "unite/1.json", two = base + "unite/2.json";
+    const index = () => ag.set(base + "index.json", JSON.stringify({ v: 1, dosyalar: [one, two].map(path => ({ yol: path.slice(base.length), sha256: createHash("sha256").update(ag.get(path)!).digest("hex") })) }));
+    ag.set(two, '{"sorular":[{"text":"old"}]}'); index();
+    await dersIndir(hedef());
+    ag.set(two, '{"sorular":[{"text":"new"}]}'); index();
+    istekler = []; agBasliklari = [];
+    const m = await dersIndir(hedef({ hash: "h2" }), { oncekiKoru: true, guvenli: async () => true });
+    expect(m).toMatchObject({ hash: "h2", durum: "tamam" });
+    expect(istekler).not.toContain(one); expect(istekler).toContain(two);
+    expect(agBasliklari).toContain(two);
+    expect(await (await depolar.get(ONBELLEK.ders)?.match(two))?.text()).toContain("new");
+    expect([...depolar.keys()].some(k => k.startsWith("ao-gecici-ders-"))).toBe(false);
   });
 
   it("stores the study room page, its manifest and every unit file with the course", async () => {

@@ -17,6 +17,7 @@ import {
   META_ONEKI,
   OFFLINE_YOLU,
   ONBELLEK,
+  PAKET_AG_BASLIGI,
   ONEK,
   SAYFA_SINIRI,
   SURUM_BASLIGI,
@@ -218,22 +219,22 @@ async function varlikIstegi(istek: Request, yol: string): Promise<Response> {
 async function calismaUniteIstegi(e: FetchEvent, yol: string): Promise<Response> {
   const c = await caches.open(ONBELLEK.ders);
   const saklanan = await c.match(yol);
-  // Network first for every study room file: a unit file keeps its address across content updates, so the cache-first
-  // copy showed old topic texts online (Zeki, 4 Dec 2026). The stored copy answers only when the network fails.
-  // shortcut: no timeout on a hanging network, add the page race (AG_BEKLEME_MS) if lie-fi reports come in.
-  try {
-    const r = await fetch(e.request);
-    if (r.ok) {
-      // A stored copy (visited or downloaded) is refreshed in place; only new visits go through the size limit.
-      e.waitUntil(
-        saklanan ? c.put(yol, r.clone()) : sinirliKoy(ONBELLEK.ders, yol, r.clone(), 200, (p) => CALISMA_UNITE_YOLU.test(p)),
-      );
-    }
-    return r;
-  } catch (hata) {
-    if (saklanan) return saklanan;
-    throw hata;
-  }
+  // Online reads still see new teaching content, but a downloaded snapshot is refreshed only by the
+  // verified package writer. A slow/failing network cannot block an already saved unit indefinitely.
+  const [, , uni, ders] = yol.split("/");
+  const ag = fetch(e.request).then((r) => r, () => null);
+  e.waitUntil(ag.then(async (r) => {
+    if (!r?.ok) return;
+    const kopya = r.clone();
+    if (await metaOku(uni, ders)) return;
+    if (saklanan) await c.put(yol, kopya);
+    else await sinirliKoy(ONBELLEK.ders, yol, kopya, 200, (p) => CALISMA_UNITE_YOLU.test(p));
+  }));
+  const ilk = saklanan ? await Promise.race([ag, sureliBekle(AG_BEKLEME_MS)]) : await ag;
+  if (ilk && ilk !== "sure" && ilk.ok) return ilk;
+  if (saklanan) return saklanan;
+  if (ilk && ilk !== "sure") return ilk;
+  throw new TypeError("Çalışma odası bağlantısı yok");
 }
 
 async function digerIstek(e: FetchEvent, yol: string): Promise<Response> {
@@ -277,6 +278,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   const yol = yolNormalle(decodeURIComponent(url.pathname));
+  // The package writer validates content hashes itself. Never satisfy its network read from a stale
+  // saved response or write into a ready cache ahead of the verified package commit.
+  if (istek.headers.get(PAKET_AG_BASLIGI) === "1") return;
   // Version manifests and the worker itself always come from the network.
   if (yol === "/sw.js" || yol === KOK_SURUM_YOLU || yol.startsWith("/cevrimdisi-surum/")) return;
   if (yol.startsWith(META_ONEKI)) return;
@@ -313,7 +317,7 @@ async function bolumleriIsit(oncelik: string | undefined, adet: number): Promise
 
 type Mesaj =
   | { tur: "atla" }
-  | { tur: "otomatik-atla" }
+  | { tur: "otomatik-atla" | "bakim-izin" }
   | { tur: "surum" }
   | { tur: "isit"; oncelik?: string; adet?: number }
   | { tur: "buda" };
@@ -323,19 +327,21 @@ self.addEventListener("message", (e) => {
   const cevap = (veri: unknown) => e.ports[0] ? e.ports[0].postMessage(veri) : (e.source as Client | null)?.postMessage(veri);
   if (!m || typeof m !== "object") return;
   if (m.tur === "atla") void self.skipWaiting();
-  else if (m.tur === "otomatik-atla") e.waitUntil((async () => {
+  else if (m.tur === "otomatik-atla" || m.tur === "bakim-izin") e.waitUntil((async () => {
     const kaynak = e.source as Client | null;
     if (!kaynak?.id || !kaynak.url) { cevap({ atlandi: false, neden: "kaynak" }); return; }
     const url = new URL(kaynak.url);
     const p = url.pathname.split("/").filter(Boolean);
     const katalog = p.length === 0 || (p.length <= 2 && UNILER.has(p[0]));
-    if (url.origin !== self.location.origin || !katalog || url.search || url.hash) {
+    const yonetim = m.tur === "bakim-izin" && p.length === 1 && ["cevrimdisi", "derslerim", "ara", "takvim"].includes(p[0]);
+    if (url.origin !== self.location.origin || !(katalog || yonetim) || url.search || url.hash) {
       cevap({ atlandi: false, neden: "calisma" }); return;
     }
     const pencereler = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     if (pencereler.some(c => c.id !== kaynak.id)) {
       cevap({ atlandi: false, neden: "diger-pencere" }); return;
     }
+    if (m.tur === "bakim-izin") { cevap({ izin: true }); return; }
     cevap({ atlandi: true });
     await self.skipWaiting();
   })());

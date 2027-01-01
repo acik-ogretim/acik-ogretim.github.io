@@ -29,6 +29,8 @@ export const ESKI_ONBELLEKLER = ["acik-ogretim-cache-v1"] as const;
 
 /** Header the worker writes on cached shell and department pages: the build revision of that copy. */
 export const SURUM_BASLIGI = "x-ao-surum";
+/** Explicit package network read: service worker must not serve or mutate an older saved copy. */
+export const PAKET_AG_BASLIGI = "x-ao-paket-ag";
 
 /** Version manifests written at build time (small; per university so a learner only fetches their own). */
 export const KOK_SURUM_YOLU = "/cevrimdisi-surum.json";
