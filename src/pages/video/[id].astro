@@ -1,0 +1,34 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { embedUrl, watchVideos, type WatchVideo } from "../../lib/video-watch";
+import { graf, kirintiListesi, videoKaynagi } from "../../lib/yapisal-veri";
+
+export async function getStaticPaths() {
+  return [...(await watchVideos()).values()].map((video) => ({params: {id: video.id}, props: {video}}));
+}
+interface Props {video: WatchVideo}
+const {video} = Astro.props;
+const jsonLd = graf(kirintiListesi(Astro.site, [
+  {ad:"Ana sayfa", yol:"/"},
+  {ad:video.courseName, yol:video.coursePath},
+  {ad:video.name, yol:video.path},
+]), videoKaynagi(Astro.site, video));
+---
+<Layout title={video.name} description={video.description} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+    <nav aria-label="İçerik yolu" class="mb-4 text-sm text-muted-theme">
+      <a href={video.coursePath} class="hover:underline">{video.universityName} · {video.courseName}</a>
+    </nav>
+    <h1 class="mb-4 text-2xl font-bold text-theme sm:text-3xl">{video.name}</h1>
+    <div class="aspect-video w-full overflow-hidden rounded-xl bg-black">
+      <iframe src={embedUrl(video.id)} title={video.name} width="1280" height="720" class="h-full w-full border-0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p class="mt-2 text-xs text-muted-theme">Video, YouTube’un gelişmiş gizlilik modunda sunulur. <a class="underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google gizlilik politikası</a></p>
+    <p class="mt-4 whitespace-normal leading-relaxed text-theme">{video.description}</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href={video.coursePath} class="btn-primary">Çıkmış sorular ve açıklamalar</a>
+      {video.roomPath && <a href={video.roomPath} class="btn-secondary">Ders anlatımı ve dökümler</a>}
+      <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener" class="btn-secondary" data-dis-baglanti>YouTube'da izle</a>
+    </div>
+  </article>
+</Layout>

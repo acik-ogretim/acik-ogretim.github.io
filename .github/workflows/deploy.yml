@@ -57,6 +57,10 @@ jobs:
         run: |
           npm run build -- --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
 
+      - name: Measure published site size
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import path from "node:path"; let n=0,html=0,json=0; function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.isFile()){const b=fs.statSync(p).size;n+=b;if(p.endsWith(".html"))html+=b;if(p.endsWith(".json"))json+=b}}}walk("dist"); console.log(JSON.stringify({publishedBytes:n,htmlBytes:html,jsonBytes:json,limitBytes:1000000000})); if(n>1000000000){console.warn("GitHub Pages size warning: published bytes exceed 1 GB; reduce duplicate data") }'
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,9 +1,11 @@
 // JSON-LD builders and their validator. Only types Google still supports for this site are emitted
 // (docs/yz-ve-ajan-hazirligi.md): Organization and WebSite on the home page, BreadcrumbList on every
-// catalog page, and a schema.org LearningResource describing the study page of a course.
+// catalog page, a schema.org LearningResource describing the study page of a course, and verified
+// VideoObject on a dedicated video watch page only.
 // Course list and Education Q&A rich results are English-only (and Course Info was retired in 2025),
 // so Course is only named as the topic (`about`) of the resource, never as a top-level item.
 import { z } from "zod";
+import { embedUrl, type WatchVideo } from "./video-watch";
 import { DEPO_ADRESI, PAYLASIM_GORSELI, SITE_ADI, VARSAYILAN_ACIKLAMA, mutlakUrl, siteKoku } from "./seo";
 
 type Site = URL | string | undefined;
@@ -102,6 +104,24 @@ export function dersKaynagi(site: Site, d: DersKaynagiGirdisi): JsonLdDugum {
   };
 }
 
+/** Primary, visible player on the dedicated watch page; not on question or listing pages. */
+export function videoKaynagi(site: Site, video: WatchVideo): JsonLdDugum {
+  const page = mutlakUrl(site, video.path);
+  return {
+    "@type": "VideoObject",
+    "@id": `${page}#video`,
+    url: page,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: [video.thumbnailUrl],
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl: embedUrl(video.id),
+    ...(video.keywords?.length ? { keywords: video.keywords } : {}),
+    isAccessibleForFree: true,
+  };
+}
+
 // ---- Validation (unit tests and scripts/tests/seo-dist.test.ts) ----
 
 const url = z.string().url().refine((u) => u.startsWith("https://") || u.startsWith("http://localhost"), "tam https adresi");
@@ -153,6 +173,7 @@ const SEMALAR: Record<string, z.ZodTypeAny> = {
   WebSite: WebSitesiSema,
   BreadcrumbList: KirintiSema,
   LearningResource: KaynakSema,
+  VideoObject: z.object({ "@type": z.literal("VideoObject"), "@id": url, url, name: metin, description: metin, thumbnailUrl: z.array(url).min(1), uploadDate: z.iso.datetime(), duration: metin, embedUrl: url, keywords: z.array(metin).min(1).optional() }),
 };
 /** Types that would promise a rich result this site cannot get (FAQ, HowTo, Turkish Quiz/Course). */
 const YASAK = new Set(["FAQPage", "HowTo", "Quiz", "Course", "PracticeProblem", "QAPage"]);

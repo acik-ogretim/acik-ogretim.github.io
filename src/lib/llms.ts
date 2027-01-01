@@ -33,6 +33,7 @@ export function llmsMetni(site: Site, unis: KatalogUniversitesi[], araclar: Arac
     "- Bölüm sayfası `/<üniversite>/<bölüm>/`: dönem dönem dersler.",
     "- Ders sayfası `/<üniversite>/<bölüm>/<ders>/`: dersin bütün soruları ünite sırasıyla. `#unite-3` üçüncü üniteye, `#question-3-0` o ünitenin ilk sorusuna gider.",
     "- Ders özeti `/<üniversite>/<bölüm>/<ders>/ozet.md`: ünite başlıkları, kitap konuları, soru sayıları ve birkaç örnek soru (Markdown).",
+    "- Video izleme sayfası `/video/<video-kimliği>/`: doğrulanmış video bilgisi, oynatıcı ve ilgili ders bağlantısı.",
     "- Materyaller `/<üniversite>/<bölüm>/<ders>/materyaller/`: üniversitenin resmî kitap, özet ve video bağlantıları.",
     `- [Arama](${u("/ara/")}): \`?q=\` ile ders ve bölüm arar.`,
     "",

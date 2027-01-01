@@ -93,6 +93,26 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
     expect(ldSayisi).toBeGreaterThan(3);
   });
 
+  it("video sitemap: exact watch page, visible primary player, matching VideoObject and no copied transcript", () => {
+    const f = path.join(KOK, "sitemap-video.xml");
+    if (!fs.existsSync(f)) return; // restricted preview may contain no verified video
+    const xml = oku(f);
+    const entries = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><video:video>[\s\S]*?<video:player_loc>([^<]+)<\/video:player_loc>[\s\S]*?<\/url>/g)];
+    for (const entry of entries) {
+      const watchUrl = decode(entry[1]);
+      const player = decode(entry[2]);
+      const html = oku(urldenDosya(watchUrl));
+      expect(html, watchUrl).toContain(`src="${player}"`);
+      const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1]);
+      const v = ld["@graph"].find((d: {"@type": string}) => d["@type"] === "VideoObject");
+      expect(v, watchUrl).toBeDefined();
+      expect(v.url, watchUrl).toBe(watchUrl);
+      expect(v.embedUrl, watchUrl).toBe(player);
+      expect(html, watchUrl).not.toContain('name="robots" content="noindex"');
+    }
+    expect(new Set(entries.map(e => e[1])).size).toBe(entries.length);
+  });
+
   it("ders sayfası: Markdown özeti bağlı, LearningResource ve dört basamaklı kırıntı var", () => {
     const dersler = htmller.filter((f) => f.includes(`${path.sep}`) && path.relative(KOK, f).split(path.sep).length === 4);
     const dolu = dersler.map((f) => ({ f, html: oku(f) })).filter(({ html }) => !yonlendirmeMi(html) && html.includes('type="text/markdown"'));
@@ -180,6 +200,7 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
       for (const u of [...oku(urldenDosya(h)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]))) {
         const html = oku(urldenDosya(u));
         const gorsel = ozellik(html, /<meta property="og:image" content="([^"]+)"/)!;
+        if (new URL(u).pathname.startsWith("/video/")) continue; // Watch pages reuse the existing site fallback; no duplicate generated asset.
         expect(gorsel, `${u} sayfaya özel görsel`).toContain("/og/");
         const alt = ozellik(html, /<meta property="og:image:alt" content="([^"]*)"/)!;
         const sayfa = new URL(u).pathname.split("/").filter(Boolean);

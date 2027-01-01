@@ -1,6 +1,6 @@
 // Post-build: move base64 images inlined in question HTML out to hashed files under dist/_img/.
 // The same course page is built once per department, so inlined images were duplicated
-// thousands of times and pushed the Pages artifact past its 10 GB limit.
+// thousands of times; GitHub Pages has a 1 GB published-site limit.
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile, access } from "node:fs/promises";
 import path from "node:path";
@@ -14,10 +14,12 @@ const DATA_URI = /src=(["'])data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,
 // question sits inside a JSON string: the quotes of its attributes are escaped (src=\"data:...\").
 const JSON_DATA_URI = /src=\\"data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,([A-Za-z0-9+/=\s\\]+)"/g;
 
+// Only public, canonical content endpoints: reuse the same hashed image in site and AI-readable JSON.
+const JSON_DIRS = new Set(["ders", "calisma", "calisma-veri", "konu"]);
 async function* htmlFiles(dir, icinde = false) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) yield* htmlFiles(p, icinde || (dir === DIST && e.name === "ders"));
+    if (e.isDirectory()) yield* htmlFiles(p, icinde || (dir === DIST && JSON_DIRS.has(e.name)));
     else if (e.name.endsWith(".html") || (icinde && e.name.endsWith(".json"))) yield p;
   }
 }

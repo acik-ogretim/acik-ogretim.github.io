@@ -9,6 +9,7 @@ import {
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { planTranscriptImports, applyTranscriptImports } from "./lib/medya-dokum-aktar.mjs";
+import { projectVideoMetadata } from "./lib/video-seo-projection.mjs";
 export const videoId = (url) =>
   /(?:youtu\.be\/|v=)([\w-]{11})(?:$|[?&#])/.exec(url ?? "")?.[1] ?? null;
 const isValidId = (id) => typeof id === "string" && /^[\w-]{11}$/.test(id);
@@ -286,6 +287,24 @@ export function connect(root, production, content, { receiptIds } = {}) {
     );
     if (filtered.length > 0) source.dersler[key] = filtered;
     else delete source.dersler[key];
+  }
+  const channelCatalog = production ? join(production, "data/yayin/youtube-katalog.json") : "";
+  if (channelCatalog && existsSync(channelCatalog)) {
+    const verifiedChannel = JSON.parse(readFileSync(channelCatalog, "utf8"));
+    if (Array.isArray(verifiedChannel.videolar)) {
+      const metadata = projectVideoMetadata(source, verifiedChannel, policy);
+      if (!scoped) source.videoMeta = metadata;
+      else {
+        // Scoped receipts must not replace metadata for other course videos.
+        const selected = {...source.videoMeta};
+        for (const row of verifiedChannel.videolar) {
+          if (!allowedIds?.has(row?.id)) continue;
+          if (metadata[row.id]) selected[row.id] = metadata[row.id];
+          else delete selected[row.id];
+        }
+        if (Object.keys(selected).length) source.videoMeta = selected;
+      }
+    }
   }
   writeJsonIfChanged(path, source, catalogSpace);
   let count = 0;

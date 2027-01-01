@@ -6,6 +6,7 @@
 // Channel link: Zeki, 19 Nov 2026 (grow subscribers from the site); chapters: 22 Nov 2026.
 import Simge from "./Simge.astro";
 import type { CourseMedia } from "../lib/ders-medyasi";
+import { watchVideos } from "../lib/video-watch";
 
 interface Props {
   media: CourseMedia;
@@ -13,6 +14,7 @@ interface Props {
 }
 const { media, studyUrl } = Astro.props;
 const playlist = media.videos.find((v) => v.playlist)?.playlist;
+const watchIndex = media.videos.length ? await watchVideos() : new Map();
 ---
 
 {
@@ -25,7 +27,7 @@ const playlist = media.videos.find((v) => v.playlist)?.playlist;
         <ul class="grid gap-3 sm:grid-cols-2">
           {media.videos.map((v) => (
             <li class="min-w-0">
-              <a href={v.url} target="_blank" rel="noopener" data-dis-baglanti class="group flex items-center gap-3">
+              <a href={(v.id ? watchIndex.get(v.id)?.path : undefined) ?? v.url} target={(v.id && watchIndex.has(v.id)) ? undefined : "_blank"} rel="noopener" data-dis-baglanti={(v.id && watchIndex.has(v.id)) ? undefined : true} class="group flex items-center gap-3">
                 {v.id ? (
                   <img
                     src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
