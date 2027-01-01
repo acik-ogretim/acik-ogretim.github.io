@@ -17,3 +17,17 @@ test('incorrect answer key refused',()=>assert.throws(()=>loadUnit(...changed(d=
 test('all actual options rendered; persistent progress and double answer guard',()=>{const {contract,tests}=compilePilot(unit);for(const q of unit.sorular){assert.ok(contract.includes(JSON.stringify(q.text)));for(const [k,v] of Object.entries(q.options))assert.ok(contract.includes(JSON.stringify(k+' · '+v)));}assert.match(contract,/state questionIndex = 0 persist/);assert.match(contract,/if selected == ""/);assert.match(tests,/reload/);});
 
 test('missing explanations are reported honestly, not invented',()=>{const missing=unit.sorular.filter(q=>!q.explanation.trim());assert.equal(missing.length,4);assert.ok(compilePilot(unit).contract.includes('Bu sorunun kaynak açıklaması henüz eklenmemiş.'));});
+
+test('manual unsigned CI binds both binaries to the same pinned target and allows cold compilation', async () => {
+  const workflow = await readFile(resolve(root, '.github/workflows/native-exact-pilot.yml'), 'utf8');
+  assert.match(workflow, /on:\n  workflow_dispatch:/);
+  assert.match(workflow, /runs-on: macos-15/);
+  assert.match(workflow, /timeout-minutes: 150/);
+  assert.match(workflow, /ref: 842725f1227875679d93fb16b789c4bc42624f7a/);
+  assert.match(workflow, /rustup target add --toolchain 1\.100\.1 aarch64-apple-ios/);
+  assert.match(workflow, /cargo build --locked --release -p exact-cli -p exact-apple-tool --bin exact --bin exact-apple-tool/);
+  assert.match(workflow, /CARGO_TARGET_DIR="\$RUNNER_TEMP\/exact-target"/);
+  assert.match(workflow, /"\$CARGO_TARGET_DIR\/release\/exact-apple-tool" pack-dev-device/);
+  assert.doesNotMatch(workflow, /cargo install|cargo run/);
+  assert.match(workflow, /exact build ios --profile app-drop --unsigned --host-pack/);
+});

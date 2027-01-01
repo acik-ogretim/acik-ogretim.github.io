@@ -17,6 +17,8 @@ Free, open-source study platform for Open Education Faculty (AÖF) students in T
   - Serve course summaries at `ozet.md.ts` (`src/lib/ders-ozeti.ts`) and unit question JSONs per unit (`/ders/<uni>/<ders>/unite/<n>.json`) rather than embedding full question sets in HTML so pages stay light (replace temporary `src/pages/ders/[university]/[course]/` endpoints once `scripts/ders-paketi-uret.mjs` lands).
   - Expose read/filter/navigation WebMCP tools (`src/lib/ajan-araclari.ts`, `src/lib/webmcp.ts`) only when `modelContext` exists, keeping destructive clearing actions user-only so external agents cannot wipe study records ([preview SEO build command](docs/kurallar-ayrinti.md#where-things-live)).
 
+- **Experimental native iOS:** [native/exact-pilot/README.md](native/exact-pilot/README.md) is the entry point and experiment history. Reuse the canonical study data; run the manual unsigned public CI, verify compiler and artifact receipts independently. A timeout is not a compiler failure or an installable app.
+
 ## Study room, delivery, testing and code standards
 
 - **Aynı hatayı ikinci kez gören ajan durur, tarayıcı konsolunun ve sunucunun hata kaydını karta yazar, başka adıma geçer.**

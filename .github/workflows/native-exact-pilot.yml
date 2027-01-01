@@ -9,7 +9,7 @@ concurrency:
 jobs:
   unsigned-pilot:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,10 +38,14 @@ jobs:
           test "$(git rev-parse HEAD)" = '842725f1227875679d93fb16b789c4bc42624f7a'
           xcodebuild -version
           bun install --frozen-lockfile
-          rustup target add aarch64-apple-ios
-          cargo install --locked --path cli --root "$RUNNER_TEMP/exact-cli"
-          echo "$RUNNER_TEMP/exact-cli/bin" >> "$GITHUB_PATH"
-          cargo run --locked --release -p exact-apple-tool -- pack-dev-device "$RUNNER_TEMP/ios-host-device"
+          rustup target add --toolchain 1.100.1 aarch64-apple-ios
+          rustc -V | grep -F 'rustc 1.100.1 '
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/exact-target"
+          cargo build --locked --release -p exact-cli -p exact-apple-tool --bin exact --bin exact-apple-tool
+          test -x "$CARGO_TARGET_DIR/release/exact"
+          test -x "$CARGO_TARGET_DIR/release/exact-apple-tool"
+          echo "$CARGO_TARGET_DIR/release" >> "$GITHUB_PATH"
+          "$CARGO_TARGET_DIR/release/exact-apple-tool" pack-dev-device "$RUNNER_TEMP/ios-host-device"
       - name: Native compiler and unsigned iOS build
         working-directory: native/exact-pilot/.generated
         run: |
