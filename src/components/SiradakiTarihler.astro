@@ -28,11 +28,11 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
           <li data-okul={t.uni} data-uni-sira={t.uni}>
             <a href={`/takvim/${t.uni}/`} class="liste-satir no-underline">
               <span class="liste-satir-govde">
-                <span class="liste-baslik block">{kisa.get(t.uni) ?? t.ad}</span>
+                {kip !== "okul" && <span class="liste-baslik block">{kisa.get(t.uni) ?? t.ad}</span>}
                 {(["sinav", "kayit"] as const).map((tur) => (
                   <span data-tur={tur} class="tarih-satiri">
                     <TakvimRozeti tur={tur} />
-                    <span class="min-w-0"><span class="block text-sm text-ink" data-ad>{tur === "sinav" ? "Sınav tarihleri" : "Kayıt tarihleri"}</span><span class="block text-[13px] text-ink-muted" data-kalan></span></span>
+                    <span class="min-w-0"><span class="block text-sm text-ink" data-ad>{tur === "sinav" ? "Sınav tarihleri" : "Kayıt tarihleri"}</span><span class="block text-[13px] text-ink-muted"><time class="sr-only" data-tarih></time><span aria-hidden="true" data-yil></span><span data-kalan></span></span></span>
                   </span>
                 ))}
               </span>
@@ -52,7 +52,7 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
   .tarih-satiri[hidden] { display:none; }
 </style>
 <script>
-  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi, tarihRozeti, TAKVIM_TUR_ADI } from "../lib/takvim";
+  import { TAKVIMLER, bugun, kalanMetni, siradaki, tarihAraligi, tarihRozeti, rozetDisiYil, TAKVIM_TUR_ADI } from "../lib/takvim";
   const gun = bugun();
   for (const kap of document.querySelectorAll<HTMLElement>("[data-siradaki]")) {
     for (const li of kap.querySelectorAll<HTMLElement>("[data-okul]")) {
@@ -67,7 +67,12 @@ const okullar = TAKVIMLER.filter((t) => !uni || t.uni === uni);
         yer.querySelector("[data-gun]")!.textContent = rozet.gun;
         yer.querySelector("[data-ay]")!.textContent = rozet.ay;
         yer.querySelector("[data-ad]")!.textContent = `${TAKVIM_TUR_ADI[tur]} · ${e.ad}`;
-        yer.querySelector("[data-kalan]")!.textContent = `${tarihAraligi(e)} · ${kalanMetni(e, gun)}`;
+        const tarih = yer.querySelector<HTMLTimeElement>("[data-tarih]")!;
+        tarih.dateTime = e.bas;
+        tarih.textContent = `${tarihAraligi(e)} · `;
+        const yil = rozetDisiYil(e);
+        yer.querySelector("[data-yil]")!.textContent = yil ? `${yil} · ` : "";
+        yer.querySelector("[data-kalan]")!.textContent = kalanMetni(e, gun);
       }
     }
   }

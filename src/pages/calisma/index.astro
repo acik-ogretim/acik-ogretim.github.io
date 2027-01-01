@@ -1,69 +1,89 @@
 ---
-// Ders anlatımı dizini: çalışma odası olan dersler (src/data/calisma-odasi/<ders>.json), kart olarak.
+// Same canonical university → program → course identities as the question catalogue.
 import Layout from "../../layouts/Layout.astro";
 import Simge from "../../components/Simge.astro";
 import { getCourses, getUniversities } from "../../lib/api";
 import { ORTAK_BOLUM_ID, canonicalDepartments, courseDepartments } from "../../lib/kanonik";
+import { programFamilyOf } from "../../lib/program-families";
+import { dereceAdi } from "../../lib/derece";
+import { calismaOdalari, calismaOdasiPaketleri } from "../../lib/calisma-odasi/odalar";
+import { groupRoomCards, roomAssetCounts, type RoomCard } from "../../lib/calisma-odasi/room-directory";
+import type { Course } from "../../lib/types";
 
-const paketler = import.meta.glob<{ ders: string; uni: string; konuSayisi?: number; konular?: unknown[]; video?: unknown; videolar?: unknown[]; medyalar?: unknown[] }>("../../../public/calisma/*/*/manifest.json", { eager: true, import: "default" });
-import { calismaOdalari } from "../../lib/calisma-odasi/odalar";
 const kanonik = await canonicalDepartments();
 const odalar = await calismaOdalari();
 const dersBolumleri = await courseDepartments();
 const universiteler = await getUniversities();
-type Kart = { ders: string; ad: string; kod: string; bolumId: string; bolum: string; ortak: number; yol: string; video: number; konu: number };
-// Aynı ders kimliği birden çok üniversitede ve bölümde geçer: odalar üniversiteye göre gruplanır, kartta bölüm ve ders kodu yazar
-const gruplar = new Map<string, { ad: string; kartlar: Kart[] }>();
-for (const p of Object.values(paketler)) {
-  const uni = universiteler.find((u) => u.id === p.uni);
-  const bolum = kanonik.get(`${p.uni}/${p.ders}`);
-  const yol = odalar.get(`${p.uni}/${p.ders}`);
+const courseCache = new Map<string, Course[]>();
+const cards: RoomCard[] = [];
+for (const p of calismaOdasiPaketleri()) {
+  const key = `${p.uni}/${p.ders}`;
+  const uni = universiteler.find(u => u.id === p.uni);
+  const bolum = kanonik.get(key);
+  const yol = odalar.get(key);
   if (!uni || !bolum || !yol) continue;
-  const ders = (await getCourses(p.uni, bolum)).find((c) => c.id === p.ders);
-  const grup = gruplar.get(p.uni) ?? { ad: uni.name, kartlar: [] };
-  grup.kartlar.push({
-    ders: p.ders,
-    ad: ders?.name ?? p.ders,
-    kod: ders?.code ?? "",
-    bolumId: bolum,
-    bolum: (uni.departments ?? []).find((d) => d.id === bolum)?.name ?? bolum,
-    ortak: (dersBolumleri.get(`${p.uni}/${p.ders}`) ?? []).length,
-    yol,
-    video: p.medyalar ? p.medyalar.length : p.videolar ? p.videolar.length : p.video ? 1 : 0,
-    konu: p.konuSayisi ?? p.konular?.length ?? 0,
+  const department = uni.departments.find(d => d.id === bolum);
+  if (!department) continue;
+  const depKey = `${p.uni}/${bolum}`;
+  if (!courseCache.has(depKey)) courseCache.set(depKey, await getCourses(p.uni,bolum));
+  const ders = courseCache.get(depKey)?.find(c => c.id === p.ders);
+  const family = programFamilyOf(uni.id,uni.departments,bolum);
+  const variant = family?.variants.find(v => v.department.id === bolum)?.mode;
+  cards.push({
+    uniId:uni.id, university:uni.name,
+    programId:family?.id ?? bolum,
+    program:bolum === ORTAK_BOLUM_ID ? "Ortak dersler" : family?.name ?? department.name,
+    degree:bolum === ORTAK_BOLUM_ID ? "" : dereceAdi(department.degree),
+    ...(variant ? {variant} : {}),
+    courseId:p.ders, courseName:ders?.name ?? p.ders, code:ders?.code,
+    ...(bolum !== ORTAK_BOLUM_ID && ders?.semester ? {semester:ders.semester} : {}),
+    additionalPrograms:Math.max(0,(dersBolumleri.get(key) ?? []).length - (bolum === ORTAK_BOLUM_ID ? 0 : 1)),
+    path:yol, ...roomAssetCounts(p),
   });
-  gruplar.set(p.uni, grup);
 }
-const siraliGruplar = [...gruplar.entries()].sort((a, b) => a[1].ad.localeCompare(b[1].ad, "tr"));
-for (const [, g] of siraliGruplar) g.kartlar.sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+const groups = groupRoomCards(cards);
+const total = groups.reduce((sum,g) => sum+g.count,0);
 ---
-
-<Layout noindex title="Çalışma odası" description="Vize özet videosu, zaman kodlu döküm ve konu anlatımıyla çalışma odaları.">
+<Layout noindex title="Çalışma odası" description="Üniversite, program ve ders sırasına göre video, döküm ve konu anlatımıyla çalışma odaları.">
   <div class="sekme-sayfa">
     <h1 class="sekme-baslik">Çalışma odası</h1>
-    <p class="-mt-2 mb-6 text-[15px] text-ink-muted">Video, döküm ve konu anlatımı yan yana. Bir ders seç, çalışma odasını aç.</p>
-    {
-      siraliGruplar.map(([uniId, g]) => (
-        <section class="mb-8" aria-labelledby={`uni-${uniId}`}>
-          <h2 id={`uni-${uniId}`} class="mb-3 flex items-baseline gap-2 text-[19px] font-bold text-ink">{g.ad}<span class="text-[13px] font-semibold text-ink-muted">{g.kartlar.length} ders</span></h2>
-          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" style="list-style:none;padding:0;margin:0">
-            {
-              g.kartlar.map((k) => (
-                <li>
-                  <a href={k.yol} class="flex h-full flex-col gap-1 rounded-2xl border border-line bg-card p-4 no-underline transition-colors hover:bg-control">
-                    <span class="line-clamp-2 text-[17px] font-bold leading-snug text-ink">{k.ad}</span>
-                    <span class="line-clamp-2 text-[13px] text-ink-muted">{k.kod ? `${k.kod} · ` : ""}{k.bolumId === ORTAK_BOLUM_ID && k.ortak > 0 ? `${k.ortak} bölümde ortak ders` : `${k.bolum}${k.ortak > 1 ? ` ve ${k.ortak - 1} bölümde daha` : ""}`}</span>
-                    <span class="mt-2 flex items-center gap-3 text-[13px] font-semibold text-accent-ink">
-                      <span class="inline-flex items-center gap-1"><Simge ad="Play" size={14} />{k.video ? `${k.video} video` : "Video yok"}</span>
-                      <span class="inline-flex items-center gap-1"><Simge ad="BookOpen" size={14} />{k.konu} konu</span>
-                    </span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-      ))
-    }
+    <p class="-mt-2 mb-4 text-[15px] text-ink-muted">{total} dersin çalışma odası. Önce üniversiteni, sonra programını ve dersini seç.</p>
+    <nav aria-label="Üniversiteler" class="mb-6 flex flex-wrap gap-2">
+      {groups.map(g => <a href={`#uni-${g.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm font-semibold text-ink hover:bg-control">{universiteler.find(u=>u.id===g.id)?.shortName ?? g.name}<span class="text-xs text-ink-muted">{g.count}</span></a>)}
+    </nav>
+    {groups.map(g => (
+      <section id={`uni-${g.id}`} class="mb-8 scroll-mt-20" aria-labelledby={`title-${g.id}`}>
+        <h2 id={`title-${g.id}`} class="mb-3 flex flex-wrap items-baseline gap-2 text-[19px] font-bold text-ink">{g.name}<span class="text-[13px] font-medium text-ink-muted">{g.count} ders</span></h2>
+        <div class="grid gap-2">
+          {g.programs.map(p => (
+            <details class="rounded-2xl border border-line bg-card" open={g.programs.length===1}>
+              <summary class="min-h-14 cursor-pointer rounded-2xl px-4 py-3 text-ink hover:bg-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span class="font-semibold">{p.name}</span>
+                {p.degree && <span class="ml-2 text-xs text-ink-muted">{p.degree}</span>}
+                <span class="ml-2 text-xs font-medium text-ink-muted">{p.rooms.length} ders</span>
+              </summary>
+              <ul class="grid gap-2 border-t border-line p-2 sm:grid-cols-2" aria-label={`${p.name} dersleri`}>
+                {p.rooms.map(k => (
+                  <li class="min-w-0">
+                    <a href={k.path} class="flex min-h-20 items-center justify-between gap-3 rounded-xl p-3 no-underline transition-colors hover:bg-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                      <span class="min-w-0">
+                        <span class="block break-words text-[15px] font-semibold leading-snug text-ink">{k.courseName}</span>
+                        <span class="mt-1 block text-xs text-ink-muted">{[k.code,k.variant,k.semester ? `${k.semester}. dönem` : "",k.additionalPrograms > 0 ? (p.id === ORTAK_BOLUM_ID ? `${k.additionalPrograms} programda okutulur` : `${k.additionalPrograms} programda daha`) : ""].filter(Boolean).join(" · ")}</span>
+                        <span class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-accent-ink">
+                          {k.video>0 && <span class="inline-flex items-center gap-1"><Simge ad="Play" size={14} />{k.video} video</span>}
+                          {k.audio>0 && <span class="inline-flex items-center gap-1"><Simge ad="Headphones" size={14} />{k.audio} ses</span>}
+                          <span class="inline-flex items-center gap-1"><Simge ad="BookOpen" size={14} />{k.topics} konu</span>
+                        </span>
+                      </span>
+                      <span aria-hidden="true" class="shrink-0 text-ink-muted"><Simge ad="ChevronRight" size={18} /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Layout>

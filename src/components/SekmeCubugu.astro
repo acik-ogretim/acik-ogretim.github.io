@@ -1,5 +1,5 @@
 ---
-// Phone tab bar (below 600 px): a floating glass capsule with the five main destinations.
+// Phone tab bar (below 600 px): a floating glass capsule with the main destinations.
 // The course page leaves it out; there the player bar is the only fixed bottom element.
 import Simge from "./Simge.astro";
 import type { SimgeAdi } from "../lib/simge";
@@ -8,7 +8,6 @@ const SEKMELER: { yol: string; ad: string; simge: SimgeAdi; eslesir: (p: string)
   { yol: "/", ad: "Ana sayfa", simge: "House", eslesir: (p) => p === "/" },
   { yol: "/derslerim", ad: "Derslerim", simge: "BookOpen", eslesir: (p) => p.startsWith("/derslerim") },
   { yol: "/ara", ad: "Ara", simge: "Search", eslesir: (p) => p.startsWith("/ara") },
-  { yol: "/ilerleme", ad: "İlerleme", simge: "ChartNoAxesColumn", eslesir: (p) => p.startsWith("/ilerleme") },
   { yol: "/ayarlar", ad: "Ayarlar", simge: "Settings", eslesir: (p) => p.startsWith("/ayarlar") },
 ];
 const yol = Astro.url.pathname.replace(/\/+$/, "") || "/";

@@ -1,6 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import UniversityPreferences from "../../components/UniversityPreferences.astro";
 import SiradakiTarihler from "../../components/SiradakiTarihler.astro";
 import { AKADEMIK_YIL } from "../../lib/takvim";
 ---
@@ -9,7 +8,6 @@ import { AKADEMIK_YIL } from "../../lib/takvim";
   <div class="sekme-sayfa">
     <h1 class="sekme-baslik">Akademik takvim</h1>
     <p class="-mt-2 mb-4 text-[15px] text-ink-muted">{AKADEMIK_YIL} · okulunu seç, bütün tarihleri gör.</p>
-    <UniversityPreferences />
     <SiradakiTarihler kip="hepsi" />
   </div>
 </Layout>

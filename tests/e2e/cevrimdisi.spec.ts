@@ -86,7 +86,7 @@ test('1. kabuk: ana sayfa, üniversite, bölüm ve sekme sayfaları çevrimdış
     [BOLUM.slice(0, -1), bolumBasligi],
     ['/derslerim/', 'Derslerim'],
     ['/ara/', 'Ara'],
-    ['/ilerleme/', 'İlerleme'],
+    ['/ilerleme/', 'Derslerim'],
     ['/ayarlar/', 'Ayarlar'],
     ['/yedek/', 'taşı'],
     ['/rehber/', 'Rehber'],

@@ -243,7 +243,6 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
             <a href="/takvim" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Takvim"><Simge ad="CalendarDays" size={18} /><span class="hidden xl:inline">Takvim</span></a>
             <a href="/calisma" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Çalışma odası"><Simge ad="MonitorPlay" size={18} /><span class="hidden xl:inline">Çalışma odası</span></a>
             <a href="/ara" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Ara (Ctrl+K)"><Simge ad="Search" size={18} /></a>
-            <a href="/ilerleme" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="İlerleme"><Simge ad="ChartNoAxesColumn" size={18} /></a>
             <a href="/durum/" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Durum"><Simge ad="ListTree" size={18} /><span class="hidden xl:inline">Durum</span></a>
             <a href="/cevrimdisi" class="nav-link inline-flex items-center gap-1.5 rounded-full px-2 py-2" title="Çevrimdışı dersler"><Simge ad="CloudDownload" size={18} /></a>
           </div>
@@ -293,7 +292,6 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
           <a href="/takvim" class="katman-satir"><Simge ad="CalendarDays" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Takvim</span></a>
           <a href="/calisma" class="katman-satir"><Simge ad="MonitorPlay" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Çalışma odası</span></a>
           <a href="/ara" class="katman-satir"><Simge ad="Search" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Ara</span></a>
-          <a href="/ilerleme" class="katman-satir"><Simge ad="ChartNoAxesColumn" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">İlerleme</span></a>
           <a href="/durum/" class="katman-satir"><Simge ad="ListTree" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Durum</span></a>
           <a href="/cevrimdisi" class="katman-satir"><Simge ad="CloudDownload" size={20} class="size-5 shrink-0" /><span class="katman-satir-ad">Çevrimdışı dersler</span></a>
         </nav>
@@ -437,7 +435,6 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
                 <a href="/istatistik" class="footer-link">Ziyaret sayıları</a>
               </li>
               <li>
-                <a href="/sitemap.xml" class="footer-link">Site haritası (XML)</a>
               </li>
             </ul>
           </div>
@@ -447,7 +444,7 @@ const { title, description = VARSAYILAN_ACIKLAMA, sekmeler = true, ayarSayfasi =
           class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-line"
         >
           <p class="text-muted-theme text-sm">
-            © 2026 Açık Öğretim Portal. Eğitim amaçlıdır, ticari değildir.
+            © {new Date().getFullYear()} Açık Öğretim Portal. Eğitim amaçlıdır, ticari değildir.
           </p>
           <div class="flex items-center gap-4">
             <a

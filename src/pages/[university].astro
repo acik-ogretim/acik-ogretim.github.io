@@ -4,6 +4,7 @@ import { programFamilies } from "../lib/program-families";
 import type { SimgeAdi } from "../lib/simge";
 import Simge from "../components/Simge.astro";
 import SiradakiTarihler from "../components/SiradakiTarihler.astro";
+import UniversityFavorite from "../components/UniversityFavorite.astro";
 import Layout from "../layouts/Layout.astro";
 import { graf, kirintiListesi } from "../lib/yapisal-veri";
 import { getDepartments, getUniversities, getCourses } from "../lib/api";
@@ -169,14 +170,17 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
             </h1>
             <p class="text-muted-theme">{university.faculty}</p>
           </div>
-          <a
-            href={university.website}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center min-h-11 py-2 px-4 text-sm bg-button-theme hover:bg-button-hover-theme text-theme border border-theme rounded-lg"
-          >
-            Resmî web sitesi
-          </a>
+          <UniversityFavorite id={university.id} name={university.shortName} class="self-start" />
+          <div class="flex w-full justify-end md:w-auto">
+            <a
+              href={university.website}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center min-h-11 py-2 px-4 text-sm bg-button-theme hover:bg-button-hover-theme text-theme border border-theme rounded-lg"
+            >
+              Resmî web sitesi
+            </a>
+          </div>
         </div>
       </div>
 
@@ -205,7 +209,7 @@ const programCount = departmentsWithData.filter((d) => d.id !== "ortak").length 
             type="text"
             id="deptSearch"
             aria-label="Bölüm ara"
-            placeholder="Bölüm ara... (Örn: adalet, web tasarım, ilahiyat)"
+            placeholder="Bölüm ara"
             class="block w-full pl-10 pr-3 py-4 border border-theme rounded-2xl bg-card-theme text-theme placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary-theme focus:border-transparent transition-all shadow-sm text-lg"
           />
         </div>

@@ -2,7 +2,7 @@
 import type { SimgeAdi } from "../lib/simge";
 import Simge from "../components/Simge.astro";
 import Layout from '../layouts/Layout.astro';
-import UniversityPreferences from "../components/UniversityPreferences.astro";
+import UniversityFavorite from "../components/UniversityFavorite.astro";
 import SiradakiTarihler from '../components/SiradakiTarihler.astro';
 import { calismaOdalari } from '../lib/calisma-odasi/odalar';
 import videos from '../data/youtube-videolar.json';
@@ -46,7 +46,7 @@ try {
 // WE USE data/universities.json AS SOURCE OF TRUTH
 const universityData = allUniversitiesData.map((uni: University) => {
   const activeDepartments = (uni.departments || []).filter((d: Department) => d.active !== false);
-  const realCount = (uni.departments || []).filter((d: Department) => d.id !== 'ortak').length;
+  const realCount = programFamilies(uni.id, uni.departments ?? []).filter(d => d.id !== 'ortak').length;
   return {
     ...uni,
     totalDepartmentCount: realCount,
@@ -88,7 +88,7 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
         <Simge ad="Play" size={24} />
       </a>
     </div></div>
-    <a id="bugun-tekrar" href="/ilerleme" class="liste-satir" hidden>
+    <a id="bugun-tekrar" href="/derslerim/" class="liste-satir" hidden>
       <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-control text-ink-muted"><Simge ad="RotateCcw" size={20} /></span>
       <span class="liste-satir-govde">
         <span id="bugun-tekrar-ad" class="liste-baslik"></span>
@@ -145,7 +145,6 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
   </header>
 
   <div class="max-w-2xl mx-auto w-full px-4 mt-4">
-    <UniversityPreferences />
     <SiradakiTarihler kip="hepsi" baslik="Sıradaki tarihler" />
   </div>
 
@@ -331,80 +330,41 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
   <!-- Universities Section -->
   <article id="universities" class="section-base" aria-labelledby="uni-heading">
     <div class="container-base">
-      <div class="text-center mb-12">
-        <h2 id="uni-heading" class="text-3xl font-bold mb-4">Üniversiteler</h2>
-        <p class="text-muted-theme max-w-2xl mx-auto">
-          Aşağıdaki üniversitelerden birini seçerek ders materyallerine ve soru bankalarına erişebilirsiniz.
-        </p>
+      <div class="mb-6">
+        <h2 id="uni-heading" class="text-2xl sm:text-3xl font-bold mb-2">Üniversiteler</h2>
+        <p class="text-muted-theme text-sm">Yıldızladığın üniversiteler önce gösterilir.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6" data-uni-sirala>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4" data-uni-sirala>
         {universityData.map((uni) => {
           const style = uniStyles[uni.id] ?? { icon: 'Library' as const };
           return (
-            <a
-              href={`/${uni.id}`}
-              class="group university-card"
+            <article
+              class="university-card !p-4 sm:!p-5"
               data-uni-sira={uni.id}
               data-testid={`uni-card-${uni.id}`}
               itemscope
               itemtype="https://schema.org/CollegeOrUniversity"
             >
               <meta itemprop="url" content={`/${uni.id}`} />
-
-              <div class="flex items-start gap-4 mb-4">
+              <UniversityFavorite id={uni.id} name={uni.shortName} class="absolute right-3 top-1/2 -translate-y-1/2 z-10" />
+              <a href={`/${uni.id}`} class="group flex min-h-16 h-full items-center gap-3 pr-12 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                 {uni.logo ? (
-                  <div class="w-14 h-14 rounded-xl flex items-center justify-center bg-card border border-theme shrink-0 p-1.5">
-                    <img src={uni.logo} alt={`${uni.name} logosu`} width="48" height="48" loading="lazy" class="w-full h-full object-contain" />
+                  <div class="size-12 rounded-xl flex items-center justify-center bg-card border border-theme shrink-0 p-1.5">
+                    <img src={uni.logo} alt="" width="40" height="40" loading="lazy" class="w-full h-full object-contain" />
                   </div>
                 ) : (
-                  <div class={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-control border border-line text-ink shrink-0`}>
-                    <Simge ad={style.icon} size={28} />
-                  </div>
+                  <div class="size-12 rounded-xl flex items-center justify-center bg-control border border-line text-ink shrink-0"><Simge ad={style.icon} size={23} /></div>
                 )}
                 <div class="flex-1 min-w-0">
-                  <h3 class="text-xl font-bold text-theme group-hover:text-accent-ink truncate" itemprop="name">
-                    {uni.shortName}
-                  </h3>
-                  <p class="text-sm text-muted-theme truncate" itemprop="department">{uni.faculty}</p>
+                  <h3 class="text-base font-bold text-theme group-hover:text-accent-ink break-words" itemprop="name">{uni.shortName}</h3>
+                  <span class="sr-only" itemprop="alternateName">{uni.name}</span>
+                  <p class="text-xs text-muted-theme line-clamp-2 break-words" itemprop="department">{uni.faculty}</p>
+                  <p class="mt-1 text-xs font-medium text-muted-theme">{uni.totalDepartmentCount} program</p>
                 </div>
-              </div>
-
-              <p class="text-muted-theme text-sm mb-4 line-clamp-2" itemprop="alternateName">{uni.name}</p>
-
-              <div class="border-t border-theme pt-4 mt-auto">
-                <h4 class="text-xs font-medium text-muted-theme uppercase tracking-wider mb-2">
-                  {uni.totalDepartmentCount > 6 ? `Tüm Bölümler (${uni.totalDepartmentCount})` : 'Aktif Bölümler'}
-                </h4>
-                <ul class="space-y-1.5">
-                  {uni.totalDepartmentCount <= 6 && uni.departments.map((dept) => (
-                    <li class="flex items-center gap-2 text-sm text-muted-theme" itemprop="department" itemscope itemtype="https://schema.org/EducationalOrganization">
-                      <span class="w-1.5 h-1.5 rounded-full bg-primary-theme shrink-0"></span>
-                      <span itemprop="name" class="truncate">{dept.name}</span>
-                      <span class="ml-auto text-xs text-muted-theme shrink-0">{dept.duration} dönem</span>
-                    </li>
-                  ))}
-                  {uni.totalDepartmentCount > 6 && (
-                    <li class="text-sm text-muted-theme flex items-center gap-2">
-                       <span class="w-1.5 h-1.5 rounded-full bg-primary-theme shrink-0"></span>
-                       <span>Listeyi görüntülemek için tıklayınız...</span>
-                    </li>
-                  )}
-                  {uni.totalDepartmentCount <= 6 && uni.departments.length === 0 && (
-                    <li class="text-xs text-muted-theme italic">Henüz aktif bölüm yok</li>
-                  )}
-                </ul>
-              </div>
-
-              <div class="mt-4 pt-4 border-t border-theme flex items-center justify-between">
-                <span class="text-sm text-accent-ink group-hover:underline">
-                  Detayları Gör
-                </span>
-                <svg class="w-4 h-4 text-accent-ink group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </a>
+                <Simge ad="ChevronRight" size={17} class="shrink-0 text-ink-muted" />
+              </a>
+            </article>
           );
         })}
       </div>
@@ -589,3 +549,13 @@ const uniStyles: Record<string, { icon: SimgeAdi }> = {
     </div>
   </section>
 </Layout>
+
+
+<style>
+  #universities {padding-block:2rem;}
+  @media(min-width:768px){#universities {padding-block:3rem;}}
+  @media(max-width:599px){
+    /* Compact mobile header: avoid the course pages' 128px anchor offset on this landing page. */
+    :global(html:has(#universities):has(.sekme-cubugu)){scroll-padding-top:calc(env(safe-area-inset-top) + 3.25rem + 1px);}
+  }
+</style>

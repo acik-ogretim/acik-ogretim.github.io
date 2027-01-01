@@ -78,6 +78,10 @@ export function tarihRozeti(e: Pick<Etkinlik, "bas" | "son">): { gun: string; ay
   return { gun: ucu(bas), ay: ucu(son) };
 }
 
+/** The tile already shows day/month, and both years for a cross-year interval. */
+export const rozetDisiYil = (e: Pick<Etkinlik, "bas" | "son">): string =>
+  e.bas.slice(0, 4) === e.son.slice(0, 4) ? e.bas.slice(0, 4) : "";
+
 /** Weekday for one or two day events ("Cumartesi-Pazar"), length for longer ones ("15 gün"). */
 export const sureMetni = (e: Etkinlik) => {
   const n = gunFarki(e.bas, e.son) + 1;

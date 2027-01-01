@@ -1,0 +1,12 @@
+---
+import Simge from "./Simge.astro";
+interface Props {id:string; name:string; class?:string}
+const {id,name,class:extra=""}=Astro.props;
+---
+<button type="button" class:list={["uni-favorite-button grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-card text-ink-muted hover:bg-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",extra]} data-uni-favori={id} aria-pressed="false" aria-label={`${name} favori üniversite`} title="Favorilere ekle">
+  <Simge ad="Star" size={20} />
+</button>
+<style>
+  .uni-favorite-button[aria-pressed="true"] { color: var(--primary-color); background: var(--accent-soft, var(--card-bg)); }
+  .uni-favorite-button[aria-pressed="true"] :global(svg) { fill: currentColor; }
+</style>

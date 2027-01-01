@@ -46,7 +46,10 @@ describe.skipIf(!KOK)("derlenmiş site: arama ve ajan meta verisi", () => {
   it("site haritası dizinindeki her harita var; her adres 200 dönecek kanonik ve dizinlenebilir bir sayfa", () => {
     const dizin = oku(path.join(KOK, "sitemap-index.xml"));
     expect(oku(path.join(KOK, "sitemap.xml"))).toBe(dizin);
-    expect(oku(path.join(KOK, "index.html"))).toContain('href="/sitemap.xml"');
+    const home = oku(path.join(KOK, "index.html"));
+    expect(home).toContain('rel="sitemap"');
+    expect(home).toContain('href="/sitemap-index.xml"');
+    expect(home).not.toContain("Site haritası (XML)");
     const haritalar = [...dizin.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(haritalar.length).toBeGreaterThan(1);
     let adres = 0;

@@ -51,3 +51,13 @@ it("önemli görünüm devam eden öğrencinin sınav ve dönem işlerini öne �
   expect(onemliEtkinlik({ad:"İkinci üniversite kaydı",tur:"kayit"})).toBe(false);
   expect(onemliEtkinlik({ad:"Yaz okulu ders seçimi",tur:"kayit"})).toBe(false);
 });
+
+import { rozetDisiYil, tarihRozeti } from "./takvim";
+it("tarih rozetinin dışında sadece eksik olan yıl gösterilir", () => {
+  expect(rozetDisiYil({bas:"2027-01-09", son:"2027-01-10"})).toBe("2027");
+  expect(rozetDisiYil({bas:"2027-01-31", son:"2027-02-02"})).toBe("2027");
+  const crossYear = {bas:"2026-12-30", son:"2027-01-02"};
+  expect(rozetDisiYil(crossYear)).toBe("");
+  expect(tarihRozeti(crossYear).gun).toContain("2026");
+  expect(tarihRozeti(crossYear).ay).toContain("2027");
+});

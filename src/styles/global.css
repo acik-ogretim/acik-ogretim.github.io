@@ -1469,7 +1469,7 @@ html[data-uyari-kapali] #uyari-seridi {
 .sekme-cubugu { display: none; }
 @media (max-width: 599px) {
     .sekme-cubugu {
-        position: fixed; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed; z-index: 60; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
         left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
         bottom: calc(env(safe-area-inset-bottom) + 6px); height: 62px; padding: 0 4px;
         border: 1px solid var(--border-color); border-radius: 999px; background-color: var(--glass);
@@ -1479,6 +1479,7 @@ html[data-uyari-kapali] #uyari-seridi {
     html[data-keyboard] .sekme-cubugu { display: none; }
     body:has(.sekme-cubugu) { padding-bottom: calc(env(safe-area-inset-bottom) + 88px); }
     body:has(.sekme-cubugu) { scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 88px); }
+    html:has(.sekme-cubugu) { scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 88px); }
     /* The tab bar carries navigation: the header keeps the brand only */
     body:has(.sekme-cubugu) .layout-header nav { height: 3.25rem; }
     body:has(.sekme-cubugu) #mobileMenuBtn, body:has(.sekme-cubugu) #mobileMenu { display: none !important; }
@@ -1500,7 +1501,7 @@ html[data-uyari-kapali] #uyari-seridi {
 .ayar-secim { margin-left: auto; max-width: 55%; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--button-bg); color: var(--text-color); font-size: 14px; text-overflow: ellipsis; }
 label.ayar-satir > .ayar-ad:first-child { flex: 1; min-width: 0; }
 
-/* ---- Sekme sayfaları (Derslerim, Ara, İlerleme, Ayarlar) ---- */
+/* ---- Sekme sayfaları (Derslerim, Ara, Ayarlar) ---- */
 .sekme-sayfa { width: 100%; max-width: 680px; margin: 0 auto; padding: 20px 16px 32px; }
 .sekme-baslik { font-size: 28px; line-height: 1.1; font-weight: 600; color: var(--text-color); margin-bottom: 16px; }
 .sekme-alt { margin-top: -10px; margin-bottom: 16px; font-size: 13px; color: var(--text-color-muted); }
