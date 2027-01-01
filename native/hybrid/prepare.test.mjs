@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, writeFile, rm, access, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import {inflateRawSync} from "node:zlib";
+import {createHash} from "node:crypto";
 import { assetPath, prepareShell } from "./prepare.mjs";
 const sha="a".repeat(40);
 async function fixture(t) {
@@ -15,6 +17,8 @@ async function fixture(t) {
   await put("veri/dersler.json","[]");
   await put("_astro/real.js","// build");
   await put("ders/auzef/ders/unite/1.json",'{"actual":true}');
+  await put("auzef/cocuk-gelisimi/another/index.html","another real course");
+  await put("auzef/cocuk-gelisimi/duplicate/index.html","another real course");
   await put("sw.js","not for WKWebView");
   await put(".env","not an asset");
   return {dist,out,put};
@@ -33,6 +37,21 @@ test("real routes and data indexed; shell excludes course JSON and SW",async t=>
   assert.match(await readFile(path.join(out,"auzef/cocuk-gelisimi/index.html"),"utf8"),/Content-Security-Policy.*auzef\/cocuk-gelisimi\/index.html/);
   assert.notEqual(m.assets["auzef/cocuk-gelisimi/index.html"].servedSha256,m.assets["auzef/cocuk-gelisimi/index.html"].sha256);
   assert.equal(m.assets["auzef/cocuk-gelisimi/ders/index.html"].bundled,false);
+  const page=m.assets["auzef/cocuk-gelisimi/ders/index.html"];
+  assert.equal(page.packed,"native-pages.bin");
+  const archive=await readFile(path.join(out,page.packed));
+  const packed=archive.subarray(page.packedOffset,page.packedOffset+page.packedBytes);
+  assert.equal(createHash("sha256").update(packed).digest("hex"),page.packedSha256);
+  const html=inflateRawSync(packed);
+  assert.equal(createHash("sha256").update(html).digest("hex"),page.servedSha256);
+  assert.match(html.toString(),/auzef\/cocuk-gelisimi\/ders\/index.html/);
+  assert.equal(result.routeCount,3);
+  const a=m.assets["auzef/cocuk-gelisimi/another/index.html"],b=m.assets["auzef/cocuk-gelisimi/duplicate/index.html"];
+  assert.equal(a.packedOffset,b.packedOffset);
+  assert.notEqual(a.packedOffset,page.packedOffset);
+  const other=archive.subarray(a.packedOffset,a.packedOffset+a.packedBytes);
+  assert.match(inflateRawSync(other).toString(),/another real course/);
+  assert.equal(result.routeBytes,archive.length);
   assert.equal(m.assets["ders/auzef/ders/unite/1.json"].bundled,false);
   assert.match(m.assets["ders/auzef/ders/unite/1.json"].sha256,/^[a-f0-9]{64}$/);
   await assert.rejects(access(path.join(out,"ders/auzef/ders/unite/1.json")));
@@ -44,6 +63,8 @@ test("missing route, over-budget, symlink and wrong source fail without output",
   const {dist,out,put}=await fixture(t);
   await assert.rejects(prepareShell({dist,out,commit:"main"}),/commit/);
   await assert.rejects(prepareShell({dist,out,commit:sha,limit:1}),/budget/);
+  await assert.rejects(access(out));
+  await assert.rejects(prepareShell({dist,out,commit:sha,routeLimit:1}),/route pack exceeds/);
   await assert.rejects(access(out));
   await symlink(path.join(dist,"index.html"),path.join(dist,"unsafe.html"));
   await assert.rejects(prepareShell({dist,out,commit:sha}),/Symlink/);

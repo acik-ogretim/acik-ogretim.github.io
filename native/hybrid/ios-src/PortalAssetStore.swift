@@ -15,15 +15,35 @@ final class PortalAssetStore: @unchecked Sendable {
     func localFile(_ path: String) -> URL? {
         guard let entry = try? index.entry(path) else { return nil }
         let url = (entry.bundled ? bundleRoot : cacheRoot).appendingPathComponent(path)
-        guard let data = try? Data(contentsOf: url, options: .mappedIfSafe), PortalAssetIndex.valid(data, entry, served: true) else { return nil }
-        return url
+        if let data = try? Data(contentsOf: url, options: .mappedIfSafe), PortalAssetIndex.valid(data, entry, served: true) { return url }
+        guard !entry.bundled, path.hasSuffix(".html"), let packed = entry.packed,
+              let sha = entry.packedSha256, packed == "native-pages.bin", let offset = entry.packedOffset, offset >= 0,
+              let size = entry.packedBytes, size > 0, size <= 32 * 1024 * 1024,
+              sha.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil,
+              let compressed = try? packedData(offset: offset, length: size),
+              let data = try? PortalAssetIndex.unpackPage(compressed, entry) else { return nil }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url, options: .atomic)
+            return url
+        } catch { return nil }
+    }
+    private func packedData(offset: Int, length: Int) throws -> Data {
+        let archive = try FileHandle(forReadingFrom: bundleRoot.appendingPathComponent("native-pages.bin"))
+        defer { try? archive.close() }
+        let end = try archive.seekToEnd()
+        guard offset >= 0, length > 0, UInt64(offset) <= end,
+              UInt64(length) <= end - UInt64(offset) else { throw PortalAssetError.corrupt }
+        try archive.seek(toOffset: UInt64(offset))
+        guard let data = try archive.read(upToCount: length), data.count == length else { throw PortalAssetError.corrupt }
+        return data
     }
     func prepare(_ raw: String) async throws -> URL {
         guard let path = PortalAssetIndex.path(raw) else { throw PortalAssetError.unknown }
         let entry = try index.entry(path)
         if let local = localFile(path) { return local }
         // A corrupt bundled asset cannot be silently replaced by network bytes.
-        guard !entry.bundled, let origin = URL(string: index.origin) else { throw PortalAssetError.corrupt }
+        guard !entry.bundled, !path.hasSuffix(".html"), let origin = URL(string: index.origin) else { throw PortalAssetError.corrupt }
         let url = origin.appendingPathComponent(path)
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.httpMethod = "GET"

@@ -1,9 +1,10 @@
 import Foundation
 import CryptoKit
+import Compression
 
 // Only paths and bytes committed in the exact, code-signed build manifest can enter the local web origin.
 struct PortalAssetIndex: Decodable {
-    struct Entry: Decodable { let sha256: String; let bytes: Int; let bundled: Bool; let servedSha256: String?; let servedBytes: Int? }
+    struct Entry: Decodable { let sha256: String; let bytes: Int; let bundled: Bool; let servedSha256: String?; let servedBytes: Int?; var packed: String? = nil; var packedSha256: String? = nil; var packedBytes: Int? = nil; var packedOffset: Int? = nil }
     let schema: Int
     let origin: String
     let commit: String
@@ -35,6 +36,22 @@ struct PortalAssetIndex: Decodable {
         let size = served ? (entry.servedBytes ?? entry.bytes) : entry.bytes
         let hash = served ? (entry.servedSha256 ?? entry.sha256) : entry.sha256
         return data.count == size && SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == hash
+    }
+    static func unpackPage(_ compressed: Data, _ entry: Entry) throws -> Data {
+        guard let sha = entry.packedSha256, let packedBytes = entry.packedBytes,
+              entry.packed == "native-pages.bin", let offset = entry.packedOffset, offset >= 0,
+              sha.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil,
+              compressed.count == packedBytes, packedBytes > 0, packedBytes <= 32 * 1024 * 1024,
+              SHA256.hash(data: compressed).map({ String(format: "%02x", $0) }).joined() == sha,
+              let size = entry.servedBytes, size > 0, size <= 32 * 1024 * 1024 else { throw PortalAssetError.corrupt }
+        var output = Data(count: size)
+        let count = output.withUnsafeMutableBytes { dst in
+            compressed.withUnsafeBytes { src in
+                compression_decode_buffer(dst.bindMemory(to: UInt8.self).baseAddress!, dst.count, src.bindMemory(to: UInt8.self).baseAddress!, src.count, nil, COMPRESSION_ZLIB)
+            }
+        }
+        guard count == size, valid(output, entry, served: true) else { throw PortalAssetError.corrupt }
+        return output
     }
     static func servedHTML(_ data: Data) throws -> Data {
         guard var text = String(data: data, encoding: .utf8) else { throw PortalAssetError.corrupt }
