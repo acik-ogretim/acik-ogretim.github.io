@@ -154,10 +154,26 @@ it("filters uncovered units via kapsar and fails red when a covered unit transcr
         ...process.env,
         CALISMA_PAKET: roomDir,
         CALISMA_PUBLIC_PAKET: join(tmp, "public"),
+        CALISMA_RAPOR_DIZIN: join(tmp, "reports"),
       },
       encoding: "utf8",
     });
     expect(failNode.status).toBe(1);
+    const stamp = new Date().toISOString().slice(0, 10);
+    expect(existsSync(join(tmp, "reports", `calisma-odasi-${stamp}.json`))).toBe(true);
+    expect(existsSync(join(tmp, "reports", `calisma-odasi-${stamp}.md`))).toBe(true);
+
+    const isolated = spawnSync(process.execPath, ["scripts/calisma-odasi-denetle.mjs"], {
+      env: {
+        ...process.env,
+        CALISMA_PAKET: roomDir,
+        CALISMA_PUBLIC_PAKET: join(tmp, "public"),
+        CALISMA_RAPOR_DIZIN: "",
+      },
+      encoding: "utf8",
+    });
+    expect(isolated.status).toBe(1);
+    expect(existsSync(join(roomDir, "denetim", `calisma-odasi-${stamp}.json`))).toBe(true);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

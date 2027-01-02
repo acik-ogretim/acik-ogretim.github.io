@@ -1,6 +1,7 @@
 // Çalışma odası denetimi: paket (src/data/calisma-odasi/<ders>.json) için döküm etiketleme ve çalışma malzemesi eksiklerini sayar.
 // Sıfır hata hedeflenmez; amaç sayıların görünür olması. Çıktı: docs/denetim/calisma-odasi-<tarih>.md ve .json.
 //   node scripts/calisma-odasi-denetle.mjs [ders ...]     (npm run calisma:denetle)
+// Custom packages write into their own denetim/ unless CALISMA_RAPOR_DIZIN is set.
 // Hakem uyuşması: data/calisma-odasi/hakem/<ders>-<video>.json varsa (scripts/calisma-odasi-hakem.mjs) raporlanır.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -14,6 +15,12 @@ const publicPaketDizin = process.env.CALISMA_PUBLIC_PAKET
   : process.env.CALISMA_PAKET
     ? join(paketDizin, "calisma")
     : join(kok, "public", "calisma");
+// Keep reports from an explicitly supplied package beside that package, not in the canonical audit.
+const raporDizin = process.env.CALISMA_RAPOR_DIZIN
+  ? resolve(process.env.CALISMA_RAPOR_DIZIN)
+  : process.env.CALISMA_PAKET
+    ? join(paketDizin, "denetim")
+    : join(kok, "docs", "denetim");
 const tarih = new Date().toISOString().slice(0, 10);
 const tr = (s) => s.toLocaleLowerCase("tr");
 const secili = process.argv.slice(2);
@@ -234,8 +241,8 @@ const dokumDenetim = (() => {
   }
 })();
 
-mkdirSync(join(kok, "docs", "denetim"), { recursive: true });
-const jsonYol = join(kok, "docs", "denetim", `calisma-odasi-${tarih}.json`);
+mkdirSync(raporDizin, { recursive: true });
+const jsonYol = join(raporDizin, `calisma-odasi-${tarih}.json`);
 writeFileSync(
   jsonYol,
   JSON.stringify(
@@ -292,7 +299,7 @@ for (const r of rapor) {
 }
 writeFileSync(jsonYol.replace(/\.json$/, ".md"), md);
 console.log(md.split("\n## ")[1]);
-console.log(`yazıldı: docs/denetim/calisma-odasi-${tarih}.{md,json}`);
+console.log(`yazıldı: ${join(raporDizin, `calisma-odasi-${tarih}`)}.{md,json}`);
 if (dokumDenetim && (dokumDenetim.cikis !== 0 || !dokumDenetim.veri?.ok)) {
   console.error(
     `[calisma-odasi-denetle] Ünite paketi döküm kapısı başarısız: ${JSON.stringify(dokumDenetim.veri?.hatalar ?? dokumDenetim.veri)}`,
